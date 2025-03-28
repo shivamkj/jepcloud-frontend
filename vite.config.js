@@ -1,0 +1,102 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+import { sentryVitePlugin } from '@sentry/vite-plugin'
+import react from '@vitejs/plugin-react'
+import { readdirSync } from 'fs'
+import { dirname, resolve } from 'path'
+import { visualizer } from 'rollup-plugin-visualizer'
+import utwm from 'unplugin-tailwindcss-mangle/vite'
+import { fileURLToPath, URL } from 'url'
+import { defineConfig } from 'vite'
+
+/* eslint-disable no-undef */
+
+export const isProduction = process.env.NODE_ENV === 'production'
+const __dirname = dirname(fileURLToPath(import.meta.url))
+
+const packageAlias = []
+const allPackages = readdirSync(`${__dirname}/packages`)
+for (const pkg of allPackages) {
+  packageAlias.push({ find: pkg, replacement: fileURLToPath(new URL(`packages/${pkg}/src/`, import.meta.url)) })
+}
+
+/** @type {import('vite').UserConfig} */
+const config = {
+  server: { port: 5189, strictPort: true },
+  plugins: [react()],
+  publicDir: 'web-root',
+  envPrefix: ['VITE_', 'PUBLIC_'],
+  resolve: {
+    alias: [
+      ...packageAlias,
+      { find: '@assets/', replacement: fileURLToPath(new URL('assets/', import.meta.url)) },
+      {
+        find: 'external-lib/',
+        replacement: fileURLToPath(
+          new URL(isProduction ? 'packages/external-lib/build/' : 'packages/external-lib/src/', import.meta.url)
+        ),
+      },
+    ],
+  },
+}
+
+if (isProduction) {
+  const plugins = [
+    utwm({ classGenerator: { classPrefix: '' } }),
+    visualizer({ template: 'treemap', open: true, filename: './node_modules/.tmp/stats.html' }),
+  ]
+
+  const releaseVersion = process.env.PUBLIC_RELEASE_VERSION
+  if (releaseVersion != null && releaseVersion?.trim() != '') {
+    plugins.push(
+      sentryVitePlugin({
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        telemetry: false,
+        release: { inject: false, name: releaseVersion },
+        sourcemaps: {
+          filesToDeleteAfterUpload: ['dist/assets/*.js.map'],
+        },
+      })
+    )
+  }
+
+  config.plugins.push(...plugins)
+
+  config.publicDir = false
+  const pkgDir = resolve('./packages/')
+
+  config.build = {
+    sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // Check if the import is from not from node_modules, i.e our source code
+          if (!id.includes('node_modules')) {
+            if (!id.startsWith(pkgDir)) return null
+
+            const packageName = id.substring(pkgDir.length + 1, id.indexOf('/', pkgDir.length + 1))
+            if (packageName == 'external-lib') return null
+            return packageName
+          }
+
+          const module = id.includes('.pnpm')
+            ? id.split('.pnpm/')[1].split('/')[0]
+            : id.split('node_modules/')[1].split('/')[0]
+
+          if (module.includes('@tanstack')) return 'fetch'
+          if (module.includes('react-hook-form')) return 'form'
+          if (module.includes('@floating-ui') || module.includes('tabbable')) return 'popover'
+          if (module.includes('sentry')) return 'err-obs'
+          if (module.startsWith('react') || module.startsWith('scheduler')) return 'react'
+
+          return 'vendors' // All other dependencies
+        },
+      },
+    },
+  }
+}
+
+export default defineConfig(config)

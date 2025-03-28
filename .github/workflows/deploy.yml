@@ -1,0 +1,64 @@
+name: GitHub Actions Deploy
+on:
+  push:
+    tags: ['**']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    container:
+      image: shivamkj360/react-cd:v1.7
+    steps:
+      - name: Set environment
+        shell: bash
+        run: |
+          if [[ ${{ github.ref }} == 'refs/heads/main' ]]; then
+            echo "stage=DEV" >> $GITHUB_ENV
+          else
+            echo "stage=DEV" >> $GITHUB_ENV
+          fi
+          echo "short_sha=`echo ${{ github.sha }} | cut -c1-8`" >> $GITHUB_ENV
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build ${{ env.stage }}
+        env:
+          SENTRY_ORG: ${{ secrets[format('SENTRY_ORG_{0}', env.stage)] }}
+          SENTRY_PROJECT: ${{ secrets[format('SENTRY_PROJECT_{0}', env.stage)] }}
+          SENTRY_AUTH_TOKEN: ${{ secrets[format('SENTRY_AUTH_TOKEN_{0}', env.stage)] }}
+          # PUBLIC_RELEASE_VERSION: ${{ env.short_sha }}
+      - run: find ./dist/ -type f -name "*.map" -delete
+
+      - name: Configure rclone
+        run: |
+          cat > node_modules/.tmp/rclone.conf << EOF
+          [s3]
+          type = s3
+          provider = AWS
+          env_auth = true
+          region = $AWS_REGION
+          EOF
+        env:
+          AWS_REGION: ${{ secrets[format('AWS_REGION_{0}', env.stage)] }}
+
+      - name: Upload to S3 & Update last modified times
+        run: |
+          config_path=node_modules/.tmp/rclone.conf
+          rclone copy \
+            --config $config_path \
+            --checksum \
+            --verbose \
+            dist/ s3:$S3_BUCKET_NAME
+          files_list=node_modules/.tmp/rclone-include.txt
+          rclone lsf dist/ --files-only --recursive > $files_list
+          rclone touch s3:$S3_BUCKET_NAME/ \
+            --config $config_path \
+            --recursive \
+            --include-from $files_list
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets[format('AWS_ACCESS_KEY_ID_{0}', env.stage)] }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets[format('AWS_SECRET_ACCESS_KEY_{0}', env.stage)] }}
+          S3_BUCKET_NAME: ${{ secrets[format('S3_BUCKET_{0}', env.stage)] }}

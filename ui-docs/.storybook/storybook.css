@@ -1,0 +1,39 @@
+/* README selectors Start */
+.sb-addon h4,
+.sb-addon p,
+.sb-grid-item h4,
+.sb-grid-item p,
+.sb-section-item h4,
+.sb-section-item p,
+.sb-section-title h1,
+.sb-section-title p,
+/* README selectors End */
+.sb-unstyled,
+.sb-bar,
+.sbdocs,
+.sb-show-main,
+.docblock-code-toggle,
+.docblock-argstable,
+#panel-tab-content {
+  background: rgb(var(--gray-10)) !important;
+  color: rgb(var(--gray-900)) !important;
+}
+
+.css-au2lan,
+.css-11ju8y0,
+.css-v2ifgj.css-v2ifgj tbody > tr > *,
+.sb-addon {
+  background: transparent !important;
+}
+
+.dark .docblock-argstable textarea,
+.dark .css-o1d7ko,
+.prismjs {
+  background-color: #141d33 !important;
+  color: #fff !important;
+}
+
+.dark #stories,
+.dark .sbdocs div h3 {
+  color: rgb(var(--gray-500));
+}

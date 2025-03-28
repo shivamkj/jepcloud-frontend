@@ -1,0 +1,13 @@
+## Jepcloud Frontend
+
+### Libraries/Framework
+
+- **React** [Docs](https://react.dev/reference/react)
+- **Tailwind CSS** [Docs](https://tailwindcss.com/docs/installation)
+- **React Query** [Docs](https://tanstack.com/query/latest/docs/framework/react/overview)
+- **React Hook Form** [Docs](https://www.react-hook-form.com/get-started)
+- **Zustand** [Docs](https://zustand.docs.pmnd.rs/)
+
+### Useful Commands
+
+- Show all outdated packages: `pnpm outdated -r`

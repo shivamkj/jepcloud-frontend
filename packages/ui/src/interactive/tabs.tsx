@@ -1,0 +1,96 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+import { createContext, useState } from 'react'
+import { clsx, getContext } from 'ui/utils'
+
+interface TabsContextData {
+  activeTab: string
+  handleChange: (value: string) => void
+}
+
+const TabsContext = createContext<TabsContextData | null>(null)
+
+interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
+  defaultValue: string
+  onValueChange?: (value: string) => void
+  children: React.ReactNode
+}
+
+export function Tabs({ children, defaultValue, onValueChange, ...props }: TabsProps) {
+  const [activeTab, setActiveTab] = useState<string>(defaultValue)
+
+  function handleChange(value: string) {
+    setActiveTab(value)
+    if (onValueChange) onValueChange(value)
+  }
+
+  return (
+    <TabsContext.Provider value={{ activeTab, handleChange }}>
+      <div {...props}>{children}</div>
+    </TabsContext.Provider>
+  )
+}
+
+interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode
+}
+
+export function TabsList({ children, className }: TabsListProps) {
+  return (
+    <div
+      role="tablist"
+      className={clsx(
+        'inline-flex h-11 items-center justify-center rounded-lg bg-gray-100 p-1 text-gray-500',
+        className
+      )}>
+      {children}
+    </div>
+  )
+}
+
+interface TabsTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string
+  children: React.ReactNode
+}
+
+export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
+  const { activeTab, handleChange } = getContext(TabsContext)
+  const isActive = activeTab === value
+
+  return (
+    <button
+      role="tab"
+      aria-selected={isActive}
+      className={clsx(
+        'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ring-offset-gray-10 transition-all',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+        isActive && 'foreground text-gray-950 shadow',
+        className
+      )}
+      onClick={() => handleChange(value)}>
+      {children}
+    </button>
+  )
+}
+
+interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string
+  children: React.ReactNode
+}
+
+export function TabsContent({ value, children, className }: TabsContentProps) {
+  const { activeTab } = getContext(TabsContext)
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={activeTab !== value}
+      className={clsx(
+        'mt-2 ring-offset-gray-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2',
+        className
+      )}>
+      {activeTab === value && children}
+    </div>
+  )
+}

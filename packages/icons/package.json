@@ -1,0 +1,15 @@
+{
+  "name": "icons",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "gen-icons": "bash generate_icons.sh"
+  },
+  "devDependencies": {
+    "@svgr/cli": "^8.1.0"
+  },
+  "uicons-version": "2.6.0"
+}

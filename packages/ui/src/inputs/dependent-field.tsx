@@ -1,0 +1,34 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+import { useEffect, useRef } from 'react'
+import { Path, useWatch } from 'react-hook-form'
+import { DisallowNever } from 'ui/utils'
+import { getFormContext } from '../form'
+export { useForm } from 'react-hook-form'
+
+interface DFieldProps<T, K = Path<T>> {
+  fieldNames: K[]
+  watch: [K[], (...args: T[keyof T][]) => boolean]
+  render: () => React.ReactNode
+}
+
+export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<DisallowNever<T>>) {
+  const {
+    formHook: { control, unregister },
+  } = getFormContext()!
+  const watchedValue = useWatch({ control, name: watch[0] as string[] })
+  const shouldShow = watch[1](...watchedValue)
+  const unregistered = useRef<boolean>()
+
+  useEffect(() => {
+    if (!shouldShow && !unregistered.current) {
+      unregistered.current = true
+      unregister(fieldNames)
+    } else {
+      unregistered.current = false
+    }
+  }, [shouldShow, fieldNames])
+
+  return shouldShow ? render() : null
+}

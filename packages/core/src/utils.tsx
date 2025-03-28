@@ -1,0 +1,45 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+export type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>
+
+export interface ErrorMessage {
+  title: string
+  description?: string
+}
+
+export function wait(ms: number) {
+  return new Promise((resolve, _) => setTimeout(() => resolve(undefined), ms))
+}
+
+// RFC 5322 compliant regex pattern for email validation
+const emailRegex =
+  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+
+export function validEmail(email: string) {
+  if (!email || typeof email !== 'string') {
+    return false
+  }
+
+  // Check length constraints
+  if (email.length > 254) {
+    return false
+  }
+
+  // Check if local part exceeds 64 characters
+  const localPart = email.split('@')[0]
+  if (localPart && localPart.length > 64) {
+    return false
+  }
+
+  return emailRegex.test(email)
+}
+const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+
+export function shortId(length = 8) {
+  let result = ''
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * characters.length))
+  }
+  return result
+}

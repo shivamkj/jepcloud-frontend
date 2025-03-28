@@ -1,0 +1,148 @@
+/* Custom Font: Montserrat */
+/* Source: https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap */
+@import url('./font.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Remove default outline on :focus-visible and set default color to enable easily by setting outline width */
+  :focus-visible {
+    outline: rgb(var(--gray-900)) auto 0px;
+  }
+
+  :root {
+    --gray-10: 249 250 251; /* Very light gray */
+    --gray-50: 243 244 246; /* Light gray */
+    --gray-100: 229 231 235; /* Soft gray */
+    --gray-200: 209 213 219; /* Light medium gray */
+    --gray-300: 156 163 175; /* Medium gray */
+    --gray-400: 107 114 128; /* Darker medium gray */
+    --gray-500: 75 85 99; /* Dark gray */
+    --gray-600: 55 65 81; /* Deep gray */
+    --gray-700: 31 41 55; /* Very dark gray */
+    --gray-800: 17 24 39; /* Near black */
+    --gray-900: 15 23 42; /* Almost black */
+    --gray-950: 0 0 21; /* Almost black - 2 */
+    --radius: 0.5rem;
+  }
+
+  /* Blue-Gray Dark Shades */
+  .dark {
+    --gray-10: 11 17 30; /* Very deep blue-gray */
+    --gray-50: 15 23 41; /* Dark blue-gray */
+    --gray-100: 26 35 57; /* Slightly lighter blue-gray */
+    --gray-200: 34 48 75; /* Medium dark blue-gray */
+    --gray-300: 46 59 91; /* Medium blue-gray */
+    --gray-400: 60 74 110; /* Lighter blue-gray */
+    --gray-500: 76 92 130; /* Softer blue-gray */
+    --gray-600: 96 116 154; /* Dark muted blue */
+    --gray-700: 120 138 168; /* Muted bluish-gray */
+    --gray-800: 154 165 192; /* Light muted blue-gray */
+    --gray-900: 189 198 221; /* Very light muted blue-gray */
+    --gray-950: 255 255 255; /* White */
+  }
+
+  .border,
+  .border-r,
+  .border-l,
+  .border-t,
+  .border-b,
+  .border-x,
+  .border-y {
+    @apply border-gray-500;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    @apply shadow-cxl dark:shadow-black/25;
+  }
+
+  .outline-focus-input {
+    @apply outline-none focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary-600;
+  }
+
+  .outline-focus-select {
+    @apply outline-none data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-primary-600;
+  }
+
+  /* Base Background & Foreground Color */
+  .background {
+    @apply bg-gray-10 dark:bg-gray-10;
+  }
+  .foreground {
+    @apply bg-white dark:bg-gray-50;
+  }
+
+  .collapsible-arrow {
+    @apply rotate-0;
+  }
+}
+
+/* ************************ Remove default spin up & down button on number input ************************ */
+
+/* Chrome, Safari, Edge, Opera */
+.input-num-reset::-webkit-outer-spin-button,
+.input-num-reset::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.input-num-reset[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ************************ Table styles ************************ */
+
+.table th {
+  @apply h-10 px-2 text-left align-middle font-medium text-gray-500 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px];
+}
+
+.table tr {
+  @apply border-b transition-colors hover:bg-gray-100/50 data-[state=selected]:bg-gray-100;
+}
+
+.table td {
+  @apply p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px];
+}
+
+.table tbody {
+  @apply [&_tr:last-child]:border-0;
+}
+
+.table thead {
+  @apply [&_tr]:border-b;
+}
+
+.table tfoot {
+  @apply border-t bg-gray-100/50 font-medium [&>tr]:last:border-b-0;
+}
+
+.table caption {
+  @apply mt-4 text-sm text-gray-500;
+}
+
+/* ************************ Scrollbar styles ************************ */
+
+/* Width of scroll bar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  @apply bg-gray-200;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  @apply rounded-sm bg-gray-300 dark:bg-gray-500;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-700;
+}

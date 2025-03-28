@@ -1,0 +1,14 @@
+{
+  "name": "external-lib",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

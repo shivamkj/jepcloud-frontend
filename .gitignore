@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+/packages/external-lib/build/
+/.tw-patch
+/storybook/storybook-static/
+*storybook.log
+/.env.development.local
+/.secrets
