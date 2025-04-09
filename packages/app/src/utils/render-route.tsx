@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { onboardingRoute } from 'app/pages/onboarding/components/onbording-step'
+import { onboardingRoute } from 'app/pages/onboarding/components/utils'
 import { useQuery } from 'core/react-query'
 import { Navigate, useLocation } from 'core/routing'
 import { RouteObject } from 'core/routing/route-utils'

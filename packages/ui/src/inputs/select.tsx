@@ -3,7 +3,7 @@
 
 import { size } from '@floating-ui/react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Path, useController } from 'react-hook-form'
 import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
@@ -19,8 +19,7 @@ export interface SelectOption {
   icon?: React.JSX.Element
 }
 
-interface BaseSelectProps {
-  options: SelectOption[]
+export interface BaseSelectProps {
   label?: string
   value?: SelectValue
   placeholder?: string
@@ -30,11 +29,18 @@ interface BaseSelectProps {
   maxHeight?: string
 }
 
-interface FormSelectProps<T> extends BaseSelectProps {
+export interface FormSelectProps<T> extends BaseSelectProps {
   name: Path<T>
+  options: SelectOption[]
+  renderOption?: RenderOption
 }
 
-export function Select<T>({ name, ...props }: FormSelectProps<DisallowNever<T>>) {
+export function Select<T>({
+  name,
+  options,
+  renderOption = defaultRenderOption,
+  ...props
+}: FormSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()!
   const {
     field: { onChange, value, ref, disabled },
@@ -49,10 +55,12 @@ export function Select<T>({ name, ...props }: FormSelectProps<DisallowNever<T>>)
       {...props}
       name={name}
       value={value}
+      options={options}
       onChange={onChange}
       inputRef={ref}
       disabled={disabled}
       errorComponent={<InputError name={name} />}
+      renderOptions={renderOption}
     />
   )
 }
@@ -60,23 +68,34 @@ export function Select<T>({ name, ...props }: FormSelectProps<DisallowNever<T>>)
 interface SelectRawProps extends BaseSelectProps {
   name?: string
   inputRef?: React.RefObject<HTMLInputElement>
+  options: SelectOption[]
 }
 
 export function SelectRaw({ name, ...props }: SelectRawProps) {
   const [value, setValue] = useState<SelectValue | undefined>(props.value)
 
-  return <SelectInner {...props} name={name} value={value} onChange={(e) => setValue(e)} />
+  return (
+    <SelectInner
+      {...props}
+      name={name}
+      value={value}
+      onChange={(e) => setValue(e)}
+      renderOptions={defaultRenderOption}
+    />
+  )
 }
 
 interface SelectInnerProps extends BaseSelectProps {
   name?: string
   value: SelectValue | undefined
+  options: SelectOption[]
   onChange: (e: SelectValue) => void
+  renderOptions: RenderOption
   errorComponent?: React.ReactElement
   inputRef?: React.ForwardedRef<HTMLInputElement>
 }
 
-function SelectInner({
+export function SelectInner({
   options,
   label,
   placeholder,
@@ -85,19 +104,19 @@ function SelectInner({
   maxHeight,
   disabled,
   value,
+  renderOptions,
   onChange,
   errorComponent,
   inputRef,
-  ...props
 }: SelectInnerProps) {
   function renderSelectedValue() {
     const selected = options.find((v) => v.value == value)!
-    return <SelectOption option={selected} />
+    return <SelectOption option={selected} renderSelected />
   }
 
   return (
     <div className={wrapClass}>
-      <input type="hidden" className="sr-only" value={value ?? ''} ref={inputRef} disabled={disabled} {...props} />
+      <input type="hidden" className="sr-only" value={value ?? ''} ref={inputRef} disabled={disabled} />
       <Popover
         placement="bottom-start"
         middleware={[
@@ -120,29 +139,35 @@ function SelectInner({
           disabled={disabled}>
           <div className="flex items-center p-2 text-sm">
             <span className="text-gray-700">
-              {value == null ? (placeholder ?? 'Select Please') : renderSelectedValue()}
+              {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
+              {value == null || options == null ? (placeholder ?? 'Select Please') : renderSelectedValue()}
             </span>
           </div>
           <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />
         </PopoverTrigger>
         {errorComponent}
-        <PopoverContent className="overflow-y-auto">
-          {options.map((opt, index) => (
-            <SelectOption key={index} onSelect={onChange} option={opt} className="p-2 hover:bg-gray-100" />
-          ))}
-        </PopoverContent>
+        <PopoverContent className="overflow-y-auto">{renderOptions(options, onChange)}</PopoverContent>
       </Popover>
     </div>
   )
 }
 
+type RenderOption = (options: SelectOption[], onChange: (e: SelectValue) => void) => React.ReactNode
+
+function defaultRenderOption(options: SelectOption[], onChange: (e: SelectValue) => void) {
+  return options.map((opt, index) => <SelectOption key={index} onSelect={onChange} option={opt} />)
+}
+
 interface SelectOptionProps {
   option: SelectOption
-  className?: string
+  renderSelected?: boolean
   onSelect?: (value: SelectValue) => void
 }
 
-function SelectOption({ onSelect, option, className }: SelectOptionProps) {
+const selectOptionClass = 'flex cursor-pointer items-center text-sm'
+const selectOptionClassV2 = selectOptionClass + ' p-2 hover:bg-gray-100'
+
+export function SelectOption({ onSelect, option, renderSelected = false }: SelectOptionProps) {
   const { setOpen } = getContext(PopoverContext)
 
   function _onSelect() {
@@ -151,7 +176,7 @@ function SelectOption({ onSelect, option, className }: SelectOptionProps) {
   }
 
   return (
-    <div onClick={_onSelect} className={clsx('flex cursor-pointer items-center text-sm', className)}>
+    <div onClick={_onSelect} className={renderSelected ? selectOptionClass : selectOptionClassV2}>
       {option.icon && option.icon}
       <span className="ml-2 line-clamp-1 text-gray-950">{option.label}</span>
     </div>

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { OnboardingShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
 import { describeError } from 'app/utils/helpers'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -9,8 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { AlertDanger } from 'ui/notify/alert'
-import { nextStep } from './components/onbording-step'
-import { OnboardingShell } from './components/shell'
+import { nextStep } from './components/utils'
 
 const qrCodeCanvasId = 'qr-code-4s39'
 
@@ -32,10 +32,7 @@ export default function Setup2Fa() {
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: async () => {
-      const res = await get<TotpDetails>(apiUrl + '/onboard/totp')
-      return res.data
-    },
+    queryFn: () => get<TotpDetails>(`${apiUrl}/onboard/totp`),
   })
   const totpDetails = queryResult.data
 

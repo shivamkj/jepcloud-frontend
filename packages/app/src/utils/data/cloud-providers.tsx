@@ -6,9 +6,10 @@ import { DigitalOcean } from 'icons/custom/brands/digital-ocean'
 import { GoogleCloud } from 'icons/custom/brands/google-cloud'
 
 export const enum Cloud {
-  aws,
-  do,
-  gcp,
+  aws = 1,
+  gcp = 2,
+  azure = 3,
+  do = 4,
 }
 
 export const platforms = [

@@ -6,8 +6,8 @@ import { post } from 'core/request'
 import { SignupDetails } from '../signup'
 
 export async function startEmailLogin(email: string) {
-  const { data } = await post<string>(`${apiUrl}/login/start`, email)
-  return { code: data, email }
+  const code = await post<string>(`${apiUrl}/login/start`, email)
+  return { code, email }
 }
 
 export async function startEmailSignup(data: SignupDetails) {

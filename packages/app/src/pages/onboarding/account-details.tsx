@@ -1,7 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { OnboardingShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
+import { allCountries } from 'app/utils/data/countries'
 import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
@@ -15,9 +17,7 @@ import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
 import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { Select } from 'ui/inputs/select'
 import { TermsAndConditions } from '../auth/components/terms-and-conditions'
-import { allCountries } from './components/countries'
-import { nextStep } from './components/onbording-step'
-import { OnboardingShell } from './components/shell'
+import { nextStep } from './components/utils'
 
 const enum Category {
   business,

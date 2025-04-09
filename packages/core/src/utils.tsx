@@ -4,8 +4,29 @@
 export type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>
 
 export interface ErrorMessage {
-  title: string
+  message: string
   description?: string
+}
+
+export class InternalError extends Error {
+  status: number
+  description: string | undefined
+
+  constructor(message: string, status: number, description?: string) {
+    super(message)
+    this.status = status
+    this.description = description
+  }
+}
+
+export function parseError(error: any): ErrorMessage {
+  try {
+    const obj = JSON.parse(error)
+    if (typeof obj == 'object') return { message: obj.message, description: obj.description }
+    return { message: obj }
+  } catch {
+    return { message: `${error}` }
+  }
 }
 
 export function wait(ms: number) {

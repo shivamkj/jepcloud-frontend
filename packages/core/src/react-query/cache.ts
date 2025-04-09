@@ -23,16 +23,17 @@ export async function updateListItem<T extends queryData>(key: string[], update:
 
     // Replace the item in the cache list, (used for update)
     const updatedList = oldData.map((item) => {
-      if (item.id === id) {
-        const updatedItem = update(item)
+      if (item.id == id) {
+        updatedItem = update(item)
         return updatedItem
       }
       return item
     })
 
-    // Add item to the cache list, on inserting new item
-    if (updatedList.length == oldData.length) {
-      updatedList.push(update(undefined))
+    // Add item to the cache list, on inserting new item (when item not found in existing list)
+    if (updatedItem == null) {
+      updatedItem = update(undefined)
+      updatedList.push(updatedItem)
     }
 
     return updatedList

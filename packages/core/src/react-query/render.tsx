@@ -13,7 +13,7 @@ interface Props<T> {
 }
 
 function renderQuery<T>({ result, render, ...props }: Props<T>) {
-  if (result.isLoading) {
+  if (result.isFetching) {
     return (
       <div className="flex size-full items-center justify-center p-4">
         <Spinner />

@@ -2,50 +2,56 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useVirtualizer } from 'core/lib'
+import { useSSE } from 'core/sse'
 import { RrCircleXmark } from 'icons/rr/fi-rr-circle-xmark'
-import { RrCopy } from 'icons/rr/fi-rr-copy'
 import { RrDownload } from 'icons/rr/fi-rr-download'
+import { RrPause } from 'icons/rr/fi-rr-pause'
+import { RrPlay } from 'icons/rr/fi-rr-play'
 import { RrTerminal } from 'icons/rr/fi-rr-terminal'
 import { useRef, useState } from 'react'
+import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { clsx } from 'ui/utils'
 
-export type LogLevel = 'info' | 'error' | 'warn'
-
-export interface LogLine {
-  id: string
-  timestamp: string
-  level: LogLevel
-  message: string
-}
-
 interface LogViewerProps {
-  logs: LogLine[]
-  isLoading?: boolean
-  onClear?: () => void
-  onDownload?: () => void
+  endpoint: string
+  hideClear?: boolean
+  onClose?: (e: MessageEvent) => void
 }
 
-export function LogViewer({ logs, isLoading = false, onClear, onDownload }: LogViewerProps) {
+export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
   const parentRef = useRef<HTMLDivElement>(null)
-  const [_, setAutoScroll] = useState(true)
+  const [logs, setLogs] = useState<string[]>([])
+  const [pause, setPause] = useState(false)
+  const pauseRef = useRef(false)
+  const autoScrollRef = useRef(true)
 
   const rowVirtualizer = useVirtualizer({
     count: logs.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 24,
-    overscan: 5,
+    overscan: 3,
   })
 
-  function handleScroll(e: React.UIEvent<HTMLDivElement>) {
-    const { scrollHeight, scrollTop, clientHeight } = e.currentTarget
-    const isAtBottom = scrollHeight - scrollTop - clientHeight < 50
-    setAutoScroll(isAtBottom)
+  function onMessage(event: MessageEvent) {
+    if (pauseRef.current) return
+    setLogs((prevLogs) => [...prevLogs, (event.data as string) + '\n'])
+    if (!autoScrollRef.current) return
+    // Use setTimeout to ensure the real DOM is updated with new logs by react before we scroll
+    setTimeout(() => {
+      parentRef.current?.scrollTo({
+        top: parentRef.current.scrollHeight,
+        behavior: 'instant',
+      })
+    }, 0)
   }
 
-  function copyLogs() {
-    const logText = logs.map((log) => `${log.timestamp} [${log.level}] ${log.message}`).join('\n')
-    void navigator.clipboard.writeText(logText)
+  useSSE({ endpoint, onMessage, onClose })
+
+  function onScroll(e: React.UIEvent<HTMLDivElement>) {
+    const element = e.currentTarget
+    const isAtBottom = element.scrollHeight - element.scrollTop <= element.clientHeight + 10 // 10px tolerance
+    if (autoScrollRef.current != isAtBottom) autoScrollRef.current = isAtBottom
   }
 
   return (
@@ -56,30 +62,37 @@ export function LogViewer({ logs, isLoading = false, onClear, onDownload }: LogV
           <h2 className="text-sm font-medium">Logs</h2>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={copyLogs} className="text-gray-800">
-            <RrCopy className="size-4" />
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onDownload} className="text-gray-800">
+          {pause && <Badge variant="destructive">paused</Badge>}
+          <Button variant="ghost" size="sm" onClick={() => downloadFile(logs, 'log.txt')} className="text-gray-800">
             <RrDownload className="size-4" />
           </Button>
-          <Button variant="ghost" size="sm" onClick={onClear} className="text-gray-800">
-            <RrCircleXmark className="size-4" />
+          {!hideClear && (
+            <Button variant="ghost" size="sm" onClick={() => setLogs([])} className="text-gray-800">
+              <RrCircleXmark className="size-4" />
+            </Button>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setPause((p) => (pauseRef.current = !p))}
+            className="text-gray-800">
+            {pause ? <RrPlay className="size-4" /> : <RrPause className="size-4" />}
           </Button>
         </div>
       </div>
 
-      <div ref={parentRef} onScroll={handleScroll} className="flex-1 overflow-auto font-mono text-sm">
+      <div ref={parentRef} onScroll={onScroll} className="flex-1 overflow-auto font-mono text-sm">
         <div
           style={{
             height: `${rowVirtualizer.getTotalSize()}px`,
             width: '100%',
             position: 'relative',
           }}>
-          {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+          {rowVirtualizer.getVirtualItems().map((virtualRow, index) => {
             const log = logs[virtualRow.index]
             return (
               <div
-                key={log.id}
+                key={index}
                 style={{
                   position: 'absolute',
                   top: 0,
@@ -88,21 +101,33 @@ export function LogViewer({ logs, isLoading = false, onClear, onDownload }: LogV
                   height: `${virtualRow.size}px`,
                   transform: `translateY(${virtualRow.start}px)`,
                 }}
-                className={clsx(
-                  'whitespace-nowrap px-4 py-1',
-                  log.level === 'error' && 'text-red-400',
-                  log.level === 'warn' && 'text-yellow-400'
-                )}>
-                <span className="text-gray-500">{log.timestamp}</span>
-                <span className="ml-2">[{log.level}]</span>
-                <span className="ml-2">{log.message}</span>
+                className={clsx('whitespace-nowrap px-4 py-1 text-sm')}>
+                {log}
               </div>
             )
           })}
         </div>
       </div>
-
-      {isLoading && <div className="border-t border-gray-800 px-4 py-2 text-sm text-gray-400">Loading logs...</div>}
     </div>
   )
+}
+
+function downloadFile(content: string[], filename: string) {
+  const blob = new Blob(content, { type: 'text/plain' })
+
+  // Create a download link
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+
+  // Trigger the download
+  document.body.appendChild(a)
+  a.click()
+
+  // Clean up
+  setTimeout(() => {
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }, 0)
 }

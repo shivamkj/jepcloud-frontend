@@ -36,7 +36,7 @@ export default function Login() {
 
   return (
     <Shell>
-      {error && <AlertDanger title={error.title} description={error.description} className="mb-4" />}
+      {error && <AlertDanger title={error.message} description={error.description} className="mb-4" />}
 
       <h1 className="mb-6 text-2xl font-semibold text-gray-900">Sign in to your account</h1>
 

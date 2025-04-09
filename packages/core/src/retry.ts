@@ -1,8 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { HttpError } from './request'
-import { wait } from './utils'
+import { InternalError, wait } from './utils'
 
 // Total retries made in case of error will be maxRetries + 1
 const maxRetries = 2
@@ -12,7 +11,7 @@ const baseDelayMs = 2000
 export function shouldRetry(failureCount: number, error: any) {
   if (error.name === 'AbortError') return false
   // Don't retry if it's client error (40x errors)
-  if (error instanceof HttpError && error.status < 500) return false
+  if (error instanceof InternalError && error.status < 500) return false
   return failureCount < maxRetries
 }
 

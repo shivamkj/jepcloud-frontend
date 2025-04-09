@@ -2,10 +2,10 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/utils/constants'
+import { allCountries } from 'app/utils/data/countries'
 import { describeError } from 'app/utils/helpers'
 import { create } from 'core/lib'
 import { post } from 'core/request'
-import { allCountries } from './countries'
 
 interface VerificationStore {
   verified: boolean
@@ -57,11 +57,11 @@ export const useVerification = create<VerificationStore>((set, get) => ({
     set({ processing: true, error: undefined })
     try {
       const fullPhoneNum = '+' + countryCode + phoneNum
-      const { data } = await post(`${apiUrl}/onboard/otp/send`, null, {
-        params: { phone: fullPhoneNum },
+      const token = await post<string>(`${apiUrl}/onboard/otp/send`, null, {
+        query: { phone: fullPhoneNum },
       })
       const { otpTokens } = get()
-      otpTokens.push(data as string)
+      otpTokens.push(token)
 
       let seconds = 30
       const interval = setInterval(() => {

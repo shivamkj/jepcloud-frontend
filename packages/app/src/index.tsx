@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { ConfirmDeleteDialog } from 'core/confirm-delete'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
 import { Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
@@ -21,6 +22,7 @@ export default function App() {
       <ToastManager />
       {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
       {import.meta.env.DEV && ReactQueryDevtools && <ReactQueryDevtools initialIsOpen={true} client={queryClient} />}
+      <ConfirmDeleteDialog />
       <SmallScreenWarning />
     </QueryClientProvider>
   )

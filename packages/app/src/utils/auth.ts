@@ -37,10 +37,7 @@ export const userQueryKey = ['user']
 
 export const userQueryArgs: UseQueryOptions<UserDetails> = {
   queryKey: userQueryKey,
-  queryFn: async () => {
-    const res = await get<UserDetails>(apiUrl + '/auth/user')
-    return res.data
-  },
+  queryFn: () => get<UserDetails>(`${apiUrl}/auth/user`),
 }
 
 export const logoutMutationArgs: UseMutationOptions = {

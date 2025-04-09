@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 export const apiUrl = import.meta.env.PUBLIC_API_URL as string
-export const webUrl = 'http://jetcloud.com'
+export const webUrl = 'https://jetcloud.com'
 
 export const privacyLink = `${webUrl}/privacy-policy/`
 export const termsLink = `${webUrl}/terms-and-conditions/`

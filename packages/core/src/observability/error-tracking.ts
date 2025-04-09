@@ -21,7 +21,7 @@ export async function initErrorTracking(params: SentryParams) {
     environment: 'prod',
     beforeSend: import.meta.env.DEV
       ? (event, _) => {
-          toast.error(event.exception?.values?.[0].value ?? 'Unexpected Error')
+          showError(event.exception?.values?.[0].value ?? 'Unexpected Error')
           return null
         }
       : params.beforeSend,
@@ -46,25 +46,28 @@ export async function initErrorTracking(params: SentryParams) {
     // Override console.error
     console.error = function (...args) {
       originalConsoleError.apply(console, args)
-      toast.error(`Error: ${getMessage(...args)}`)
+      showError(`Error: ${getMessage(...args)}`)
     }
 
     // Override console.warn to show toast alerts for warnings during development
     console.warn = function (...args) {
       originalConsoleWarn.apply(console, args)
-      toast.error(`Warning: ${getMessage(...args)}`)
+      showError(`Warning: ${getMessage(...args)}`)
     }
 
     // Catch unhandled promise rejections
-    window.addEventListener('unhandledrejection', function (event) {
-      toast.error(`Unhandled Promise Rejection: ${event.reason}`)
-    })
+    window.addEventListener('unhandledrejection', (event) => showError(`Unhandled Promise Rejection: ${event.reason}`))
 
     // Catch global errors
-    window.addEventListener('error', function (event) {
-      toast.error(`Runtime Error: ${event.message}\nAt: ${event.filename}:${event.lineno}`)
-    })
+    window.addEventListener('error', (event) =>
+      showError(`Runtime Error: ${event.message}\nAt: ${event.filename}:${event.lineno}`)
+    )
   }
+}
+
+function showError(message: string) {
+  // Show error message after react has finished rendering
+  setTimeout(() => toast.error(message), 500)
 }
 
 function getMessage(...args: any[]) {

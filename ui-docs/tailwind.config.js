@@ -6,5 +6,5 @@ import base from '../tailwind.config'
 /** @type {import('tailwindcss').Config} */
 export default {
   presets: [base],
-  content: ['../src/**/*.{js,jsx,ts,tsx}', '../core/{src,ui}/**/*.{js,jsx,ts,tsx}', 'src/**/*.{js,jsx,ts,tsx}'],
+  content: ['../packages/*/src/**/*.{js,jsx,ts,tsx}', 'src/**/*.{js,jsx,ts,tsx}'],
 }

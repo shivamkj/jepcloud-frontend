@@ -1,13 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { OnboardingShell } from 'app/components/shell'
+import { allCountries } from 'app/utils/data/countries'
 import { useRef } from 'react'
 import { Button } from 'ui/core/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { PhoneInput } from 'ui/inputs/phone-input'
-import { allCountries } from './components/countries'
-import { nextStep } from './components/onbording-step'
-import { OnboardingShell } from './components/shell'
+import { nextStep } from './components/utils'
 import { useVerification } from './components/verification-store'
 
 const countryCodes = allCountries.map((e) => ({

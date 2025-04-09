@@ -1,15 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { HttpError } from 'core/request'
-
-interface ErrorMessage {
-  message: string
-  description?: string
-}
+import { ErrorMessage, InternalError } from 'core/utils'
 
 export function describeError(error: unknown): ErrorMessage {
-  if (error instanceof HttpError) {
+  if (error instanceof InternalError) {
     return { message: capitalize(error.message), description: error.description ?? `Code: ${error.status}` }
   }
 

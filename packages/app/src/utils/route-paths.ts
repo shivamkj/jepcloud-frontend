@@ -13,13 +13,16 @@ export const routes = {
   emailSent: `${authInitial}/email-sent`,
   emailVerify: `${authInitial}/email-verify`,
   oAuthRedirect: `${authInitial}/oauth/redirect`,
-  // onboard & project setup
+  // onboarding
   createAccount: `${onboardingInitial}/create-account`,
-  setupAccount: `${onboardingInitial}/setup-account`,
   verify: `${onboardingInitial}/verify`,
   setup2FA: `${onboardingInitial}/setup-2fa`,
+  // project
   createProject: `/project/new/create`,
-  setupCluster: `/project/new/cluster`,
+  deleteProject: `/project/new/delete`,
+  setupCluster: `/project/new/setup`,
+  configureCluster: `/project/new/configure`,
+  completeCluster: `/project/new/complete`,
   // Homepage routes
   listServers: '/servers',
   createServers: '/servers/new',
