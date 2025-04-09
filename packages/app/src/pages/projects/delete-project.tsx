@@ -88,7 +88,7 @@ export default function DeleteProject() {
                 )}
 
                 {showLogs && (
-                  <LogViewer endpoint={`${apiUrl}/project/${projectId}-delete/logs`} onClose={onClose} hideClear />
+                  <LogViewer endpoint={`${apiUrl}/sse/project/${projectId}-delete/logs`} onClose={onClose} hideClear />
                 )}
 
                 {status < 3 && (

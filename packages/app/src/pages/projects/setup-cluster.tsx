@@ -66,7 +66,7 @@ export default function SetupCluster() {
 
             {error != null && <AlertDanger title={error.message} description={error.description} className="mb-4" />}
 
-            {showLogs && <LogViewer endpoint={`${apiUrl}/project/${projectId}/logs`} onClose={onClose} hideClear />}
+            {showLogs && <LogViewer endpoint={`${apiUrl}/sse/project/${projectId}/logs`} onClose={onClose} hideClear />}
           </>
         )}
       />
