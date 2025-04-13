@@ -32,6 +32,7 @@ export default function SetupCluster() {
   }, [status])
 
   async function handleSubmit(data: CloudCredentials) {
+    setError(undefined)
     await post(`${apiUrl}/project/${projectId}/setup`, getCloudParam(queryResult.data!.cloud, data))
     setShowLogs(true)
   }

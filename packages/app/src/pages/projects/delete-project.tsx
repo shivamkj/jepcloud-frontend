@@ -46,6 +46,7 @@ export default function DeleteProject() {
   }, [status])
 
   async function handleCredSubmit(data: CloudCredentials) {
+    setError(undefined)
     const cloud = queryResult.data!.cloud
     await post(`${apiUrl}/project/${projectId}/destroy`, getCloudParam(cloud, data))
     setShowLogs(true)
