@@ -3,7 +3,7 @@
 
 import { UserDetails, userQueryKey } from 'app/utils/auth'
 import { routes } from 'app/utils/route-paths'
-import { queryClient, updateItem } from 'core/react-query'
+import { queryClient } from 'core/react-query'
 import { navigate } from 'core/routing'
 
 const lastStep = 3
@@ -16,10 +16,10 @@ export function getCurrentStep() {
 export function nextStep() {
   const step = getCurrentStep()
   if (step == lastStep) {
-    updateItem<UserDetails>(userQueryKey, (user) => ({ ...user!, onboarding: undefined }))
+    queryClient.setQueryData<UserDetails>(userQueryKey, (user) => ({ ...user!, onboarding: undefined }))
     return
   }
-  updateItem<UserDetails>(userQueryKey, (old) => ({ ...old!, onboarding: step + 1 }))
+  queryClient.setQueryData<UserDetails>(userQueryKey, (old) => ({ ...old!, onboarding: step + 1 }))
   navigate(onboardingRoute(), { replace: true })
 }
 

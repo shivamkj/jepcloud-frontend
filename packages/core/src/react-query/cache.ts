@@ -7,10 +7,6 @@ interface queryData {
   id: string | number
 }
 
-export function updateItem<T extends queryData>(key: string[], update: (data: T | undefined) => T) {
-  queryClient.setQueryData<T>(key, update)
-}
-
 export async function updateListItem<T extends queryData>(key: string[], update: (data: T | undefined) => T) {
   let updatedItem: T | undefined
   const id = key[key.length - 1]
@@ -48,8 +44,4 @@ export async function updateListItem<T extends queryData>(key: string[], update:
   if (queryClient.getQueryData<T>(key) != null) {
     queryClient.setQueryData<T>(key, updatedItem)
   }
-}
-
-export function removeQueries(key: string[]) {
-  queryClient.removeQueries({ queryKey: key })
 }

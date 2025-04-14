@@ -4,7 +4,7 @@
 import { Header } from 'app/components/header'
 import { apiUrl } from 'app/utils/constants'
 import { confirmDelete } from 'core/confirm-delete'
-import { removeQueries, RenderQueryPage } from 'core/react-query'
+import { queryClient, RenderQueryPage } from 'core/react-query'
 import { deletes, post } from 'core/request'
 import { navigate, Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -34,7 +34,7 @@ export default function DeleteProject() {
     await deletes(`${apiUrl}/project/${projectId}`)
     toast.success('Project Deleted')
     navigate('/', { replace: true })
-    removeQueries(allProjectsKey)
+    queryClient.removeQueries({ queryKey: allProjectsKey })
   }
 
   function deletePopup() {
@@ -57,7 +57,7 @@ export default function DeleteProject() {
     if (data == 'success') {
       navigate('/', { replace: true })
       toast.success('Successfully deleted')
-      removeQueries(allProjectsKey)
+      queryClient.removeQueries({ queryKey: allProjectsKey })
     } else if (data.startsWith('error')) {
       const errorMessage = data.substring(6) // extract error message by removing error=
       setError(parseError(errorMessage))
