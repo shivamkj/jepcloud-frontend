@@ -25,8 +25,9 @@ interface RouterStore extends RouterState {
 let useRouterStore: UseBoundStore<StoreApi<RouterStore>>
 
 export function initRouter(allRoutes: RouteObject[]) {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (useRouterStore != null) {
-    console.warn('router already initilised')
+    console.warn('router already initialized')
     return
   }
 

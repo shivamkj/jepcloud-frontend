@@ -48,6 +48,7 @@ export function Select<T>({
     name: name,
     control: ctx.formHook.control,
     rules: ctx.schema[name],
+    disabled: props.disabled,
   })
 
   return (
@@ -110,7 +111,11 @@ export function SelectInner({
   inputRef,
 }: SelectInnerProps) {
   function renderSelectedValue() {
-    const selected = options.find((v) => v.value == value)!
+    const selected = options.find((v) => v.value == value)
+    if (selected == null) {
+      console.log({ selectedValue: value, options: options })
+      throw new Error('no options value matched selected value in SelectInner')
+    }
     return <SelectOption option={selected} renderSelected />
   }
 

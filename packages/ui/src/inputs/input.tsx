@@ -12,10 +12,12 @@ interface TextInputProps {
   label?: string
   description?: string
   wrapClass?: string
+  value?: string | number
   className?: string
   type?: 'text' | 'number' | 'email' | 'url' | 'password' | 'tel'
   placeholder?: string
   disabled?: boolean
+  readOnly?: boolean
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 

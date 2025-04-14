@@ -36,16 +36,35 @@ interface ObjectSchema<T extends FormSchema> extends BaseSchema {
   schema: T
 }
 
-export type SchemaType<T extends FormSchema = any> = StringSchema | NumberSchema | BooleanSchema | ObjectSchema<T>
+interface ListSchema<T extends SchemaType> extends BaseSchema {
+  type: 'list'
+  itemSchema: T
+  minItems?: number
+  maxItems?: number
+}
+
+export type SchemaType<T extends FormSchema = any> =
+  | StringSchema
+  | NumberSchema
+  | BooleanSchema
+  | ObjectSchema<T>
+  | ListSchema<SchemaType>
 
 interface TypeMap {
   string: string
   number: number
   boolean: boolean
   object: any
+  list: any[]
 }
 
-type InferType<T extends SchemaType> = T extends ObjectSchema<infer U> ? InferSchemaType<U> : TypeMap[T['type']]
+// Update InferType to handle lists
+type InferType<T extends SchemaType> =
+  T extends ObjectSchema<infer U>
+    ? InferSchemaType<U>
+    : T extends ListSchema<infer I>
+      ? InferType<I>[]
+      : TypeMap[T['type']]
 
 export type FormSchema = Record<string, SchemaType>
 
@@ -140,11 +159,48 @@ class ObjectSchemaBuilder<T extends FormSchema> extends BaseSchemaBuilder<Object
   }
 }
 
+class ListSchemaBuilder<T extends SchemaType> extends BaseSchemaBuilder<ListSchema<T>> {
+  constructor(itemSchema: T) {
+    super('list')
+    this.rule.itemSchema = itemSchema
+  }
+
+  minItems(count: number) {
+    this.rule.minItems = count
+    return this
+  }
+
+  maxItems(count: number) {
+    this.rule.maxItems = count
+    return this
+  }
+}
 export const s = {
   string: () => new StringSchemaBuilder(),
   number: () => new NumberSchemaBuilder(),
   boolean: () => new BooleanSchemaBuilder(),
   object: <T extends FormSchema>(schema: T) => new ObjectSchemaBuilder(schema),
+  /* eslint-disable */
+  list: <T extends SchemaType | FormSchema>(
+    itemSchema: T extends FormSchema ? FormSchema : T | SchemaBuilder<T extends SchemaType ? T : never>
+  ): T extends FormSchema
+    ? ListSchemaBuilder<ObjectSchema<T>>
+    : ListSchemaBuilder<T extends SchemaType ? T : never> => {
+    // If it's a FormSchema
+    if (typeof itemSchema === 'object' && !('type' in itemSchema) && !(BUILD_SYMBOL in itemSchema)) {
+      const objectSchema = s.object(itemSchema)[BUILD_SYMBOL]()
+      return new ListSchemaBuilder(objectSchema) as any
+    }
+    // If it's a SchemaBuilder
+    else if (BUILD_SYMBOL in itemSchema) {
+      return new ListSchemaBuilder((itemSchema as any)[BUILD_SYMBOL]()) as any
+    }
+    // If it's already a SchemaType
+    else {
+      return new ListSchemaBuilder(itemSchema as any) as any
+    }
+  },
+  /* eslint-enable */
 }
 
 export function createFormSchema<T extends FormSchema>(schemaBuilder: { [K in keyof T]: SchemaBuilder<T[K]> }) {

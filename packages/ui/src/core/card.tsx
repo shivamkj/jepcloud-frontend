@@ -37,11 +37,15 @@ interface CardHeaderProps {
 export function CardHeader({ title, description, children }: CardHeaderProps) {
   return (
     <div className="flex flex-col gap-y-1.5 p-6">
-      {title && <div className="font-semibold leading-none tracking-tight">{title}</div>}
+      {title && <CardTitle>{title}</CardTitle>}
       {description && <div className="text-sm text-gray-500">{description}</div>}
       {children}
     </div>
   )
+}
+
+export function CardTitle({ children }: { children?: React.ReactNode }) {
+  return <div className="font-semibold leading-none tracking-tight">{children}</div>
 }
 
 interface CardInnerProps {
