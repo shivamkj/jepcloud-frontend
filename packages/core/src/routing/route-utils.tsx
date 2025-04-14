@@ -1,20 +1,37 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { match } from 'path-to-regexp'
 import { lazy } from 'react'
 
-export function findRoute(routes: RouteObject[], currentPath: string): RouteObject {
-  const foundRoute = routes.find((route) => route.path === currentPath)
-  if (foundRoute != null) return foundRoute
+export interface RouteMatch {
+  route: RouteObject
+  params: Record<string, string>
+}
 
-  const notFoundRoute = routes.find((route) => route.path === '*')
-  if (notFoundRoute != null) return notFoundRoute
-  else {
-    if (import.meta.env.DEV) {
-      throw new Error("No route found in findRoute, please ensure '*' route is set as catch all 404")
+export function findRoute(routes: RouteObject[], currentPath: string): RouteMatch {
+  // First, try exact match for performance
+  const exactRoute = routes.find((route) => route.path == currentPath)
+  if (exactRoute) return { route: exactRoute, params: {} }
+
+  // Then, try path parameter matching with precompiled matchers
+  for (const route of routes) {
+    if (route.matcher) {
+      const result = route.matcher(currentPath)
+      if (result) {
+        return { route, params: result.params as Record<string, string> }
+      }
     }
-    throw new Error('Routing Error: route not found')
   }
+
+  // Fallback to catch-all route
+  const notFoundRoute = routes.find((route) => route.path === '*')
+  if (notFoundRoute != null) return { route: notFoundRoute, params: {} }
+
+  if (import.meta.env.DEV) {
+    throw new Error("No route found in findRoute, please ensure '*' route is set as catch all 404")
+  }
+  throw new Error('Routing Error: route not found')
 }
 
 export function lazyDelayed(importPath: () => Promise<{ default: React.ComponentType<any> }>) {
@@ -27,6 +44,7 @@ export function lazyDelayed(importPath: () => Promise<{ default: React.Component
 export interface RouteObject {
   title: string
   path: string
+  matcher: ReturnType<typeof match> | undefined
   isPublic?: boolean
   element?: React.ReactElement
   wrapper: React.ReactElement | null
@@ -50,5 +68,6 @@ export function Route(
   let lazy: SuspenseElement | undefined = undefined
   if (typeof component == 'function') lazy = component
   else element = component
-  return { path, lazy, element, wrapper, title, isPublic }
+  const matcher = path != '*' ? match(path, { decode: decodeURIComponent }) : undefined
+  return { path, lazy, element, wrapper, title, isPublic, matcher }
 }

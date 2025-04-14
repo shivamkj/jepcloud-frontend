@@ -3,7 +3,7 @@
 
 import { ConfirmDeleteDialog } from 'core/confirm-delete'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
-import { Router } from 'core/routing'
+import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
@@ -13,12 +13,13 @@ import { renderRoute } from './utils/render-route'
 import { allRoutes } from './utils/routes'
 
 addHttpInterceptors()
+initRouter(allRoutes)
 window.describeError = describeError
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Router allRoutes={allRoutes} renderRoute={renderRoute} />
+      <Router renderRoute={renderRoute} />
       <ToastManager />
       {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
       {import.meta.env.DEV && ReactQueryDevtools && <ReactQueryDevtools initialIsOpen={true} client={queryClient} />}

@@ -2,12 +2,14 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "shadcn/*": ["shadcn/src/*"],
       "app/*": ["packages/app/src/*"],
       "external-lib/*": ["packages/external-lib/src/*"],
       "icons/*": ["packages/icons/src/*"],
       "ui/*": ["packages/ui/src/*"],
-      "core/*": ["packages/core/src/*"]
+      "core/*": ["packages/core/src/*"],
+      // Make it easy to test shadcn UI during development
+      "shadcn/*": ["shadcn/src/*"],
+      "@/*": ["shadcn/src/*"]
     },
 
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
