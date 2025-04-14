@@ -57,6 +57,7 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
   // Handle numerical back/forward navigation
   if (typeof to === 'number') {
     window.history.go(to)
+    updateRouter(options?.state)
     return
   }
 
@@ -67,6 +68,15 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
     window.history.pushState(null, '', to)
   }
 
+  updateRouter(options?.state)
+}
+
+function updateRouter(state: any) {
+  // Using setTimeout, so that we get the latest window.location after navigation
+  setTimeout(() => __updateRouter(state), 10)
+}
+
+function __updateRouter(state: any) {
   const { setLocation, allRoutes } = useRouterStore.getState()
   const currentPath = window.location.pathname
   const { params, route } = findRoute(allRoutes, currentPath)
@@ -75,7 +85,7 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
     currentPath: currentPath,
     search: window.location.search,
     hash: window.location.hash,
-    state: options?.state,
+    state: state,
     currentRoute: route,
     params,
   })
