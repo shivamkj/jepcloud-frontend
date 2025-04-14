@@ -2,23 +2,20 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { UseQueryResult } from '@tanstack/react-query'
-import { Spinner } from 'ui/notify/spinner'
+import { Spinner, SpinnerScreen } from 'ui/notify/spinner'
 import { ErrorPage, StatusPage } from 'ui/notify/status-page'
 
 interface Props<T> {
   result: UseQueryResult<T>
   render: (data: T) => React.ReactElement
+  loadingComponent?: () => React.ReactElement
   errorComponent?: () => React.ReactElement
   emptyComponent?: () => React.ReactElement
 }
 
 function renderQuery<T>({ result, render, ...props }: Props<T>) {
   if (result.isFetching) {
-    return (
-      <div className="flex size-full items-center justify-center p-4">
-        <Spinner />
-      </div>
-    )
+    return props.loadingComponent?.() ?? <Spinner />
   }
 
   if (result.isError) {
@@ -38,6 +35,7 @@ function renderQuery<T>({ result, render, ...props }: Props<T>) {
 export function RenderQueryPage<T>({
   emptyComponent = () => <StatusPage message="Nothing to show" />,
   errorComponent = () => <ErrorPage />,
+  loadingComponent = () => <SpinnerScreen />,
   ...props
 }: Props<T>) {
   return renderQuery({ emptyComponent, errorComponent, ...props })

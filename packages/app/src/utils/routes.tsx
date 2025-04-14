@@ -3,6 +3,9 @@
 
 import { ApplicationLayout } from 'app/components/application-layout'
 import CI from 'app/pages/ci/list'
+import { CreateEnvironmentPage } from 'app/pages/config/environement/create-environment'
+import { EnvironmentsList } from 'app/pages/config/environement/environments-page'
+import { ViewEnvironmentPage } from 'app/pages/config/environement/view-environment'
 import ProvidersList from 'app/pages/config/providers/list'
 import Monitoring from 'app/pages/monitoring/list'
 import ProjectsPage from 'app/pages/projects/list-projects'
@@ -42,7 +45,10 @@ export const allRoutes: RouteObject[] = [
   Route(routes.ciHome, <CI />, 'CI', homeWrapper),
   // Configuration
   Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', homeWrapper),
-  Route(routes.listProviders, <ProvidersList />, 'Providers', homeWrapper),
+  Route(routes.providersList, <ProvidersList />, 'Providers', homeWrapper),
+  Route(routes.environmentList, <EnvironmentsList />, 'Environments', homeWrapper),
+  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', homeWrapper),
+  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', homeWrapper),
   // Server Routes
   Route(routes.listServers, <ServersList />, 'All Servers', homeWrapper),
   Route(routes.createServers, () => import('app/pages/server/new'), 'New Server', homeWrapper),

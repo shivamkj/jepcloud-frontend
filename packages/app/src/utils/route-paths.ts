@@ -32,5 +32,9 @@ export const routes = {
   ciHome: '/ci',
   // config
   listRepo: '/repo',
-  listProviders: '/providers',
+  providersList: '/providers',
+  environmentList: '/environments',
+  environmentCreate: '/environments/new',
+  environmentView: '/environment/:id',
+  toEnvironmentDetail: (id: string) => `/environment/${id}`,
 }

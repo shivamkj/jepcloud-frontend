@@ -5,6 +5,7 @@ import { RrCodeBranch } from 'icons/rr/fi-rr-code-branch'
 import { RrIt } from 'icons/rr/fi-rr-it'
 import { RrModule } from 'icons/rr/fi-rr-module'
 import { RrPulse } from 'icons/rr/fi-rr-pulse'
+import { RrRestock } from 'icons/rr/fi-rr-restock'
 import { RrSystemCloud } from 'icons/rr/fi-rr-system-cloud'
 import { RrWindowAlt } from 'icons/rr/fi-rr-window-alt'
 import { RrWorkflowSetting } from 'icons/rr/fi-rr-workflow-setting'
@@ -23,7 +24,8 @@ export const mainSidebarMenus: NestedMenu[] = [
     icon: <RrModule />,
     innerMenus: [
       { name: 'Repositories', icon: <RrCodeBranch />, id: routes.listRepo },
-      { name: 'Providers', icon: <RrSystemCloud />, id: routes.listProviders },
+      { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
+      { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
     ],
   },
 ]
