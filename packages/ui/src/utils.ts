@@ -13,5 +13,9 @@ function getContext<T>(ctx: React.Context<T | null>): T {
   return context
 }
 
+export function clsxJoin(base: string, add: string | undefined | null) {
+  return add == null ? base : `${base} ${add}`
+}
+
 export { clsx, cva, getContext }
 export type { VariantProps }

@@ -11,7 +11,6 @@ import { RrTerminal } from 'icons/rr/fi-rr-terminal'
 import { useRef, useState } from 'react'
 import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
-import { clsx } from 'ui/utils'
 
 interface LogViewerProps {
   endpoint: string
@@ -101,7 +100,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
                   height: `${virtualRow.size}px`,
                   transform: `translateY(${virtualRow.start}px)`,
                 }}
-                className={clsx('whitespace-nowrap px-4 py-1 text-sm')}>
+                className="whitespace-nowrap px-4 py-1 text-sm">
                 {log}
               </div>
             )

@@ -3,7 +3,7 @@
 
 import { RrAngleSmallDown } from 'icons/rr/fi-rr-angle-small-down'
 import { createContext, useState } from 'react'
-import { clsx, getContext } from 'ui/utils'
+import { clsxJoin, getContext } from 'ui/utils'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 
 interface AccordionContextType<T = string | Set<string>> {
@@ -62,7 +62,7 @@ export function AccordionItem({ id, children, className, ...props }: AccordionIt
     <Collapsible
       isOpen={open}
       onClick={() => onValueChange(id)}
-      className={clsx('border-b', className)}
+      className={clsxJoin('border-b', className)}
       data-open={open}
       {...props}>
       {children}
@@ -89,7 +89,7 @@ export function AccordionTrigger({ children, ...props }: AccordionInnerItemsProp
 export function AccordionContent({ children, className, ...props }: AccordionInnerItemsProps) {
   return (
     <CollapsibleContent {...props} className="overflow-hidden text-sm">
-      <div className={clsx('pb-4 pt-0', className)}>{children}</div>
+      <div className={clsxJoin('pb-4 pt-0', className)}>{children}</div>
     </CollapsibleContent>
   )
 }

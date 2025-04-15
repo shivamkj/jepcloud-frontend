@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 
 interface Label {
   className?: string
@@ -12,7 +12,7 @@ interface Label {
 export function Label({ className, ...props }: Label) {
   return (
     <label
-      className={clsx(
+      className={clsxJoin(
         'text-sm font-light leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         className
       )}

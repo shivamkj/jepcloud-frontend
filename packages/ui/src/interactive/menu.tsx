@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { clsx } from 'ui/utils'
+import { clsx, clsxJoin } from 'ui/utils'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 
 export const MenuTrigger = PopoverTrigger
@@ -49,7 +49,7 @@ interface MenuContentProps {
 export function MenuContent({ className, ...props }: MenuContentProps) {
   return (
     <PopoverContent
-      className={clsx('flex min-w-32 flex-col overflow-hidden border-gray-200 p-1', className)}
+      className={clsxJoin('flex min-w-32 flex-col overflow-hidden border-gray-200 p-1', className)}
       {...props}
     />
   )
@@ -61,7 +61,7 @@ interface MenuLabelProps {
 }
 
 export function MenuLabel({ className, ...props }: MenuLabelProps) {
-  return <label className={clsx('px-2 py-1.5 text-sm font-semibold', className)} {...props} />
+  return <label className={clsxJoin('px-2 py-1.5 text-sm font-semibold', className)} {...props} />
 }
 
 export function MenuSeparator() {

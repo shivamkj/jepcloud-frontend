@@ -4,7 +4,7 @@
 import { RrCheckCircle } from 'icons/rr/fi-rr-check-circle'
 import { useState } from 'react'
 import { Button } from 'ui/core/button'
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 
 export interface Steps {
@@ -40,7 +40,8 @@ export function MultiStepProcess({ steps }: { steps: Steps[] }) {
           className="foreground m-4 p-4">
           <CollapsibleTrigger className="flex">
             <div className="flex items-center gap-x-4">
-              <div className={clsx('rounded-full p-1', completedSteps.has(step.id) ? 'bg-green-500' : 'bg-gray-200')}>
+              <div
+                className={clsxJoin('rounded-full p-1', completedSteps.has(step.id) ? 'bg-green-500' : 'bg-gray-200')}>
                 {completedSteps.has(step.id) ? <RrCheckCircle className="size-5 text-white" /> : step.icon}
               </div>
               <span className="font-medium">{step.title}</span>

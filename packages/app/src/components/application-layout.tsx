@@ -22,15 +22,12 @@ import { Avatar } from 'ui/core/avatar'
 import { Dialog, DialogContent, DialogTrigger } from 'ui/interactive/dialog'
 import { DropdownMenu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from 'ui/interactive/menu'
 import { Spinner } from 'ui/notify/spinner'
-import { clsx } from 'ui/utils'
 import { Menu, NestedMenu, NestedSidebarMenu, SidebarMenu } from 'ui/utils/sidebar-menu'
 
 const navIconClass = 'ml-auto size-4 text-gray-950'
 
-const navbarBtnClass = clsx(
-  'cursor-default',
-  'relative flex min-w-0 items-center gap-3 rounded-lg p-2 text-left text-sm font-medium text-gray-950'
-)
+const navbarBtnClass =
+  'cursor-default relative flex min-w-0 items-center gap-3 rounded-lg p-2 text-left text-sm font-medium text-gray-950'
 
 export function ApplicationLayout({ children }: { children?: React.ReactNode }) {
   return (

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { createContext, useState } from 'react'
-import { clsx, getContext } from 'ui/utils'
+import { clsx, clsxJoin, getContext } from 'ui/utils'
 
 interface TabsContextData {
   activeTab: string
@@ -40,7 +40,7 @@ export function TabsList({ children, className }: TabsListProps) {
   return (
     <div
       role="tablist"
-      className={clsx(
+      className={clsxJoin(
         'inline-flex h-11 items-center justify-center rounded-lg bg-gray-100 p-1 text-gray-500',
         className
       )}>
@@ -86,7 +86,7 @@ export function TabsContent({ value, children, className }: TabsContentProps) {
     <div
       role="tabpanel"
       hidden={activeTab !== value}
-      className={clsx(
+      className={clsxJoin(
         'mt-2 ring-offset-gray-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2',
         className
       )}>

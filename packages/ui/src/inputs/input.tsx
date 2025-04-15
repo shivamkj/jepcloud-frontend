@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { forwardRef } from 'react'
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 import { InputError } from './error'
 import { Label } from './label'
 
@@ -39,7 +39,7 @@ function __Input(
       {description && <p className="text-xs text-gray-800">{description}</p>}
       <input
         ref={ref}
-        className={clsx(
+        className={clsxJoin(
           'outline-focus-input w-full rounded-md border bg-inherit px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}

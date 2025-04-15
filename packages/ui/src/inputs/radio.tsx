@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { forwardRef, useId } from 'react'
-import { clsx } from 'ui/utils'
+import { clsx, clsxJoin } from 'ui/utils'
 import { Label } from './label'
 
 export function RadioGroup({ children, ...props }: React.ComponentProps<'div'>) {
@@ -63,7 +63,7 @@ export const RadioBtn = forwardRef(__RadioBtn)
 
 function __RadioBtn({ label, icon, className, ...props }: RadioBtnProps, ref: React.ForwardedRef<HTMLInputElement>) {
   return (
-    <Radio className={clsx('rounded border p-1.5 hover:bg-gray-100', className)} {...props} ref={ref}>
+    <Radio className={clsxJoin('rounded border p-1.5 hover:bg-gray-100', className)} {...props} ref={ref}>
       <span className="ml-2 flex items-center gap-2">
         {icon}
         {label}
