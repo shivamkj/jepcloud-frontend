@@ -47,8 +47,8 @@ export const allRoutes: RouteObject[] = [
   Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', homeWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', homeWrapper),
   Route(routes.environmentList, <EnvironmentsList />, 'Environments', homeWrapper),
-  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', homeWrapper),
-  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', homeWrapper),
+  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment'),
+  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment'),
   // Server Routes
   Route(routes.listServers, <ServersList />, 'All Servers', homeWrapper),
   Route(routes.createServers, () => import('app/pages/server/new'), 'New Server', homeWrapper),

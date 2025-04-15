@@ -3,9 +3,18 @@
 
 import { forwardRef } from 'react'
 
-type CheckboxProps = React.HTMLAttributes<HTMLInputElement>
+interface CheckboxProps {
+  id?: string
+  name?: string
+  checked?: boolean
+  disabled?: boolean
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+}
 
 export const Checkbox = forwardRef(__Checkbox)
+
+// Have not added InputError in Checkbox, due to layout issues, if using Checkbox
+// as required field, must add InputError
 
 export function __Checkbox(props: CheckboxProps, ref: React.ForwardedRef<HTMLInputElement>) {
   return <input type="checkbox" className="size-4 rounded accent-primary-600" ref={ref} {...props} />

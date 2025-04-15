@@ -38,5 +38,5 @@ export function RenderQueryPage<T>({
   loadingComponent = () => <SpinnerScreen />,
   ...props
 }: Props<T>) {
-  return renderQuery({ emptyComponent, errorComponent, ...props })
+  return renderQuery({ emptyComponent, errorComponent, loadingComponent, ...props })
 }

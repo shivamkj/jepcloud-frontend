@@ -42,11 +42,11 @@ export function __SecretInput(
         <input
           {...props}
           ref={ref}
-          type={showSecret ? 'text' : 'password'}
           name={name}
           id={id}
           className={clsx(
             'outline-focus-input w-full rounded-md border bg-inherit px-3 py-2 pr-10 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50',
+            !showSecret && 'secure-input',
             className
           )}
           autoComplete="off"

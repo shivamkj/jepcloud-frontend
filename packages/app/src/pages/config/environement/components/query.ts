@@ -4,8 +4,6 @@
 import { wait } from 'core/utils'
 import { EnvDetail } from './environment-detail'
 
-export type EnvironmentType = 'production' | 'staging' | 'development'
-
 export interface EnvironmentVariable {
   key: string
   value: string
@@ -15,8 +13,7 @@ export interface EnvironmentVariable {
 export interface Environment {
   id: string
   name: string
-  // eslint-disable-next-line -- Fixes type compatibility with form type, where type is string
-  type: EnvironmentType | string
+  isProd: boolean
   variables: EnvironmentVariable[]
   updatedAt: string
 }
@@ -32,7 +29,7 @@ const mockEnvironments: Environment[] = [
   {
     id: '1',
     name: 'production',
-    type: 'production',
+    isProd: true,
     updatedAt: new Date().toISOString(),
     variables: [
       { key: 'API_URL', value: 'https://api.example.com', isSecret: false },
@@ -43,7 +40,7 @@ const mockEnvironments: Environment[] = [
   {
     id: '2',
     name: 'staging',
-    type: 'staging',
+    isProd: false,
     updatedAt: new Date(Date.now() - 86400000).toISOString(),
     variables: [
       { key: 'API_URL', value: 'https://staging.api.example.com', isSecret: false },
@@ -58,7 +55,7 @@ export async function fetchEnvironments(): Promise<Environment[]> {
   return mockEnvironments
 }
 
-export async function fetchEnvironment(id: string): Promise<Environment> {
+export async function fetchEnvironment(id: string): Promise<Environment | undefined> {
   await wait(800)
   const env = mockEnvironments.find((e) => e.id === id)
   if (!env) throw new Error('Environment not found')

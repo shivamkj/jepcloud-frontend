@@ -79,6 +79,10 @@
   .collapsible-arrow {
     @apply rotate-0;
   }
+
+  .secure-input {
+    -webkit-text-security: disc;
+  }
 }
 
 /* ************************ Remove default spin up & down button on number input ************************ */
