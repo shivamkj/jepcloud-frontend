@@ -31,7 +31,7 @@ const envVars = createFormSchema({
 
 export const envDetail = createFormSchema({
   name: s.string().required(),
-  isProd: s.boolean().required(),
+  isProd: s.boolean(),
   variables: s.list(envVars).required(),
 })
 
