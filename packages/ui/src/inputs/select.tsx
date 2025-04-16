@@ -3,7 +3,7 @@
 
 import { size } from '@floating-ui/react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Path, useController } from 'react-hook-form'
 import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
 import { clsxJoin, DisallowNever, getContext } from 'ui/utils'

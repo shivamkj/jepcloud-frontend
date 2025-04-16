@@ -13,14 +13,13 @@ import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/card'
 import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
-import { AddVariableForm } from './add-varient-form'
+import { AddVariableForm } from './add-variable-form'
 import { ManageEnvVariables } from './manage-env-variables'
 import { EnvVariable } from './query'
 
 interface Props {
   environment?: EnvDetail
   isNew?: boolean
-  isReadOnly?: boolean
   onSubmit: (data: EnvDetail) => Promise<void>
   onCancel?: () => void
 }

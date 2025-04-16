@@ -39,12 +39,9 @@ export function ViewEnvironmentPage() {
         return (
           <EnvironmentDetail
             environment={env}
-            isReadOnly={false} // Allows toggling between view and edit modes
             onSubmit={handleSubmit}
-            onCancel={() => {
-              // Reset any pending changes
-              updateMutation.reset()
-            }}
+            // Reset any pending changes
+            onCancel={() => updateMutation.reset()}
           />
         )
       }}

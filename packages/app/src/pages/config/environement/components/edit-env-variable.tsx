@@ -42,7 +42,7 @@ export function EditEnvVariable({ variable, showSecrets, onSave, onCancel }: Pro
         <div className="flex items-center">
           <Checkbox
             checked={editingVariable.isSecret || false}
-            onChange={(e) => updateEditingVariable('isSecret', Boolean(e.currentTarget.checked))}
+            onChange={(e) => updateEditingVariable('isSecret', e.currentTarget.checked)}
           />
           <span className="ml-2">Secret</span>
         </div>
