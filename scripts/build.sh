@@ -11,7 +11,10 @@ buildLibrary() {
 cd packages/external-lib
 rm -rf build
 mkdir -p build
+
 buildLibrary src/qr-code.ts
+buildLibrary src/env.ts
+
 cd ../..
 
 # Get mode - dev, prod from args and convert to lower case

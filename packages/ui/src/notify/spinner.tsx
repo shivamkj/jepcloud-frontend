@@ -3,7 +3,7 @@
 
 import { cva } from 'ui/utils'
 
-export const spinnerVariants = cva('animate-spin rounded-full border-4 border-white border-t-transparent', {
+export const spinnerVariants = cva('animate-spin rounded-full border-4 border-primary-800 border-t-transparent', {
   variants: {
     size: {
       default: 'size-8',

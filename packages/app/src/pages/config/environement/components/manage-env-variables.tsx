@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { registerFunc } from 'core/form'
-import { Eye, EyeOff } from 'icons/lucide-react'
+import { Eye, EyeOff, Pencil } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { useState } from 'react'
 import { Badge } from 'ui/core/badge'
@@ -13,8 +13,9 @@ import { Checkbox } from 'ui/inputs/checkbox'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
-import { AddVariableForm } from './add-varient-form'
+import { EditEnvVariable } from './edit-env-variable'
 import { EnvDetail, envDetail } from './environment-detail'
+import { EnvironmentVariable } from './query'
 
 interface Props {
   isEditing: boolean
@@ -24,23 +25,25 @@ interface Props {
 
 export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
   const [showSecrets, setShowSecrets] = useState(false)
+  const [editingIndex, setEditingIndex] = useState<number | null>(null)
 
+  const register = registerFunc(formHook.register, envDetail)
   const formValues = formHook.watch(['variables'])
   // eslint-disable-next-line
   const variables = formValues[0] ?? []
 
-  const register = registerFunc(formHook.register, envDetail)
-  const { setValue } = formHook
-
-  function handleAddVariable(key: string, value: string, isSecret: boolean) {
-    if (!key.trim() || !value.trim()) return
-    setValue('variables', [...variables, { key: key.trim(), value: value.trim(), isSecret }])
-  }
-
   function handleDeleteVariable(index: number) {
     const newVariables = [...variables]
     newVariables.splice(index, 1)
-    setValue('variables', newVariables)
+    formHook.setValue('variables', newVariables)
+  }
+
+  function handleSaveEdit(updatedVariable: EnvironmentVariable) {
+    if (editingIndex == null) return
+    const newVariables = [...variables]
+    newVariables[editingIndex] = updatedVariable
+    formHook.setValue('variables', newVariables)
+    setEditingIndex(null)
   }
 
   return (
@@ -82,37 +85,51 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
                 <th>Key</th>
                 <th>Value</th>
                 <th>Type</th>
-                {(isEditing || isNew) && <th className="w-24">Actions</th>}
+                {(isEditing || isNew) && <th className="w-32">Actions</th>}
               </tr>
             </thead>
             <tbody>
               {variables.map((variable, index) => (
                 <tr key={`${variable.key}-${index}`}>
-                  <td className="font-medium">{variable.key}</td>
-                  <td className="font-mono text-sm">
-                    {variable.isSecret && !showSecrets ? '*******************' : variable.value}
-                  </td>
-                  <td>
-                    {variable.isSecret ? (
-                      <Badge variant="secondary">Secret</Badge>
-                    ) : (
-                      <Badge variant="outline">Normal</Badge>
-                    )}
-                  </td>
-                  {(isEditing || isNew) && (
-                    <td>
-                      <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
-                        <RrTrash className="size-4 text-red-500" />
-                      </Button>
-                    </td>
+                  {editingIndex === index ? (
+                    <EditEnvVariable
+                      variable={variable}
+                      showSecrets={showSecrets}
+                      onSave={handleSaveEdit}
+                      onCancel={() => setEditingIndex(null)}
+                    />
+                  ) : (
+                    <>
+                      <td className="font-medium">{variable.key}</td>
+                      <td className="font-mono text-sm">
+                        {variable.isSecret && !showSecrets ? '*******************' : variable.value}
+                      </td>
+                      <td>
+                        {variable.isSecret ? (
+                          <Badge variant="secondary">Secret</Badge>
+                        ) : (
+                          <Badge variant="outline">Normal</Badge>
+                        )}
+                      </td>
+                      {(isEditing || isNew) && (
+                        <td>
+                          <div className="space-x-2 flex">
+                            <Button variant="ghost" size="sm" type="button" onClick={() => setEditingIndex(index)}>
+                              <Pencil className="size-4 text-primary-500" />
+                            </Button>
+                            <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
+                              <RrTrash className="size-4 text-red-500" />
+                            </Button>
+                          </div>
+                        </td>
+                      )}
+                    </>
                   )}
                 </tr>
               ))}
             </tbody>
           </Table>
         )}
-
-        {(isEditing || isNew) && <AddVariableForm onAddVariable={handleAddVariable} />}
       </div>
     </>
   )

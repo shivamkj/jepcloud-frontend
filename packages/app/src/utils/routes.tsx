@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ApplicationLayout } from 'app/components/application-layout'
+import { containerXl } from 'app/components/container'
 import CI from 'app/pages/ci/list'
 import { CreateEnvironmentPage } from 'app/pages/config/environement/create-environment'
 import { EnvironmentsList } from 'app/pages/config/environement/environments-page'
@@ -47,8 +48,8 @@ export const allRoutes: RouteObject[] = [
   Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', homeWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', homeWrapper),
   Route(routes.environmentList, <EnvironmentsList />, 'Environments', homeWrapper),
-  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment'),
-  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment'),
+  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', containerXl),
+  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', containerXl),
   // Server Routes
   Route(routes.listServers, <ServersList />, 'All Servers', homeWrapper),
   Route(routes.createServers, () => import('app/pages/server/new'), 'New Server', homeWrapper),

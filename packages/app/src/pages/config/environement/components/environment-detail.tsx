@@ -13,7 +13,9 @@ import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/card'
 import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
+import { AddVariableForm } from './add-varient-form'
 import { ManageEnvVariables } from './manage-env-variables'
+import { EnvironmentVariable } from './query'
 
 interface Props {
   environment?: EnvDetail
@@ -41,10 +43,7 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
   const [isEditing, setIsEditing] = useState(isNew)
 
   const formHook = useForm<EnvDetail>({ defaultValues: environment })
-
-  const [name, isProd] = formHook.watch(['name', 'isProd'])
-
-  const isSubmitting = formHook.formState.isSubmitting
+  const [isProd] = formHook.watch(['isProd'])
 
   async function handleSubmit(data: EnvDetail) {
     await onSubmit(data)
@@ -64,6 +63,12 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
     onCancel?.()
   }
 
+  function handleAddVariable(envValues: EnvironmentVariable[]) {
+    const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
+    const currentVariables = formHook.getValues().variables
+    formHook.setValue('variables', [...currentVariables, ...filtered])
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <Button variant="ghost" onClick={() => navigate(-1)} className="mb-6">
@@ -71,21 +76,19 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
         Back to Environments
       </Button>
 
-      <Form handleSubmit={handleSubmit} hooks={formHook} schema={envDetail}>
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle>
-                {isNew ? 'Create New Environment' : `Environment: ${name}`}
-                {isProd && (
-                  <Badge variant="destructive" className="ml-3">
-                    Production
-                  </Badge>
-                )}
-              </CardTitle>
-            </div>
-          </CardHeader>
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            Environment Details
+            {isProd && (
+              <Badge variant="destructive" className="ml-3">
+                Production
+              </Badge>
+            )}
+          </CardTitle>
+        </CardHeader>
 
+        <Form handleSubmit={handleSubmit} hooks={formHook} schema={envDetail}>
           <CardContent className="flex flex-col gap-y-6">
             <ManageEnvVariables isEditing={isEditing} isNew={isNew} formHook={formHook} />
           </CardContent>
@@ -103,13 +106,15 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
                 <Button type="button" onClick={handleCancel} variant="outline" title="Cancel" />
                 <SubmitButton>
                   <Save className="mr-2 size-4" />
-                  {isSubmitting ? 'Saving...' : isNew ? 'Create' : 'Save'}
+                  {isNew ? 'Create' : 'Save'}
                 </SubmitButton>
               </div>
             )}
           </CardFooter>
-        </Card>
-      </Form>
+        </Form>
+
+        {(isEditing || isNew) && <AddVariableForm onAddVariable={handleAddVariable} />}
+      </Card>
     </div>
   )
 }
