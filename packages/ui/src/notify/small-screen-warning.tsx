@@ -59,7 +59,7 @@ export function SmallScreenWarning() {
           desktop.
         </p>
 
-        <div className="space-x-4 mb-8 flex items-center justify-center gap-2">
+        <div className="mb-8 flex items-center justify-center gap-2 space-x-4">
           <div className="rounded-full bg-red-100 p-3">
             <RrMobileNotch className="size-6 text-red-400" />
           </div>

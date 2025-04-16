@@ -66,7 +66,7 @@ export default function Setup2Fa() {
             title="Setup 2FA"
             description="We take security seriously, therefore 2FA is mandatory"
             step={3}>
-            <div className="mb-4 flex flex-col gap-y-6 pt-0">
+            <div className="mb-4 space-y-6 pt-0">
               <div>
                 <h2 className="text-lg font-semibold">Step 1: Scan QR Code</h2>
                 <p className="mb-2 text-sm text-gray-600">

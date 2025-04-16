@@ -29,7 +29,7 @@ interface CalendarProps {
 
 export function Calendar({ selected = new Date(), onSelect }: CalendarProps) {
   return (
-    <div className="flex flex-col gap-y-1 rounded-md border p-3 shadow">
+    <div className="space-y-1 rounded-md border p-3 shadow">
       <CalendarProvider value={selected} onChange={onSelect}>
         <Header />
         <Grid />

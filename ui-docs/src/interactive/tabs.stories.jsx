@@ -24,7 +24,7 @@ export const TabsDemo = {
       <TabsContent value="account">
         <Card>
           <CardHeader title="Account" description="Make changes to your account here. Click save when you're done." />
-          <CardContent className="flex flex-col gap-y-2">
+          <CardContent className="space-y-4">
             <Input id="name" label="Name" defaultValue="Ramesh Gupta" />
             <Input label="Username" id="username" defaultValue="@rameshk" />
           </CardContent>
@@ -37,7 +37,7 @@ export const TabsDemo = {
         <Card>
           <CardHeader title="Password" description="Change your password here. After saving, you'll be logged out." />
 
-          <CardContent className="flex flex-col gap-y-2">
+          <CardContent className="space-y-2">
             <Input id="current" label="Current password" type="password" />
             <Input id="new" label="New password" type="password" />
           </CardContent>

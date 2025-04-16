@@ -33,7 +33,7 @@ const envVars = createFormSchema({
 export const envDetail = createFormSchema({
   name: s.string().required(),
   isProd: s.boolean(),
-  variables: s.list(envVars).required(),
+  variables: s.list(envVars),
 })
 
 export type EnvDetail = InferSchemaType<typeof envDetail>
@@ -89,7 +89,7 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
         </CardHeader>
 
         <Form handleSubmit={handleSubmit} hooks={formHook} schema={envDetail}>
-          <CardContent className="flex flex-col gap-y-6">
+          <CardContent className="space-y-6">
             <ManageEnvVariables isEditing={isEditing} isNew={isNew} formHook={formHook} />
           </CardContent>
 

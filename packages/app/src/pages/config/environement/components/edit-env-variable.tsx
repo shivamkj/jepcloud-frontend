@@ -48,7 +48,7 @@ export function EditEnvVariable({ variable, showSecrets, onSave, onCancel }: Pro
         </div>
       </td>
       <td>
-        <div className="space-x-2 flex">
+        <div className="flex space-x-2">
           <Button variant="outline" size="sm" type="button" onClick={(_) => onSave(editingVariable)}>
             Save
           </Button>

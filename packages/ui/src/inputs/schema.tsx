@@ -58,7 +58,6 @@ interface TypeMap {
   list: any[]
 }
 
-// Update InferType to handle lists
 type InferType<T extends SchemaType> =
   T extends ObjectSchema<infer U>
     ? InferSchemaType<U>

@@ -95,7 +95,7 @@ export default function AccountDetails() {
           <Input label="Postal Code" placeholder="110019" {...register('pinCode')} />
         </div>
 
-        <div className="gap-y-4">
+        <div className="space-y-4">
           <div className="flex items-center gap-x-2">
             <Checkbox {...register('terms')} />
             <TermsAndConditions />

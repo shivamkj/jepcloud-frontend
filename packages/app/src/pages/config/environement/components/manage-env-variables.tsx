@@ -113,14 +113,12 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
                       </td>
                       {(isEditing || isNew) && (
                         <td>
-                          <div className="space-x-2 flex">
-                            <Button variant="ghost" size="sm" type="button" onClick={() => setEditingIndex(index)}>
-                              <Pencil className="size-4 text-primary-500" />
-                            </Button>
-                            <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
-                              <RrTrash className="size-4 text-red-500" />
-                            </Button>
-                          </div>
+                          <Button variant="ghost" size="sm" type="button" onClick={() => setEditingIndex(index)}>
+                            <Pencil className="size-4 text-primary-500" />
+                          </Button>
+                          <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
+                            <RrTrash className="size-4 text-red-500" />
+                          </Button>
                         </td>
                       )}
                     </>

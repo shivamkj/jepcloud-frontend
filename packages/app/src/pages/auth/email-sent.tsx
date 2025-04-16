@@ -58,7 +58,7 @@ export default function AuthEmailSent() {
         <RrEnvelope className="size-10 text-primary-600 dark:text-primary-400" />
       </div>
 
-      <div className="gap-y-2">
+      <div className="space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Check your inbox</h1>
         <p className="text-gray-500">
           {signup

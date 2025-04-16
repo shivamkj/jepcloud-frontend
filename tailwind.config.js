@@ -9,9 +9,6 @@ import { isProduction } from './vite.config'
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: ['index.html', 'packages/*/src/**/*.{js,jsx,ts,tsx}'],
-  corePlugins: {
-    space: false,
-  },
   theme: {
     colors: {
       inherit: 'inherit',

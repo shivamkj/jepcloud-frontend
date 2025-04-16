@@ -72,7 +72,7 @@ export function AddVariableForm({ onAddVariable }: Props) {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-y-4">
+        <div className="space-y-4">
           <Textarea
             id="env-content"
             label="Paste .env content or upload file"

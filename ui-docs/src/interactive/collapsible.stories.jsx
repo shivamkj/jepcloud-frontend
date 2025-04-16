@@ -15,7 +15,7 @@ export default {
 
 export const CollapsibleDemo = {
   render: (_) => (
-    <Collapsible className="flex w-96 flex-col gap-y-2">
+    <Collapsible className="w-96 space-y-2">
       <div className="flex items-center justify-between gap-x-4 px-4">
         <h4 className="text-sm font-semibold">Collapsible Demo</h4>
         <CollapsibleTrigger asChild>
@@ -26,7 +26,7 @@ export const CollapsibleDemo = {
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border px-4 py-3 font-mono text-sm">Always Open</div>
-      <CollapsibleContent className="flex flex-col gap-y-2">
+      <CollapsibleContent className="space-y-2">
         <div className="rounded-md border px-4 py-3 font-mono text-sm">Optional 1</div>
         <div className="rounded-md border px-4 py-3 font-mono text-sm">Optional 2</div>
       </CollapsibleContent>

@@ -110,7 +110,7 @@ function ConfirmDialogContent() {
 
   return (
     <DialogContent className="m-4 max-w-md rounded-xl bg-gray-50 p-8" center>
-      <div className="flex flex-col gap-y-1.5 text-left">
+      <div className="space-y-1.5 text-left">
         <div className="flex items-center gap-2">
           <RrExclamation className="size-4" />
           <h4 className="text-lg font-semibold leading-none tracking-tight">Delete {resourceType}</h4>
@@ -122,7 +122,7 @@ function ConfirmDialogContent() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-y-4 py-2">
+      <div className="space-y-4 py-2">
         <div className="rounded-md border p-3 text-sm">
           <p>
             To confirm, please type <span className="font-semibold">{resourceName}</span> below.
@@ -138,7 +138,7 @@ function ConfirmDialogContent() {
         />
 
         {requireOtp && (
-          <div className="flex flex-col gap-y-2">
+          <div className="space-y-2">
             <label htmlFor="otp-code" className="text-sm font-medium">
               One-time password
             </label>
