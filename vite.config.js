@@ -18,6 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const packageAlias = []
 const allPackages = readdirSync(`${__dirname}/packages`)
 for (const pkg of allPackages) {
+  if (pkg == 'external-lib') continue
   packageAlias.push({ find: pkg, replacement: fileURLToPath(new URL(`packages/${pkg}/src/`, import.meta.url)) })
 }
 

@@ -2,9 +2,6 @@
   "name": "app",
   "private": true,
   "type": "module",
-  "exports": {
-    "./*": "./src/*"
-  },
   "dependencies": {
     "core": "workspace:^",
     "external-lib": "workspace:^",
