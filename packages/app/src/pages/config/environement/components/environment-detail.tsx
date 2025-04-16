@@ -15,7 +15,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/ca
 import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { AddVariableForm } from './add-varient-form'
 import { ManageEnvVariables } from './manage-env-variables'
-import { EnvironmentVariable } from './query'
+import { EnvVariable } from './query'
 
 interface Props {
   environment?: EnvDetail
@@ -63,10 +63,11 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
     onCancel?.()
   }
 
-  function handleAddVariable(envValues: EnvironmentVariable[]) {
+  function handleAddVariable(envValues: EnvVariable[]) {
     const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
-    const currentVariables = formHook.getValues().variables
-    formHook.setValue('variables', [...currentVariables, ...filtered])
+    const currentVariables = formHook.getValues('variables')
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    formHook.setValue('variables', [...(currentVariables ?? []), ...filtered])
   }
 
   return (

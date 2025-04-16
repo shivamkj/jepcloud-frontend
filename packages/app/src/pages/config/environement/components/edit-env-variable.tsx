@@ -5,19 +5,19 @@ import { useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
-import { EnvironmentVariable } from './query'
+import { EnvVariable } from './query'
 
 interface Props {
-  variable: EnvironmentVariable
+  variable: EnvVariable
   showSecrets: boolean
-  onSave: (variable: EnvironmentVariable) => void
+  onSave: (variable: EnvVariable) => void
   onCancel: () => void
 }
 
 export function EditEnvVariable({ variable, showSecrets, onSave, onCancel }: Props) {
-  const [editingVariable, setEditingVariable] = useState<EnvironmentVariable>({ ...variable })
+  const [editingVariable, setEditingVariable] = useState<EnvVariable>({ ...variable })
 
-  function updateEditingVariable(field: keyof EnvironmentVariable, value: string | boolean) {
+  function updateEditingVariable(field: keyof EnvVariable, value: string | boolean) {
     setEditingVariable({ ...editingVariable, [field]: value })
   }
 

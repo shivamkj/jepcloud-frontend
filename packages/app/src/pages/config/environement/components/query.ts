@@ -4,7 +4,7 @@
 import { wait } from 'core/utils'
 import { EnvDetail } from './environment-detail'
 
-export interface EnvironmentVariable {
+export interface EnvVariable {
   key: string
   value: string
   isSecret: boolean
@@ -14,7 +14,7 @@ export interface Environment {
   id: string
   name: string
   isProd: boolean
-  variables: EnvironmentVariable[]
+  variables: EnvVariable[]
   updatedAt: string
 }
 

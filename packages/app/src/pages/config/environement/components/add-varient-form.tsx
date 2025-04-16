@@ -7,10 +7,10 @@ import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { Textarea } from 'ui/inputs/text-area'
-import { EnvironmentVariable } from './query'
+import { EnvVariable } from './query'
 
 interface Props {
-  onAddVariable: (envValues: EnvironmentVariable[]) => void
+  onAddVariable: (envValues: EnvVariable[]) => void
 }
 
 export function AddVariableForm({ onAddVariable }: Props) {

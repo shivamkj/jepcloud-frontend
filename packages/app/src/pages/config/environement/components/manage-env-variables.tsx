@@ -15,7 +15,7 @@ import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { EditEnvVariable } from './edit-env-variable'
 import { EnvDetail, envDetail } from './environment-detail'
-import { EnvironmentVariable } from './query'
+import { EnvVariable } from './query'
 
 interface Props {
   isEditing: boolean
@@ -38,7 +38,7 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
     formHook.setValue('variables', newVariables)
   }
 
-  function handleSaveEdit(updatedVariable: EnvironmentVariable) {
+  function handleSaveEdit(updatedVariable: EnvVariable) {
     if (editingIndex == null) return
     const newVariables = [...variables]
     newVariables[editingIndex] = updatedVariable
