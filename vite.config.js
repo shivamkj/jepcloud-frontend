@@ -46,7 +46,7 @@ if (!isProduction) {
   config.resolve.alias = [
     ...config.resolve.alias,
     // Make it easy to test shadcn UI during development
-    { find: '@/', replacement: fileURLToPath(new URL(`shadcn/src/`, import.meta.url)) },
+    { find: '@/', replacement: fileURLToPath(new URL('shadcn/src/', import.meta.url)) },
   ]
 }
 

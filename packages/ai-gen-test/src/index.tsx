@@ -4,7 +4,7 @@
 import { DarkModeToggle } from 'core/dark-mode'
 import './styles.css'
 
-export default function TestPage() {
+export function TestPage() {
   return (
     <Frame>
       <div></div>

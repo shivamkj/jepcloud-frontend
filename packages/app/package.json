@@ -7,5 +7,8 @@
     "external-lib": "workspace:^",
     "icons": "workspace:^",
     "ui": "workspace:^"
+  },
+  "devDependencies": {
+    "ai-gen-test": "workspace:^"
   }
 }

@@ -12,7 +12,6 @@ import Monitoring from 'app/pages/monitoring/list'
 import ProjectsPage from 'app/pages/projects/list-projects'
 import ServersList from 'app/pages/server/list'
 import ServicesList from 'app/pages/services/list'
-import TestPage from 'app/pages/test-ui'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { routes } from './route-paths'
 
@@ -58,5 +57,6 @@ export const allRoutes: RouteObject[] = [
 
 // Add test path only during development to easily test react & tailwind components in isolation
 if (import.meta.env.DEV) {
+  const { TestPage } = await import('ai-gen-test/index')
   allRoutes.push(Route('/test', <TestPage />, 'Test', null, { isPublic: true }))
 }
