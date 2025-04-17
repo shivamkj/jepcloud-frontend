@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { clsx, cva, type VariantProps } from 'ui/utils'
+import { cva, type VariantProps } from 'ui/utils'
 
 const badgeVariants = cva(
   'inline-flex items-center rounded-md border border-gray-200 px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2',
@@ -26,7 +26,7 @@ export interface BadgeProps extends VariantProps<typeof badgeVariants> {
 }
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return <div className={clsx(badgeVariants({ variant }), className)} {...props} />
+  return <div className={badgeVariants({ variant, className })} {...props} />
 }
 
 export { Badge, badgeVariants }

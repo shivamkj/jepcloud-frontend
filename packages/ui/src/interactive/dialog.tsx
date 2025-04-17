@@ -75,7 +75,7 @@ export function DialogContent({ center, ...props }: DialogContentProps) {
   return (
     <FloatingPortal>
       <FloatingOverlay
-        className={clsx('bg-gray-500/25 backdrop-blur-sm', center && 'flex items-center justify-center')}
+        className={clsx('bg-gray-500/25 backdrop-blur-sm', center ? 'flex items-center justify-center' : undefined)}
         lockScroll>
         <FloatingFocusManager context={floatingContext}>
           <div ref={context.refs.setFloating} {...context.getFloatingProps(props)}>

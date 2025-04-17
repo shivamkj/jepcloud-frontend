@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { forwardRef } from 'react'
-import { clsxJoin } from 'ui/utils'
+import { clsx } from 'ui/utils'
 import { Label } from './label'
 
 interface TextareaProps extends React.ComponentProps<'textarea'> {
@@ -25,7 +25,7 @@ export function __Textarea(
       )}
       <textarea
         ref={ref}
-        className={clsxJoin(
+        className={clsx(
           'flex min-h-16 w-full rounded-md border border-gray-200 bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-gray-500 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
           className
         )}

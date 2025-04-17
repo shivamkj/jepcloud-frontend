@@ -5,7 +5,7 @@ import { Circle } from 'icons/custom/circle'
 import { RrAngleSmallDown } from 'icons/rr/fi-rr-angle-small-down'
 import { cloneElement } from 'react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'ui/interactive/collapsible'
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 
 export interface Menu {
   id: string
@@ -30,7 +30,7 @@ export function SidebarMenu({ name, icon, className, onClick, isSelected, hasNes
   return (
     <div
       onClick={onClick}
-      className={clsx(
+      className={clsxJoin(
         'flex cursor-default items-center gap-3 rounded-lg p-2 text-sm font-medium text-gray-950 hover:bg-gray-200',
         isSelected && 'rounded-lg border',
         className

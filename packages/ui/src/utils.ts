@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { cva, VariantProps } from 'class-variance-authority'
-import { clsx } from 'clsx/lite'
+import { clsx as clsxLite } from 'clsx/lite'
 import { useContext } from 'react'
 
 export type DisallowNever<T> = [T] extends [never] ? "Error: Type 'never' is not allowed" : T
@@ -13,9 +13,9 @@ function getContext<T>(ctx: React.Context<T | null>): T {
   return context
 }
 
-export function clsxJoin(base: string, add: string | undefined | null) {
+export function clsx(base: string, add: string | undefined | null) {
   return add == null ? base : `${base} ${add}`
 }
 
-export { clsx, cva, getContext }
+export { clsxLite as clsxJoin, cva, getContext }
 export type { VariantProps }

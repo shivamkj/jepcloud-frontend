@@ -6,7 +6,7 @@ import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { createContext, useCallback, useMemo, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { formatMonth, getDaysInMonth, getFirstDayOfMonth } from 'ui/date-utils'
-import { clsx, getContext } from 'ui/utils'
+import { clsxJoin, getContext } from 'ui/utils'
 
 interface CalendarContextData {
   currentDate: Date
@@ -150,7 +150,7 @@ function Days() {
           <button
             key={index}
             onClick={isCurrentMonth ? () => setSelectedDate(date) : (_) => null}
-            className={clsx(
+            className={clsxJoin(
               'relative rounded-md py-1 text-center text-sm',
               !isCurrentMonth && 'text-gray-400',
               !isSelected && isToday && 'bg-gray-50 font-semibold',

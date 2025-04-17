@@ -20,9 +20,8 @@ interface MenuItemProps {
 export function MenuItem({ label, shortcut, className, icon, disabled, ...props }: MenuItemProps) {
   return (
     <button
-      className={clsx(
-        'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none',
-        'disabled:pointer-events-none disabled:opacity-50',
+      className={clsxJoin(
+        'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none disabled:pointer-events-none disabled:opacity-50',
         !disabled && 'hover:bg-gray-100',
         className
       )}
@@ -49,7 +48,7 @@ interface MenuContentProps {
 export function MenuContent({ className, ...props }: MenuContentProps) {
   return (
     <PopoverContent
-      className={clsxJoin('flex min-w-32 flex-col overflow-hidden border-gray-200 p-1', className)}
+      className={clsx('flex min-w-32 flex-col overflow-hidden border-gray-200 p-1', className)}
       {...props}
     />
   )
@@ -61,7 +60,7 @@ interface MenuLabelProps {
 }
 
 export function MenuLabel({ className, ...props }: MenuLabelProps) {
-  return <label className={clsxJoin('px-2 py-1.5 text-sm font-semibold', className)} {...props} />
+  return <label className={clsx('px-2 py-1.5 text-sm font-semibold', className)} {...props} />
 }
 
 export function MenuSeparator() {

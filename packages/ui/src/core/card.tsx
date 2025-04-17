@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { clsxJoin } from 'ui/utils'
+import { clsx } from 'ui/utils'
 
 interface CardProp {
   title: string
@@ -13,21 +13,18 @@ interface CardProp {
 
 export function SectionCard({ title, sectionClass, bodyClass, children }: CardProp) {
   return (
-    <section className={clsxJoin('foreground shadow-card mb-5 w-full rounded-md', sectionClass)}>
+    <section className={clsx('foreground shadow-card mb-5 w-full rounded-md', sectionClass)}>
       {title && (
         <h5 className="mb-3 border-b border-gray-300 p-4 text-sm font-semibold uppercase text-gray-900">{title}</h5>
       )}
-      <div className={clsxJoin('p-4', bodyClass)}>{children}</div>
+      <div className={clsx('p-4', bodyClass)}>{children}</div>
     </section>
   )
 }
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={clsxJoin('foreground rounded-xl border border-gray-200 text-gray-950 shadow', className)}
-      {...props}
-    />
+    <div className={clsx('foreground rounded-xl border border-gray-200 text-gray-950 shadow', className)} {...props} />
   )
 }
 
@@ -57,9 +54,9 @@ interface CardInnerProps {
 }
 
 export function CardContent({ className, ...props }: CardInnerProps) {
-  return <div className={clsxJoin('p-6 pt-0', className)} {...props} />
+  return <div className={clsx('p-6 pt-0', className)} {...props} />
 }
 
 export function CardFooter({ className, ...props }: CardInnerProps) {
-  return <div className={clsxJoin('flex items-center p-6 pt-0', className)} {...props} />
+  return <div className={clsx('flex items-center p-6 pt-0', className)} {...props} />
 }

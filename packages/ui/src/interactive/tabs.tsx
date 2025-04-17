@@ -40,7 +40,7 @@ export function TabsList({ children, className }: TabsListProps) {
   return (
     <div
       role="tablist"
-      className={clsxJoin(
+      className={clsx(
         'inline-flex h-11 items-center justify-center rounded-lg bg-gray-100 p-1 text-gray-500',
         className
       )}>
@@ -54,6 +54,10 @@ interface TabsTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
 }
 
+const tabsTriggerClass =
+  'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ring-offset-gray-10 transition-all' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'
+
 export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
   const { activeTab, handleChange } = getContext(TabsContext)
   const isActive = activeTab === value
@@ -62,12 +66,7 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
     <button
       role="tab"
       aria-selected={isActive}
-      className={clsx(
-        'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ring-offset-gray-10 transition-all',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
-        isActive && 'foreground text-gray-950 shadow',
-        className
-      )}
+      className={clsxJoin(tabsTriggerClass, isActive && 'foreground text-gray-950 shadow', className)}
       onClick={() => handleChange(value)}>
       {children}
     </button>
@@ -86,7 +85,7 @@ export function TabsContent({ value, children, className }: TabsContentProps) {
     <div
       role="tabpanel"
       hidden={activeTab !== value}
-      className={clsxJoin(
+      className={clsx(
         'mt-2 ring-offset-gray-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2',
         className
       )}>

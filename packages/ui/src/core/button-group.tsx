@@ -5,7 +5,7 @@ import { clsx, clsxJoin } from 'ui/utils'
 
 export function ButtonGroup({ className, children, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div className={clsxJoin('inline-flex rounded-md shadow-sm', className)} role="group" {...props}>
+    <div className={clsx('inline-flex rounded-md shadow-sm', className)} role="group" {...props}>
       {children}
     </div>
   )
@@ -22,7 +22,7 @@ export function BtnGroupSingle({ first, last, children, selected, className, ...
     <button
       {...props}
       type="button"
-      className={clsx(
+      className={clsxJoin(
         'inline-flex items-center border px-4 py-2 hover:bg-gray-200',
         last && 'rounded-e-lg border',
         first && 'rounded-s-lg border',

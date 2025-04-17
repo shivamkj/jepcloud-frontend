@@ -4,7 +4,7 @@
 import { RrBell } from 'icons/rr/fi-rr-bell'
 import { RrCheckCircle } from 'icons/rr/fi-rr-check-circle'
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
-import { clsx, cva, VariantProps } from 'ui/utils'
+import { cva, VariantProps } from 'ui/utils'
 
 const alertVariants = cva('flex w-full items-center gap-2 rounded-lg border px-4 py-3 text-left', {
   variants: {
@@ -26,7 +26,7 @@ interface CustomPrams {
 
 export function Alert({ className, variant, children, icon, ...props }: AlertProps) {
   return (
-    <div role="alert" className={clsx(alertVariants({ variant }), className)} {...props}>
+    <div role="alert" className={alertVariants({ variant, className })} {...props}>
       <div className="shrink-0">{icon}</div>
       <div>{children}</div>
     </div>

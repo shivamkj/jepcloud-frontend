@@ -3,7 +3,7 @@
 
 import logoSvg from '@assets/logo.svg'
 import { Card } from 'ui/core/card'
-import { clsxJoin } from 'ui/utils'
+import { clsx } from 'ui/utils'
 
 interface _ShellProps {
   children: React.ReactNode
@@ -17,7 +17,7 @@ export function Shell({ children, className }: _ShellProps) {
         <img className="mr-2 inline size-10" src={logoSvg} />
         <span className="text-2xl font-semibold text-gray-900">JEPCLOUD</span>
       </div>
-      <Card className={clsxJoin('max-w-xl p-7 text-center', className)}>{children}</Card>
+      <Card className={clsx('max-w-xl p-7 text-center', className)}>{children}</Card>
     </section>
   )
 }

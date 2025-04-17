@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useEffect, useRef, useState } from 'react'
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 
 type AnimationDuration = 75 | 100 | 150 | 200 | 300 | 500 | 700 | 1000
 type AnimationState = 'visible' | 'hidden'
@@ -55,7 +55,7 @@ export function Transition({ show = true, enterTo, leaveTo, duration = 300, clas
 
   return (
     <div
-      className={clsx(state === 'visible' ? enterTo : leaveTo, className)}
+      className={clsxJoin(state === 'visible' ? enterTo : leaveTo, className)}
       style={{
         display: displayNone ? 'none' : undefined,
         transitionDuration: duration.toString(), // converts duration in number to string

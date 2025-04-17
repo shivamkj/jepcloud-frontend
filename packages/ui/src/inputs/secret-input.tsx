@@ -7,7 +7,7 @@ import { forwardRef, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
-import { clsx } from 'ui/utils'
+import { clsxJoin } from 'ui/utils'
 
 interface SecretInputProps {
   name?: string
@@ -44,7 +44,7 @@ export function __SecretInput(
           ref={ref}
           name={name}
           id={id}
-          className={clsx(
+          className={clsxJoin(
             'outline-focus-input w-full rounded-md border bg-inherit px-3 py-2 pr-10 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50',
             !showSecret && 'secure-input',
             className

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { cloneElement, createContext, useEffect, useRef, useState } from 'react'
-import { clsxJoin, getContext } from 'ui/utils'
+import { clsx, getContext } from 'ui/utils'
 
 interface CollapsibleContextType {
   isOpen: boolean
@@ -48,7 +48,7 @@ export function CollapsibleTrigger({ children, asChild, className, ...props }: C
   const finalProps = {
     onClick: onClick,
     'aria-expanded': isOpen,
-    className: clsxJoin('[&[aria-expanded=true]_.collapsible-arrow]:rotate-180', className),
+    className: clsx('[&[aria-expanded=true]_.collapsible-arrow]:rotate-180', className),
     ...props,
   }
 

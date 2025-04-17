@@ -6,7 +6,7 @@ import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
 import { useState } from 'react'
 import { Path, useController } from 'react-hook-form'
 import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
-import { clsxJoin, DisallowNever, getContext } from 'ui/utils'
+import { clsx, DisallowNever, getContext } from 'ui/utils'
 import { getFormContext } from '../form'
 import { InputError } from './error'
 import { Label } from './label'
@@ -137,7 +137,7 @@ export function SelectInner({
         ]}>
         {label && <Label className="mb-1.5 block">{label}</Label>}
         <PopoverTrigger
-          className={clsxJoin(
+          className={clsx(
             'outline-focus-select group flex w-full cursor-pointer items-center justify-between rounded border pr-2 disabled:cursor-not-allowed disabled:opacity-50',
             triggerClass
           )}

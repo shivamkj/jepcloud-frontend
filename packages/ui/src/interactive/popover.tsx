@@ -16,7 +16,7 @@ import {
   useInteractions,
 } from '@floating-ui/react'
 import { cloneElement, createContext, isValidElement, useMemo, useState } from 'react'
-import { clsxJoin, getContext } from 'ui/utils'
+import { clsx, getContext } from 'ui/utils'
 
 const MODEL = false // Details: https://floating-ui.com/docs/popover#modal-and-non-modal-behavior
 
@@ -127,7 +127,7 @@ export function PopoverContent({ className, ...props }: React.ComponentProps<'di
     <FloatingPortal>
       <FloatingFocusManager context={floatingContext} modal={MODEL}>
         <div
-          className={clsxJoin(
+          className={clsx(
             'foreground z-50 rounded-md border text-gray-900 shadow-cxl shadow-black/30 outline-none dark:shadow-black/70',
             className
           )}

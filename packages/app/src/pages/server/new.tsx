@@ -141,7 +141,7 @@ function ServerSpecs({ selected }: { selected?: boolean }) {
     <li
       className={clsx(
         'mb-1.5 inline-block w-44 cursor-pointer items-start rounded border text-center text-gray-800 hover:bg-gray-100',
-        selected && 'border-2 border-solid border-primary-600'
+        selected ? 'border-2 border-solid border-primary-600' : undefined
       )}>
       <div className="py-4 text-sm text-gray-800">
         <strong>2 GB</strong>/ <strong>2</strong> AMD CPUs <br />
