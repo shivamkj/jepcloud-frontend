@@ -5,8 +5,7 @@ import { createContext, useContext } from 'react'
 import { FieldValues, Path, UseFormRegister, UseFormReturn } from 'react-hook-form'
 import { Button, ButtonProps } from './core/button'
 
-// eslint-disable-next-line
-import type { ObjectSchema, SchemaType } from 'core/form/schema-types'
+import type { ObjectSchema, SchemaType } from './form-schema/types'
 
 export * from 'react-hook-form'
 

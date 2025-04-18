@@ -16,7 +16,7 @@ import type {
   SchemaType,
   StringSchema,
   ValidateFunction,
-} from './schema-types'
+} from './types'
 
 // Base Schema Builder
 export abstract class BaseSchemaBuilder<T> {
@@ -167,7 +167,7 @@ export function object<Shape extends ShapeMap>(shape: Shape) {
 }
 
 // Central namespace for ease of use
-export const schema = {
+const schema = {
   string,
   number,
   boolean,
@@ -175,3 +175,5 @@ export const schema = {
   array,
   object,
 }
+
+export { schema as s }

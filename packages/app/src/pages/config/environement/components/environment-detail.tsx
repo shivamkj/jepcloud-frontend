@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/utils/route-paths'
-import { Form, InferType, schema as s, SubmitButton, useForm } from 'core/form'
+import { Form, SubmitButton, useForm } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Save } from 'icons/lucide-react'
@@ -14,7 +14,7 @@ import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/card'
 import { AddVariableForm } from './add-variable-form'
 import { ManageEnvVariables } from './manage-env-variables'
-import { EnvVariable } from './query'
+import { envDetail, EnvDetail, EnvVariable } from './schema'
 
 interface Props {
   environment?: EnvDetail
@@ -22,20 +22,6 @@ interface Props {
   onSubmit: (data: EnvDetail) => Promise<void>
   onCancel?: () => void
 }
-
-const envVars = s.object({
-  key: s.string(),
-  value: s.string(),
-  isSecret: s.boolean(),
-})
-
-export const envDetail = s.object({
-  name: s.string(),
-  isProd: s.boolean().optional(),
-  variables: s.array(envVars).optional(),
-})
-
-export type EnvDetail = InferType<typeof envDetail>
 
 export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCancel }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)

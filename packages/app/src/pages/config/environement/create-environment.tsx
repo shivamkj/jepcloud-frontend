@@ -4,8 +4,9 @@
 import { routes } from 'app/utils/route-paths'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
-import { EnvDetail, EnvironmentDetail } from './components/environment-detail'
+import { EnvironmentDetail } from './components/environment-detail'
 import { allEnvironmentKey, createEnvironment } from './components/query'
+import { EnvDetail } from './components/schema'
 
 export function CreateEnvironmentPage() {
   const mutation = useMutation({

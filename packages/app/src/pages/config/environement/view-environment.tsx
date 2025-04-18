@@ -4,8 +4,9 @@
 import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
 import { navigate, useParams } from 'core/routing'
 import { Button } from 'ui/core/button'
-import { EnvDetail, EnvironmentDetail } from './components/environment-detail'
-import { Environment, environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
+import { EnvironmentDetail } from './components/environment-detail'
+import { environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
+import { EnvDetail, Environment } from './components/schema'
 
 export function ViewEnvironmentPage() {
   const { id } = useParams<{ id: string }>()

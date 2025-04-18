@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
-import { EnvVariable } from './query'
+import { EnvVariable } from './schema'
 
 interface Props {
   variable: EnvVariable

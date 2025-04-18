@@ -3,7 +3,7 @@
 
 import { apiUrl } from 'app/utils/constants'
 import { routes } from 'app/utils/route-paths'
-import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { navigate } from 'core/routing'
 import { Google } from 'icons/custom/brands/google'
 import { Microsoft } from 'icons/custom/brands/microsoft'

@@ -4,7 +4,7 @@
 import { OnboardingShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
 import { allCountries } from 'app/utils/data/countries'
-import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'

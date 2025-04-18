@@ -7,7 +7,7 @@ import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { Textarea } from 'ui/inputs/text-area'
-import { EnvVariable } from './query'
+import { EnvVariable } from './schema'
 
 interface Props {
   onAddVariable: (envValues: EnvVariable[]) => void

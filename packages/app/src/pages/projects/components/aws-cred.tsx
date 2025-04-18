@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Cloud } from 'app/utils/data/cloud-providers'
-import { Form, InferType, registerFunc, schema as s, SubmitButton } from 'core/form'
+import { Form, InferType, registerFunc, s, SubmitButton } from 'core/form'
 import { UseFormReturn } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'

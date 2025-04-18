@@ -14,8 +14,7 @@ import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { EditEnvVariable } from './edit-env-variable'
-import { EnvDetail, envDetail } from './environment-detail'
-import { EnvVariable } from './query'
+import { envDetail, EnvDetail, EnvVariable } from './schema'
 
 interface Props {
   isEditing: boolean

@@ -2,21 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { wait } from 'core/utils'
-import { EnvDetail } from './environment-detail'
-
-export interface EnvVariable {
-  key: string
-  value: string
-  isSecret: boolean
-}
-
-export interface Environment {
-  id: string
-  name: string
-  isProd?: boolean
-  variables?: EnvVariable[]
-  updatedAt: string
-}
+import { EnvDetail, Environment } from './schema'
 
 export const allEnvironmentKey = ['environment']
 

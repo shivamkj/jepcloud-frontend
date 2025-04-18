@@ -2,13 +2,13 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { FieldValues, FormContext, SubmitHandler, UseFormReturn } from 'ui/form'
+import { ObjectSchema } from 'ui/form-schema/types'
 import { AlertDanger } from 'ui/notify/alert'
 import { withRetry } from '../retry'
-import { ObjectSchema } from './schema-types'
 
 export { getFormContext, registerFunc, SubmitButton, useForm } from 'ui/form'
-export { schema } from './schema-builder'
-export type { InferType } from './schema-types'
+export { s } from 'ui/form-schema/builder'
+export type { InferType } from 'ui/form-schema/types'
 
 interface FormProps<T extends FieldValues> extends React.ComponentProps<'form'> {
   handleSubmit: SubmitHandler<T>

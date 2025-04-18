@@ -3,7 +3,7 @@
 
 import { ProjectShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
-import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
