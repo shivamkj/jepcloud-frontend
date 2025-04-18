@@ -12,13 +12,22 @@ interface TabsContextData {
 const TabsContext = createContext<TabsContextData | null>(null)
 
 interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
-  defaultValue: string
+  value?: string
   onValueChange?: (value: string) => void
+  defaultValue?: string
   children: React.ReactNode
 }
 
-export function Tabs({ children, defaultValue, onValueChange, ...props }: TabsProps) {
-  const [activeTab, setActiveTab] = useState<string>(defaultValue)
+export function Tabs({ children, value, defaultValue, onValueChange, ...props }: TabsProps) {
+  if (import.meta.env.DEV) {
+    if (!(value && onValueChange) && defaultValue == null) {
+      throw new Error(
+        'Default value must be passed when using as uncontrolled component, otherwise no tab would be opened on initial load'
+      )
+    }
+  }
+
+  const [activeTab, setActiveTab] = value && onValueChange ? [value, onValueChange] : useState<string>(defaultValue!)
 
   function handleChange(value: string) {
     setActiveTab(value)

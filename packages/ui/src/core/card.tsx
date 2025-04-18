@@ -34,18 +34,25 @@ interface CardHeaderProps {
   children?: React.ReactNode
 }
 
+const cardTitleClass = 'font-semibold leading-none tracking-tight'
+const cardDescriptionClass = 'text-sm text-gray-500'
+
 export function CardHeader({ title, description, children }: CardHeaderProps) {
   return (
     <div className="flex flex-col gap-y-1.5 p-6">
-      {title && <CardTitle>{title}</CardTitle>}
-      {description && <div className="text-sm text-gray-500">{description}</div>}
+      {title && <div className={cardTitleClass}>{title}</div>}
+      {description && <div className={cardDescriptionClass}>{description}</div>}
       {children}
     </div>
   )
 }
 
-export function CardTitle({ children }: { children?: React.ReactNode }) {
-  return <div className="font-semibold leading-none tracking-tight">{children}</div>
+export function CardTitle(props: { children?: React.ReactNode }) {
+  return <div className={cardTitleClass} {...props} />
+}
+
+export function CardDescription(props: { children?: React.ReactNode }) {
+  return <div className={cardDescriptionClass} {...props} />
 }
 
 interface CardInnerProps {

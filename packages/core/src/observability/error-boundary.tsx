@@ -11,17 +11,18 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean
+  error: Error | undefined
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props)
-    this.state = { hasError: false }
+    this.state = { hasError: false, error: undefined }
   }
 
-  static getDerivedStateFromError(_: Error) {
+  static getDerivedStateFromError(error: Error) {
     // Update state so the next render will show the fallback UI.
-    return { hasError: true }
+    return { hasError: true, error }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -40,6 +41,18 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   render(): ReactNode {
+    // During development show actual error message
+    if (import.meta.env.DEV) {
+      if (this.state.hasError) {
+        return (
+          <ErrorPage
+            message={this.state.error?.message ?? 'Unexpected Error'}
+            description={'Check console for complete details'}
+          />
+        )
+      }
+    }
+
     if (this.state.hasError) return <ErrorPage />
 
     return this.props.children
