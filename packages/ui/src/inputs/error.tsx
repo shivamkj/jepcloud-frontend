@@ -3,7 +3,7 @@
 
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
 import { FieldError, FieldErrorsImpl, Merge } from 'react-hook-form'
-import { getFormContext } from '../form'
+import { getFormContext, getNestedSchema } from '../form'
 
 interface Props {
   name: string | undefined
@@ -18,7 +18,8 @@ export function InputError({ name = '' }: Props) {
   const error = name.includes('.') ? getNestedValue(allErrors, name) : allErrors[name]
   if (error == null) return null
 
-  const errorMessage = error.message != '' ? error.message : getErrorMessage(error, context?.schema[name])
+  const errorMessage =
+    error.message != '' ? error.message : getErrorMessage(error, getNestedSchema(name, context!.schema))
 
   return (
     <div className="mt-1 flex items-center text-sm text-red-500">

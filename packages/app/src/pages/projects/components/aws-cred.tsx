@@ -2,22 +2,21 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Cloud } from 'app/utils/data/cloud-providers'
-import { Form, registerFunc, SubmitButton } from 'core/form'
+import { Form, InferType, registerFunc, schema as s, SubmitButton } from 'core/form'
 import { UseFormReturn } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
-import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { SecretInput } from 'ui/inputs/secret-input'
 
-const awsCred = createFormSchema({
-  accessKey: s.string().required(),
-  secretKey: s.string().required(),
+const awsCred = s.object({
+  accessKey: s.string(),
+  secretKey: s.string(),
 })
 
-const cloudCredentials = createFormSchema({
-  aws: s.object(awsCred),
+const cloudCredentials = s.object({
+  aws: awsCred.optional(),
 })
 
-export type CloudCredentials = InferSchemaType<typeof cloudCredentials>
+export type CloudCredentials = InferType<typeof cloudCredentials>
 
 interface Props {
   formHooks: UseFormReturn<CloudCredentials>

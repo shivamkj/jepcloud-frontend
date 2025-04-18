@@ -4,7 +4,7 @@
 import { OnboardingShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
 import { allCountries } from 'app/utils/data/countries'
-import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
@@ -14,7 +14,6 @@ import { DependentField } from 'ui/inputs/dependent-field'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
-import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { Select } from 'ui/inputs/select'
 import { TermsAndConditions } from '../auth/components/terms-and-conditions'
 import { nextStep } from './components/utils'
@@ -24,18 +23,18 @@ const enum Category {
   personal,
 }
 
-const accountDetail = createFormSchema({
-  category: s.number().required('Please select your category').min(0).max(1),
-  businessName: s.string().required(),
-  address: s.string().required(),
-  city: s.string().required(),
-  state: s.string().required(),
-  pinCode: s.string().required(),
-  countryCode: s.string().required(),
-  terms: s.boolean().required('Please accept terms & conditions'),
+const accountDetail = s.object({
+  category: s.number().requiredMsg('Please select your category').minValue(0).maxValue(1),
+  businessName: s.string(),
+  address: s.string(),
+  city: s.string(),
+  state: s.string(),
+  pinCode: s.string(),
+  countryCode: s.string(),
+  terms: s.boolean().requiredMsg('Please accept terms & conditions'),
 })
 
-type AccountDetail = InferSchemaType<typeof accountDetail>
+type AccountDetail = InferType<typeof accountDetail>
 
 const countries = allCountries.map((c) => ({ value: c.code, label: `${c.flag} ${c.name}` }))
 

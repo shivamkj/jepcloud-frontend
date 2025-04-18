@@ -7,3 +7,4 @@ dist/
 *storybook.log
 /.env.development.local
 /.secrets
+packages/ai-gen-test/src

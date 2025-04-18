@@ -47,7 +47,7 @@ export function Select<T>({
   } = useController({
     name: name,
     control: ctx.formHook.control,
-    rules: ctx.schema[name],
+    rules: ctx.schema.shape[name],
     disabled: props.disabled,
   })
 

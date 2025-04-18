@@ -29,7 +29,6 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
 
   const register = registerFunc(formHook.register, envDetail)
   const formValues = formHook.watch(['variables'])
-  // eslint-disable-next-line
   const variables = formValues[0] ?? []
 
   function handleDeleteVariable(index: number) {

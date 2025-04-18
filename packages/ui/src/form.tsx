@@ -4,13 +4,15 @@
 import { createContext, useContext } from 'react'
 import { FieldValues, Path, UseFormRegister, UseFormReturn } from 'react-hook-form'
 import { Button, ButtonProps } from './core/button'
-import { FormSchema, SchemaType } from './inputs/schema'
+
+// eslint-disable-next-line
+import type { ObjectSchema, SchemaType } from 'core/form/schema-types'
 
 export * from 'react-hook-form'
 
 interface FormContextData {
   formHook: UseFormReturn
-  schema: FormSchema
+  schema: ObjectSchema<any>
 }
 
 export const FormContext = createContext<FormContextData | null>(null)
@@ -19,17 +21,20 @@ export function getFormContext() {
   return useContext(FormContext)
 }
 
-export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: FormSchema) {
+export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
   return function (key: Path<T>) {
-    const option = key.includes('.') ? getNestedSchema(key, schema) : schema[key]
-    return originalRegister(key, option)
+    return originalRegister(key, getNestedSchema(key, schema))
   }
 }
 
-function getNestedSchema(key: string, schema: FormSchema): SchemaType {
+export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): SchemaType {
+  if (!key.includes('.')) return objSchema.shape[key] as SchemaType
   const keys = key.split('.')
-  // @ts-expect-error
-  return schema[keys[0]].schema[keys[1]] as SchemaType
+  let schemaType = objSchema
+  for (const element of keys) {
+    schemaType = schemaType.shape[element]
+  }
+  return schemaType
 }
 
 export function SubmitButton({ ...props }: ButtonProps) {

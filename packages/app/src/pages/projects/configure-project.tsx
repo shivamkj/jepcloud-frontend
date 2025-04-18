@@ -5,27 +5,26 @@ import { ProjectShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
 import { platforms } from 'app/utils/data/cloud-providers'
 import { getRegionsWithIcons } from 'app/utils/data/regions'
-import { Form, SubmitButton, useForm } from 'core/form'
-import { SelectAsync } from 'core/form/select'
+import { Form, InferType, schema as s, SubmitButton, useForm } from 'core/form'
+import { SelectAsync } from 'core/form/select-async'
 import { useQuery } from 'core/react-query'
 import { post } from 'core/request'
 import { Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { useEffect } from 'react'
 import { UseFormReturn, useWatch } from 'ui/form'
-import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { Select } from 'ui/inputs/select'
 import { clusterRequest, nextStep } from './components/utils'
 
-const awsDetails = createFormSchema({})
+const awsDetails = s.object({})
 
-const projectDetail = createFormSchema({
-  cloud: s.number().required(),
-  region: s.string().required(),
-  aws: s.object(awsDetails),
+const projectDetail = s.object({
+  cloud: s.number(),
+  region: s.string(),
+  aws: awsDetails.optional(),
 })
 
-export type ConfigureCluster = InferSchemaType<typeof projectDetail>
+export type ConfigureCluster = InferType<typeof projectDetail>
 
 export default function ConfigureCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()

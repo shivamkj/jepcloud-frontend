@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Form, useForm } from 'core/form'
+import { Form, schema, useForm } from 'core/form'
 import { wait } from 'core/utils'
 import { RrShieldCheck } from 'icons/rr/fi-rr-shield-check'
 import { RrUserKey } from 'icons/rr/fi-rr-user-key'
@@ -64,7 +64,7 @@ export default function RepoList() {
           </DialogTrigger>
           <DialogContent center>
             <SectionCard title="New Repository" sectionClass="mx-auto max-w-3xl">
-              <Form hooks={formHook} schema={{}} handleSubmit={onSubmit} className="flex flex-col">
+              <Form hooks={formHook} schema={schema.object({})} handleSubmit={onSubmit} className="flex flex-col">
                 <RadioGroup className="mb-4 grid grid-cols-2 gap-2">
                   <RadioBtn value={RepoAccess.public} label="Public" {...register('access')} />
                   <RadioBtn value={RepoAccess.private} label="Private" {...register('access')} />

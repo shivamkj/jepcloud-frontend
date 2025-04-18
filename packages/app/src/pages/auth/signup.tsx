@@ -3,25 +3,24 @@
 
 import { apiUrl } from 'app/utils/constants'
 import { routes } from 'app/utils/route-paths'
-import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
 import { navigate } from 'core/routing'
 import { Google } from 'icons/custom/brands/google'
 import { Microsoft } from 'icons/custom/brands/microsoft'
 import { Button } from 'ui/core/button'
 import { Input } from 'ui/inputs/input'
-import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { Shell } from './components/shell'
 import { TermsAndConditions } from './components/terms-and-conditions'
 import { TextOverLine } from './components/text-over-line'
 import { startEmailSignup } from './components/utils'
 
-const signupDetails = createFormSchema({
-  firstName: s.string().required(),
-  lastName: s.string().required(),
-  email: s.string().required(),
+const signupDetails = s.object({
+  firstName: s.string(),
+  lastName: s.string(),
+  email: s.string(),
 })
 
-export type SignupDetails = InferSchemaType<typeof signupDetails>
+export type SignupDetails = InferType<typeof signupDetails>
 
 export default function Login() {
   const formHooks = useForm<SignupDetails>()

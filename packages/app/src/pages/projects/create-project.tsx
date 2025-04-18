@@ -3,22 +3,21 @@
 
 import { ProjectShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
-import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, registerFunc, schema as s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Input } from 'ui/inputs/input'
-import { createFormSchema, InferSchemaType, s } from 'ui/inputs/schema'
 import { projectKey } from './components/query'
 import { Project, projectSetupRoute } from './components/utils'
 
-const projectDetail = createFormSchema({
-  name: s.string().required(),
-  description: s.string().required(),
+const projectDetail = s.object({
+  name: s.string(),
+  description: s.string(),
 })
 
-type ProjectDetail = InferSchemaType<typeof projectDetail>
+type ProjectDetail = InferType<typeof projectDetail>
 
 export default function CreateProject() {
   const formHooks = useForm<ProjectDetail>()

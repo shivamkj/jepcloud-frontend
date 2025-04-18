@@ -13,8 +13,8 @@ export interface EnvVariable {
 export interface Environment {
   id: string
   name: string
-  isProd: boolean
-  variables: EnvVariable[]
+  isProd?: boolean
+  variables?: EnvVariable[]
   updatedAt: string
 }
 
