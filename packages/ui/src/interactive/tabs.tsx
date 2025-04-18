@@ -54,9 +54,11 @@ interface TabsTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
 }
 
-const tabsTriggerClass =
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ring-offset-gray-10 transition-all' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'
+const tabsTriggerClass = clsxJoin(
+  'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ring-offset-gray-10 transition-all',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2',
+  'disabled:pointer-events-none disabled:opacity-50'
+)
 
 export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
   const { activeTab, handleChange } = getContext(TabsContext)

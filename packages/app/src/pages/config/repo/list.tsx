@@ -113,7 +113,7 @@ export default function RepoList() {
                   fieldNames={['userName', 'password']}
                   render={() => (
                     <>
-                      <Input label="Username" className="mb-1" {...register('userName')} />
+                      <Input label="Username" wrapClass="mb-1" {...register('userName')} />
                       <Input label="Password" {...register('password')} />
                     </>
                   )}

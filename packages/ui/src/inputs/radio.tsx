@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { forwardRef, useId } from 'react'
-import { clsx } from 'ui/utils'
+import { clsx, clsxJoin } from 'ui/utils'
 import { Label } from './label'
 
 export function RadioGroup({ children, ...props }: React.ComponentProps<'div'>) {
@@ -24,10 +24,11 @@ interface RadioProps {
 
 export const Radio = forwardRef(__Radio)
 
-const radioClass =
-  'flex items-center' +
-  'cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50' + // disabled style
+const radioClass = clsxJoin(
+  'flex items-center',
+  'cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50', // disabled style
   'has-[:checked]:border-2 has-[:checked]:border-primary-600' // checked style
+)
 
 function __Radio(
   { value, className, children, label, ...props }: RadioProps,
@@ -94,10 +95,11 @@ function __RadioGroupItem(
   )
 }
 
-const radioCheckBoxClass =
-  'flex size-4 items-center justify-center rounded-full border' +
-  'border-gray-300 peer-checked:border-primary-500' + // checked style
+const radioCheckBoxClass = clsxJoin(
+  'flex size-4 items-center justify-center rounded-full border',
+  'border-gray-300 peer-checked:border-primary-500', // checked style
   'bg-gray-100 peer-disabled:bg-gray-100 dark:bg-gray-950' // disabled style
+)
 
 function RadioCheckBox({ className, checked }: { className?: string; checked?: boolean }) {
   return (
