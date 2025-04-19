@@ -6,18 +6,19 @@ import React, { forwardRef, useEffect, useState } from 'react'
 type SwitchSize = 'sm' | 'md' | 'lg'
 type SwitchColor = 'primary' | 'success' | 'danger' | 'warning' | 'info'
 
-interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+interface SwitchProps {
+  defaultChecked?: boolean
+  checked?: boolean
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
   size?: SwitchSize
   color?: SwitchColor
   disabled?: boolean
 }
 
-// Styling with className won't work, styling limited to variant exposed by props
+// Styling with className won't work, styling limited to varient exposed by props
+
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
-  (
-    { size = 'md', color = 'primary', className: _, disabled = false, checked, defaultChecked, onChange, ...rest },
-    ref
-  ) => {
+  ({ size = 'md', color = 'primary', disabled = false, checked, defaultChecked, onChange, ...rest }, ref) => {
     const [isChecked, setIsChecked] = useState<boolean>(checked ?? defaultChecked ?? false)
 
     useEffect(() => {
@@ -96,7 +97,7 @@ function getColorStyles(color: SwitchColor) {
     case 'warning':
       return 'bg-yellow-500'
     case 'info':
-      return 'bg-blue-500'
+      return 'bg-gray-500'
     default:
       return 'bg-primary-600'
   }
