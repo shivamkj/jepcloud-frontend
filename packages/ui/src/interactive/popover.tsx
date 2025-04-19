@@ -29,7 +29,7 @@ interface PopoverOptions {
   setOpen?: (open: boolean) => void
 }
 
-// Reference: https://floating-ui.com/docs/popover
+// Source: https://floating-ui.com/docs/popover (includes some modifications)
 
 function usePopover({
   placement = 'bottom',
@@ -94,7 +94,7 @@ export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerPr
   if (asChild) {
     if (import.meta.env.DEV) {
       if (!isValidElement(children)) {
-        throw new Error('To use PopoverTrigger child with asChild children must a single valid react element')
+        throw new Error('To use PopoverTrigger child with asChild children must a single valid JSX react element')
       }
     }
     return cloneElement(
