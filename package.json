@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",
-    "lint": "bash ./scripts/lint.sh",
+    "lint": "bash ./scripts/lint.sh --fix",
     "fmt": "prettier . --write --list-different --cache --cache-strategy metadata",
     "icon": "pnpm --filter icons gen-icons",
     "icon-all": "pnpm --filter icons gen-icons custom rr sr",

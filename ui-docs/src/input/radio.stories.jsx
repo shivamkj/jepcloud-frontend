@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useState } from 'react'
-import { Radio, RadioGroup, RadioGroupItem } from 'ui/inputs/radio'
+import { Radio, RadioBtn, RadioGroup } from 'ui/inputs/radio'
 
 export default {
   title: 'Input/Radio',
@@ -15,9 +15,9 @@ export default {
 export const RadioOptionsDemo = {
   render: (_) => (
     <RadioGroup defaultValue="comfortable" className="grid gap-2">
-      <RadioGroupItem name="test" value="default" label="Default" className="flex items-center gap-x-2" />
-      <RadioGroupItem name="test" value="comfortable" label="Comfortable" className="flex items-center gap-x-2" />
-      <RadioGroupItem name="test" value="compact" label="Compact" className="flex items-center gap-x-2" />
+      <Radio name="test" value="default" children="Default" className="flex items-center gap-x-2" />
+      <Radio name="test" value="comfortable" children="Comfortable" className="flex items-center gap-x-2" />
+      <Radio name="test" value="compact" children="Compact" className="flex items-center gap-x-2" />
     </RadioGroup>
   ),
   args: {},
@@ -36,11 +36,11 @@ export const RadioCustomDemo = {
       <div className="mx-auto w-full px-4">
         <RadioGroup by="name" value={selected} onChange={setSelected} className="flex flex-col gap-2">
           {plans.map((plan) => (
-            <Radio
+            <RadioBtn
               key={plan.name}
               value={plan.id}
               name="specs"
-              className="relative flex cursor-pointer gap-2 rounded-lg border bg-gray-50 px-5 py-4 text-gray-950 shadow-md transition focus:outline-none">
+              className="bg-gray-50 px-5 py-4 text-gray-950 shadow-md">
               <div className="flex w-full items-center justify-between">
                 <div className="text-sm/6">
                   <p className="font-semibold">{plan.name}</p>
@@ -53,7 +53,7 @@ export const RadioCustomDemo = {
                   </div>
                 </div>
               </div>
-            </Radio>
+            </RadioBtn>
           ))}
         </RadioGroup>
       </div>

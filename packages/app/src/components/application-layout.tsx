@@ -3,17 +3,15 @@
 
 import logoSvg from '@assets/logo.svg'
 import { logoutMutationArgs, userQueryArgs } from 'app/utils/auth'
-import { mainSidebarMenus } from 'app/utils/menu'
 import { DarkModeToggle } from 'core/dark-mode'
 import { useMutation, useQuery } from 'core/react-query'
 import { navigate, useLocation } from 'core/routing'
-import { RrAngleSmallDown } from 'icons/rr/fi-rr-angle-small-down'
+import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallUp } from 'icons/rr/fi-rr-angle-small-up'
 import { RrBarsSort } from 'icons/rr/fi-rr-bars-sort'
 import { RrCrossSmall } from 'icons/rr/fi-rr-cross-small'
 import { RrDarkMode } from 'icons/rr/fi-rr-dark-mode'
 import { RrInsightAlt } from 'icons/rr/fi-rr-insight-alt'
-import { RrPlus } from 'icons/rr/fi-rr-plus'
 import { RrSettings } from 'icons/rr/fi-rr-settings'
 import { RrShieldCheck } from 'icons/rr/fi-rr-shield-check'
 import { RrSignOutAlt } from 'icons/rr/fi-rr-sign-out-alt'
@@ -29,12 +27,18 @@ const navIconClass = 'ml-auto size-4 text-gray-950'
 const navbarBtnClass =
   'cursor-default relative flex min-w-0 items-center gap-3 rounded-lg p-2 text-left text-sm font-medium text-gray-950'
 
-export function ApplicationLayout({ children }: { children?: React.ReactNode }) {
+interface ApplicationLayoutProps {
+  children?: React.ReactNode
+  menuList: Menu[]
+  backLink?: string
+}
+
+export function ApplicationLayout({ children, backLink, menuList }: ApplicationLayoutProps) {
   return (
     <div className="foreground relative isolate flex min-h-svh w-full max-xl:flex-col">
       {/* Sidebar on desktop */}
       <div className="fixed inset-y-0 left-0 hidden w-64 xl:block">
-        <SideBar />
+        <SideBar menuList={menuList} backLink={backLink} />
       </div>
 
       <Dialog>
@@ -51,7 +55,7 @@ export function ApplicationLayout({ children }: { children?: React.ReactNode }) 
                   </span>
                 </DialogTrigger>
               </div>
-              <SideBar />
+              <SideBar menuList={menuList} backLink={backLink} />
             </div>
           </div>
         </DialogContent>
@@ -87,24 +91,24 @@ export function ApplicationLayout({ children }: { children?: React.ReactNode }) 
   )
 }
 
-function SideBar() {
+function SideBar({ menuList, backLink }: { menuList: Menu[]; backLink?: string }) {
   return (
     <nav className="flex h-full min-h-0 flex-col">
-      <DropdownMenu>
-        <MenuTrigger className="flex items-center gap-3 border-b border-gray-300 p-4">
-          <img src={logoSvg} alt="Logo" className="size-8" />
-          <span className="truncate">JepCloud</span>
-          <RrAngleSmallDown className={navIconClass} />
-        </MenuTrigger>
-        <MenuContent className="min-w-72 p-2">
-          <MenuItem label="Prod" icon={<Avatar src="/teams/catalyst.svg" className="size-5" />} />
-          <MenuItem label="Internal" icon={<Avatar className="size-5 bg-primary-600 text-gray-10" />} />
-          <MenuSeparator />
-          <MenuItem label="New Projects" icon={<RrPlus />} />
-        </MenuContent>
-      </DropdownMenu>
+      <div className="flex items-center gap-3 border-b border-gray-300 p-4">
+        <img src={logoSvg} alt="Logo" className="size-8" />
+        <span className="truncate">JepCloud</span>
+      </div>
 
-      <SideBarMenus />
+      {backLink && (
+        <div
+          className="mx-2 my-4 flex items-center rounded border border-gray-200 p-1"
+          onClick={(_) => navigate(backLink)}>
+          <RrAngleSmallLeft className="size-4" />
+          <span className="text-sm">Go Back</span>
+        </div>
+      )}
+
+      <SideBarMenus menuList={menuList} />
       <DropdownMenu>
         <UserDetails />
         <AccountDropdownMenu />
@@ -157,7 +161,7 @@ function AccountDropdownMenu() {
   )
 }
 
-function SideBarMenus() {
+function SideBarMenus({ menuList }: { menuList: Menu[] }) {
   const { pathname } = useLocation()
 
   function renderMenu(menu: NestedMenu, index: number) {
@@ -179,7 +183,7 @@ function SideBarMenus() {
 
   return (
     <div className="flex flex-1 flex-col overflow-y-auto p-2">
-      <div className="flex flex-col gap-0.5">{mainSidebarMenus.map(renderMenu)}</div>
+      <div className="flex flex-col gap-0.5">{menuList.map(renderMenu)}</div>
     </div>
   )
 }

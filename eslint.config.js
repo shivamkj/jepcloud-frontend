@@ -8,6 +8,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import tailwind from 'eslint-plugin-tailwindcss'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
+import constFuncFix from './node_modules/.tmp/const-to-function.js'
 import importChecker from './node_modules/.tmp/import-checker.js'
 import { ignoreWords, words } from './spell-check.js'
 
@@ -15,7 +16,7 @@ const unusedPattern = `^\\b_+\\b`
 
 export default tseslint.config(
   {
-    ignores: ['dist/', 'packages/icons/', 'shadcn/', 'ui-docs/', '**/*.js'],
+    ignores: ['dist/', 'packages/icons/', 'packages/ai-gen-test/', 'shadcn/', 'ui-docs/', '**/*.js'],
   },
   pluginJs.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
@@ -33,6 +34,7 @@ export default tseslint.config(
       'check-file': checkFile,
       rules: reactHooks.configs.recommended.rules,
       'import-checker': importChecker,
+      'const-to-function': constFuncFix,
     },
   },
   {
@@ -44,6 +46,7 @@ export default tseslint.config(
   {
     rules: {
       'import-checker/check-imports': 'error',
+      'const-to-function/convert-const-to-function': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: false }],
       '@typescript-eslint/ban-ts-comment': 'off',

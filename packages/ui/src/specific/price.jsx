@@ -3,6 +3,8 @@
 
 import { clsx } from 'ui/utils'
 
+// TODO: UNUSED COMPONENT
+
 export function Price({ perMo, perHr, orientation = 'horizontal', className }) {
   return (
     <div

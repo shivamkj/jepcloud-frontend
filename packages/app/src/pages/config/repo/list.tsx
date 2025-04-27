@@ -11,7 +11,7 @@ import { SectionCard } from 'ui/core/card'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
-import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
+import { RadioBtn, RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { Textarea } from 'ui/inputs/text-area'
 import { Dialog, DialogContent, DialogTrigger } from 'ui/interactive/dialog'
 import { RepoCard } from './repo-card'
@@ -66,8 +66,8 @@ export default function RepoList() {
             <SectionCard title="New Repository" sectionClass="mx-auto max-w-3xl">
               <Form hooks={formHook} schema={s.object({})} handleSubmit={onSubmit} className="flex flex-col">
                 <RadioGroup className="mb-4 grid grid-cols-2 gap-2">
-                  <RadioBtn value={RepoAccess.public} label="Public" {...register('access')} />
-                  <RadioBtn value={RepoAccess.private} label="Private" {...register('access')} />
+                  <RadioCheckBox value={RepoAccess.public} label="Public" {...register('access')} />
+                  <RadioCheckBox value={RepoAccess.private} label="Private" {...register('access')} />
                 </RadioGroup>
 
                 <div className="mb-4 grid grid-cols-3 gap-2">
@@ -82,18 +82,12 @@ export default function RepoList() {
                     <>
                       <Label className="mb-2 block">Authentication</Label>
                       <RadioGroup className="mb-4 grid h-20 grid-cols-2 gap-2">
-                        <RadioBtn
-                          value={RepoAuth.ssh}
-                          label="SSH Key"
-                          icon={<RrShieldCheck className="size-10 text-gray-600" />}
-                          {...register('auth')}
-                        />
-                        <RadioBtn
-                          value={RepoAuth.passwd}
-                          label="Username & Password"
-                          icon={<RrUserKey className="size-10 text-gray-600" />}
-                          {...register('auth')}
-                        />
+                        <RadioBtn value={RepoAuth.ssh} {...register('auth')}>
+                          <RrShieldCheck className="size-10 text-gray-600" /> SSH Key
+                        </RadioBtn>
+                        <RadioBtn value={RepoAuth.passwd} {...register('auth')}>
+                          <RrUserKey className="size-10 text-gray-600" /> Username & Password
+                        </RadioBtn>
                       </RadioGroup>
                     </>
                   )}

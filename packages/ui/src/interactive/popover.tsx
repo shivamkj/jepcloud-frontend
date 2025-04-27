@@ -23,6 +23,7 @@ const MODEL = false // Details: https://floating-ui.com/docs/popover#modal-and-n
 interface PopoverOptions {
   initialOpen?: boolean
   placement?: Placement
+  fallbackPlacements?: Placement[]
   modal?: boolean
   open?: boolean
   middleware?: Middleware[]
@@ -45,6 +46,7 @@ function usePopover({
     flip({
       crossAxis: placement.includes('-'),
       fallbackAxisSideDirection: 'end',
+      fallbackPlacements: props.fallbackPlacements,
       padding: 5,
     }),
     shift({ padding: 5 }),

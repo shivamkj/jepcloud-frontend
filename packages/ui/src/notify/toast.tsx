@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import clsx from 'clsx'
 import { RrCrossSmall } from 'icons/rr/fi-rr-cross-small'
 import { useEffect, useState } from 'react'
+import { clsxJoin } from 'ui/utils'
 
 const TOAST_TIMEOUT = 7500
 
@@ -41,7 +41,7 @@ export function Toast({ id, title, description, type, onClose }: Props) {
 
   return (
     <div
-      className={clsx(
+      className={clsxJoin(
         'transition-[transform,opacity] duration-300 ease-in-out',
         isLeaving ? 'translate-x-full opacity-0' : 'translate-x-0 opacity-100',
         'z-50 min-w-96 rounded-lg border-2 bg-gray-50 p-3 text-gray-950 shadow-lg',

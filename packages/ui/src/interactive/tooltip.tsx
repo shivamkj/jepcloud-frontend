@@ -27,7 +27,7 @@ interface TooltipOptions {
   onOpenChange?: (open: boolean) => void
 }
 
-export function useTooltip({
+function useTooltip({
   initialOpen = false,
   placement = 'top',
   open: _open,

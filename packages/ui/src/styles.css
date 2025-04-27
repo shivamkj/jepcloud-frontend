@@ -51,7 +51,7 @@
   .border-b,
   .border-x,
   .border-y {
-    @apply border-gray-500;
+    @apply border-gray-600;
   }
 }
 

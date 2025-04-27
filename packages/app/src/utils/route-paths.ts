@@ -6,6 +6,7 @@ export const authInitial = '/auth'
 
 export const routes = {
   projects: '/',
+  servicesList: '/services',
   // auth
   login: `${authInitial}/login`,
   signup: `${authInitial}/signup`,
@@ -24,17 +25,16 @@ export const routes = {
   configureCluster: `/project/new/configure`,
   completeCluster: `/project/new/complete`,
   // Homepage routes
-  listServers: '/servers',
   createServers: '/servers/new',
-  servicesList: '/services',
-  appsList: '/apps',
   monitoringHome: '/monitoring',
   ciHome: '/ci',
-  // config
+  // settings
   listRepo: '/repo',
   providersList: '/providers',
   environmentList: '/environments',
   environmentCreate: '/environments/new',
   environmentView: '/environment/:id',
   toEnvironmentDetail: (id: string) => `/environment/${id}`,
+  // service listing and creation
+  provisionDb: '/db/new',
 }

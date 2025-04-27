@@ -5,18 +5,21 @@ import { clsx } from 'ui/utils'
 
 interface CardProp {
   title: string
+  description?: string
   // CSS classes for additional section & body styling with tailwind
   sectionClass?: string
   bodyClass?: string
   children: React.ReactNode
 }
 
-export function SectionCard({ title, sectionClass, bodyClass, children }: CardProp) {
+export function SectionCard({ title, description, sectionClass, bodyClass, children }: CardProp) {
   return (
     <section className={clsx('foreground shadow-card mb-5 w-full rounded-md', sectionClass)}>
-      {title && (
-        <h5 className="mb-3 border-b border-gray-300 p-4 text-sm font-semibold uppercase text-gray-900">{title}</h5>
-      )}
+      <div className="border-b border-gray-300 p-4">
+        <h5 className="text-sm font-semibold uppercase text-gray-950">{title}</h5>
+        {description && <p className={cardDescriptionClass}>{description}</p>}
+      </div>
+
       <div className={clsx('p-4', bodyClass)}>{children}</div>
     </section>
   )
@@ -31,15 +34,16 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 interface CardHeaderProps {
   title?: string
   description?: string
+  className?: string
   children?: React.ReactNode
 }
 
 const cardTitleClass = 'font-semibold leading-none tracking-tight'
 const cardDescriptionClass = 'text-sm text-gray-500'
 
-export function CardHeader({ title, description, children }: CardHeaderProps) {
+export function CardHeader({ title, className, description, children }: CardHeaderProps) {
   return (
-    <div className="flex flex-col gap-y-1.5 p-6">
+    <div className={clsx('flex flex-col gap-y-1.5 p-6', className)}>
       {title && <div className={cardTitleClass}>{title}</div>}
       {description && <div className={cardDescriptionClass}>{description}</div>}
       {children}

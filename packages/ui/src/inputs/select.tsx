@@ -3,7 +3,7 @@
 
 import { size } from '@floating-ui/react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Path, useController } from 'react-hook-form'
 import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
@@ -33,12 +33,14 @@ export interface FormSelectProps<T> extends BaseSelectProps {
   name: Path<T>
   options: SelectOption[]
   renderOption?: RenderOption
+  deps?: React.DependencyList
 }
 
 export function Select<T>({
   name,
   options,
   renderOption = defaultRenderOption,
+  deps = [],
   ...props
 }: FormSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()!
@@ -50,6 +52,17 @@ export function Select<T>({
     rules: ctx.schema.shape[name],
     disabled: props.disabled,
   })
+  const firstRender = useRef<boolean>(true)
+
+  // Use useEffect to reset the value when options change and current selected value isn't in options
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    const selected = ctx.formHook.getValues(name)
+    if (selected != null) ctx.formHook.resetField(name)
+  }, deps)
 
   return (
     <SelectInner
@@ -70,9 +83,10 @@ interface SelectRawProps extends BaseSelectProps {
   name?: string
   inputRef?: React.RefObject<HTMLInputElement>
   options: SelectOption[]
+  onChange?: (e: SelectValue) => void
 }
 
-export function SelectRaw({ name, ...props }: SelectRawProps) {
+export function SelectRaw({ name, onChange, ...props }: SelectRawProps) {
   const [value, setValue] = useState<SelectValue | undefined>(props.value)
 
   return (
@@ -80,7 +94,10 @@ export function SelectRaw({ name, ...props }: SelectRawProps) {
       {...props}
       name={name}
       value={value}
-      onChange={(e) => setValue(e)}
+      onChange={(e) => {
+        setValue(e)
+        onChange?.(e)
+      }}
       renderOptions={defaultRenderOption}
     />
   )
@@ -112,10 +129,8 @@ export function SelectInner({
 }: SelectInnerProps) {
   function renderSelectedValue() {
     const selected = options.find((v) => v.value == value)
-    if (selected == null) {
-      console.log({ selectedValue: value, options: options })
-      throw new Error('no options value matched selected value in SelectInner')
-    }
+    // selected would be null, when options are dynamic and have changed.
+    if (selected == null) return placeholder ?? 'Select Please'
     return <SelectOption option={selected} renderSelected />
   }
 
@@ -124,6 +139,7 @@ export function SelectInner({
       <input type="hidden" className="sr-only" value={value ?? ''} ref={inputRef} disabled={disabled} />
       <Popover
         placement="bottom-start"
+        fallbackPlacements={['top-start']}
         middleware={[
           size({
             apply({ rects, elements }) {

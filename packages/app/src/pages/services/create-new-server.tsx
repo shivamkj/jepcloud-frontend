@@ -16,7 +16,7 @@ import { SectionCard } from 'ui/core/card'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { QuantityInput } from 'ui/inputs/quantity-input'
-import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
+import { RadioBtn, RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { SelectOption, SelectRaw } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'ui/interactive/collapsible'
@@ -73,9 +73,15 @@ export default function NewServer() {
       </div>
       <SectionCard title="Cloud Provider">
         <RadioGroup className="grid grid-cols-3 gap-2">
-          <RadioBtn value={1} name="clouds" label="AWS" icon={<Aws className="size-10" />} />
-          <RadioBtn value={2} name="clouds" label="Digital Ocean" icon={<DigitalOcean className="size-10" />} />
-          <RadioBtn value={3} name="clouds" label="Google Cloud" icon={<GoogleCloud className="size-10" />} />
+          <RadioBtn value={1} name="clouds">
+            <Aws className="size-10" /> AWS
+          </RadioBtn>
+          <RadioBtn value={2} name="clouds">
+            <DigitalOcean className="size-10" /> Digital Ocean
+          </RadioBtn>
+          <RadioBtn value={3} name="clouds">
+            <GoogleCloud className="size-10" /> Google Cloud
+          </RadioBtn>
         </RadioGroup>
       </SectionCard>
       <SectionCard title="Details">
@@ -116,8 +122,8 @@ export default function NewServer() {
           <div className="w-1/2">
             <Label className="mb-1.5 block">Visibility:</Label>
             <RadioGroup className="flex flex-row gap-2">
-              <RadioBtn value="option1" className="w-1/2" name="example" label="Public" />
-              <RadioBtn value="option2" className="w-1/2" name="example" label="Private" />
+              <RadioCheckBox value="option1" className="w-1/2" name="example" label="Public" />
+              <RadioCheckBox value="option2" className="w-1/2" name="example" label="Private" />
             </RadioGroup>
           </div>
         </div>

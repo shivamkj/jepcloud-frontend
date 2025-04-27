@@ -5,11 +5,13 @@
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
     "@tanstack/react-query": "^5.69.0",
+    "app": "workspace:^",
     "core": "workspace:^",
     "icons": "workspace:^",
     "lucide-react": "^0.477.0",
     "react-hook-form": "^7.54.2",
     "ui": "workspace:^",
-    "zod": "^3.24.3"
+    "zod": "^3.24.3",
+    "zustand": "^5.0.3"
   }
 }

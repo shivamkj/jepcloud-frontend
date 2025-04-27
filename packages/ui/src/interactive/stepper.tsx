@@ -7,6 +7,8 @@ import { Button } from 'ui/core/button'
 import { clsx } from 'ui/utils'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 
+// TODO: UNUSED COMPONENT
+
 export interface Steps {
   id: string
   title: string

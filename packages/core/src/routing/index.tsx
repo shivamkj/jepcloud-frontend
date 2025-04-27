@@ -45,6 +45,8 @@ export function initRouter(allRoutes: RouteObject[]) {
       setLocation: (state: RouterState) => set(state),
     }
   })
+
+  window.addEventListener('popstate', updateRouter)
 }
 
 interface NavigateOptions {
@@ -57,7 +59,7 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
   // Handle numerical back/forward navigation
   if (typeof to === 'number') {
     window.history.go(to)
-    updateRouter(options?.state)
+    triggerUpdateRouter(options?.state)
     return
   }
 
@@ -68,15 +70,15 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
     window.history.pushState(null, '', to)
   }
 
-  updateRouter(options?.state)
+  triggerUpdateRouter(options?.state)
+}
+
+function triggerUpdateRouter(state: any) {
+  // Using setTimeout, so that we get the latest window.location after navigation
+  setTimeout(() => updateRouter(state), 10)
 }
 
 function updateRouter(state: any) {
-  // Using setTimeout, so that we get the latest window.location after navigation
-  setTimeout(() => __updateRouter(state), 10)
-}
-
-function __updateRouter(state: any) {
   const { setLocation, allRoutes } = useRouterStore.getState()
   const currentPath = window.location.pathname
   const { params, route } = findRoute(allRoutes, currentPath)
@@ -98,31 +100,13 @@ interface RouterProps {
 }
 
 export function Router({ renderRoute }: RouterProps) {
-  const currentPath = useRouterStore((s) => s.currentPath)
+  // TODO: remove in future after Oct 2025, if no issue observed in navigation
+  // const currentPath = useRouterStore((s) => s.currentPath)
   const currentRoute = useRouterStore((s) => s.currentRoute)
-  const { setLocation, allRoutes } = useRouterStore.getState()
-
-  useEffect(() => {
-    function handleLocationChange() {
-      const { params, route } = findRoute(allRoutes, currentPath)
-
-      setLocation({
-        currentPath: window.location.pathname,
-        search: window.location.search,
-        hash: window.location.hash,
-        state: null,
-        currentRoute: route,
-        params,
-      })
-    }
-
-    window.addEventListener('popstate', handleLocationChange)
-    return () => window.removeEventListener('popstate', handleLocationChange)
-  }, [])
 
   useEffect(() => {
     document.title = currentRoute.title
-  }, [currentPath])
+  }, [currentRoute.path])
 
   return renderRoute(currentRoute)
 }

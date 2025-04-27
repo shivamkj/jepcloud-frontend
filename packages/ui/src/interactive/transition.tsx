@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { clsxJoin } from 'ui/utils'
 
+// TODO: UNUSED COMPONENT
+
 type AnimationDuration = 75 | 100 | 150 | 200 | 300 | 500 | 700 | 1000
 type AnimationState = 'visible' | 'hidden'
 

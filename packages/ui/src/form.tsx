@@ -23,7 +23,7 @@ export function getFormContext() {
 export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
   return function (key: Path<T>) {
     return originalRegister(key, getNestedSchema(key, schema))
-  }
+  } as UseFormRegister<T>
 }
 
 export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): SchemaType {

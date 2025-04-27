@@ -46,12 +46,12 @@ export class StringBuilder extends BaseSchemaBuilder<string> implements StringSc
   maxLength?: number
   pattern?: { value: RegExp; message: string }
 
-  minLen(length: number) {
+  minVal(length: number) {
     this.minLength = length
     return this
   }
 
-  maxLen(length: number) {
+  maxVal(length: number) {
     this.maxLength = length
     return this
   }
@@ -88,12 +88,12 @@ export class NumberBuilder extends BaseSchemaBuilder<number> implements NumberSc
   max?: number
   valueAsNumber?: boolean
 
-  minValue(value: number) {
+  minVal(value: number) {
     this.min = value
     return this
   }
 
-  maxValue(value: number) {
+  maxVal(value: number) {
     this.max = value
     return this
   }

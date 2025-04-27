@@ -55,6 +55,7 @@ export function validEmail(email: string) {
 
   return emailRegex.test(email)
 }
+
 const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 
 export function shortId(length = 8) {

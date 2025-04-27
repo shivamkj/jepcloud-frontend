@@ -71,20 +71,19 @@ export default function DeleteProject() {
       <Header />
 
       <div className="flex items-center justify-center p-4">
-        <Card className="w-full max-w-4xl p-8">
-          <h4 className="text-center text-xl">Delete Project</h4>
+        <Card className="w-full max-w-4xl p-8 text-center">
+          <h4 className="text-xl">Delete Project</h4>
 
           <RenderQueryPage
             result={queryResult}
             render={({ status, cloud }) => (
               <>
-                {error != null && <AlertDanger title={error.message} description={error.description} />}
                 {status > 2 && (
                   <CredentialsForm
                     formHooks={formHooks}
                     handleSubmit={handleCredSubmit}
                     cloud={cloud}
-                    submitTitle="Start Deletion"
+                    submitTitle={error == null ? 'Start Deletion' : 'Try again'}
                   />
                 )}
 
@@ -93,10 +92,12 @@ export default function DeleteProject() {
                 )}
 
                 {status < 3 && (
-                  <Button variant="destructive" onClick={deletePopup} className="mt-4">
-                    Delete Resource
+                  <Button variant="destructive" onClick={deletePopup} className="my-4">
+                    {error == null ? 'Delete Resource' : 'Try again'}
                   </Button>
                 )}
+
+                {error != null && <AlertDanger title={error.message} description={error.description} />}
               </>
             )}
           />

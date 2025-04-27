@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { clsx, clsxJoin } from 'ui/utils'
-import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { clsx, clsxJoin, getContext } from 'ui/utils'
+import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from './popover'
 
 export const MenuTrigger = PopoverTrigger
 
@@ -17,7 +17,14 @@ interface MenuItemProps {
   onClick?: () => void
 }
 
-export function MenuItem({ label, shortcut, className, icon, disabled, ...props }: MenuItemProps) {
+export function MenuItem({ label, shortcut, className, icon, onClick, disabled, ...props }: MenuItemProps) {
+  const context = getContext(PopoverContext)
+
+  function __onClose() {
+    onClick?.()
+    context.setOpen(false)
+  }
+
   return (
     <button
       className={clsxJoin(
@@ -26,7 +33,8 @@ export function MenuItem({ label, shortcut, className, icon, disabled, ...props 
         className
       )}
       disabled={disabled}
-      {...props}>
+      {...props}
+      onClick={__onClose}>
       {icon ? (
         <div className="flex items-center gap-2">
           <div>{icon}</div>

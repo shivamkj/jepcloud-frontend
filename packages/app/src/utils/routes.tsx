@@ -8,14 +8,16 @@ import { CreateEnvironmentPage } from 'app/pages/config/environement/create-envi
 import { EnvironmentsList } from 'app/pages/config/environement/environments-page'
 import { ViewEnvironmentPage } from 'app/pages/config/environement/view-environment'
 import ProvidersList from 'app/pages/config/providers/list'
+import { ProvisionDB } from 'app/pages/db/provision-db'
 import Monitoring from 'app/pages/monitoring/list'
 import ProjectsPage from 'app/pages/projects/list-projects'
-import ServersList from 'app/pages/server/list'
-import ServicesList from 'app/pages/services/list'
+import ServicesList from 'app/pages/services/listing'
+import { settingsWrapper } from 'app/pages/settings'
 import { Route, RouteObject } from 'core/routing/route-utils'
+import { mainSidebarMenus } from './menu'
 import { routes } from './route-paths'
 
-const homeWrapper = <ApplicationLayout />
+const homeWrapper = <ApplicationLayout menuList={mainSidebarMenus} />
 
 export const allRoutes: RouteObject[] = [
   Route(routes.login, () => import('app/pages/auth/login'), 'Login', null, { isPublic: true }),
@@ -35,23 +37,22 @@ export const allRoutes: RouteObject[] = [
   Route(routes.configureCluster, () => import('app/pages/projects/configure-project'), 'Configure'),
   Route(routes.deleteProject, () => import('app/pages/projects/delete-project'), 'Delete'),
   Route(routes.completeCluster, () => import('app/pages/projects/complete-setup'), 'Complete'),
-  // Applications
-  Route(routes.appsList, () => import('app/pages/apps/list'), 'Applications', homeWrapper),
   // Services
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // Monitoring
   Route(routes.monitoringHome, <Monitoring />, 'Monitoring', homeWrapper),
   // CI/CD
   Route(routes.ciHome, <CI />, 'CI', homeWrapper),
-  // Configuration
-  Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', homeWrapper),
-  Route(routes.providersList, <ProvidersList />, 'Providers', homeWrapper),
-  Route(routes.environmentList, <EnvironmentsList />, 'Environments', homeWrapper),
+  // Settings
+  Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', settingsWrapper),
+  Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
+  Route(routes.environmentList, <EnvironmentsList />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', containerXl),
   Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', containerXl),
+  // Databases
+  Route(routes.provisionDb, <ProvisionDB />, 'Environment', containerXl),
   // Server Routes
-  Route(routes.listServers, <ServersList />, 'All Servers', homeWrapper),
-  Route(routes.createServers, () => import('app/pages/server/new'), 'New Server', homeWrapper),
+  Route(routes.createServers, () => import('app/pages/services/create-new-server'), 'New Server', homeWrapper),
   Route('*', () => import('app/pages/404'), 'Not Found'),
 ]
 

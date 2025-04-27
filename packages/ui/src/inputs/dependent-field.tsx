@@ -13,6 +13,10 @@ interface DFieldProps<T, K = Path<T>> {
   render: () => React.ReactNode
 }
 
+// Utility component to easily work with react-hook-form, helps to
+// show optional input based on the value of other fields values
+// Example: Only show company name, if account type has company value
+
 export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<DisallowNever<T>>) {
   const {
     formHook: { control, unregister },
@@ -28,7 +32,8 @@ export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<Dis
     } else {
       unregistered.current = false
     }
-  }, [shouldShow, fieldNames])
+    // Don't use fieldNames as dependency, will cause infinite callback of useEffect
+  }, [shouldShow])
 
   return shouldShow ? render() : null
 }

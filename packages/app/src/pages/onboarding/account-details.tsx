@@ -24,7 +24,7 @@ const enum Category {
 }
 
 const accountDetail = s.object({
-  category: s.number().requiredMsg('Please select your category').minValue(0).maxValue(1),
+  category: s.number().requiredMsg('Please select your category').minVal(0).maxVal(1),
   businessName: s.string(),
   address: s.string(),
   city: s.string(),
@@ -54,18 +54,12 @@ export default function AccountDetails() {
       <Form className="flex flex-col gap-6" hooks={formHooks} handleSubmit={handleSubmit} schema={accountDetail}>
         <div>
           <RadioGroup className="grid grid-cols-2 gap-2">
-            <RadioBtn
-              value={Category.business}
-              label="Business"
-              icon={<RrCorporateAlt className="size-4" />}
-              {...register('category')}
-            />
-            <RadioBtn
-              value={Category.personal}
-              label="Personal"
-              icon={<RrUser className="size-4" />}
-              {...register('category')}
-            />
+            <RadioBtn value={Category.business} {...register('category')}>
+              <RrCorporateAlt className="size-4" /> Business
+            </RadioBtn>
+            <RadioBtn value={Category.personal} {...register('category')}>
+              <RrUser className="size-4" /> Personal
+            </RadioBtn>
           </RadioGroup>
           <InputError name="category" />
         </div>

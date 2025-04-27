@@ -9,7 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsib
 interface AccordionContextType<T = string | Set<string>> {
   multi: boolean
   onValueChange: (id: string) => void
-  value?: T
+  openValue?: T
 }
 
 // Context for managing accordion state
@@ -21,6 +21,7 @@ interface AccordionProps<T = string | Set<string>> {
   value?: T
   onValueChange?(ids?: T): void
   defaultValue?: T
+  className?: string
 }
 
 // eslint-disable-next-line @typescript-eslint/unbound-method
@@ -41,7 +42,7 @@ export function Accordion({ multi = false, defaultValue, value, onValueChange, c
   }
 
   return (
-    <AccordionContext.Provider value={{ multi, onValueChange: __onChange, value: open }}>
+    <AccordionContext.Provider value={{ multi, onValueChange: __onChange, openValue: open }}>
       <div {...props}>{children}</div>
     </AccordionContext.Provider>
   )
@@ -54,9 +55,9 @@ interface AccordionItemProps {
 }
 
 export function AccordionItem({ id, children, className, ...props }: AccordionItemProps) {
-  const { onValueChange, value, multi } = getContext(AccordionContext)
+  const { onValueChange, openValue, multi } = getContext(AccordionContext)
 
-  const open = multi ? (value as Set<string> | null)?.has(id) : (value as string | null) == id
+  const open = multi ? (openValue as Set<string> | null)?.has(id) : (openValue as string | null) == id
 
   return (
     <Collapsible

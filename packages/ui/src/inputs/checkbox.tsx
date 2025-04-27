@@ -13,8 +13,8 @@ interface CheckboxProps {
 
 export const Checkbox = forwardRef(__Checkbox)
 
-// Have not added InputError in Checkbox, due to layout issues, if using Checkbox
-// as required field, must add InputError
+// Have not added InputError in Checkbox, as different usage require different layouts,
+// if using Checkbox as required field, must add InputError
 
 export function __Checkbox(props: CheckboxProps, ref: React.ForwardedRef<HTMLInputElement>) {
   return <input type="checkbox" className="size-4 rounded accent-primary-600" ref={ref} {...props} />

@@ -11,6 +11,7 @@ import { DisallowNever } from 'ui/utils'
 export interface SelectAsyncProps<T> extends BaseSelectProps {
   name: Path<T>
   options: UseQueryResult<SelectOption[]>
+  deps?: React.DependencyList
 }
 
 export function SelectAsync<T>({ name, options, ...props }: SelectAsyncProps<DisallowNever<T>>) {

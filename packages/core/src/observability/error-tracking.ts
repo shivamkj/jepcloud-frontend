@@ -38,6 +38,8 @@ export async function initErrorTracking(params: SentryParams) {
     },
   })
 
+  // Show error toast, whenever any error is logged in console during development,
+  // to quickly spot any errors during development
   if (import.meta.env.DEV) {
     // Store the original console methods
     const originalConsoleError = console.error

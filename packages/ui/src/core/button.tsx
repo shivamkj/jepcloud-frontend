@@ -56,5 +56,3 @@ function __Button(
     </button>
   )
 }
-
-Button.displayName = 'Button'

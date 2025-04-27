@@ -5,6 +5,7 @@ import { routes } from 'app/utils/route-paths'
 import { updateListItem } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { ConfigureCluster } from '../configure-project'
+import { CloudCredentials } from './aws-cred'
 import { projectKey } from './query'
 
 export interface Project {
@@ -29,10 +30,10 @@ export function projectSetupRoute(status: number): string {
 }
 
 export function clusterRequest(params: ConfigureCluster): any {
-  return { region: params.region, ...getCloudParam(params.cloud, params) }
+  return { region: params.region, key: params.key, ...getCloudParam(params.cloud, params) }
 }
 
-export function getCloudParam(cloud: number, params: any): any {
+export function getCloudParam(cloud: number, params: ConfigureCluster | CloudCredentials): any {
   if (cloud == 1) return params.aws
   throw new Error('unknown cloud')
 }

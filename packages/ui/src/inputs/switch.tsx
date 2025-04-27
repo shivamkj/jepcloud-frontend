@@ -7,6 +7,7 @@ type SwitchSize = 'sm' | 'md' | 'lg'
 type SwitchColor = 'primary' | 'success' | 'danger' | 'warning' | 'info'
 
 interface SwitchProps {
+  id?: string
   defaultChecked?: boolean
   checked?: boolean
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
@@ -15,7 +16,7 @@ interface SwitchProps {
   disabled?: boolean
 }
 
-// Styling with className won't work, styling limited to varient exposed by props
+// Styling with className won't work, styling limited to variant exposed by props
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
   ({ size = 'md', color = 'primary', disabled = false, checked, defaultChecked, onChange, ...rest }, ref) => {
