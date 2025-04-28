@@ -15,3 +15,13 @@ export function describeError(error: unknown): ErrorMessage {
 function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
+
+export function getSecureRandom(length: number) {
+  const array = new Uint8Array(length)
+  crypto.getRandomValues(array)
+
+  // Convert to a string using base64 and remove non-alphanumeric characters
+  return btoa(String.fromCharCode.apply(null, array as any))
+    .substring(0, length)
+    .replace(/\+|\/|=/g, '')
+}
