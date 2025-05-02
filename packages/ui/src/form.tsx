@@ -9,15 +9,15 @@ import type { ObjectSchema, SchemaType } from './form-schema/types'
 
 export * from 'react-hook-form'
 
-interface FormContextData {
-  formHook: UseFormReturn
+interface FormContextData<T extends FieldValues> {
+  formHook: UseFormReturn<T>
   schema: ObjectSchema<any>
 }
 
-export const FormContext = createContext<FormContextData | null>(null)
+export const FormContext = createContext<FormContextData<any> | null>(null)
 
-export function getFormContext() {
-  return useContext(FormContext)
+export function getFormContext<T extends FieldValues>() {
+  return useContext(FormContext) as FormContextData<T>
 }
 
 export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
@@ -41,7 +41,7 @@ export function SubmitButton({ ...props }: ButtonProps) {
     formHook: {
       formState: { isSubmitSuccessful, isSubmitting },
     },
-  } = getFormContext()!
+  } = getFormContext()
 
   return <Button {...props} type="submit" loading={isSubmitting} disabled={isSubmitSuccessful} />
 }

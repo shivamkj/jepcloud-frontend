@@ -3,8 +3,8 @@
 
 import { get } from 'core/request'
 import { apiUrl } from '../constants'
-import { Cloud } from './cloud-providers'
 import { countryFlags } from './icon-mappings'
+import { Cloud } from './providers'
 
 interface CloudRegion {
   id: string

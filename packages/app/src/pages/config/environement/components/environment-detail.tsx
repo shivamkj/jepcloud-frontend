@@ -27,7 +27,7 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
   const [isEditing, setIsEditing] = useState(isNew)
 
   const formHook = useForm<EnvDetail>({ defaultValues: environment })
-  const [isProd] = formHook.watch(['isProd'])
+  const isProd = formHook.watch('isProd')
 
   async function handleSubmit(data: EnvDetail) {
     await onSubmit(data)

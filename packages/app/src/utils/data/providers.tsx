@@ -29,3 +29,19 @@ export const platforms = [
     icon: <GoogleCloud className="size-5" />,
   },
 ]
+
+export const enum DnsProvider {
+  route53 = 1,
+  cf = 2,
+}
+
+export const dnsProviders = [
+  {
+    label: 'AWS Route 53',
+    value: DnsProvider.route53,
+  },
+  {
+    label: 'Cloudflare',
+    value: DnsProvider.cf,
+  },
+]

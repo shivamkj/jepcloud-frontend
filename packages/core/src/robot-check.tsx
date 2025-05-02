@@ -4,18 +4,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from './form'
 
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+
 export const enum CaptchaProvider {
   turnstile,
-  recaptcha,
-  hcaptcha,
+  reCaptcha,
+  hCaptcha,
 }
 
 declare global {
   interface Window {
     onloadTurnstileCallback: () => void
     turnstile: any
-    grecaptcha: any
-    hcaptcha: any
+    reCaptcha: any
+    hCaptcha: any
   }
 }
 
@@ -67,7 +69,7 @@ function loadScript(service: CaptchaService, siteKey: string, onLoad: () => void
   service.beforeScriptLoad?.(onLoad)
 
   // Load script if not loaded
-  const id = service.id + '-captcha-script'
+  const id = service.id.toString() + '-captcha-script'
   const script = document.getElementById(id)
   if (script == null) {
     const script = document.createElement('script')
@@ -76,7 +78,7 @@ function loadScript(service: CaptchaService, siteKey: string, onLoad: () => void
     script.async = true
     script.defer = true
     script.onerror = () => {
-      console.error('errror on script load', { scriptId: id })
+      console.error('error on script load', { scriptId: id })
     }
     document.head.appendChild(script)
   }
@@ -109,7 +111,7 @@ const turnstile: CaptchaService = {
       callback: function (token: string) {
         updateToken(token)
       },
-    })
+    }) as string
   },
   beforeScriptLoad(onLoad: () => void) {
     if (window.turnstile) return onLoad()
@@ -120,23 +122,23 @@ const turnstile: CaptchaService = {
 }
 
 const recaptcha: CaptchaService = {
-  id: CaptchaProvider.recaptcha,
+  id: CaptchaProvider.reCaptcha,
   scriptSrc(siteKey: string) {
     return `https://www.google.com/recaptcha/api.js?render=${siteKey}`
   },
   render() {
-    return window.grecaptcha.execute('reCAPTCHA_site_key', { action: 'submit' }).then(function (token: string) {
+    return window.reCaptcha.execute('reCAPTCHA_site_key', { action: 'submit' }).then(function (token: string) {
       console.log(token)
-    })
+    }) as string
   },
   afterScriptLoad(onLoad: () => void) {
-    window.grecaptcha.ready(function () {
+    window.reCaptcha.ready(function () {
       onLoad()
     })
   },
 }
 
-const hcaptcha: CaptchaService = {
+const hCaptcha: CaptchaService = {
   id: CaptchaProvider.turnstile,
   scriptSrc(_: string) {
     return 'https://js.hcaptcha.com/1/api.js?render=explicit'
@@ -150,9 +152,9 @@ function getCaptchaService(provider: CaptchaProvider) {
   switch (provider) {
     case CaptchaProvider.turnstile:
       return turnstile
-    case CaptchaProvider.recaptcha:
+    case CaptchaProvider.reCaptcha:
       return recaptcha
-    case CaptchaProvider.hcaptcha:
-      return hcaptcha
+    case CaptchaProvider.hCaptcha:
+      return hCaptcha
   }
 }

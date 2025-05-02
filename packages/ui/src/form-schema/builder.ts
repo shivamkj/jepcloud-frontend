@@ -67,7 +67,7 @@ export function string() {
 }
 
 // Enum Builder
-export class EnumBuilder<T extends readonly string[]> extends BaseSchemaBuilder<T[number]> implements EnumSchema<T> {
+export class EnumBuilder<T extends readonly string[] | number[]> extends BaseSchemaBuilder<T> implements EnumSchema<T> {
   readonly type = 'enum' as const
   readonly values: T
 
@@ -77,7 +77,7 @@ export class EnumBuilder<T extends readonly string[]> extends BaseSchemaBuilder<
   }
 }
 
-export function enumeration<T extends readonly string[]>(values: T) {
+export function enumeration<T extends readonly string[] | number[]>(values: T) {
   return new EnumBuilder(values)
 }
 

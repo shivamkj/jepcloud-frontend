@@ -20,7 +20,7 @@ interface DFieldProps<T, K = Path<T>> {
 export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<DisallowNever<T>>) {
   const {
     formHook: { control, unregister },
-  } = getFormContext()!
+  } = getFormContext()
   const watchedValue = useWatch({ control, name: watch[0] as string[] })
   const shouldShow = watch[1](...watchedValue)
   const unregistered = useRef<boolean>()

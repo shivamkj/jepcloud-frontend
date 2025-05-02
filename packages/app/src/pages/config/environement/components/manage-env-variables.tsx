@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Table } from 'ui/core/table'
-import { UseFormReturn } from 'ui/form'
+import { UseFormReturn, useWatch } from 'ui/form'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
@@ -27,8 +27,7 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
 
   const register = registerFunc(formHook.register, envDetail)
-  const formValues = formHook.watch(['variables'])
-  const variables = formValues[0] ?? []
+  const variables = useWatch({ control: formHook.control, name: 'variables' }) ?? []
 
   function handleDeleteVariable(index: number) {
     const newVariables = [...variables]

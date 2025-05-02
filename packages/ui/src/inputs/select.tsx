@@ -43,7 +43,7 @@ export function Select<T>({
   deps = [],
   ...props
 }: FormSelectProps<DisallowNever<T>>) {
-  const ctx = getFormContext()!
+  const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled },
   } = useController({

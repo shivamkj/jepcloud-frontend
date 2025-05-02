@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Cloud } from 'app/utils/data/cloud-providers'
+import { Cloud } from 'app/utils/data/providers'
 import { Form, InferType, registerFunc, s, SubmitButton } from 'core/form'
 import { UseFormRegister, UseFormReturn } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
@@ -37,9 +37,9 @@ export function CredentialsForm({ formHooks, handleSubmit, cloud, submitTitle }:
   )
 }
 
-export function CloudCredInput(cloud: number, register: UseFormRegister<CloudCredentials>) {
+export function CloudCredInput(cloud: number, register: UseFormRegister<any>) {
   return (
-    <DependentField<CloudCredentials>
+    <DependentField<any>
       watch={[[], (_) => cloud == (Cloud.aws as number)]}
       fieldNames={['aws.accessKey', 'aws.secretKey']}
       render={() => (

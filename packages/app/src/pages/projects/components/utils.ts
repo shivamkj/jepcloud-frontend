@@ -5,7 +5,7 @@ import { routes } from 'app/utils/route-paths'
 import { updateListItem } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { ConfigureCluster } from '../configure-project'
-import { CloudCredentials } from './aws-cred'
+import { CloudCredentials } from './cloud-cred'
 import { projectKey } from './query'
 
 export interface Project {

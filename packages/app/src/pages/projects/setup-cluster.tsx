@@ -12,7 +12,7 @@ import { toast } from 'core/toast-manager'
 import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
 import { AlertDanger } from 'ui/notify/alert'
-import { CloudCredentials, CredentialsForm } from './components/aws-cred'
+import { CloudCredentials, CredentialsForm } from './components/cloud-cred'
 import { getProject } from './components/query'
 import { getCloudParam, nextStep } from './components/utils'
 

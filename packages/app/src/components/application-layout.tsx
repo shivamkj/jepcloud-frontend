@@ -71,7 +71,7 @@ export function ApplicationLayout({ children, backLink, menuList }: ApplicationL
               <div className="flex items-center gap-3">
                 <DropdownMenu>
                   <MenuTrigger>
-                    <Avatar src="/users/erica.jpg" />
+                    <Avatar />
                   </MenuTrigger>
                   <AccountDropdownMenu />
                 </DropdownMenu>

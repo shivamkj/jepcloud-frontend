@@ -3,7 +3,7 @@
 
 import { ProjectShell } from 'app/components/shell'
 import { apiUrl } from 'app/utils/constants'
-import { platforms } from 'app/utils/data/cloud-providers'
+import { platforms } from 'app/utils/data/providers'
 import { getRegionsWithIcons } from 'app/utils/data/regions'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { SelectAsync } from 'core/form/select-async'

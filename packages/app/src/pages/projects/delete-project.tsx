@@ -15,7 +15,7 @@ import { Card } from 'ui/core/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
 import { LogViewer } from '../monitoring/components/log-viewer'
-import { CloudCredentials, CredentialsForm } from './components/aws-cred'
+import { CloudCredentials, CredentialsForm } from './components/cloud-cred'
 import { allProjectsKey, getProject } from './components/query'
 import { getCloudParam } from './components/utils'
 
