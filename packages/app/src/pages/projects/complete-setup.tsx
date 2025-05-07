@@ -22,7 +22,7 @@ const enum DomainType {
 }
 
 const completeStepForm = s.object({
-  dnsProvider: s.enum([DnsProvider.cf, DnsProvider.route53]),
+  dnsVendor: s.enum([DnsProvider.cf, DnsProvider.route53]),
   domainType: s.enum([DomainType.jepcloud, DomainType.custom]),
   password: s.string(),
   confirmPassword: s.string(),
@@ -78,8 +78,8 @@ export default function CompleteSetup() {
 
               <DependentField<CompleteStep>
                 watch={[['domainType'], (v) => v == DomainType.custom]}
-                fieldNames={['dnsProvider']}
-                render={() => <Select<CompleteStep> name="dnsProvider" options={dnsProviders} wrapClass="mb-2" />}
+                fieldNames={['dnsVendor']}
+                render={() => <Select<CompleteStep> name="dnsVendor" options={dnsProviders} wrapClass="mb-2" />}
               />
 
               <CustomDomainInput />
@@ -95,7 +95,7 @@ export default function CompleteSetup() {
 
 function CustomDomainInput() {
   const { formHook } = getFormContext<CompleteStep>()
-  const dnsProvider = useWatch({ control: formHook.control, name: 'dnsProvider' })
+  const dnsProvider = useWatch({ control: formHook.control, name: 'dnsVendor' })
 
   return DNSCredInput(dnsProvider as number, formHook.register)
 }
