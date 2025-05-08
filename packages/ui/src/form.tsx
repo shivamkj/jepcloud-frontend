@@ -9,7 +9,7 @@ import type { ObjectSchema, SchemaType } from './form-schema/types'
 
 export * from 'react-hook-form'
 
-interface FormContextData<T extends FieldValues> {
+export interface FormContextData<T extends FieldValues> {
   formHook: UseFormReturn<T>
   schema: ObjectSchema<any>
 }
