@@ -12,14 +12,12 @@ interface Props {
 export function InputError({ name = '' }: Props) {
   const context = getFormContext()
 
-  const allErrors = context?.formHook.formState.errors
-  if (allErrors == null) return null
-
+  const allErrors = context.formHook.formState.errors
   const error = name.includes('.') ? getNestedValue(allErrors, name) : allErrors[name]
   if (error == null) return null
 
   const errorMessage =
-    error.message != '' ? error.message : getErrorMessage(error, getNestedSchema(name, context!.schema))
+    error.message != '' ? error.message : getErrorMessage(error, getNestedSchema(name, context.schema))
 
   return (
     <div className="mt-1 flex items-center text-sm text-red-500">

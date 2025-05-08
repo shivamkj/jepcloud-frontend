@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/utils/constants'
+import { apiUrl } from 'app/utils/helpers'
 import { useQuery } from 'core/react-query'
 import { get } from 'core/request'
 import { Project } from './utils'

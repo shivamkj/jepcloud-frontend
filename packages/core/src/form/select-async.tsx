@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { UseQueryResult } from '@tanstack/react-query'
+import { describeError } from 'core/utils'
 import { Path } from 'ui/form'
 import { BaseSelectProps, Select, SelectOption } from 'ui/inputs/select'
 import { AlertDanger } from 'ui/notify/alert'
@@ -31,7 +32,7 @@ export function SelectAsync<T>({ name, options, ...props }: SelectAsyncProps<Dis
           )
 
         if (isError) {
-          const { message, description } = window.describeError(error)
+          const { message, description } = describeError(error)
           return (
             <div className="flex h-36 w-full items-center justify-center p-2">
               <AlertDanger title={message} description={description} />

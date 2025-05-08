@@ -10,7 +10,7 @@ import { CodeInput } from 'ui/inputs/code-input'
 import { Input } from 'ui/inputs/input'
 import { Dialog, DialogContent } from 'ui/interactive/dialog'
 import { AlertDanger } from 'ui/notify/alert'
-import { ErrorMessage, InternalError } from './utils'
+import { describeError, ErrorMessage, InternalError } from './utils'
 
 const otpLength = 6
 
@@ -67,7 +67,7 @@ export const useDeleteConfirm = create<DeleteConfirmStore>((set, get) => ({
       await deleteOptions.deleteResource()
       set({ isOpen: false, deleting: false })
     } catch (error) {
-      set({ error: window.describeError(error), deleting: false })
+      set({ error: describeError(error), deleting: false })
     }
   },
 }))

@@ -5,6 +5,7 @@ import { navigate } from 'core/routing'
 import { RrArrowSmallLeft } from 'icons/rr/fi-rr-arrow-small-left'
 import { RrInterrogation } from 'icons/rr/fi-rr-interrogation'
 import { Button } from 'ui/core/button'
+import { DarkModeToggleFloating } from './dark-mode'
 
 export default function NotFound() {
   return (
@@ -28,6 +29,7 @@ export default function NotFound() {
           </Button>
         </div>
       </div>
+      <DarkModeToggleFloating />
     </section>
   )
 }

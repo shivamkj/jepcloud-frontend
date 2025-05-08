@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Header } from 'app/components/header'
-import { apiUrl } from 'app/utils/constants'
+import { apiUrl } from 'app/utils/helpers'
 import { routes } from 'app/utils/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get } from 'core/request'

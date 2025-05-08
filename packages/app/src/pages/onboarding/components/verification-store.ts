@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/utils/constants'
 import { allCountries } from 'app/utils/data/countries'
-import { describeError } from 'app/utils/helpers'
+import { apiUrl } from 'app/utils/helpers'
 import { create } from 'core/lib'
 import { post } from 'core/request'
+import { describeError } from 'core/utils'
 
 interface VerificationStore {
   verified: boolean

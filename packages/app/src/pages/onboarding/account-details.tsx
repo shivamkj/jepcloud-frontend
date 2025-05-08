@@ -2,20 +2,18 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { OnboardingShell } from 'app/components/shell'
-import { apiUrl } from 'app/utils/constants'
 import { allCountries } from 'app/utils/data/countries'
+import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
 import { RrUser } from 'icons/rr/fi-rr-user'
-import { Checkbox } from 'ui/inputs/checkbox'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
 import { Select } from 'ui/inputs/select'
-import { TermsAndConditions } from '../auth/components/terms-and-conditions'
 import { nextStep } from './components/utils'
 
 const enum Category {
@@ -31,7 +29,7 @@ const accountDetail = s.object({
   state: s.string(),
   pinCode: s.string(),
   countryCode: s.string(),
-  terms: s.boolean().requiredMsg('Please accept terms & conditions'),
+  // terms: s.boolean().requiredMsg('Please accept terms & conditions'),
 })
 
 type AccountDetail = InferType<typeof accountDetail>
@@ -88,13 +86,13 @@ export default function AccountDetails() {
           <Input label="Postal Code" placeholder="110019" {...register('pinCode')} />
         </div>
 
-        <div className="space-y-4">
+        {/* <div className="space-y-4">
           <div className="flex items-center gap-x-2">
             <Checkbox {...register('terms')} />
             <TermsAndConditions />
           </div>
           <InputError name="terms" />
-        </div>
+        </div> */}
 
         <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Submit" />
       </Form>

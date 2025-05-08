@@ -1,16 +1,16 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { OnboardingShell } from 'app/components/shell'
-import { apiUrl } from 'app/utils/constants'
-import { describeError } from 'app/utils/helpers'
+import { apiUrl } from 'auth/utils/helpers'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
+import { describeError } from 'core/utils'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { AlertDanger } from 'ui/notify/alert'
-import { nextStep } from './components/utils'
+import { Shell } from './components/shell'
+// import { nextStep } from '../onboarding/components/utils'
 
 const qrCodeCanvasId = 'qr-code-4s39'
 
@@ -49,7 +49,7 @@ export default function Setup2Fa() {
       setIsVerifying(true)
       if (error != null) setError(undefined)
       await post(`${apiUrl}/onboard/totp/verify`, totpCode)
-      nextStep()
+      // nextStep()
     } catch (error) {
       setError(describeError(error).message)
     } finally {
@@ -62,10 +62,10 @@ export default function Setup2Fa() {
       result={queryResult}
       render={(totpDetails) => {
         return (
-          <OnboardingShell
-            title="Setup 2FA"
-            description="We take security seriously, therefore 2FA is mandatory"
-            step={3}>
+          <Shell
+          // title="Setup 2FA"
+          // description="We take security seriously, therefore 2FA is mandatory"
+          >
             <div className="mb-4 space-y-6 pt-0">
               <div>
                 <h2 className="text-lg font-semibold">Step 1: Scan QR Code</h2>
@@ -102,7 +102,7 @@ export default function Setup2Fa() {
                 Verify and Continue
               </Button>
             </div>
-          </OnboardingShell>
+          </Shell>
         )
       }}
     />

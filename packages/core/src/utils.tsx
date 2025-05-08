@@ -29,6 +29,19 @@ export function parseError(error: any): ErrorMessage {
   }
 }
 
+export function describeError(error: unknown): ErrorMessage {
+  if (error instanceof InternalError) {
+    return { message: capitalize(error.message), description: error.description ?? `Code: ${error.status}` }
+  }
+
+  console.error('Unexpected Error', error)
+  return { message: 'Oops! Something went wrong', description: ' Please try again later.' }
+}
+
+function capitalize(str: string) {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
 export function wait(ms: number) {
   return new Promise((resolve, _) => setTimeout(() => resolve(undefined), ms))
 }

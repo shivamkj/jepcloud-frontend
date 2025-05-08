@@ -52,3 +52,11 @@ export function DarkModeToggle() {
     </Button>
   )
 }
+
+export function DarkModeToggleFloating() {
+  return (
+    <div className="fixed bottom-0 right-0 m-4">
+      <DarkModeToggle />
+    </div>
+  )
+}

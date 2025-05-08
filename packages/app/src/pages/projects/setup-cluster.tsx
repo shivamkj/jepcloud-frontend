@@ -3,7 +3,7 @@
 
 import { ProjectShell } from 'app/components/shell'
 import { LogViewer } from 'app/pages/monitoring/components/log-viewer'
-import { apiUrl } from 'app/utils/constants'
+import { apiUrl } from 'app/utils/helpers'
 import { useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { post } from 'core/request'

@@ -167,6 +167,18 @@ importers:
         specifier: workspace:^
         version: link:../ai-gen-test
 
+  packages/auth:
+    dependencies:
+      core:
+        specifier: workspace:^
+        version: link:../core
+      icons:
+        specifier: workspace:^
+        version: link:../icons
+      ui:
+        specifier: workspace:^
+        version: link:../ui
+
   packages/core:
     dependencies:
       '@sentry/browser':

@@ -7,14 +7,12 @@ import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
-import { describeError } from './utils/helpers'
 import { addHttpInterceptors } from './utils/interceptors'
 import { renderRoute } from './utils/render-route'
 import { allRoutes } from './utils/routes'
 
 addHttpInterceptors()
 initRouter(allRoutes)
-window.describeError = describeError
 
 export default function App() {
   return (

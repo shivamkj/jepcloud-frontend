@@ -20,16 +20,9 @@ import { routes } from './route-paths'
 const homeWrapper = <ApplicationLayout menuList={mainSidebarMenus} />
 
 export const allRoutes: RouteObject[] = [
-  Route(routes.login, () => import('app/pages/auth/login'), 'Login', null, { isPublic: true }),
-  Route(routes.signup, () => import('app/pages/auth/signup'), 'Create Account', null, { isPublic: true }),
-  Route(routes.oAuthRedirect, () => import('app/pages/auth/oauth-redirect'), 'OAuth', null, { isPublic: true }),
-  Route(routes.enter2FA, () => import('app/pages/auth/2fa'), 'Enter 2FA', null, { isPublic: true }),
-  Route(routes.emailSent, () => import('app/pages/auth/email-sent'), 'Email Login', null, { isPublic: true }),
-  Route(routes.emailVerify, () => import('app/pages/auth/email-verify'), 'Verify Email', null, { isPublic: true }),
   // Onboarding Pages
   Route(routes.verify, () => import('app/pages/onboarding/verify-identity'), 'Verification'),
   Route(routes.createAccount, () => import('app/pages/onboarding/account-details'), 'Create Account'),
-  Route(routes.setup2FA, () => import('app/pages/onboarding/setup-2fa'), 'Setup 2FA'),
   // Project Pages
   Route(routes.projects, <ProjectsPage />, 'Projects'),
   Route(routes.createProject, () => import('app/pages/projects/create-project'), 'Create'),
@@ -53,7 +46,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.provisionDb, <ProvisionDB />, 'Environment', containerXl),
   // Server Routes
   Route(routes.createServers, () => import('app/pages/services/create-new-server'), 'New Server', homeWrapper),
-  Route('*', () => import('app/pages/404'), 'Not Found'),
+  Route('*', () => import('core/404-page'), 'Not Found'),
 ]
 
 // Add test path only during development to easily test react & tailwind components in isolation

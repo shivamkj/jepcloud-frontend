@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { get } from 'core/request'
-import { apiUrl } from '../constants'
+import { apiUrl } from '../helpers'
 import { countryFlags } from './icon-mappings'
 import { Cloud } from './providers'
 

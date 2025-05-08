@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { match } from 'path-to-regexp'
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
+import { SpinnerScreen } from 'ui/notify/spinner'
 
 export interface RouteMatch {
   route: RouteObject
@@ -70,4 +71,23 @@ export function Route(
   else element = component
   const matcher = path != '*' ? match(path, { decode: decodeURIComponent }) : undefined
   return { path, lazy, element, wrapper, title, isPublic, matcher }
+}
+
+export function routeToReactElement(route: RouteObject): React.ReactElement {
+  let Element: React.ReactElement
+
+  if (typeof route.lazy == 'function') {
+    const SuspenseElement = lazy(route.lazy)
+    Element = (
+      <Suspense fallback={<SpinnerScreen />}>
+        <SuspenseElement />
+      </Suspense>
+    )
+  } else if (route.element != null) {
+    Element = route.element
+  } else {
+    throw new Error('Invalid Route: Missing either element or suspense')
+  }
+
+  return Element
 }

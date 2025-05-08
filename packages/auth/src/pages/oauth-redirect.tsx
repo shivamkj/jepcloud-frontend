@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { login } from 'app/utils/auth'
-import { routes } from 'app/utils/route-paths'
+import { onLogin } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { navigate, useQueryParams } from 'core/routing'
 import { ErrorMessage } from 'core/utils'
 import { useEffect } from 'react'
@@ -13,9 +13,9 @@ export default function OAuthRedirect() {
 
   useEffect(() => {
     if (success) {
-      login()
+      onLogin()
     } else {
-      navigate(routes.login, { state: error ? getError(error) : unExpectedError(104) })
+      navigate(routes.authenticate, { state: error ? getError(error) : unExpectedError(104) })
     }
   }, [])
 

@@ -5,7 +5,7 @@ import { httpClient, HttpResponse, put, RequestConfig } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { InternalError } from 'core/utils'
 import { logout, saveSessionTime, useAuth } from './auth'
-import { apiUrl } from './constants'
+import { apiUrl } from './helpers'
 
 async function onRequest(request: RequestConfig) {
   const authState = useAuth.getState()

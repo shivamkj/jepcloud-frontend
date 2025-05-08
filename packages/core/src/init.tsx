@@ -10,7 +10,6 @@ import { ErrorBoundary } from 'core/observability/error-boundary'
 import { initErrorTracking } from 'core/observability/error-tracking'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './packages/app/src/index'
 
 window.version = import.meta.env.PUBLIC_RELEASE_VERSION
 
@@ -19,10 +18,10 @@ void initErrorTracking({
   dsn: import.meta.env.PUBLIC_SENTRY_DSN,
 })
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  </StrictMode>
-)
+export function init(App: React.ReactNode) {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <ErrorBoundary>{App}</ErrorBoundary>
+    </StrictMode>
+  )
+}

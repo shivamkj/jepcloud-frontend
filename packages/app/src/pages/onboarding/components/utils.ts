@@ -30,8 +30,6 @@ export function onboardingRoute(): string {
       return routes.verify
     case 2:
       return routes.createAccount
-    case 3:
-      return routes.setup2FA
     default:
       throw new Error('invalid step while rendering onboarding')
   }

@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ProjectShell } from 'app/components/shell'
-import { apiUrl } from 'app/utils/constants'
 import { platforms } from 'app/utils/data/providers'
 import { getRegionsWithIcons } from 'app/utils/data/regions'
+import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { SelectAsync } from 'core/form/select-async'
 import { useQuery } from 'core/react-query'

@@ -4,11 +4,11 @@
 import { onboardingRoute } from 'app/pages/onboarding/components/utils'
 import { useQuery } from 'core/react-query'
 import { Navigate, useLocation } from 'core/routing'
-import { RouteObject } from 'core/routing/route-utils'
-import { cloneElement, lazy, Suspense } from 'react'
+import { RouteObject, routeToReactElement } from 'core/routing/route-utils'
+import { cloneElement } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { useAuth, userQueryArgs } from './auth'
-import { authInitial, onboardingInitial, routes } from './route-paths'
+import { onboardingInitial, routes } from './route-paths'
 
 export function renderRoute(route: RouteObject) {
   const { pathname } = useLocation()
@@ -29,7 +29,7 @@ export function renderRoute(route: RouteObject) {
 
   // If already authenticated, and opens login/onboarding page, then redirect to home page
   if (
-    (loggedIn && pathname.startsWith(authInitial)) ||
+    (loggedIn && pathname.startsWith('/auth')) ||
     (user?.onboarding == null && pathname.startsWith(onboardingInitial))
   ) {
     return <Navigate to="/" replace />
@@ -40,20 +40,7 @@ export function renderRoute(route: RouteObject) {
     return <Navigate to={onboardingRoute()} replace />
   }
 
-  let Element: React.ReactElement
+  const element = routeToReactElement(route)
 
-  if (typeof route.lazy == 'function') {
-    const SuspenseElement = lazy(route.lazy)
-    Element = (
-      <Suspense fallback={<SpinnerScreen />}>
-        <SuspenseElement />
-      </Suspense>
-    )
-  } else if (route.element != null) {
-    Element = route.element
-  } else {
-    throw new Error('Invalid Route: Missing either element or suspense')
-  }
-
-  return route.wrapper != null ? cloneElement(route.wrapper, { children: Element }) : Element
+  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
 }

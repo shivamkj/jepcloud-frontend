@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ProjectShell } from 'app/components/shell'
-import { apiUrl } from 'app/utils/constants'
+import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'

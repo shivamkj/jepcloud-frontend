@@ -15,6 +15,9 @@ import { defineConfig } from 'vite'
 export const isProduction = process.env.NODE_ENV === 'production'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+// Set entry point for index.html, from arguments passed
+process.env.PUBLIC_ENTRY_POINT = `packages/${process.argv[process.argv.length - 1]}`
+
 const packageAlias = []
 const allPackages = readdirSync(`${__dirname}/packages`)
 for (const pkg of allPackages) {

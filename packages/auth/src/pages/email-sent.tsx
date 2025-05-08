@@ -1,16 +1,16 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { describeError } from 'app/utils/helpers'
 import { Navigate, navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
+import { describeError } from 'core/utils'
 import { RrArrowSmallLeft } from 'icons/rr/fi-rr-arrow-small-left'
 import { RrEnvelope } from 'icons/rr/fi-rr-envelope'
 import { useEffect, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { AlertDanger, AlertSuccess } from 'ui/notify/alert'
 import { Shell } from './components/shell'
-import { startEmailLogin, startEmailSignup } from './components/utils'
+import { startEmailLogin } from './components/utils'
 
 const resendAfter = 20 // in seconds
 
@@ -35,7 +35,8 @@ export default function AuthEmailSent() {
   async function handleResend() {
     setResendStatus('loading')
     try {
-      await (signup ? startEmailSignup(signupData) : startEmailLogin(email))
+      // await (signup ? startEmailSignup(signupData) : startEmailLogin(email))
+      await startEmailLogin(email)
       setResendStatus('success')
       setCountdown(resendAfter)
     } catch (error) {
