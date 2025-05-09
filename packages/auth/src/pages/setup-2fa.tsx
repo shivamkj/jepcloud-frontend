@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'auth/utils/helpers'
+import { authUrl } from 'auth/utils/helpers'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
 import { describeError } from 'core/utils'
@@ -32,7 +32,7 @@ export default function Setup2Fa() {
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: () => get<TotpDetails>(`${apiUrl}/onboard/totp`),
+    queryFn: () => get<TotpDetails>(`${authUrl}/onboard/totp`),
   })
   const totpDetails = queryResult.data
 
@@ -48,7 +48,7 @@ export default function Setup2Fa() {
       }
       setIsVerifying(true)
       if (error != null) setError(undefined)
-      await post(`${apiUrl}/onboard/totp/verify`, totpCode)
+      await post(`${authUrl}/onboard/totp/verify`, totpCode)
       // nextStep()
     } catch (error) {
       setError(describeError(error).message)

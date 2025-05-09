@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'auth/utils/helpers'
+import { authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { useMutation } from 'core/react-query'
 import { navigate, useLocation, useParams } from 'core/routing'
@@ -20,7 +20,6 @@ import { startEmailLogin } from './components/utils'
 
 export default function Login() {
   const { orgId } = useParams<{ orgId: string }>()
-  console.log(orgId)
   const { state: error } = useLocation<ErrorMessage | undefined>()
 
   const emailRef = useRef<HTMLInputElement>(null)
@@ -52,14 +51,14 @@ export default function Login() {
       <TextOverLine text="Or Login With" />
 
       <div className="mb-6">
-        <a href={`${apiUrl}/oauth/google`}>
+        <a href={`${authUrl}/oauth/google/${orgId}`}>
           <Button variant="outline" className="mr-4 px-8">
             <Google className="mr-2 size-6" />
             Google
           </Button>
         </a>
 
-        <a href={`${apiUrl}/oauth/microsoft`}>
+        <a href={`${authUrl}/oauth/microsoft/${orgId}`}>
           <Button variant="outline" className="px-8">
             <Microsoft className="mr-2 size-6" />
             Microsoft

@@ -6,7 +6,7 @@ export const webUrl = 'https://jepcloud.com'
 export const privacyLink = `${webUrl}/privacy-policy/`
 export const termsLink = `${webUrl}/terms-and-conditions/`
 
-export const apiUrl = import.meta.env.PUBLIC_API_URL as string
+export const authUrl = import.meta.env.PUBLIC_API_URL as string
 
 export function onLogin() {
   console.log('onLogin')
