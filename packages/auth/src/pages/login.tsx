@@ -51,14 +51,14 @@ export default function Login() {
       <TextOverLine text="Or Login With" />
 
       <div className="mb-6">
-        <a href={`${authUrl}/oauth/google/${orgId}`}>
+        <a href={`${authUrl}/oauth/redirect/google/${orgId}`}>
           <Button variant="outline" className="mr-4 px-8">
             <Google className="mr-2 size-6" />
             Google
           </Button>
         </a>
 
-        <a href={`${authUrl}/oauth/microsoft/${orgId}`}>
+        <a href={`${authUrl}/oauth/redirect/microsoft/${orgId}`}>
           <Button variant="outline" className="px-8">
             <Microsoft className="mr-2 size-6" />
             Microsoft

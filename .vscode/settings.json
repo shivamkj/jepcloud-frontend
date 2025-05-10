@@ -15,6 +15,7 @@
   "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   // Miscellaneous
   "editor.tabSize": 2,
+  "editor.stickyScroll.enabled": false,
   "search.exclude": {
     "packages/icons/*": true,
     "node_modules/*": true,
