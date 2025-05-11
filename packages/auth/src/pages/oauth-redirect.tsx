@@ -15,7 +15,7 @@ export default function OAuthRedirect() {
     if (success) {
       onLogin()
     } else {
-      navigate(routes.authenticate, { state: error ? getError(error) : unExpectedError(104) })
+      navigate(routes.login, { state: error ? getError(error) : unExpectedError(104) })
     }
   }, [])
 

@@ -11,7 +11,6 @@ import { Button } from 'ui/core/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { AlertDanger } from 'ui/notify/alert'
 import { Shell } from './components/shell'
-// import { nextStep } from '../onboarding/components/utils'
 
 const qrCodeCanvasId = 'qr-code-4s39'
 

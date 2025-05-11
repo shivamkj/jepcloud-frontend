@@ -1,21 +1,34 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Route, RouteObject } from 'core/routing/route-utils'
+import EmailVerify from 'auth/pages/email-verify'
+import EnterTOTP from 'auth/pages/enter-totp'
+import Login from 'auth/pages/login'
+import OAuthRedirect from 'auth/pages/oauth-redirect'
+import Setup2FA from 'auth/pages/setup-2fa'
+import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
+import { cloneElement } from 'react'
+import { ErrorPage } from 'ui/notify/status-page'
+
+export function renderRoute(route: RouteObject) {
+  const element = routeToReactElement(route)
+
+  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
+}
 
 export const routes = {
-  authenticate: `/auth/:orgId`,
-  enter2FA: `/email-2fa`,
-  oAuthRedirect: `/oauth/redirect`,
-  enterTotp: `/totp-2fa`,
+  login: `/auth/:orgId`,
+  emailVerify: `/email-verify`,
+  oAuthRedirect: `/oauth-redirect`,
+  enter2FA: `/2fa`,
   setup2FA: `/setup-2fa`,
 }
 
 export const allRoutes: RouteObject[] = [
-  Route(routes.authenticate, () => import('auth/pages/login'), 'Login', null),
-  Route(routes.oAuthRedirect, () => import('auth/pages/oauth-redirect'), 'OAuth', null),
-  Route(routes.enter2FA, () => import('auth/pages/email-2fa'), 'Enter 2FA', null),
-  Route(routes.setup2FA, () => import('auth/pages/setup-totp'), 'Setup 2FA'),
-  Route(routes.enterTotp, () => import('auth/pages/enter-totp'), 'Enter TOTP'),
-  Route('*', () => import('core/404-page'), 'Not Found'),
+  Route(routes.login, <Login />, 'Login', null),
+  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth', null),
+  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null),
+  Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
+  Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
+  Route('*', <ErrorPage />, 'Not Found'),
 ]

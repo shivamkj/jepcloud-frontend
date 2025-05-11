@@ -7,8 +7,7 @@ import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
-import { renderRoute } from './utils/render-route'
-import { allRoutes } from './utils/routes'
+import { allRoutes, renderRoute } from './utils/routes'
 
 initRouter(allRoutes)
 
