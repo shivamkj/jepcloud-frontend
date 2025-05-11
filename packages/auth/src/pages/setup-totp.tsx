@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authUrl } from 'auth/utils/helpers'
+import { DarkModeToggleFloating } from 'core/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
 import { describeError } from 'core/utils'
@@ -58,54 +59,57 @@ export default function Setup2Fa() {
   }
 
   return (
-    <RenderQueryPage
-      result={queryResult}
-      render={(totpDetails) => {
-        return (
-          <Shell
-          // title="Setup 2FA"
-          // description="We take security seriously, therefore 2FA is mandatory"
-          >
-            <div className="mb-4 space-y-6 pt-0">
-              <div>
-                <h2 className="text-lg font-semibold">Step 1: Scan QR Code</h2>
-                <p className="mb-2 text-sm text-gray-600">
-                  Scan this QR code with your authenticator app (e.g., &nbsp;
-                  <ExternalLink name="2FAS" link="https://2fas.com/" />, &nbsp;
-                  <ExternalLink name="Ente Auth" link="https://ente.io/auth/" />, &nbsp;
-                  <ExternalLink name="Aegis" link="https://getaegis.app/" />, etc.)
-                </p>
-                <div className="flex justify-center">
-                  <canvas id={qrCodeCanvasId} />
+    <>
+      <RenderQueryPage
+        result={queryResult}
+        render={(totpDetails) => {
+          return (
+            <Shell
+            // title="Setup 2FA"
+            // description="We take security seriously, therefore 2FA is mandatory"
+            >
+              <div className="mb-4 space-y-6 pt-0">
+                <div>
+                  <h2 className="text-lg font-semibold">Step 1: Scan QR Code</h2>
+                  <p className="mb-2 text-sm text-gray-600">
+                    Scan this QR code with your authenticator app (e.g., &nbsp;
+                    <ExternalLink name="2FAS" link="https://2fas.com/" />, &nbsp;
+                    <ExternalLink name="Ente Auth" link="https://ente.io/auth/" />, &nbsp;
+                    <ExternalLink name="Aegis" link="https://getaegis.app/" />, etc.)
+                  </p>
+                  <div className="flex justify-center">
+                    <canvas id={qrCodeCanvasId} />
+                  </div>
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-semibold">(Optional): Manual Entry</h2>
+                  <p className="mb-2 text-sm text-gray-600">
+                    If you can't scan the QR code, enter this secret key manually in your app:
+                  </p>
+                  <code className="block rounded bg-gray-100 p-2 text-center">{totpDetails.totpSecret}</code>
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-semibold">Step 2: Verify Setup</h2>
+                  <p className="mb-2 text-sm text-gray-600">
+                    Enter the 6-digit code from your authenticator app to verify the setup.
+                  </p>
+                  {error && <AlertDanger title={error} className="mb-2" />}
+                  <CodeInput size="base" inputRef={totpRef} disabled={isVerifying} />
                 </div>
               </div>
-
-              <div>
-                <h2 className="text-lg font-semibold">(Optional): Manual Entry</h2>
-                <p className="mb-2 text-sm text-gray-600">
-                  If you can't scan the QR code, enter this secret key manually in your app:
-                </p>
-                <code className="block rounded bg-gray-100 p-2 text-center">{totpDetails.totpSecret}</code>
+              <div className="flex items-center p-6 pt-0">
+                <Button type="submit" className="w-full" onClick={handleVerification} loading={isVerifying}>
+                  Verify and Continue
+                </Button>
               </div>
-
-              <div>
-                <h2 className="text-lg font-semibold">Step 2: Verify Setup</h2>
-                <p className="mb-2 text-sm text-gray-600">
-                  Enter the 6-digit code from your authenticator app to verify the setup.
-                </p>
-                {error && <AlertDanger title={error} className="mb-2" />}
-                <CodeInput size="base" inputRef={totpRef} disabled={isVerifying} />
-              </div>
-            </div>
-            <div className="flex items-center p-6 pt-0">
-              <Button type="submit" className="w-full" onClick={handleVerification} loading={isVerifying}>
-                Verify and Continue
-              </Button>
-            </div>
-          </Shell>
-        )
-      }}
-    />
+            </Shell>
+          )
+        }}
+      />
+      <DarkModeToggleFloating />
+    </>
   )
 }
 

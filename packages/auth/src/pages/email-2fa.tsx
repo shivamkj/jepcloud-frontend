@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { DarkModeToggleFloating } from 'core/dark-mode'
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
 import { useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
@@ -35,7 +36,7 @@ export default function Enter2FA() {
   return (
     <div className="flex min-h-screen items-center justify-center">
       <Card className="w-full max-w-md text-center">
-        <CardHeader title="Two-Factor Authentication" description="Enter the 6-digit code sent to your device" />
+        <CardHeader title="Two-Factor Authentication" description="Enter the 6-digit code sent to your email" />
         <CardContent>
           <form onSubmit={handleSubmit}>
             <div className="my-4">
@@ -63,6 +64,7 @@ export default function Enter2FA() {
           </Button>
         </CardFooter>
       </Card>
+      <DarkModeToggleFloating />
     </div>
   )
 }
