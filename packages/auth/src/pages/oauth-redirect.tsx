@@ -8,13 +8,19 @@ import { useEffect } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 
 export default function OAuthRedirect() {
-  const { error, success, orgId, userId } = useQueryParams()
+  const { error, new: isNew, success, org, userId } = useQueryParams()
 
   useEffect(() => {
-    if (success) {
-      navigate(routes.enter2FA, { state: { orgId, userId } })
+    if (org == null) {
+      return navigate(routes.error, { replace: true })
+    }
+    const finalUserId = parseInt(userId)
+    if (isNew) {
+      navigate(routes.setup2FA, { state: { orgId: org, userId: finalUserId } })
+    } else if (success) {
+      navigate(routes.enter2FA, { state: { orgId: org, userId: finalUserId } })
     } else {
-      navigate(routes.login, { state: error ? getError(error) : unExpectedError(104) })
+      navigate(routes.toLogin(org), { state: error ? getError(error) : unExpectedError(104) })
     }
   }, [])
 

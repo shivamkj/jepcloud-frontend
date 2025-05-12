@@ -9,6 +9,7 @@ import Setup2FA from 'auth/pages/setup-2fa'
 import NotFound from 'core/404-page'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
+import { ErrorPage } from 'ui/notify/status-page'
 
 export function renderRoute(route: RouteObject) {
   const element = routeToReactElement(route)
@@ -18,10 +19,13 @@ export function renderRoute(route: RouteObject) {
 
 export const routes = {
   login: `/auth/:orgId`,
+  toLogin: (orgId: string) => `/auth/${orgId}`,
   emailVerify: `/email-verify`,
   oAuthRedirect: `/oauth-redirect`,
   enter2FA: `/2fa`,
   setup2FA: `/setup-2fa`,
+  error: `/error`,
+  notFound: `/404`,
 }
 
 export const allRoutes: RouteObject[] = [
@@ -30,5 +34,6 @@ export const allRoutes: RouteObject[] = [
   Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null),
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
+  Route(routes.error, <ErrorPage />, 'Error'),
   Route('*', <NotFound />, 'Not Found'),
 ]
