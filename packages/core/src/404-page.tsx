@@ -7,7 +7,12 @@ import { RrInterrogation } from 'icons/rr/fi-rr-interrogation'
 import { Button } from 'ui/core/button'
 import { DarkModeToggleFloating } from './dark-mode'
 
-export default function NotFound() {
+interface Props {
+  hideHomeNav?: boolean
+  hideBack?: boolean
+}
+
+export default function NotFound({ hideHomeNav, hideBack }: Props) {
   return (
     <section className="container mx-auto flex items-center px-6 py-12 pt-36">
       <div className="mx-auto flex max-w-sm flex-col items-center text-center">
@@ -19,14 +24,18 @@ export default function NotFound() {
         <p className="mt-4 text-gray-900">The page you are looking for doesn't exist.</p>
 
         <div className="mt-6 flex w-auto shrink-0 items-center gap-x-3">
-          <Button onClick={() => navigate(-1)}>
-            <RrArrowSmallLeft className="mr-2 size-5" />
-            <span>Go back</span>
-          </Button>
+          {!hideBack && (
+            <Button onClick={() => navigate(-1)}>
+              <RrArrowSmallLeft className="mr-2 size-5" />
+              <span>Go back</span>
+            </Button>
+          )}
 
-          <Button onClick={() => navigate('/')} variant="ghost">
-            Take me home
-          </Button>
+          {!hideHomeNav && (
+            <Button onClick={() => navigate('/')} variant="ghost">
+              Take me home
+            </Button>
+          )}
         </div>
       </div>
       <DarkModeToggleFloating />

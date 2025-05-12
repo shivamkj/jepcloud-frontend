@@ -35,5 +35,5 @@ export const allRoutes: RouteObject[] = [
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
   Route(routes.error, <ErrorPage />, 'Error'),
-  Route('*', <NotFound />, 'Not Found'),
+  Route('*', <NotFound hideHomeNav />, 'Not Found'),
 ]
