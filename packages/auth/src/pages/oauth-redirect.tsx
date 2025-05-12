@@ -1,7 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { onLogin } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { navigate, useQueryParams } from 'core/routing'
 import { ErrorMessage } from 'core/utils'
@@ -9,11 +8,11 @@ import { useEffect } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 
 export default function OAuthRedirect() {
-  const { error, success } = useQueryParams()
+  const { error, success, orgId, userId } = useQueryParams()
 
   useEffect(() => {
     if (success) {
-      onLogin()
+      navigate(routes.enter2FA, { state: { orgId, userId } })
     } else {
       navigate(routes.login, { state: error ? getError(error) : unExpectedError(104) })
     }

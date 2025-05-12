@@ -2,9 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authUrl } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
+import { Navigate, useLocation } from 'core/routing'
 import { describeError } from 'core/utils'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
@@ -26,13 +28,16 @@ interface TotpDetails {
 }
 
 export default function Setup2Fa() {
+  const { state } = useLocation<{ orgId: string; userId: string }>()
+  if (state?.orgId == null || state?.userId == null) return <Navigate to={routes.login} replace />
+
   const [isVerifying, setIsVerifying] = useState(false)
   const [error, setError] = useState<string>()
   const totpRef = useRef<HTMLInputElement>(null)
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: () => get<TotpDetails>(`${authUrl}/onboard/totp`),
+    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`),
   })
   const totpDetails = queryResult.data
 
