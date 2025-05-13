@@ -14,10 +14,10 @@ import { Button } from 'ui/core/button'
 import { Card } from 'ui/core/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
-import { CloudCredentials, CredentialsForm } from './components/cloud-cred'
-import { allProjectsKey, getProject } from './components/query'
-import { getCloudParam } from './components/utils'
-import { apiUrl, logoutMutationArgs } from './utils/helpers'
+import { CloudCredentials, CredentialsForm } from '../components/cloud-cred'
+import { allProjectsKey, getProject } from '../components/query'
+import { getCloudParam } from '../components/utils'
+import { apiUrl, logoutMutationArgs } from '../utils/helpers'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()

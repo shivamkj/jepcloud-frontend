@@ -19,11 +19,11 @@ import { routes } from './route-paths'
 const homeWrapper = <ApplicationLayout menuList={mainSidebarMenus} />
 
 export const allRoutes: RouteObject[] = [
+  Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // Onboarding Pages
   Route(routes.verify, () => import('app/pages/onboarding/verify-identity'), 'Verification'),
   Route(routes.createAccount, () => import('app/pages/onboarding/account-details'), 'Create Account'),
   // Services
-  Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // Monitoring
   Route(routes.monitoringHome, <Monitoring />, 'Monitoring', homeWrapper),
   // CI/CD

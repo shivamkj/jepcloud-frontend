@@ -11,10 +11,10 @@ import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { SecretInput } from 'ui/inputs/secret-input'
 import { Select } from 'ui/inputs/select'
 import { Separator } from 'ui/utils/separator'
-import { cloudCredentials, CloudCredInput } from './components/cloud-cred'
-import { dnsCredentials, DNSCredInput } from './components/dns-cred'
-import { getProject } from './components/query'
-import { ProjectShell } from './components/shell'
+import { cloudCredentials, CloudCredInput } from '../components/cloud-cred'
+import { dnsCredentials, DNSCredInput } from '../components/dns-cred'
+import { getProject } from '../components/query'
+import { ProjectShell } from '../components/shell'
 
 const enum DomainType {
   jepcloud = 1,

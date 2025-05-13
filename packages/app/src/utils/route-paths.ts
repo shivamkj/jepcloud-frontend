@@ -4,7 +4,7 @@
 export const onboardingInitial = '/onboarding'
 
 export const routes = {
-  servicesList: '/services',
+  servicesList: '/',
   // onboarding
   createAccount: `${onboardingInitial}/create-account`,
   verify: `${onboardingInitial}/verify`,

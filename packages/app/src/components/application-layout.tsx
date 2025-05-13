@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { logoutMutationArgs, userQueryArgs } from 'app/utils/auth'
+import { logoutMutationArgs } from 'app/utils/auth'
 import { DarkModeToggle } from 'core/dark-mode'
-import { useMutation, useQuery } from 'core/react-query'
+import { useMutation } from 'core/react-query'
 import { navigate, useLocation } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallUp } from 'icons/rr/fi-rr-angle-small-up'
@@ -118,7 +118,14 @@ function SideBar({ menuList, backLink }: { menuList: Menu[]; backLink?: string }
 }
 
 function UserDetails() {
-  const { data: user } = useQuery(userQueryArgs)
+  // const { data: user } = useQuery(userQueryArgs)
+  const user = {
+    id: 99,
+    firstName: 'Ramesh',
+    lastName: 'Gupta',
+    email: 'rameshgupta@jepcloud.com',
+    onboarding: 9,
+  }
 
   return (
     <MenuTrigger className="flex items-center border-t border-gray-300 p-4 max-xl:hidden">
@@ -176,9 +183,7 @@ function SideBarMenus({ menuList }: { menuList: Menu[] }) {
         </NestedSidebarMenu>
       )
     }
-    return (
-      <SidebarMenu key={index} onClick={(_) => navigate(menu.id)} isSelected={pathname.startsWith(menu.id)} {...menu} />
-    )
+    return <SidebarMenu key={index} onClick={(_) => navigate(menu.id)} isSelected={pathname == menu.id} {...menu} />
   }
 
   return (

@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ConfirmDeleteDialog } from 'core/confirm-delete'
+import { init } from 'core/init'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
 import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
@@ -14,7 +15,7 @@ import { allRoutes } from './utils/routes'
 addHttpInterceptors()
 initRouter(allRoutes)
 
-export default function App() {
+function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router renderRoute={renderRoute} />
@@ -26,3 +27,5 @@ export default function App() {
     </QueryClientProvider>
   )
 }
+
+init(<App />)

@@ -12,9 +12,9 @@ import { getRegionsWithIcons } from 'shared/data/regions'
 import { registerFunc, UseFormReturn, useWatch } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
-import { ProjectShell } from './components/shell'
-import { clusterRequest, nextStep } from './components/utils'
-import { apiUrl } from './utils/helpers'
+import { ProjectShell } from '../components/shell'
+import { clusterRequest, nextStep } from '../components/utils'
+import { apiUrl } from '../utils/helpers'
 
 const awsDetails = s.object({})
 

@@ -13,10 +13,10 @@ import { Button } from 'ui/core/button'
 import { Card } from 'ui/core/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
-import { allProjectsKey } from './components/query'
-import { type Project, projectSetupRoute } from './components/utils'
-import { apiUrl, logoutMutationArgs } from './utils/helpers'
-import { routes } from './utils/routes'
+import { allProjectsKey } from '../components/query'
+import { type Project, projectSetupRoute } from '../components/utils'
+import { apiUrl, logoutMutationArgs } from '../utils/helpers'
+import { routes } from '../utils/routes'
 
 function ProjectsList() {
   const queryResult = useQuery<Project[]>({

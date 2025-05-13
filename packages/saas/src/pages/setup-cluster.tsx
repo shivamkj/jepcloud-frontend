@@ -10,11 +10,11 @@ import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
 import { LogViewer } from 'shared/components/log-viewer'
 import { AlertDanger } from 'ui/notify/alert'
-import { CloudCredentials, CredentialsForm } from './components/cloud-cred'
-import { getProject } from './components/query'
-import { ProjectShell } from './components/shell'
-import { getCloudParam, nextStep } from './components/utils'
-import { apiUrl } from './utils/helpers'
+import { CloudCredentials, CredentialsForm } from '../components/cloud-cred'
+import { getProject } from '../components/query'
+import { ProjectShell } from '../components/shell'
+import { getCloudParam, nextStep } from '../components/utils'
+import { apiUrl } from '../utils/helpers'
 
 export default function SetupCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()

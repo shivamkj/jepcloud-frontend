@@ -4,12 +4,12 @@
 import NotFound from 'core/404-page'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
-import CompleteSetup from '../complete-setup'
-import ConfigureCluster from '../configure-project'
-import CreateProject from '../create-project'
-import DeleteProject from '../delete-project'
-import ProjectsList from '../list-projects'
-import SetupCluster from '../setup-cluster'
+import CompleteSetup from '../pages/complete-setup'
+import ConfigureCluster from '../pages/configure-project'
+import CreateProject from '../pages/create-project'
+import DeleteProject from '../pages/delete-project'
+import ProjectsList from '../pages/list-projects'
+import SetupCluster from '../pages/setup-cluster'
 
 export function renderRoute(route: RouteObject) {
   const element = routeToReactElement(route)

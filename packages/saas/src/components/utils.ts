@@ -3,7 +3,7 @@
 
 import { updateListItem } from 'core/react-query'
 import { navigate } from 'core/routing'
-import { ConfigureCluster } from '../configure-project'
+import { ConfigureCluster } from '../pages/configure-project'
 import { routes } from '../utils/routes'
 import { CloudCredentials } from './cloud-cred'
 import { projectKey } from './query'
