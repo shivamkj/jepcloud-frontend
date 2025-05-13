@@ -6,7 +6,7 @@ import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
-import { Navigate, useLocation } from 'core/routing'
+import { Navigate, useLocation, useParams } from 'core/routing'
 import { describeError } from 'core/utils'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
@@ -28,8 +28,9 @@ interface TotpDetails {
 }
 
 export default function Setup2Fa() {
-  const { state } = useLocation<{ orgId: string; userId: string }>()
-  if (state == null) return <Navigate to={routes.notFound} replace />
+  const { orgId } = useParams<{ orgId: string }>()
+  const { state: userId } = useLocation<number>()
+  if (userId == null) return <Navigate to={routes.toLogin(orgId)} replace />
 
   const [isVerifying, setIsVerifying] = useState(false)
   const [error, setError] = useState<string>()
@@ -37,7 +38,7 @@ export default function Setup2Fa() {
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: state.userId } }),
+    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: userId.toString() } }),
   })
   const totpDetails = queryResult.data
 
@@ -56,11 +57,12 @@ export default function Setup2Fa() {
       const body = {
         totp: totpCode,
         email: queryResult.data!.email,
-        org: state!.orgId,
-        userId: state!.userId,
+        org: orgId,
+        userId: userId,
       }
       await post(`${authUrl}/totp/complete`, body)
-      // nextStep()
+      const redirectUrl = `${authUrl}/secure/refresh?orgId=${orgId}`
+      window.location.href = redirectUrl
     } catch (error) {
       setError(describeError(error).message)
     } finally {

@@ -22,8 +22,10 @@ export const routes = {
   toLogin: (orgId: string) => `/auth/${orgId}`,
   emailVerify: `/email-verify`,
   oAuthRedirect: `/oauth-redirect`,
-  enter2FA: `/2fa`,
-  setup2FA: `/setup-2fa`,
+  enter2FA: `/2fa/:orgId`,
+  toEnter2FA: (orgId: string) => `/2fa/${orgId}`,
+  setup2FA: `/setup-2fa/:orgId`,
+  toSetup2FA: (orgId: string) => `/setup-2fa/${orgId}`,
   error: `/error`,
   notFound: `/404`,
 }

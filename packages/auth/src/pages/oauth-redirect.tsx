@@ -14,11 +14,11 @@ export default function OAuthRedirect() {
     if (org == null) {
       return navigate(routes.error, { replace: true })
     }
-    const finalUserId = parseInt(userId!)
+    const userIdInt = parseInt(userId!)
     if (isNew) {
-      navigate(routes.setup2FA, { state: { orgId: org, userId: finalUserId } })
+      navigate(routes.toSetup2FA(org), { state: userIdInt })
     } else if (success) {
-      navigate(routes.enter2FA, { state: { orgId: org, userId: finalUserId } })
+      navigate(routes.toEnter2FA(org), { state: userIdInt })
     } else {
       navigate(routes.toLogin(org), { state: error ? getError(error) : unExpectedError(104) })
     }
