@@ -14,7 +14,7 @@ export default function OAuthRedirect() {
     if (org == null) {
       return navigate(routes.error, { replace: true })
     }
-    const finalUserId = parseInt(userId)
+    const finalUserId = parseInt(userId!)
     if (isNew) {
       navigate(routes.setup2FA, { state: { orgId: org, userId: finalUserId } })
     } else if (success) {

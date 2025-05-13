@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes } from 'app/utils/route-paths'
 import { updateListItem } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { ConfigureCluster } from '../configure-project'
+import { routes } from '../utils/routes'
 import { CloudCredentials } from './cloud-cred'
 import { projectKey } from './query'
 

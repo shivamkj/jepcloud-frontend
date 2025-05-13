@@ -1,0 +1,11 @@
+{
+  "name": "shared",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "core": "workspace:^",
+    "icons": "workspace:^",
+    "shared": "workspace:^",
+    "ui": "workspace:^"
+  }
+}

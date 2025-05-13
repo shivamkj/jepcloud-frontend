@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { OnboardingShell } from 'app/components/shell'
-import { allCountries } from 'app/utils/data/countries'
 import { useRef } from 'react'
+import { allCountries } from 'shared/data/countries'
 import { Button } from 'ui/core/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { PhoneInput } from 'ui/inputs/phone-input'

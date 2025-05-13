@@ -1,7 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { countryFlags } from 'app/utils/data/icon-mappings'
 import { Aws } from 'icons/custom/brands/aws'
 import { DigitalOcean } from 'icons/custom/brands/digital-ocean'
 import { GoogleCloud } from 'icons/custom/brands/google-cloud'
@@ -10,6 +9,7 @@ import { RrComputer } from 'icons/rr/fi-rr-computer'
 import { RrItComputer } from 'icons/rr/fi-rr-it-computer'
 import { RrMemory } from 'icons/rr/fi-rr-memory'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
+import { countryFlags } from 'shared/data/icon-mappings'
 import { Button } from 'ui/core/button'
 import { BtnGroupSingle, ButtonGroup } from 'ui/core/button-group'
 import { SectionCard } from 'ui/core/card'

@@ -1,9 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Header } from 'app/components/header'
-import { apiUrl } from 'app/utils/helpers'
-import { routes } from 'app/utils/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get } from 'core/request'
 import { navigate } from 'core/routing'
@@ -11,14 +8,17 @@ import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
 import { RrSettings } from 'icons/rr/fi-rr-settings'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
+import { Header } from 'shared/components/header'
 import { Button } from 'ui/core/button'
 import { Card } from 'ui/core/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
 import { allProjectsKey } from './components/query'
 import { type Project, projectSetupRoute } from './components/utils'
+import { apiUrl, logoutMutationArgs } from './utils/helpers'
+import { routes } from './utils/routes'
 
-function ProjectsPage() {
+function ProjectsList() {
   const queryResult = useQuery<Project[]>({
     queryKey: allProjectsKey,
     queryFn: () => get<Project[]>(`${apiUrl}/project`),
@@ -26,7 +26,7 @@ function ProjectsPage() {
 
   return (
     <>
-      <Header />
+      <Header logoutOptions={logoutMutationArgs} />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <h1 className="text-3xl font-medium text-gray-900">PROJECTS</h1>
@@ -63,7 +63,7 @@ function ProjectsPage() {
   )
 }
 
-export default ProjectsPage
+export default ProjectsList
 
 function ProjectDetails(project: Project) {
   return (

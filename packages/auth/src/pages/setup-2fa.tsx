@@ -29,7 +29,7 @@ interface TotpDetails {
 
 export default function Setup2Fa() {
   const { state } = useLocation<{ orgId: string; userId: string }>()
-  if (state?.orgId == null || state?.userId == null) return <Navigate to={routes.notFound} replace />
+  if (state == null) return <Navigate to={routes.notFound} replace />
 
   const [isVerifying, setIsVerifying] = useState(false)
   const [error, setError] = useState<string>()
@@ -37,7 +37,7 @@ export default function Setup2Fa() {
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: state?.userId } }),
+    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: state.userId } }),
   })
   const totpDetails = queryResult.data
 

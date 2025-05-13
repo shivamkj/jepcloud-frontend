@@ -4,17 +4,10 @@
 export const onboardingInitial = '/onboarding'
 
 export const routes = {
-  projects: '/',
   servicesList: '/services',
   // onboarding
   createAccount: `${onboardingInitial}/create-account`,
   verify: `${onboardingInitial}/verify`,
-  // project
-  createProject: `/project/new/create`,
-  deleteProject: `/project/new/delete`,
-  setupCluster: `/project/new/setup`,
-  configureCluster: `/project/new/configure`,
-  completeCluster: `/project/new/complete`,
   // Homepage routes
   createServers: '/servers/new',
   monitoringHome: '/monitoring',

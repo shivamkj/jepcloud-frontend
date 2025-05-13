@@ -1,8 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Header } from 'app/components/header'
-import { apiUrl } from 'app/utils/helpers'
 import { confirmDelete } from 'core/confirm-delete'
 import { queryClient, RenderQueryPage } from 'core/react-query'
 import { deletes, post } from 'core/request'
@@ -10,14 +8,16 @@ import { navigate, Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
+import { Header } from 'shared/components/header'
+import { LogViewer } from 'shared/components/log-viewer'
 import { Button } from 'ui/core/button'
 import { Card } from 'ui/core/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
-import { LogViewer } from '../monitoring/components/log-viewer'
 import { CloudCredentials, CredentialsForm } from './components/cloud-cred'
 import { allProjectsKey, getProject } from './components/query'
 import { getCloudParam } from './components/utils'
+import { apiUrl, logoutMutationArgs } from './utils/helpers'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
@@ -68,7 +68,7 @@ export default function DeleteProject() {
 
   return (
     <>
-      <Header />
+      <Header logoutOptions={logoutMutationArgs} />
 
       <div className="flex items-center justify-center p-4">
         <Card className="w-full max-w-4xl p-8 text-center">

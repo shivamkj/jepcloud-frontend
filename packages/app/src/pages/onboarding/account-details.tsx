@@ -2,13 +2,13 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { OnboardingShell } from 'app/components/shell'
-import { allCountries } from 'app/utils/data/countries'
 import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
 import { RrUser } from 'icons/rr/fi-rr-user'
+import { allCountries } from 'shared/data/countries'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'

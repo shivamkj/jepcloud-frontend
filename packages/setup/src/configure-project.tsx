@@ -1,20 +1,20 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ProjectShell } from 'app/components/shell'
-import { platforms } from 'app/utils/data/providers'
-import { getRegionsWithIcons } from 'app/utils/data/regions'
-import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { SelectAsync } from 'core/form/select-async'
 import { useQuery } from 'core/react-query'
 import { post } from 'core/request'
 import { Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
+import { platforms } from 'shared/data/providers'
+import { getRegionsWithIcons } from 'shared/data/regions'
 import { registerFunc, UseFormReturn, useWatch } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
+import { ProjectShell } from './components/shell'
 import { clusterRequest, nextStep } from './components/utils'
+import { apiUrl } from './utils/helpers'
 
 const awsDetails = s.object({})
 
@@ -68,7 +68,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
     queryFn: async ({ queryKey }) => {
       const cloud = queryKey[2]
       if (cloud == null) return []
-      return getRegionsWithIcons(cloud as number)
+      return getRegionsWithIcons(apiUrl, cloud as number)
     },
   })
 

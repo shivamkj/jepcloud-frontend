@@ -1,9 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { logoutMutationArgs } from 'app/utils/auth'
+import { Header } from 'shared/components/header'
 import { Badge } from 'ui/core/badge'
 import { Card } from 'ui/core/card'
-import { Header } from './header'
 
 interface Props {
   title: string
@@ -57,7 +58,7 @@ export function OnboardingShell({ title, description, step, children }: Props) {
 function Shell({ title, description, header, step, totalSteps, maxWidth, children }: _ShellProps) {
   return (
     <>
-      <Header />
+      <Header logoutOptions={logoutMutationArgs} />
 
       <div className="flex items-center justify-center p-4">
         <Card className="w-full max-w-lg p-8" style={{ maxWidth }}>

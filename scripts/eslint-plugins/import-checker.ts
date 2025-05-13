@@ -19,7 +19,7 @@ const cache = new Map<string, string[]>()
 
 function getDependencies(packageLocation: string) {
   const packageDetails = JSON.parse(readFileSync(packageLocation, 'utf-8'))
-  return Object.keys(packageDetails.dependencies)
+  return Object.keys(packageDetails?.dependencies ?? {})
 }
 
 function allDependencies(packageName: string) {

@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Cloud } from 'app/utils/data/providers'
 import { Form, InferType, registerFunc, s, SubmitButton } from 'core/form'
+import { Cloud } from 'shared/data/providers'
 import { UseFormRegister, UseFormReturn } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'

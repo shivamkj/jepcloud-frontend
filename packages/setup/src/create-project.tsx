@@ -1,8 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ProjectShell } from 'app/components/shell'
-import { apiUrl } from 'app/utils/helpers'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
@@ -10,7 +8,9 @@ import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Input } from 'ui/inputs/input'
 import { projectKey } from './components/query'
+import { ProjectShell } from './components/shell'
 import { Project, projectSetupRoute } from './components/utils'
+import { apiUrl } from './utils/helpers'
 
 const projectDetail = s.object({
   name: s.string(),

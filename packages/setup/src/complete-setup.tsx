@@ -1,11 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ProjectShell } from 'app/components/shell'
-import { DnsProvider, dnsProviders } from 'app/utils/data/providers'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { Navigate, useLocation } from 'core/routing'
+import { DnsProvider, dnsProviders } from 'shared/data/providers'
 import { getFormContext, useWatch } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
@@ -15,6 +14,7 @@ import { Separator } from 'ui/utils/separator'
 import { cloudCredentials, CloudCredInput } from './components/cloud-cred'
 import { dnsCredentials, DNSCredInput } from './components/dns-cred'
 import { getProject } from './components/query'
+import { ProjectShell } from './components/shell'
 
 const enum DomainType {
   jepcloud = 1,

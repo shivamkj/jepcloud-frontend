@@ -2,13 +2,16 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { logoutMutationArgs } from 'app/utils/auth'
 import { DarkModeToggle } from 'core/dark-mode'
-import { useMutation } from 'core/react-query'
+import { useMutation, UseMutationOptions } from 'core/react-query'
 import { Button } from 'ui/core/button'
 
-export function Header() {
-  const { mutate, isPending } = useMutation(logoutMutationArgs)
+interface Props {
+  logoutOptions: UseMutationOptions
+}
+
+export function Header({ logoutOptions }: Props) {
+  const { mutate, isPending } = useMutation(logoutOptions)
 
   return (
     <header className="relative inset-x-0 top-0 shadow-md">

@@ -10,7 +10,6 @@ import { ViewEnvironmentPage } from 'app/pages/config/environement/view-environm
 import ProvidersList from 'app/pages/config/providers/list'
 import { ProvisionDB } from 'app/pages/db/provision-db'
 import Monitoring from 'app/pages/monitoring/list'
-import ProjectsPage from 'app/pages/projects/list-projects'
 import ServicesList from 'app/pages/services/listing'
 import { settingsWrapper } from 'app/pages/settings'
 import { Route, RouteObject } from 'core/routing/route-utils'
@@ -23,13 +22,6 @@ export const allRoutes: RouteObject[] = [
   // Onboarding Pages
   Route(routes.verify, () => import('app/pages/onboarding/verify-identity'), 'Verification'),
   Route(routes.createAccount, () => import('app/pages/onboarding/account-details'), 'Create Account'),
-  // Project Pages
-  Route(routes.projects, <ProjectsPage />, 'Projects'),
-  Route(routes.createProject, () => import('app/pages/projects/create-project'), 'Create'),
-  Route(routes.setupCluster, () => import('app/pages/projects/setup-cluster'), 'Setup'),
-  Route(routes.configureCluster, () => import('app/pages/projects/configure-project'), 'Configure'),
-  Route(routes.deleteProject, () => import('app/pages/projects/delete-project'), 'Delete'),
-  Route(routes.completeCluster, () => import('app/pages/projects/complete-setup'), 'Complete'),
   // Services
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // Monitoring
