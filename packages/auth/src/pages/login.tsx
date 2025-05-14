@@ -19,7 +19,7 @@ import { Account, AccountButton, ExistingAccount } from './components/login-acco
 import { Shell } from './components/shell'
 import { TermsAndConditions } from './components/terms-and-conditions'
 import { TextOverLine } from './components/text-over-line'
-import { getAccountsOptions, startEmailLogin } from './components/utils'
+import { getAccountsOptions, sendEmailOtp } from './components/utils'
 
 export default function Login() {
   const { orgId } = useParams<{ orgId: string }>()
@@ -31,8 +31,8 @@ export default function Login() {
   const accountsCount = accounts?.length ?? 0
 
   const { mutate, isPending } = useMutation({
-    mutationFn: startEmailLogin,
-    onSuccess: (args) => navigate(routes.emailVerify, { state: args }),
+    mutationFn: sendEmailOtp,
+    onSuccess: (res) => navigate(routes.toEmailVerify(orgId), { state: res }),
   })
 
   function emailLogin() {

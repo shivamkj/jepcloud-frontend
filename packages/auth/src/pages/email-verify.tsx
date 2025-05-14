@@ -1,36 +1,53 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { authUrl } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
+import { useMutation } from 'core/react-query'
+import { post } from 'core/request'
+import { navigate, Navigate, useLocation, useParams } from 'core/routing'
+import { describeError } from 'core/utils'
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
 import { useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader } from 'ui/core/card'
 import { CodeInput } from 'ui/inputs/code-input'
 import { Label } from 'ui/inputs/label'
+import { sendEmailOtp, SendOtpResponse } from './components/utils'
 
-export default function Enter2FA() {
+export default function VerifyEmail() {
+  const { orgId } = useParams<{ orgId: string }>()
+  const { state } = useLocation<SendOtpResponse>()
+  if (state == null) return <Navigate to={routes.toLogin(orgId)} replace />
+
   const otpRef = useRef<HTMLInputElement>(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<string | undefined>(undefined)
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async (otp: string) => {
+      const body = { org: orgId, states: [state.code], otp, email: state.email }
+      return await post<{ first: boolean; userId: number }>(`${authUrl}/email/verify`, body)
+    },
+    onSuccess: (res) => {
+      const route = res.first ? routes.toSetup2FA(orgId) : routes.toEnter2FA(orgId)
+      navigate(route, { replace: true, state: res.userId })
+    },
+    onError: (error) => setError(describeError(error).message),
+  })
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const formData = Object.fromEntries(new FormData(e.target as HTMLFormElement))
-    console.log(formData)
-    const code = '234422'
-    // Here you would typically validate the code and send it to your backend
-    if (code.length !== 6) {
-      setError('Please enter a valid 6-digit code')
-    } else {
-      setError('')
-      // TODO: Send code to backend for verification
-      console.log('Submitting code:', code)
+    const code = otpRef.current?.value
+    if (code?.length !== 6) {
+      return setError('Please enter a valid 6-digit code')
     }
+    if (error != undefined) setError(undefined)
+    mutate(code)
   }
 
   function handleResend() {
-    // TODO: Implement resend logic
-    console.log('Resending code')
+    sendEmailOtp(state!.email)
   }
 
   return (
@@ -53,7 +70,7 @@ export default function Enter2FA() {
                 </div>
               )}
             </div>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" loading={isPending}>
               Verify
             </Button>
           </form>

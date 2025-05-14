@@ -20,7 +20,8 @@ export function renderRoute(route: RouteObject) {
 export const routes = {
   login: `/auth/:orgId`,
   toLogin: (orgId: string) => `/auth/${orgId}`,
-  emailVerify: `/email-verify`,
+  emailVerify: `/email-verify/:orgId`,
+  toEmailVerify: (orgId: string) => `/email-verify/${orgId}`,
   oAuthRedirect: `/oauth-redirect`,
   enter2FA: `/2fa/:orgId`,
   toEnter2FA: (orgId: string) => `/2fa/${orgId}`,
