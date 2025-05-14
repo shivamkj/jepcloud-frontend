@@ -38,11 +38,6 @@ function getError(error: string): ErrorMessage {
       case 45:
       case 46:
         return { message: 'Bad Request', description: `Error Code ${errorCode}` }
-      case 47:
-        return {
-          message: 'User not Found',
-          description: 'Please create your account first, or ask your company to add you',
-        }
       case 48:
         return { message: 'Authentication Cancelled', description: 'Error Code 48' }
       case 49:

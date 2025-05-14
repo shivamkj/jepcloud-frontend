@@ -5,8 +5,8 @@ import EmailVerify from 'auth/pages/email-verify'
 import EnterTOTP from 'auth/pages/enter-totp'
 import Login from 'auth/pages/login'
 import OAuthRedirect from 'auth/pages/oauth-redirect'
+import AuthRedirect from 'auth/pages/redirect'
 import Setup2FA from 'auth/pages/setup-2fa'
-import NotFound from 'core/404-page'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 import { ErrorPage } from 'ui/notify/status-page'
@@ -28,7 +28,6 @@ export const routes = {
   setup2FA: `/setup-2fa/:orgId`,
   toSetup2FA: (orgId: string) => `/setup-2fa/${orgId}`,
   error: `/error`,
-  notFound: `/404`,
   // // --------------- Archived pages ---------------
   // emailSent: `/email-sent`,
   // emailLinkVerify: `/email-link-verify`,
@@ -41,7 +40,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
   Route(routes.error, <ErrorPage />, 'Error'),
-  Route('*', <NotFound hideHomeNav />, 'Not Found'),
+  Route('*', <AuthRedirect />, 'Not Found'),
 ]
 
 if (import.meta.env.DEV) {
