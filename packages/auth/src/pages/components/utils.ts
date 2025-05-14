@@ -3,12 +3,19 @@
 
 import { authUrl } from 'auth/utils/helpers'
 import { post } from 'core/request'
+import { wait } from 'core/utils'
 
 export async function startEmailLogin(email: string) {
   const code = await post<string>(`${authUrl}/login/start`, email)
   return { code, email }
 }
 
-// export async function startEmailSignup(data: SignupDetails) {
-//   await post(`${authUrl}/signup/start`, data)
-// }
+export const getAccountsOptions = { queryKey: ['accounts'], queryFn: getExistingAccount }
+
+export async function getExistingAccount() {
+  await wait(1000)
+  return [
+    { id: 1, name: 'Jane Smith', email: 'jane.smith@example.com' },
+    { id: 2, name: 'John Doe', email: 'john.doe@example.com' },
+  ]
+}

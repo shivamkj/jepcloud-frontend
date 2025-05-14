@@ -13,7 +13,7 @@ interface _ShellProps {
 
 export function Shell({ children, className }: _ShellProps) {
   return (
-    <section className="mx-auto flex h-screen flex-col items-center justify-center">
+    <section className="mx-auto flex h-screen max-w-md flex-col items-center justify-center">
       <div className="mb-6 flex items-center">
         <img className="mr-2 inline size-10" src={logoSvg} />
         <span className="text-2xl font-semibold text-gray-900">JEPCLOUD</span>

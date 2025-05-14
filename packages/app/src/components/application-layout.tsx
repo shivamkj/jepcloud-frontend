@@ -121,19 +121,19 @@ function UserDetails() {
   // const { data: user } = useQuery(userQueryArgs)
   const user = {
     id: 99,
-    firstName: 'Ramesh',
-    lastName: 'Gupta',
-    email: 'rameshgupta@jepcloud.com',
+    firstName: 'John',
+    lastName: 'Deo' as string | undefined,
+    email: 'john@jepcloud.com',
     onboarding: 9,
   }
 
   return (
     <MenuTrigger className="flex items-center border-t border-gray-300 p-4 max-xl:hidden">
       <span className="flex min-w-0 items-center gap-3">
-        <Avatar name={user!.firstName + (user?.lastName ?? '')} className="size-10" alt="" />
+        <Avatar name={user.firstName + (user.lastName ?? '')} className="size-10" alt="" />
         <span className="min-w-0">
-          <span className="block truncate text-left text-sm/5 font-medium text-gray-950">{user!.firstName}</span>
-          <span className="block truncate text-xs/5 font-normal text-gray-500">{user!.email}</span>
+          <span className="block truncate text-left text-sm/5 font-medium text-gray-950">{user.firstName}</span>
+          <span className="block truncate text-xs/5 font-normal text-gray-500">{user.email}</span>
         </span>
       </span>
       <RrAngleSmallUp className={navIconClass} />

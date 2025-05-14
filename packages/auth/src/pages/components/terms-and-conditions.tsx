@@ -2,10 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { privacyLink, termsLink } from 'auth/utils/helpers'
+import { clsx } from 'ui/utils'
 
 export function TermsAndConditions({ className }: { className?: string }) {
   return (
-    <p className={'text-center text-xs text-gray-600 ' + (className ?? '')}>
+    <p className={clsx('text-center text-xs text-gray-600', className)}>
       By proceeding, I agree to JepCloud's &nbsp;
       <a href={termsLink} target="_blank" className="border-b border-dotted border-gray-500">
         Terms of Service

@@ -11,7 +11,7 @@ export function renderRoute(route: RouteObject) {
   // const { pathname } = useLocation()
   const loggedIn = useAuth((s) => s.loggedIn)
 
-  const { data: _user, isLoading } = useQuery({
+  const { isLoading } = useQuery({
     ...userQueryArgs,
     enabled: loggedIn,
     throwOnError: true,
