@@ -1,11 +1,12 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl } from 'auth/utils/helpers'
+import { authRedirect, authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
+import { withRetry } from 'core/retry'
 import { Navigate, useLocation, useParams } from 'core/routing'
 import { describeError } from 'core/utils'
 import { useEffect, useRef, useState } from 'react'
@@ -60,9 +61,8 @@ export default function Setup2Fa() {
         org: orgId,
         userId: userId,
       }
-      await post(`${authUrl}/totp/complete`, body)
-      const redirectUrl = `${authUrl}/secure/refresh?orgId=${orgId}`
-      window.location.href = redirectUrl
+      await withRetry(() => post(`${authUrl}/totp/complete`, body))
+      authRedirect(orgId)
     } catch (error) {
       setError(describeError(error).message)
     } finally {

@@ -1,31 +1,42 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { authRedirect, authUrl } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
-import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
+import { useMutation } from 'core/react-query'
+import { post } from 'core/request'
+import { Navigate, useLocation, useParams } from 'core/routing'
+import { describeError } from 'core/utils'
 import { useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardHeader } from 'ui/core/card'
 import { CodeInput } from 'ui/inputs/code-input'
 import { Label } from 'ui/inputs/label'
+import { AlertDanger } from 'ui/notify/alert'
 
 export default function Enter2FA() {
+  const { orgId } = useParams<{ orgId: string }>()
+  const { state: userId } = useLocation<number>()
+  if (userId == null) return <Navigate to={routes.toLogin(orgId)} replace />
+
   const otpRef = useRef<HTMLInputElement>(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<string | undefined>(undefined)
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async (totp: string) => post(`${authUrl}/totp/verify`, { org: orgId, userId, totp }),
+    onSuccess: (_) => authRedirect(orgId),
+    onError: (error) => setError(describeError(error).message),
+  })
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const formData = Object.fromEntries(new FormData(e.target as HTMLFormElement))
-    console.log(formData)
-    const code = '234422'
-    // Here you would typically validate the code and send it to your backend
-    if (code.length !== 6) {
-      setError('Please enter a valid 6-digit code')
-    } else {
-      setError('')
-      // TODO: Send code to backend for verification
-      console.log('Submitting code:', code)
+    const code = otpRef.current?.value
+    if (code?.length !== 6) {
+      return setError('Please enter a valid 6-digit code')
     }
+    if (error != undefined) setError(undefined)
+    mutate(code)
   }
 
   return (
@@ -41,14 +52,9 @@ export default function Enter2FA() {
                 </Label>
                 <CodeInput inputRef={otpRef} />
               </div>
-              {error && (
-                <div className="flex items-center justify-center gap-2 text-sm text-red-500">
-                  <RrExclamation className="size-4" />
-                  {error}
-                </div>
-              )}
+              {error && <AlertDanger title={error} />}
             </div>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" loading={isPending}>
               Verify
             </Button>
           </form>
