@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Shell } from 'auth/components/shell'
-import { getOrgId } from 'auth/utils/orgId'
+import { getOrgId } from 'auth/utils/org-id'
 import { routes } from 'auth/utils/routes'
 import { navigate } from 'core/routing'
 import { describeError } from 'core/utils'

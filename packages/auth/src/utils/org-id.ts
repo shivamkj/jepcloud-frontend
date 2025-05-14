@@ -27,7 +27,7 @@ function extractDomain(input: string): string | undefined {
     // Parse the URL
     const parsedUrl = new URL(input.startsWith('//') ? `http:${input}` : input)
     return parsedUrl.hostname
-  } catch (error) {
+  } catch {
     return undefined
   }
 }
@@ -58,13 +58,15 @@ async function retrieveTxtDnsRecord(name: string, providers: DNSProvider[]): Pro
   }
 
   // If we've tried all providers and none worked
-  throw lastError || new InternalError('Invalid Input. No site found', 400)
+  throw lastError ?? new InternalError('Invalid Input. No site found', 400)
 }
 
 interface DNSProvider {
   getUrl: (name: string) => string
   extractRecord: (response: any) => string
 }
+
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 
 const google: DNSProvider = {
   getUrl: (name) => `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=TXT`,

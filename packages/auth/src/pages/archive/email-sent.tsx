@@ -29,10 +29,11 @@ export default function AuthEmailSent() {
 
   // if (state == null) return <Navigate to="/" />
 
-  const { email, signupData } = { email: 'temp@jepcloud.com', signupData: null }
-  const signup = signupData != null
+  // const { email, signupData } = state
+  // const signup = signupData != null
+  const email = 'temp@jepcloud.com'
 
-  async function handleResend() {
+  function handleResend() {
     setResendStatus('loading')
     try {
       // await (signup ? startEmailSignup(signupData) : startEmailLogin(email))
@@ -61,9 +62,9 @@ export default function AuthEmailSent() {
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Check your inbox</h1>
         <p className="text-gray-500">
-          {signup
+          {/* {signup
             ? 'Check your inbox to verify your email for creating your account at'
-            : 'If you have a valid account, you should have received a link on'}
+            : 'If you have a valid account, you should have received a link on'} */}
           &nbsp;
           <span className="font-medium text-gray-900">{email}</span>
         </p>

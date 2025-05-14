@@ -46,8 +46,8 @@ export default function VerifyEmail() {
     mutate(code)
   }
 
-  function handleResend() {
-    sendEmailOtp(state!.email)
+  async function handleResend() {
+    await sendEmailOtp(state!.email)
   }
 
   return (

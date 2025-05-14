@@ -1,9 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { login } from 'app/utils/auth'
-import { apiUrl } from 'app/utils/helpers'
 import { Shell } from 'auth/components/shell'
+import { authUrl } from 'auth/utils/helpers'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
 import { useQueryParams } from 'core/routing'
@@ -18,9 +17,9 @@ function MagicLinkVerification() {
     mutationKey: ['login'],
     mutationFn: async () => {
       const body = { code, email, secret, firstName: fn, lastName: ln, userId }
-      await post(`${apiUrl}/${signup ? 'signup' : 'login'}/verify`, body)
+      await post(`${authUrl}/${signup ? 'signup' : 'login'}/verify`, body)
     },
-    onSuccess: login,
+    // onSuccess: login,
     onError: undefined,
   })
 
