@@ -29,14 +29,22 @@ export const routes = {
   toSetup2FA: (orgId: string) => `/setup-2fa/${orgId}`,
   error: `/error`,
   notFound: `/404`,
+  // // --------------- Archived pages ---------------
+  // emailSent: `/email-sent`,
+  // emailLinkVerify: `/email-link-verify`,
 }
 
 export const allRoutes: RouteObject[] = [
   Route(routes.login, <Login />, 'Login', null),
-  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth', null),
-  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null),
+  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth'),
+  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA'),
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
   Route(routes.error, <ErrorPage />, 'Error'),
   Route('*', <NotFound hideHomeNav />, 'Not Found'),
 ]
+
+if (import.meta.env.DEV) {
+  // allRoutes.push(Route(routes.emailSent, () => import('auth/pages/archive/email-sent'), 'Email Sent'))
+  // allRoutes.push(Route(routes.emailLinkVerify, () => import('auth/pages/archive/email-link-verify'), 'Email Verify'))
+}

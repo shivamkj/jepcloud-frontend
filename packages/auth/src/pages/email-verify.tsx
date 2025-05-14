@@ -14,7 +14,7 @@ import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader } from 'ui/core/card'
 import { CodeInput } from 'ui/inputs/code-input'
 import { Label } from 'ui/inputs/label'
-import { sendEmailOtp, SendOtpResponse } from './components/utils'
+import { sendEmailOtp, SendOtpResponse } from '../components/utils'
 
 export default function VerifyEmail() {
   const { orgId } = useParams<{ orgId: string }>()

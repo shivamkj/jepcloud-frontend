@@ -15,11 +15,11 @@ import { Button } from 'ui/core/button'
 import { Input } from 'ui/inputs/input'
 import { AlertDanger } from 'ui/notify/alert'
 import { SpinnerScreen } from 'ui/notify/spinner'
-import { Account, AccountButton, ExistingAccount } from './components/login-account'
-import { Shell } from './components/shell'
-import { TermsAndConditions } from './components/terms-and-conditions'
-import { TextOverLine } from './components/text-over-line'
-import { getAccountsOptions, sendEmailOtp } from './components/utils'
+import { Account, AccountButton, ExistingAccount } from '../components/login-account'
+import { Shell } from '../components/shell'
+import { TermsAndConditions } from '../components/terms-and-conditions'
+import { TextOverLine } from '../components/text-over-line'
+import { getAccountsOptions, sendEmailOtp } from '../components/utils'
 
 export default function Login() {
   const { orgId } = useParams<{ orgId: string }>()
