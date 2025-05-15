@@ -18,15 +18,16 @@ export function renderRoute(route: RouteObject) {
 }
 
 export const routes = {
+  root: `/`,
   login: `/auth/:orgId`,
-  toLogin: (orgId: string) => `/auth/${orgId}`,
+  toLogin: (orgId: number) => `/auth/${orgId}`,
   emailVerify: `/email-verify/:orgId`,
-  toEmailVerify: (orgId: string) => `/email-verify/${orgId}`,
+  toEmailVerify: (orgId: number) => `/email-verify/${orgId}`,
   oAuthRedirect: `/oauth-redirect`,
   enter2FA: `/2fa/:orgId`,
-  toEnter2FA: (orgId: string) => `/2fa/${orgId}`,
+  toEnter2FA: (orgId: number) => `/2fa/${orgId}`,
   setup2FA: `/setup-2fa/:orgId`,
-  toSetup2FA: (orgId: string) => `/setup-2fa/${orgId}`,
+  toSetup2FA: (orgId: number) => `/setup-2fa/${orgId}`,
   error: `/error`,
   // // --------------- Archived pages ---------------
   // emailSent: `/email-sent`,

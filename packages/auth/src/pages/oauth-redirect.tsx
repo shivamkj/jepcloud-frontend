@@ -11,16 +11,16 @@ export default function OAuthRedirect() {
   const { error, new: isNew, success, org, userId } = useQueryParams()
 
   useEffect(() => {
-    if (org == null) {
-      return navigate(routes.error, { replace: true })
-    }
+    const orgId = org != null ? parseInt(org) : NaN
+    if (Number.isNaN(orgId)) return navigate(routes.error, { replace: true })
     const userIdInt = parseInt(userId!)
+
     if (isNew) {
-      navigate(routes.toSetup2FA(org), { state: userIdInt })
+      navigate(routes.toSetup2FA(orgId), { state: userIdInt })
     } else if (success) {
-      navigate(routes.toEnter2FA(org), { state: userIdInt })
+      navigate(routes.toEnter2FA(orgId), { state: userIdInt })
     } else {
-      navigate(routes.toLogin(org), { state: error ? getError(error) : unExpectedError(104) })
+      navigate(routes.toLogin(orgId), { state: error ? getError(error) : unExpectedError(104) })
     }
   }, [])
 

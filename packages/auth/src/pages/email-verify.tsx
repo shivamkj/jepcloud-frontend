@@ -1,12 +1,12 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl } from 'auth/utils/helpers'
+import { authUrl, useOrgId } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
-import { navigate, Navigate, useLocation, useParams } from 'core/routing'
+import { navigate, Navigate, useLocation } from 'core/routing'
 import { describeError } from 'core/utils'
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
 import { useRef, useState } from 'react'
@@ -17,7 +17,9 @@ import { Label } from 'ui/inputs/label'
 import { sendEmailOtp, SendOtpResponse } from '../components/utils'
 
 export default function VerifyEmail() {
-  const { orgId } = useParams<{ orgId: string }>()
+  const orgId = useOrgId()
+  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
+
   const { state } = useLocation<SendOtpResponse>()
   if (state == null) return <Navigate to={routes.toLogin(orgId)} replace />
 

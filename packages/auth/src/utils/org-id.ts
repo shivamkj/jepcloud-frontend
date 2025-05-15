@@ -3,14 +3,17 @@
 
 import { InternalError } from 'core/utils'
 
-export async function getOrgId(input: string) {
+export async function getOrgId(input: string): Promise<number> {
   const domain = extractDomain(input.trim())
   if (domain == null) throw new InternalError('Invalid input', 400)
   const cached = localStorage.getItem(domain)
-  if (cached) return cached
+  if (cached) {
+    const orgId = parseInt(cached)
+    if (!Number.isNaN(orgId)) return orgId
+  }
   const record = await retrieveTxtDnsRecord(`_j.${domain}`, [google, cloudflare])
   const orgId = parseInt(record)
-  if (orgId == 0 || Number.isNaN(orgId)) throw new InternalError('Domain value error', 400)
+  if (Number.isNaN(orgId)) throw new InternalError('Domain value error', 400)
   localStorage.setItem(domain, orgId.toString())
   return orgId
 }

@@ -1,12 +1,12 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authRedirect, authUrl } from 'auth/utils/helpers'
+import { authRedirect, authUrl, useOrgId } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/dark-mode'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
-import { Navigate, useLocation, useParams } from 'core/routing'
+import { Navigate, useLocation } from 'core/routing'
 import { describeError } from 'core/utils'
 import { useRef, useState } from 'react'
 import { Button } from 'ui/core/button'
@@ -16,7 +16,9 @@ import { Label } from 'ui/inputs/label'
 import { AlertDanger } from 'ui/notify/alert'
 
 export default function Enter2FA() {
-  const { orgId } = useParams<{ orgId: string }>()
+  const orgId = useOrgId()
+  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
+
   const { state: userId } = useLocation<number>()
   if (userId == null) return <Navigate to={routes.toLogin(orgId)} replace />
 

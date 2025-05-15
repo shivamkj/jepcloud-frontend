@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl } from 'auth/utils/helpers'
+import { authUrl, useOrgId } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { useMutation, useQuery } from 'core/react-query'
-import { navigate, useLocation, useParams } from 'core/routing'
+import { Navigate, navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { ErrorMessage, validEmail } from 'core/utils'
 import { Google } from 'icons/custom/brands/google'
@@ -22,7 +22,8 @@ import { TextOverLine } from '../components/text-over-line'
 import { getAccountsOptions, sendEmailOtp } from '../components/utils'
 
 export default function Login() {
-  const { orgId } = useParams<{ orgId: string }>()
+  const orgId = useOrgId()
+  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
   const { state: error } = useLocation<ErrorMessage | undefined>()
 
   const emailRef = useRef<HTMLInputElement>(null)
@@ -49,7 +50,7 @@ export default function Login() {
 
   return (
     <Shell>
-      {error && <AlertDanger title={error.message} description={error.description} className="mb-4" />}
+      {error?.message && <AlertDanger title={error.message} description={error.description} className="mb-4" />}
 
       <h1 className="mb-6 text-2xl font-semibold text-gray-900">Sign in to your account</h1>
 

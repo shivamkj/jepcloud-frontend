@@ -23,7 +23,7 @@ export default function AuthRedirect() {
       setLoading(true)
       if (error) setError(undefined)
       const orgId = await getOrgId(domainRef.current!.value)
-      navigate(routes.toLogin(orgId.toString()))
+      navigate(routes.toLogin(orgId))
     } catch (err) {
       setError(describeError(err).message)
     } finally {
