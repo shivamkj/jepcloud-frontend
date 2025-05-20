@@ -2,7 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { DarkModeToggleFloating } from 'core/dark-mode'
+import { init } from 'core/init'
+import 'ui/styles.css'
 import './styles.css'
+
+init(<TestPage />)
 
 export function TestPage() {
   return (
