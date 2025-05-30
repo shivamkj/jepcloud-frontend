@@ -7,7 +7,8 @@ import { Button, ButtonProps } from './core/button'
 
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
-export * from 'react-hook-form'
+export { useFieldArray, useForm, useWatch } from 'react-hook-form'
+export type { FieldValues, Path, SubmitHandler, UseFormRegister, UseFormReturn, UseFormWatch } from 'react-hook-form'
 
 export interface FormContextData<T extends FieldValues> {
   formHook: UseFormReturn<T>
@@ -18,6 +19,10 @@ export const FormContext = createContext<FormContextData<any> | null>(null)
 
 export function getFormContext<T extends FieldValues>() {
   return useContext(FormContext) as FormContextData<T>
+}
+
+export function useFormHook<T extends FieldValues>() {
+  return useContext(FormContext)!.formHook as UseFormReturn<T>
 }
 
 export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {

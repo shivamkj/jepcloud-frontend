@@ -46,6 +46,6 @@ export const allRoutes: RouteObject[] = [
 
 // Add test path only during development to easily test react & tailwind components in isolation
 if (import.meta.env.DEV) {
-  const { TestPage } = await import('ai-gen-test/index')
+  const { TestPage } = await import('ai-gen-test/page')
   allRoutes.push(Route('/test', <TestPage />, 'Test', null, { isPublic: true }))
 }
