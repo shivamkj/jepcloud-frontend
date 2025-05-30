@@ -6,7 +6,6 @@ import { CardContent, SectionCard } from 'ui/core/card'
 import { Label } from 'ui/inputs/label'
 import { Select } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'ui/interactive/accordion'
 import { DBFormValues } from './constants'
 
 interface MaintenanceSettingsCardProps {
@@ -48,41 +47,35 @@ export function MaintenanceSettingsCard({ readOnly }: MaintenanceSettingsCardPro
             ]}
           />
         </div>
-
         <div className="space-y-2 pt-4">
-          <Accordion className="w-full">
-            <AccordionItem id="advanced-settings">
-              <AccordionTrigger>Advanced Maintenance Settings</AccordionTrigger>
-              <AccordionContent>
-                <div className="space-y-4 pt-2">
-                  <div className="flex items-center space-x-2">
-                    <Switch id="autoMinorVersionUpgrade" defaultChecked={true} disabled={readOnly} />
-                    <Label htmlFor="autoMinorVersionUpgrade">Auto Minor Version Upgrade</Label>
-                  </div>
+          <div>Advanced Maintenance Settings</div>
 
-                  <div className="flex items-center space-x-2">
-                    <Switch id="deleteAutomatedBackups" defaultChecked={true} disabled={readOnly} />
-                    <Label htmlFor="deleteAutomatedBackups">Delete Automated Backups with Instance</Label>
-                  </div>
+          <div className="space-y-4 pt-2">
+            <div className="flex items-center space-x-2">
+              <Switch id="autoMinorVersionUpgrade" defaultChecked={true} disabled={readOnly} />
+              <Label htmlFor="autoMinorVersionUpgrade">Auto Minor Version Upgrade</Label>
+            </div>
 
-                  <Select<DBFormValues>
-                    name="backupRetention"
-                    label="Backup Retention Period (days)"
-                    placeholder="Select retention period"
-                    disabled={readOnly}
-                    options={[
-                      { value: '1', label: '1 day' },
-                      { value: '7', label: '7 days' },
-                      { value: '14', label: '14 days' },
-                      { value: '30', label: '30 days' },
-                      { value: '60', label: '60 days' },
-                      { value: '90', label: '90 days' },
-                    ]}
-                  />
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+            <div className="flex items-center space-x-2">
+              <Switch id="deleteAutomatedBackups" defaultChecked={true} disabled={readOnly} />
+              <Label htmlFor="deleteAutomatedBackups">Delete Automated Backups with Instance</Label>
+            </div>
+
+            <Select<DBFormValues>
+              name="backupRetention"
+              label="Backup Retention Period (days)"
+              placeholder="Select retention period"
+              disabled={readOnly}
+              options={[
+                { value: '1', label: '1 day' },
+                { value: '7', label: '7 days' },
+                { value: '14', label: '14 days' },
+                { value: '30', label: '30 days' },
+                { value: '60', label: '60 days' },
+                { value: '90', label: '90 days' },
+              ]}
+            />
+          </div>
         </div>
       </CardContent>
     </SectionCard>

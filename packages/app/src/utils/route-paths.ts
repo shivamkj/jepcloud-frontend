@@ -13,6 +13,9 @@ export const routes = {
   monitoringHome: '/monitoring',
   ciHome: '/ci',
   // settings
+  billing: '/settings/billing',
+  team: '/settings/team',
+  domains: '/settings/domains',
   listRepo: '/repo',
   providersList: '/providers',
   environmentList: '/environments',

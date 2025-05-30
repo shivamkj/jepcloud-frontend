@@ -29,6 +29,9 @@ export const allRoutes: RouteObject[] = [
   // CI/CD
   Route(routes.ciHome, <CI />, 'CI', homeWrapper),
   // Settings
+  Route(routes.team, () => import('app/pages/settings/team'), 'Team', settingsWrapper),
+  Route(routes.billing, () => import('app/pages/settings/billing'), 'Billing', settingsWrapper),
+  Route(routes.domains, () => import('app/pages/settings/domains'), 'Domains', settingsWrapper),
   Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', settingsWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
   Route(routes.environmentList, <EnvironmentsList />, 'Environments', settingsWrapper),
