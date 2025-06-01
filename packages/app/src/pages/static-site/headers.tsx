@@ -75,9 +75,10 @@ export default function HeadersConfigPage() {
   }
 
   function addHeader(pathIndex: number) {
-    const currentPath = `pathConfigs.${pathIndex}.headers`
-    // @ts-expect-error
-    formHook.setValue(currentPath, [...formHook.getValues(currentPath), { id: `h${Date.now()}`, name: '', value: '' }])
+    formHook.setValue(`pathConfigs.${pathIndex}.headers`, [
+      ...formHook.getValues(`pathConfigs.${pathIndex}.headers`),
+      { id: `h${Date.now()}`, name: '', value: '' },
+    ])
     forceUpdate()
   }
 

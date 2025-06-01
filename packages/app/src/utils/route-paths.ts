@@ -16,6 +16,8 @@ export const routes = {
   billing: '/settings/billing',
   team: '/settings/team',
   domains: '/settings/domains',
+  domainDetails: '/settings/domains/:id',
+  toDomainDetails: (id: string) => `/settings/domains/${id}`,
   listRepo: '/repo',
   providersList: '/providers',
   environmentList: '/environments',

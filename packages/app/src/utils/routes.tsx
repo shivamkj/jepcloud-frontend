@@ -32,11 +32,12 @@ export const allRoutes: RouteObject[] = [
   Route(routes.team, () => import('app/pages/settings/team'), 'Team', settingsWrapper),
   Route(routes.billing, () => import('app/pages/settings/billing'), 'Billing', settingsWrapper),
   Route(routes.domains, () => import('app/pages/settings/domains'), 'Domains', settingsWrapper),
+  Route(routes.domainDetails, () => import('app/pages/config/domains/domain-details'), 'Details', settingsWrapper),
   Route(routes.listRepo, () => import('app/pages/config/repo/list'), 'Repositories', settingsWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
   Route(routes.environmentList, <EnvironmentsList />, 'Environments', settingsWrapper),
-  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', containerXl),
-  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', containerXl),
+  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
+  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', settingsWrapper),
   // Databases
   Route(routes.provisionDb, <ProvisionDB />, 'Environment', containerXl),
   // Server Routes

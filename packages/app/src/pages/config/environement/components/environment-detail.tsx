@@ -54,7 +54,7 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <>
       <Button variant="ghost" onClick={() => navigate(-1)} className="mb-6">
         <RrAngleSmallLeft className="mr-2 size-4" />
         Back to Environments
@@ -99,6 +99,6 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
 
         {(isEditing || isNew) && <AddVariableForm onAddVariable={handleAddVariable} />}
       </Card>
-    </div>
+    </>
   )
 }

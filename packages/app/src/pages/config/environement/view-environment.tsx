@@ -28,11 +28,9 @@ export function ViewEnvironmentPage() {
       render={(env) => {
         if (!env) {
           return (
-            <div className="container mx-auto px-4 py-8">
-              <div className="text-center">
-                <p className="mb-4">Environment not found</p>
-                <Button onClick={() => navigate(-1)}>Back to Environments</Button>
-              </div>
+            <div className="text-center">
+              <p className="mb-4">Environment not found</p>
+              <Button onClick={() => navigate(-1)}>Back to Environments</Button>
             </div>
           )
         }
