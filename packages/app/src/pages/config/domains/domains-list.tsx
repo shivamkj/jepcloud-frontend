@@ -37,7 +37,7 @@ export default function DomainsList() {
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th>Type</th>
+                    <th>Provider</th>
                     <th>Last Updated</th>
                     <th style={{ textAlign: 'right' }}>Actions</th>
                   </tr>
