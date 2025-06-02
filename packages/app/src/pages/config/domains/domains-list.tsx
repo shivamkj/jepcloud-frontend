@@ -11,7 +11,7 @@ import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardHeader } from 'ui/core/card'
 import { Table } from 'ui/core/table'
-import { Domain } from './components/domain-types'
+import { DomainListing } from './components/domain-types'
 import { allDomainKey, fetchDomainList } from './components/query'
 
 export default function DomainsList() {
@@ -27,7 +27,7 @@ export default function DomainsList() {
         </Button>
       </div>
 
-      <RenderQueryPage<Domain[]>
+      <RenderQueryPage<DomainListing[]>
         result={queryResult}
         render={(environments) => (
           <Card>
@@ -47,7 +47,7 @@ export default function DomainsList() {
                     <tr key={domain.id}>
                       <td className="font-medium">{domain.name}</td>
                       <td>
-                        <Badge>{domain.registrar}</Badge>
+                        <Badge>{domain.provider}</Badge>
                       </td>
                       <td>{format(domain.updatedAt, 'MMM dd, yyyy HH:mm')}</td>
                       <td className="text-right">
