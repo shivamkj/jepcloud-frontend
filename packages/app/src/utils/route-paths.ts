@@ -18,7 +18,6 @@ export const routes = {
   domains: '/settings/domains',
   domainDetails: '/settings/domains/:id',
   toDomainDetails: (id: string) => `/settings/domains/${id}`,
-  listRepo: '/repo',
   providersList: '/providers',
   environmentList: '/environments',
   environmentCreate: '/environments/new',

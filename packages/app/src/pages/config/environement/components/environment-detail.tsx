@@ -49,7 +49,7 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
 
   function handleAddVariable(envValues: EnvVariable[]) {
     const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
-    const currentVariables = formHook.getValues('variables') || []
+    const currentVariables = formHook.getValues('variables') ?? []
 
     // Create a map of existing variables for quick lookup
     const variableMap = new Map(currentVariables.map((v) => [v.key, v]))
