@@ -5,7 +5,7 @@ import { ApplicationLayout } from 'app/components/application-layout'
 import { containerXl } from 'app/components/container'
 import CI from 'app/pages/ci/list'
 import { CreateEnvironmentPage } from 'app/pages/config/environement/create-environment'
-import { EnvironmentsList } from 'app/pages/config/environement/environments-page'
+import { ListEnvironmentsPage } from 'app/pages/config/environement/list-environments'
 import { ViewEnvironmentPage } from 'app/pages/config/environement/view-environment'
 import ProvidersList from 'app/pages/config/providers/list'
 import { ProvisionDB } from 'app/pages/db/provision-db'
@@ -34,7 +34,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.domains, () => import('app/pages/config/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.domainDetails, () => import('app/pages/config/domains/domain-details'), 'Details', settingsWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
-  Route(routes.environmentList, <EnvironmentsList />, 'Environments', settingsWrapper),
+  Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
   Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', settingsWrapper),
   // Databases

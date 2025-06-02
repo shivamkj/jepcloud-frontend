@@ -36,5 +36,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "exclude": ["node_modules/*", "shadcn/"]
+  "exclude": ["node_modules/*", "shadcn/", "packages/ai-gen-test/"]
 }

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { EnvVariable } from 'app/components/env-vars/schema'
 import { wait } from 'core/utils'
 import { EnvDetail, EnvListing } from './schema'
 
@@ -10,8 +11,13 @@ export function environmentKey(id: string) {
   return ['environment', id]
 }
 
+interface MockEnv extends EnvListing {
+  isProd?: boolean
+  variables?: EnvVariable[]
+}
+
 // Mock API functions - replace with real API calls in production
-const mockEnvironments: EnvListing[] = [
+const mockEnvironments: MockEnv[] = [
   {
     id: '1',
     name: 'production',
@@ -38,19 +44,19 @@ const mockEnvironments: EnvListing[] = [
 
 export async function fetchEnvironments(): Promise<EnvListing[]> {
   await wait(800)
-  return mockEnvironments
+  return mockEnvironments as EnvListing[]
 }
 
 export async function fetchEnvironment(id: string): Promise<EnvListing | undefined> {
   await wait(800)
   const env = mockEnvironments.find((e) => e.id === id)
   if (!env) throw new Error('Environment not found')
-  return env
+  return env as EnvListing
 }
 
-export async function createEnvironment(data: EnvDetail): Promise<EnvListing> {
+export async function createEnvironment(data: EnvDetail): Promise<MockEnv> {
   await wait(800)
-  const newEnv: EnvListing = {
+  const newEnv: MockEnv = {
     ...data,
     id: Date.now().toString(),
     updatedAt: new Date().toISOString(),
@@ -59,12 +65,12 @@ export async function createEnvironment(data: EnvDetail): Promise<EnvListing> {
   return newEnv
 }
 
-export async function updateEnvironment(id: string, data: EnvDetail): Promise<EnvListing> {
+export async function updateEnvironment(id: string, data: EnvDetail): Promise<MockEnv> {
   await wait(800)
   const index = mockEnvironments.findIndex((e) => e.id === id)
   if (index === -1) throw new Error('Environment not found')
 
-  const updatedEnv: EnvListing = {
+  const updatedEnv: MockEnv = {
     ...data,
     id,
     updatedAt: new Date().toISOString(),

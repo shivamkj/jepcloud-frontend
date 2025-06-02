@@ -4,7 +4,7 @@
 import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
 import { navigate, useParams } from 'core/routing'
 import { Button } from 'ui/core/button'
-import { EnvironmentDetail } from './components/environment-detail'
+import { EnvironmentForm } from './components/environment-detail'
 import { environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
 import { EnvDetail, EnvListing } from './components/schema'
 
@@ -36,7 +36,7 @@ export function ViewEnvironmentPage() {
         }
 
         return (
-          <EnvironmentDetail
+          <EnvironmentForm
             environment={env}
             onSubmit={handleSubmit}
             // Reset any pending changes

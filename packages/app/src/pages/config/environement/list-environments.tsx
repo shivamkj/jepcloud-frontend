@@ -14,7 +14,7 @@ import { Table } from 'ui/core/table'
 import { allEnvironmentKey, fetchEnvironments } from './components/query'
 import { EnvListing } from './components/schema'
 
-export function EnvironmentsList() {
+export function ListEnvironmentsPage() {
   const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: fetchEnvironments })
 
   return (

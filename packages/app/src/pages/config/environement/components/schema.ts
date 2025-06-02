@@ -12,7 +12,9 @@ export const envDetail = s.object({
 
 export type EnvDetail = InferType<typeof envDetail>
 
-export interface EnvListing extends EnvDetail {
+export interface EnvListing {
   id: string
+  name: string
+  isProd?: boolean
   updatedAt: string
 }

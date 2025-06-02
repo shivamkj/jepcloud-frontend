@@ -22,7 +22,7 @@ interface Props {
   onCancel?: () => void
 }
 
-export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCancel }: Props) {
+export function EnvironmentForm({ environment, isNew = false, onSubmit, onCancel }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)
 
   const formHook = useForm<EnvDetail>({ defaultValues: environment })
