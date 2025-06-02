@@ -5,8 +5,8 @@ import { Globe, Search } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Card } from 'ui/core/card'
 import { Input } from 'ui/inputs/input'
-import { Subdomain } from './domain'
-import { SSLCertificateDetails } from './ssl-certificate-details'
+import { Subdomain } from './domain-types'
+import { SubdomainCard } from './subdomain-card'
 
 interface Props {
   subdomains: Subdomain[]
@@ -14,14 +14,14 @@ interface Props {
 
 export function SubdomainList({ subdomains }: Props) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [expandedSubdomain, setExpandedSubdomain] = useState<string | null>(null)
+  const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)
 
   const filteredSubdomains = subdomains.filter((subdomain) =>
     subdomain.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
   function toggleExpand(id: string) {
-    setExpandedSubdomain(expandedSubdomain === id ? null : id)
+    setExpandedSubdomain(expandedSubdomain === id ? undefined : id)
   }
 
   return (
@@ -45,28 +45,13 @@ export function SubdomainList({ subdomains }: Props) {
 
       <div className="space-y-4">
         {filteredSubdomains.length > 0 ? (
-          filteredSubdomains.map((subdomain) => (
-            <div key={subdomain.id} className="overflow-hidden rounded-lg border">
-              <div
-                className="flex cursor-pointer items-center justify-between p-4"
-                onClick={() => toggleExpand(subdomain.id)}>
-                <div>
-                  <h3 className="font-medium">{subdomain.name}</h3>
-                  <p className="text-sm">
-                    {subdomain.type} Record • {subdomain.value}
-                  </p>
-                </div>
-                <div>
-                  <div className="text-sm text-gray-800">View Details</div>
-                </div>
-              </div>
-
-              {expandedSubdomain === subdomain.id && subdomain.sslCertificate && (
-                <div className="border-t p-4">
-                  <SSLCertificateDetails certificate={subdomain.sslCertificate} />
-                </div>
-              )}
-            </div>
+          filteredSubdomains.map((subdomain, index) => (
+            <SubdomainCard
+              key={index}
+              subdomain={subdomain}
+              expandedSubdomain={expandedSubdomain}
+              toggleExpand={toggleExpand}
+            />
           ))
         ) : (
           <div className="py-8 text-center">No subdomains found matching your search</div>

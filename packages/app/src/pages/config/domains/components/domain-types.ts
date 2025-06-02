@@ -23,6 +23,13 @@ export interface Domain {
   id: string
   name: string
   registrar: string
+  updatedAt: string
+}
+
+export interface DomainDetails {
+  id: string
+  name: string
+  registrar: string
   status: string
   createdAt: string
   expiresAt: string

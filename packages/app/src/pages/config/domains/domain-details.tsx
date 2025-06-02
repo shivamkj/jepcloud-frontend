@@ -1,15 +1,15 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Shield } from 'icons/lucide-react'
+import { formatDistanceToNow } from 'core/lib'
+import { Calendar, Clock, Globe } from 'icons/lucide-react'
 import { Badge } from 'ui/core/badge'
 import { Card } from 'ui/core/card'
-import { Domain } from './components/domain'
-import DomainHeader from './components/domain-header'
+import type { DomainDetails } from './components/domain-types'
 import { SubdomainList } from './components/subdomain-list'
 
 // Mock data for demonstration
-const mockDomain: Domain = {
+const mockDomain: DomainDetails = {
   id: '1',
   name: 'example.com',
   registrar: 'Cloudflare',
@@ -66,51 +66,47 @@ const mockDomain: Domain = {
   ],
 }
 
-export function DomainDetails() {
+export default function DomainDetails() {
+  const expiresIn = formatDistanceToNow(new Date(mockDomain.expiresAt), { addSuffix: true })
+
   return (
     <>
-      <DomainHeader domain={mockDomain} />
-
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <SubdomainList subdomains={mockDomain.subdomains} />
-        </div>
-
-        <div className="lg:col-span-1">
-          <Card className="p-6">
-            <h3 className="mb-4 flex items-center text-xl font-semibold">
-              <Shield className="mr-2 size-5" />
-              SSL Certificate Summary
-            </h3>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Total Certificates</span>
-                <Badge variant="outline">{mockDomain.subdomains.length}</Badge>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Active</span>
-                <Badge variant="success">
-                  {mockDomain.subdomains.filter((s) => s.sslCertificate?.status === 'active').length}
-                </Badge>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Expiring Soon</span>
-                <Badge variant="warning">
-                  {mockDomain.subdomains.filter((s) => s.sslCertificate?.status === 'expiring-soon').length}
-                </Badge>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Expired</span>
-                <Badge variant="destructive">
-                  {mockDomain.subdomains.filter((s) => s.sslCertificate?.status === 'expired').length}
+      {/* Domain Header */}
+      <Card className="p-6">
+        <div className="flex flex-row items-center justify-between">
+          <div className="mb-4 flex items-center md:mb-0">
+            <div className="mr-4 rounded-full p-3">
+              <Globe className="size-8" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-semibold">{mockDomain.name}</h1>
+              <div className="text-sm">
+                Registered with {mockDomain.registrar}
+                <Badge variant={mockDomain.status === 'active' ? 'default' : 'outline'} className="ml-2">
+                  {mockDomain.status}
                 </Badge>
               </div>
             </div>
-          </Card>
+          </div>
+
+          <div className="flex flex-row gap-8">
+            <div className="flex items-center">
+              <Calendar className="mr-2 size-4" />
+              <span className="mr-1">Created:</span>
+              <span>{new Date(mockDomain.createdAt).toLocaleDateString()}</span>
+            </div>
+            <div className="flex items-center">
+              <Clock className="mr-2 size-4" />
+              <span className="mr-1">Expires:</span>
+              <span className={expiresIn.includes('ago') ? 'text-red-500' : ''}>{expiresIn}</span>
+            </div>
+          </div>
         </div>
+      </Card>
+
+      <div className="mt-8">
+        <SubdomainList subdomains={mockDomain.subdomains} />
       </div>
     </>
   )
 }
-
-export default DomainDetails
