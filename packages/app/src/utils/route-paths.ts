@@ -19,10 +19,16 @@ export const routes = {
   domainDetails: '/settings/domains/:id',
   toDomainDetails: (id: string) => `/settings/domains/${id}`,
   providersList: '/providers',
+  // Environments
   environmentList: '/environments',
-  environmentCreate: '/environments/new',
+  environmentCreate: '/environment/new',
   environmentView: '/environment/:id',
   toEnvironmentDetail: (id: string) => `/environment/${id}`,
+  // Registries
+  registryList: '/registries',
+  registryCreate: '/registry/new',
+  registryView: '/registry/:id',
+  toRegistryDetail: (id: string) => `/registry/${id}`,
   // service listing and creation
   provisionDb: '/db/new',
   // auth route

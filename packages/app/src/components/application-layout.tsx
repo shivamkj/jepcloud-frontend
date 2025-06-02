@@ -101,7 +101,7 @@ function SideBar({ menuList, backLink }: { menuList: Menu[]; backLink?: string }
 
       {backLink && (
         <div
-          className="mx-2 my-4 flex items-center rounded border border-gray-200 p-1"
+          className="mx-2 my-4 flex items-center rounded-lg border border-gray-200 p-1"
           onClick={(_) => navigate(backLink)}>
           <RrAngleSmallLeft className="size-4" />
           <span className="text-sm">Go Back</span>

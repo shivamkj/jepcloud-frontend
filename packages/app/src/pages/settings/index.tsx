@@ -4,17 +4,19 @@
 import { ApplicationLayout } from 'app/components/application-layout'
 import { routes } from 'app/utils/route-paths'
 import { RrFileInvoice } from 'icons/rr/fi-rr-file-invoice'
+import { RrList } from 'icons/rr/fi-rr-list'
 import { RrRestock } from 'icons/rr/fi-rr-restock'
 import { RrSystemCloud } from 'icons/rr/fi-rr-system-cloud'
 import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
 import { RrWorld } from 'icons/rr/fi-rr-world'
 
 export const settingsMenu = [
-  { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
-  { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
   { name: 'Billing', icon: <RrFileInvoice />, id: routes.billing },
   { name: 'Team', icon: <RrTeamCheck />, id: routes.team },
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
+  { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
+  { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
+  { name: 'Container Registry', icon: <RrList />, id: routes.registryList },
 ]
 
 export const settingsWrapper = <ApplicationLayout menuList={settingsMenu} backLink={routes.servicesList} />
