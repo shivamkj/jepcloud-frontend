@@ -12,9 +12,8 @@ import { useState } from 'react'
 import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/card'
-import { AddVariableForm } from './add-variable-form'
 import { ManageEnvVariables } from './manage-env-variables'
-import { envDetail, EnvDetail, EnvVariable } from './schema'
+import { envDetail, EnvDetail } from './schema'
 
 interface Props {
   environment?: EnvDetail
@@ -45,19 +44,6 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
     else setIsEditing(false)
     formHook.reset()
     onCancel?.()
-  }
-
-  function handleAddVariable(envValues: EnvVariable[]) {
-    const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
-    const currentVariables = formHook.getValues('variables') ?? []
-
-    // Create a map of existing variables for quick lookup
-    const variableMap = new Map(currentVariables.map((v) => [v.key, v]))
-    // Update existing keys or add new ones
-    filtered.forEach((variable) => variableMap.set(variable.key, variable))
-
-    // Convert map back to array
-    formHook.setValue('variables', Array.from(variableMap.values()))
   }
 
   return (
@@ -103,8 +89,6 @@ export function EnvironmentDetail({ environment, isNew = false, onSubmit, onCanc
             )}
           </CardFooter>
         </Form>
-
-        {(isEditing || isNew) && <AddVariableForm onAddVariable={handleAddVariable} />}
       </Card>
     </>
   )

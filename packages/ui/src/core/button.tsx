@@ -47,11 +47,17 @@ export interface ButtonProps {
 export const Button = forwardRef(__Button)
 
 function __Button(
-  { className, variant, size, loading, title, children, ...props }: ButtonProps,
+  { className, variant, size, loading, title, children, type, ...props }: ButtonProps,
   ref: React.ForwardedRef<HTMLButtonElement>
 ) {
   return (
-    <button ref={ref} className={buttonVariants({ variant, size, className })} disabled={loading} {...props}>
+    <button
+      ref={ref}
+      className={buttonVariants({ variant, size, className })}
+      // Important to add default type as button, otherwise non-submit button inside forms would cause bugs
+      type={type ?? 'button'}
+      disabled={loading}
+      {...props}>
       {loading ? <Spinner size="sm" /> : (title ?? children)}
     </button>
   )

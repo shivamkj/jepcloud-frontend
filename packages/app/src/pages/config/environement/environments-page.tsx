@@ -12,7 +12,7 @@ import { Button } from 'ui/core/button'
 import { Card, CardContent, CardHeader } from 'ui/core/card'
 import { Table } from 'ui/core/table'
 import { allEnvironmentKey, fetchEnvironments } from './components/query'
-import { Environment } from './components/schema'
+import { EnvListing } from './components/schema'
 
 export function EnvironmentsList() {
   const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: fetchEnvironments })
@@ -27,7 +27,7 @@ export function EnvironmentsList() {
         </Button>
       </div>
 
-      <RenderQueryPage<Environment[]>
+      <RenderQueryPage<EnvListing[]>
         result={queryResult}
         render={(environments) => (
           <Card>

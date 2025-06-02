@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { wait } from 'core/utils'
-import { EnvDetail, Environment } from './schema'
+import { EnvDetail, EnvListing } from './schema'
 
 export const allEnvironmentKey = ['environment']
 
@@ -11,7 +11,7 @@ export function environmentKey(id: string) {
 }
 
 // Mock API functions - replace with real API calls in production
-const mockEnvironments: Environment[] = [
+const mockEnvironments: EnvListing[] = [
   {
     id: '1',
     name: 'production',
@@ -36,21 +36,21 @@ const mockEnvironments: Environment[] = [
   },
 ]
 
-export async function fetchEnvironments(): Promise<Environment[]> {
+export async function fetchEnvironments(): Promise<EnvListing[]> {
   await wait(800)
   return mockEnvironments
 }
 
-export async function fetchEnvironment(id: string): Promise<Environment | undefined> {
+export async function fetchEnvironment(id: string): Promise<EnvListing | undefined> {
   await wait(800)
   const env = mockEnvironments.find((e) => e.id === id)
   if (!env) throw new Error('Environment not found')
   return env
 }
 
-export async function createEnvironment(data: EnvDetail): Promise<Environment> {
+export async function createEnvironment(data: EnvDetail): Promise<EnvListing> {
   await wait(800)
-  const newEnv: Environment = {
+  const newEnv: EnvListing = {
     ...data,
     id: Date.now().toString(),
     updatedAt: new Date().toISOString(),
@@ -59,12 +59,12 @@ export async function createEnvironment(data: EnvDetail): Promise<Environment> {
   return newEnv
 }
 
-export async function updateEnvironment(id: string, data: EnvDetail): Promise<Environment> {
+export async function updateEnvironment(id: string, data: EnvDetail): Promise<EnvListing> {
   await wait(800)
   const index = mockEnvironments.findIndex((e) => e.id === id)
   if (index === -1) throw new Error('Environment not found')
 
-  const updatedEnv: Environment = {
+  const updatedEnv: EnvListing = {
     ...data,
     id,
     updatedAt: new Date().toISOString(),

@@ -3,22 +3,36 @@
 
 import { useState } from 'react'
 import { Button, buttonVariants } from 'ui/core/button'
+import { UseFormReturn } from 'ui/form'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { Textarea } from 'ui/inputs/text-area'
-import { EnvVariable } from './schema'
+import { EnvInput, EnvVariable } from './schema'
 
 interface Props {
-  onAddVariable: (envValues: EnvVariable[]) => void
+  formHook: UseFormReturn<EnvInput>
 }
 
-export function AddVariableForm({ onAddVariable }: Props) {
+export function AddVariableForm({ formHook }: Props) {
   const [key, setKey] = useState('')
   const [value, setValue] = useState('')
   const [isSecret, setIsSecret] = useState(false)
   const [showImport, setShowImport] = useState(false)
   const [bulkEnvText, setBulkEnvText] = useState('')
+
+  function onAddVariable(envValues: EnvVariable[]) {
+    const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
+    const currentVariables = formHook.getValues('variables') ?? []
+
+    // Create a map of existing variables for quick lookup
+    const variableMap = new Map(currentVariables.map((v) => [v.key, v]))
+    // Update existing keys or add new ones
+    filtered.forEach((variable) => variableMap.set(variable.key, variable))
+
+    // Convert map back to array
+    formHook.setValue('variables', Array.from(variableMap.values()))
+  }
 
   function handleAdd() {
     onAddVariable([{ key, value, isSecret }])
@@ -38,7 +52,7 @@ export function AddVariableForm({ onAddVariable }: Props) {
   }
 
   return (
-    <div className="border-t p-6 pt-4">
+    <div className="border-t p-6 pt-8">
       <div className="mb-3 flex items-center justify-between">
         <h4 className="text-sm font-medium">Add New Variable</h4>
         <Button variant="outline" size="sm" onClick={() => setShowImport(!showImport)}>

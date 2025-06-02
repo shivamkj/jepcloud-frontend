@@ -6,7 +6,7 @@ import { navigate, useParams } from 'core/routing'
 import { Button } from 'ui/core/button'
 import { EnvironmentDetail } from './components/environment-detail'
 import { environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
-import { EnvDetail, Environment } from './components/schema'
+import { EnvDetail, EnvListing } from './components/schema'
 
 export function ViewEnvironmentPage() {
   const { id } = useParams<{ id: string }>()
@@ -23,7 +23,7 @@ export function ViewEnvironmentPage() {
   }
 
   return (
-    <RenderQueryPage<Environment | undefined>
+    <RenderQueryPage<EnvListing | undefined>
       result={queryResult}
       render={(env) => {
         if (!env) {
