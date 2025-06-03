@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/utils/route-paths'
-import { Form, SubmitButton, useForm } from 'core/form'
+import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Save } from 'icons/lucide-react'
@@ -10,7 +10,13 @@ import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'ui/core/card'
-import { RegistryDetails, registryDetails } from './schema'
+import { DependentField } from 'ui/inputs/dependent-field'
+import { Input } from 'ui/inputs/input'
+import { Label } from 'ui/inputs/label'
+import { SecretInput } from 'ui/inputs/secret-input'
+import { Select } from 'ui/inputs/select'
+import { Switch } from 'ui/inputs/switch'
+import { RegistryDetails, registryDetails, registryTypes } from './schema'
 
 interface Props {
   registry?: RegistryDetails
@@ -21,8 +27,10 @@ interface Props {
 
 export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)
+  const readOnly = !isEditing && !isNew
 
   const formHook = useForm<RegistryDetails>({ defaultValues: registry })
+  const register = registerFunc(formHook.register, registryDetails)
 
   async function handleSubmit(data: RegistryDetails) {
     await onSubmit(data)
@@ -36,7 +44,8 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
   }
 
   function handleCancel() {
-    isNew ? navigate(routes.registryList) : setIsEditing(false)
+    if (isNew) navigate(routes.registryList)
+    else setIsEditing(false)
     formHook.reset()
     onCancel?.()
   }
@@ -49,7 +58,27 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
 
       <Form handleSubmit={handleSubmit} hooks={formHook} schema={registryDetails}>
         <CardContent className="space-y-6">
-          <div>TODO</div>
+          <Input label="Registry Name" readOnly={readOnly} {...register('name')} />
+
+          <Select<RegistryDetails> name="type" label="Registry Type" readOnly={readOnly} options={registryTypes} />
+
+          <Input label="Registry URL" readOnly={readOnly} {...register('url')} />
+
+          <div className="flex items-center gap-2">
+            <Label htmlFor="isPrivate">Private Registry</Label>
+            <Switch readOnly={readOnly} {...register('isPrivate')} />
+          </div>
+
+          <DependentField<RegistryDetails>
+            fieldNames={['userName', 'token']}
+            watch={[['isPrivate'], (isPrivate) => isPrivate == true]}
+            render={() => (
+              <>
+                <Input label="Username" readOnly={readOnly} {...register('userName')} />
+                <SecretInput label="Password / Access Token" readOnly={readOnly} {...register('token')} />
+              </>
+            )}
+          />
         </CardContent>
 
         <CardFooter className="justify-end border-t pt-6">

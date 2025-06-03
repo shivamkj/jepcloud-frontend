@@ -36,7 +36,7 @@ export function ListRegistriesPage() {
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th>Type</th>
+                    <th>Visibility</th>
                     <th>Provider</th>
                     <th style={{ textAlign: 'right' }}>Actions</th>
                   </tr>
@@ -46,7 +46,7 @@ export function ListRegistriesPage() {
                     <tr key={env.id}>
                       <td className="font-medium">{env.name}</td>
                       <td>
-                        <Badge>{env.private ? 'Private' : 'Public'}</Badge>
+                        <Badge>{env.isPrivate ? 'Private' : 'Public'}</Badge>
                       </td>
                       <td>{env.type}</td>
                       <td className="text-right">

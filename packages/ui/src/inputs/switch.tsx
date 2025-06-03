@@ -21,6 +21,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
   ({ size = 'md', color = 'primary', readOnly, disabled, ...props }, ref) => {
     return (
       <label className="inline-flex cursor-pointer items-center">
+        {/* eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing */}
         <input type="checkbox" value="" className="peer sr-only" ref={ref} {...props} disabled={readOnly || disabled} />
         <div
           className={`peer relative ${getSize(size)} ${getColor(color)} rounded-full bg-gray-200 after:absolute after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white`}

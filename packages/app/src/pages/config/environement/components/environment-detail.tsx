@@ -40,7 +40,8 @@ export function EnvironmentForm({ environment, isNew = false, onSubmit, onCancel
   }
 
   function handleCancel() {
-    isNew ? navigate(routes.environmentList) : setIsEditing(false)
+    if (isNew) navigate(routes.environmentList)
+    else setIsEditing(false)
     formHook.reset()
     onCancel?.()
   }

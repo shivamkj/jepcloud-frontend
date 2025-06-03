@@ -2,7 +2,6 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ApplicationLayout } from 'app/components/application-layout'
-import { containerXl } from 'app/components/container'
 import CI from 'app/pages/ci/list'
 import { CreateEnvironmentPage } from 'app/pages/config/environement/create-environment'
 import { ListEnvironmentsPage } from 'app/pages/config/environement/list-environments'
@@ -14,7 +13,7 @@ import { ViewRegistryPage } from 'app/pages/config/registry/view-registry'
 import { ProvisionDB } from 'app/pages/db/provision-db'
 import Monitoring from 'app/pages/monitoring/list'
 import ServicesList from 'app/pages/services/listing'
-import { settingsWrapper } from 'app/pages/settings'
+import { settingsWrapper, settingsWrapperMd } from 'app/pages/settings'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { mainSidebarMenus } from './menu'
 import { routes } from './route-paths'
@@ -43,10 +42,10 @@ export const allRoutes: RouteObject[] = [
   Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', settingsWrapper),
   // Registries
   Route(routes.registryList, <ListRegistriesPage />, 'Registries', settingsWrapper),
-  Route(routes.registryCreate, <CreateRegistryPage />, 'New Registry', settingsWrapper),
-  Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapper),
+  Route(routes.registryCreate, <CreateRegistryPage />, 'New Registry', settingsWrapperMd),
+  Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapperMd),
   // Databases
-  Route(routes.provisionDb, <ProvisionDB />, 'Environment', containerXl),
+  Route(routes.provisionDb, <ProvisionDB />, 'Environment', settingsWrapper),
   // Server Routes
   Route(routes.createServers, () => import('app/pages/services/create-new-server'), 'New Server', homeWrapper),
   Route('*', () => import('core/404-page'), 'Not Found'),

@@ -31,9 +31,10 @@ interface ApplicationLayoutProps {
   children?: React.ReactNode
   menuList: Menu[]
   backLink?: string
+  maxWidth?: string
 }
 
-export function ApplicationLayout({ children, backLink, menuList }: ApplicationLayoutProps) {
+export function ApplicationLayout({ children, backLink, menuList, maxWidth }: ApplicationLayoutProps) {
   return (
     <div className="foreground relative isolate flex min-h-svh w-full max-xl:flex-col">
       {/* Sidebar on desktop */}
@@ -84,7 +85,9 @@ export function ApplicationLayout({ children, backLink, menuList }: ApplicationL
       {/* Content */}
       <main className="grow pb-2 xl:pl-64 xl:pr-2 xl:pt-2">
         <div className="background h-full rounded-xl p-8">
-          <div className="mx-auto h-full max-w-6xl">{children}</div>
+          <div className="mx-auto h-full" style={{ maxWidth: maxWidth ?? '72rem' }}>
+            {children}
+          </div>
         </div>
       </main>
     </div>

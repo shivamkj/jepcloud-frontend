@@ -167,7 +167,8 @@ export function SelectInner({
             triggerClass
           )}
           style={disabled ? { cursor: 'not-allowed', opacity: 0.5 } : undefined}
-          disabled={disabled || readOnly}>
+          // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+          disabled={readOnly || disabled}>
           <div className="flex items-center p-2 text-sm">
             <span className="text-gray-700">
               {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}

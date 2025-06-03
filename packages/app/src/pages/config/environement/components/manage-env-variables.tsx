@@ -19,6 +19,7 @@ interface Props {
 
 export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
   const register = registerFunc(formHook.register, envDetail)
+  const readOnly = !isEditing && !isNew
 
   return (
     <>
@@ -28,12 +29,12 @@ export function ManageEnvVariables({ isEditing, isNew, formHook }: Props) {
           label="Environment Name"
           {...register('name')}
           placeholder="e.g. production, staging"
-          readOnly={!isEditing && !isNew}
+          readOnly={readOnly}
           wrapClass="col-span-3"
         />
 
         <Label className="col-span-1 flex justify-center rounded-md p-3">
-          <Checkbox {...register('isProd')} disabled={!isEditing && !isNew} />
+          <Checkbox {...register('isProd')} disabled={readOnly} />
           <p className="mx-2 flex items-center font-medium">Is Production</p>
           <InputError name={'isProd'} />
         </Label>

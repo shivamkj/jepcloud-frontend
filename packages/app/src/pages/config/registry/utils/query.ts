@@ -18,18 +18,18 @@ interface MockRegistry extends RegistryDetails {
 const mockRegistries: MockRegistry[] = [
   {
     id: '1',
-    name: 'CI',
-    private: true,
-    type: 'aws',
-    url: 'https://index.docker.io/v1/',
+    name: 'AWS Private Registry',
+    isPrivate: true,
+    type: 'ecr',
+    url: 'https://2847384639483.dkr.ecr.us-west-2.amazonaws.com',
     token: 'TOKEN',
     userName: 'USERNAME',
   },
   {
     id: '2',
     name: 'Docker Public',
-    private: false,
-    type: 'docker',
+    isPrivate: false,
+    type: 'docker-hub',
     url: 'https://index.docker.io/v1/',
   },
 ]

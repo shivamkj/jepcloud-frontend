@@ -28,7 +28,8 @@ export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<Dis
   useEffect(() => {
     if (!shouldShow && !unregistered.current) {
       unregistered.current = true
-      unregister(fieldNames, { keepValue: true, keepDefaultValue: true })
+      // keepDefaultValue is required to be true, when a form is reset (case: when cancelled while editing prefilled form)
+      unregister(fieldNames, { keepDefaultValue: true })
     } else {
       unregistered.current = false
     }

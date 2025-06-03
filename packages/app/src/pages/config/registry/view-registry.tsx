@@ -29,7 +29,7 @@ export function ViewRegistryPage() {
         if (!registry) {
           return (
             <div className="text-center">
-              <p className="mb-4">Registy not found</p>
+              <p className="mb-4">Registry not found</p>
               <Button onClick={() => navigate(-1)}>Go Back</Button>
             </div>
           )

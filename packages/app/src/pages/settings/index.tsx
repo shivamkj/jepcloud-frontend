@@ -9,6 +9,7 @@ import { RrRestock } from 'icons/rr/fi-rr-restock'
 import { RrSystemCloud } from 'icons/rr/fi-rr-system-cloud'
 import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
 import { RrWorld } from 'icons/rr/fi-rr-world'
+import { cloneElement } from 'react'
 
 export const settingsMenu = [
   { name: 'Billing', icon: <RrFileInvoice />, id: routes.billing },
@@ -20,3 +21,5 @@ export const settingsMenu = [
 ]
 
 export const settingsWrapper = <ApplicationLayout menuList={settingsMenu} backLink={routes.servicesList} />
+
+export const settingsWrapperMd = cloneElement(settingsWrapper, { maxWidth: '640px' })
