@@ -4,7 +4,7 @@
 import { routes } from 'app/utils/route-paths'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
-import { EnvironmentForm } from './components/environment-detail'
+import { EnvironmentForm } from './components/environment-form'
 import { allEnvironmentKey, createEnvironment } from './components/query'
 import { EnvDetail } from './components/schema'
 

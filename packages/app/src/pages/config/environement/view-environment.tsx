@@ -2,9 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
-import { navigate, useParams } from 'core/routing'
-import { Button } from 'ui/core/button'
-import { EnvironmentForm } from './components/environment-detail'
+import { useParams } from 'core/routing'
+import { EnvironmentForm } from './components/environment-form'
 import { environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
 import { EnvDetail, EnvListing } from './components/schema'
 
@@ -26,15 +25,6 @@ export function ViewEnvironmentPage() {
     <RenderQueryPage<EnvListing | undefined>
       result={queryResult}
       render={(env) => {
-        if (!env) {
-          return (
-            <div className="text-center">
-              <p className="mb-4">Environment not found</p>
-              <Button onClick={() => navigate(-1)}>Back to Environments</Button>
-            </div>
-          )
-        }
-
         return (
           <EnvironmentForm
             environment={env}
