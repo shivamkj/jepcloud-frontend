@@ -3,13 +3,13 @@
 
 import { ApplicationLayout } from 'app/components/application-layout'
 import CI from 'app/pages/ci/list'
-import { CreateEnvironmentPage } from 'app/pages/config/environement/create-environment'
-import { ListEnvironmentsPage } from 'app/pages/config/environement/list-environments'
-import { ViewEnvironmentPage } from 'app/pages/config/environement/view-environment'
-import ProvidersList from 'app/pages/config/providers/list'
-import { CreateRegistryPage } from 'app/pages/config/registry/create-registry'
-import { ListRegistriesPage } from 'app/pages/config/registry/list-registry'
-import { ViewRegistryPage } from 'app/pages/config/registry/view-registry'
+import { CreateEnvironmentPage } from 'app/pages/settings/environement/create-environment'
+import { ListEnvironmentsPage } from 'app/pages/settings/environement/list-environments'
+import { ViewEnvironmentPage } from 'app/pages/settings/environement/view-environment'
+import ProvidersList from 'app/pages/settings/providers/list'
+import { CreateRegistryPage } from 'app/pages/settings/registry/create-registry'
+import { ListRegistriesPage } from 'app/pages/settings/registry/list-registry'
+import { ViewRegistryPage } from 'app/pages/settings/registry/view-registry'
 import { ProvisionDB } from 'app/pages/db/provision-db'
 import Monitoring from 'app/pages/monitoring/list'
 import ServicesList from 'app/pages/services/listing'
@@ -33,8 +33,8 @@ export const allRoutes: RouteObject[] = [
   // Settings
   Route(routes.team, () => import('app/pages/settings/team'), 'Team', settingsWrapper),
   Route(routes.billing, () => import('app/pages/settings/billing'), 'Billing', settingsWrapper),
-  Route(routes.domains, () => import('app/pages/config/domains/domains-list'), 'Domains', settingsWrapper),
-  Route(routes.domainDetails, () => import('app/pages/config/domains/domain-details'), 'Details', settingsWrapper),
+  Route(routes.domains, () => import('app/pages/settings/domains/domains-list'), 'Domains', settingsWrapper),
+  Route(routes.domainDetails, () => import('app/pages/settings/domains/domain-details'), 'Details', settingsWrapper),
   Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
   // Environments
   Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
