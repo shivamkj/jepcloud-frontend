@@ -27,6 +27,7 @@ export interface BaseSelectProps {
   triggerClass?: string
   wrapClass?: string
   maxHeight?: string
+  readOnly?: boolean
 }
 
 export interface FormSelectProps<T> extends BaseSelectProps {
@@ -126,6 +127,7 @@ export function SelectInner({
   onChange,
   errorComponent,
   inputRef,
+  readOnly,
 }: SelectInnerProps) {
   function renderSelectedValue() {
     const selected = options.find((v) => v.value == value)
@@ -136,7 +138,14 @@ export function SelectInner({
 
   return (
     <div className={wrapClass}>
-      <input type="hidden" className="sr-only" value={value ?? ''} ref={inputRef} disabled={disabled} />
+      <input
+        type="hidden"
+        className="sr-only"
+        value={value ?? ''}
+        ref={inputRef}
+        disabled={disabled}
+        readOnly={readOnly}
+      />
       <Popover
         placement="bottom-start"
         fallbackPlacements={['top-start']}
@@ -154,17 +163,18 @@ export function SelectInner({
         {label && <Label className="mb-1.5 block">{label}</Label>}
         <PopoverTrigger
           className={clsx(
-            'outline-focus-select group flex w-full cursor-pointer items-center justify-between rounded border pr-2 disabled:cursor-not-allowed disabled:opacity-50',
+            'outline-focus-select group flex w-full cursor-pointer items-center justify-between rounded border pr-2',
             triggerClass
           )}
-          disabled={disabled}>
+          style={disabled ? { cursor: 'not-allowed', opacity: 0.5 } : undefined}
+          disabled={disabled || readOnly}>
           <div className="flex items-center p-2 text-sm">
             <span className="text-gray-700">
               {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
               {value == null || options == null ? (placeholder ?? 'Select Please') : renderSelectedValue()}
             </span>
           </div>
-          <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />
+          {!readOnly && <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />}
         </PopoverTrigger>
         {errorComponent}
         <PopoverContent className="overflow-y-auto">{renderOptions(options, onChange)}</PopoverContent>

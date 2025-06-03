@@ -18,6 +18,7 @@ interface SecretInputProps {
   className?: string
   placeholder?: string
   disabled?: boolean
+  readOnly?: boolean
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 

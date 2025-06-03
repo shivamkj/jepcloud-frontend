@@ -28,7 +28,7 @@ export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<Dis
   useEffect(() => {
     if (!shouldShow && !unregistered.current) {
       unregistered.current = true
-      unregister(fieldNames)
+      unregister(fieldNames, { keepValue: true, keepDefaultValue: true })
     } else {
       unregistered.current = false
     }

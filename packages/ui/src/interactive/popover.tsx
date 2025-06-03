@@ -87,6 +87,7 @@ interface PopoverTriggerProps {
   className?: string
   disabled?: boolean
   asChild?: boolean
+  style?: React.CSSProperties
 }
 
 export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerProps) {
