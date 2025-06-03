@@ -25,6 +25,7 @@ const mockRegistries: MockRegistry[] = [
     token: 'TOKEN',
     userName: 'USERNAME',
   },
+  // @ts-expect-error
   {
     id: '2',
     name: 'Docker Public',

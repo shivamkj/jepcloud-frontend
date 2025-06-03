@@ -1,42 +1,27 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Globe } from 'icons/lucide-react'
+import { Globe, Search } from 'icons/lucide-react'
+import { useState } from 'react'
 import { Card } from 'ui/core/card'
-import type { DomainDetails } from './components/domain-types'
-import { SubdomainList } from './components/subdomain-list'
-
-// Mock data for demonstration
-const mockDomain: DomainDetails = {
-  id: '1',
-  name: 'example.com',
-  provider: 'Cloudflare',
-  subdomains: [
-    {
-      id: '101',
-      name: 'api.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-06-10T00:00:00Z',
-      expiresAt: '2023-09-10T00:00:00Z',
-    },
-    {
-      id: '102',
-      name: 'www.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-05-15T00:00:00Z',
-      expiresAt: '2023-08-15T00:00:00Z',
-    },
-    {
-      id: '103',
-      name: 'app.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-07-01T00:00:00Z',
-      expiresAt: '2023-10-01T00:00:00Z',
-    },
-  ],
-}
+import { Input } from 'ui/inputs/input'
+import { mockDomain } from './utils/query'
+import { SubdomainCard } from './utils/subdomain-card'
 
 export default function DomainDetails() {
+  const subdomains = mockDomain.subdomains
+
+  const [searchTerm, setSearchTerm] = useState('')
+  const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)
+
+  const filteredSubdomains = subdomains.filter((subdomain) =>
+    subdomain.name.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+
+  function toggleExpand(id: string) {
+    setExpandedSubdomain(expandedSubdomain === id ? undefined : id)
+  }
+
   return (
     <>
       {/* Domain Header */}
@@ -53,7 +38,39 @@ export default function DomainDetails() {
       </Card>
 
       <div className="mt-8">
-        <SubdomainList subdomains={mockDomain.subdomains} />
+        <Card className="p-6">
+          <div className="mb-6 flex flex-col items-start justify-between sm:flex-row sm:items-center">
+            <h2 className="mb-2 flex items-center text-xl font-semibold sm:mb-0">
+              <Globe className="mr-2 size-5" />
+              Subdomains & SSL Certificates
+            </h2>
+          </div>
+
+          <div className="relative mb-6">
+            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2" />
+            <Input
+              placeholder="Search subdomains..."
+              className="pl-10"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-4">
+            {filteredSubdomains.length > 0 ? (
+              filteredSubdomains.map((subdomain, index) => (
+                <SubdomainCard
+                  key={index}
+                  subdomain={subdomain}
+                  expandedSubdomain={expandedSubdomain}
+                  toggleExpand={toggleExpand}
+                />
+              ))
+            ) : (
+              <div className="py-8 text-center">No subdomains found matching your search</div>
+            )}
+          </div>
+        </Card>
       </div>
     </>
   )

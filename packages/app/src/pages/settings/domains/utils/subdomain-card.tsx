@@ -4,7 +4,7 @@
 import { formatDistanceToNow } from 'core/lib'
 import { Calendar, Clock, RefreshCw, Shield } from 'icons/lucide-react'
 import { Button } from 'ui/core/button'
-import { Subdomain } from './domain-types'
+import { Subdomain } from './types'
 
 interface Props {
   subdomain: Subdomain

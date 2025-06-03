@@ -2,8 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
-import { navigate, useParams } from 'core/routing'
-import { Button } from 'ui/core/button'
+import { useParams } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
 import { fetchRegistry, registryKey, updateRegistry } from './utils/query'
 import { RegistryDetails } from './utils/schema'
@@ -26,15 +25,6 @@ export function ViewRegistryPage() {
     <RenderQueryPage<RegistryDetails | undefined>
       result={queryResult}
       render={(registry) => {
-        if (!registry) {
-          return (
-            <div className="text-center">
-              <p className="mb-4">Registry not found</p>
-              <Button onClick={() => navigate(-1)}>Go Back</Button>
-            </div>
-          )
-        }
-
         return (
           <RegistryForm
             registry={registry}

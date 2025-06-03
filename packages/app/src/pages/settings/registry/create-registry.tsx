@@ -17,9 +17,7 @@ export function CreateRegistryPage() {
     },
   })
 
-  async function handleSubmit(data: RegistryDetails) {
-    await mutation.mutateAsync(data)
-  }
-
-  return <RegistryForm isNew={true} onSubmit={handleSubmit} />
+  return (
+    <RegistryForm isNew={true} onSubmit={mutation.mutateAsync as unknown as (data: RegistryDetails) => Promise<void>} />
+  )
 }

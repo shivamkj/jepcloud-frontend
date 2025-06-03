@@ -3,9 +3,9 @@
 
 import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
 import { useParams } from 'core/routing'
-import { EnvironmentForm } from './components/environment-form'
-import { environmentKey, fetchEnvironment, updateEnvironment } from './components/query'
-import { EnvDetail, EnvListing } from './components/schema'
+import { EnvironmentForm } from './utils/environment-form'
+import { environmentKey, fetchEnvironment, updateEnvironment } from './utils/query'
+import { EnvDetail, EnvListing } from './utils/schema'
 
 export function ViewEnvironmentPage() {
   const { id } = useParams<{ id: string }>()
@@ -17,10 +17,6 @@ export function ViewEnvironmentPage() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: environmentKey(id) }),
   })
 
-  async function handleSubmit(data: EnvDetail) {
-    await updateMutation.mutateAsync(data)
-  }
-
   return (
     <RenderQueryPage<EnvListing | undefined>
       result={queryResult}
@@ -28,7 +24,7 @@ export function ViewEnvironmentPage() {
         return (
           <EnvironmentForm
             environment={env}
-            onSubmit={handleSubmit}
+            onSubmit={updateMutation.mutateAsync as unknown as (data: EnvDetail) => Promise<void>}
             // Reset any pending changes
             onCancel={() => updateMutation.reset()}
           />

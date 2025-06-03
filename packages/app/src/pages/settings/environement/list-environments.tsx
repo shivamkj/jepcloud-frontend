@@ -11,8 +11,8 @@ import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardHeader } from 'ui/core/card'
 import { Table } from 'ui/core/table'
-import { allEnvironmentKey, fetchEnvironments } from './components/query'
-import { EnvListing } from './components/schema'
+import { allEnvironmentKey, fetchEnvironments } from './utils/query'
+import { EnvListing } from './utils/schema'
 
 export function ListEnvironmentsPage() {
   const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: fetchEnvironments })

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { wait } from 'core/utils'
-import { DomainListing } from './domain-types'
+import { DomainDetails, DomainListing } from './types'
 
 export const allDomainKey = ['domain']
 
@@ -29,4 +29,34 @@ const mockDomainList: DomainListing[] = [
 export async function fetchDomainList(): Promise<DomainListing[]> {
   await wait(800)
   return mockDomainList
+}
+
+// Mock data for demonstration
+export const mockDomain: DomainDetails = {
+  id: '1',
+  name: 'example.com',
+  provider: 'Cloudflare',
+  subdomains: [
+    {
+      id: '101',
+      name: 'api.example.com',
+      sslIssuer: "Let's Encrypt",
+      issuedAt: '2023-06-10T00:00:00Z',
+      expiresAt: '2023-09-10T00:00:00Z',
+    },
+    {
+      id: '102',
+      name: 'www.example.com',
+      sslIssuer: "Let's Encrypt",
+      issuedAt: '2023-05-15T00:00:00Z',
+      expiresAt: '2023-08-15T00:00:00Z',
+    },
+    {
+      id: '103',
+      name: 'app.example.com',
+      sslIssuer: "Let's Encrypt",
+      issuedAt: '2023-07-01T00:00:00Z',
+      expiresAt: '2023-10-01T00:00:00Z',
+    },
+  ],
 }

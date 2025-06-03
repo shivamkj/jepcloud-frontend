@@ -4,9 +4,9 @@
 import { routes } from 'app/utils/route-paths'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
-import { EnvironmentForm } from './components/environment-form'
-import { allEnvironmentKey, createEnvironment } from './components/query'
-import { EnvDetail } from './components/schema'
+import { EnvironmentForm } from './utils/environment-form'
+import { allEnvironmentKey, createEnvironment } from './utils/query'
+import { EnvDetail } from './utils/schema'
 
 export function CreateEnvironmentPage() {
   const mutation = useMutation({
@@ -17,9 +17,7 @@ export function CreateEnvironmentPage() {
     },
   })
 
-  async function handleSubmit(data: EnvDetail) {
-    await mutation.mutateAsync(data)
-  }
-
-  return <EnvironmentForm isNew={true} onSubmit={handleSubmit} />
+  return (
+    <EnvironmentForm isNew={true} onSubmit={mutation.mutateAsync as unknown as (data: EnvDetail) => Promise<void>} />
+  )
 }
