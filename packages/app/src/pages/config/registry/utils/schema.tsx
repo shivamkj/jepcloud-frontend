@@ -8,8 +8,8 @@ export const registryDetails = s.object({
   type: s.string(),
   url: s.string(),
   isPrivate: s.boolean().optional(),
-  userName: s.string().optional(),
-  token: s.string().optional(),
+  userName: s.string(),
+  token: s.string(),
 })
 
 export type RegistryDetails = InferType<typeof registryDetails>
