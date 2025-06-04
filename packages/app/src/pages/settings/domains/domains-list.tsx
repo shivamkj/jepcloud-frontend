@@ -11,8 +11,8 @@ import { Badge } from 'ui/core/badge'
 import { Button } from 'ui/core/button'
 import { Card, CardContent, CardHeader } from 'ui/core/card'
 import { Table } from 'ui/core/table'
-import { DomainListing } from './utils/types'
 import { allDomainKey, fetchDomainList } from './utils/query'
+import { DomainListing } from './utils/types'
 
 export default function DomainsList() {
   const queryResult = useQuery({ queryKey: allDomainKey, queryFn: fetchDomainList })
