@@ -12,6 +12,8 @@ export const routes = {
   createServers: '/servers/new',
   monitoringHome: '/monitoring',
   ciHome: '/ci',
+  // Services
+  newBackend: '/backend/new',
   // settings
   billing: '/settings/billing',
   team: '/settings/team',

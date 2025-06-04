@@ -3,6 +3,10 @@
 
 import { ApplicationLayout } from 'app/components/application-layout'
 import CI from 'app/pages/ci/list'
+import { ProvisionDB } from 'app/pages/db/provision-db'
+import ServicesList from 'app/pages/home/list-services'
+import Monitoring from 'app/pages/monitoring/list'
+import { settingsWrapper, settingsWrapperMd } from 'app/pages/settings'
 import { CreateEnvironmentPage } from 'app/pages/settings/environement/create-environment'
 import { ListEnvironmentsPage } from 'app/pages/settings/environement/list-environments'
 import { ViewEnvironmentPage } from 'app/pages/settings/environement/view-environment'
@@ -10,10 +14,6 @@ import ProvidersList from 'app/pages/settings/providers'
 import { CreateRegistryPage } from 'app/pages/settings/registry/create-registry'
 import { ListRegistriesPage } from 'app/pages/settings/registry/list-registry'
 import { ViewRegistryPage } from 'app/pages/settings/registry/view-registry'
-import { ProvisionDB } from 'app/pages/db/provision-db'
-import Monitoring from 'app/pages/monitoring/list'
-import ServicesList from 'app/pages/services/listing'
-import { settingsWrapper, settingsWrapperMd } from 'app/pages/settings'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { mainSidebarMenus } from './menu'
 import { routes } from './route-paths'
@@ -25,7 +25,8 @@ export const allRoutes: RouteObject[] = [
   // Onboarding Pages
   Route(routes.verify, () => import('app/pages/onboarding/verify-identity'), 'Verification'),
   Route(routes.createAccount, () => import('app/pages/onboarding/account-details'), 'Create Account'),
-  // Services
+  // App Services
+  Route(routes.newBackend, () => import('app/pages/app-service/new-backend'), 'New Backend', homeWrapper),
   // Monitoring
   Route(routes.monitoringHome, <Monitoring />, 'Monitoring', homeWrapper),
   // CI/CD
@@ -46,8 +47,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapperMd),
   // Databases
   Route(routes.provisionDb, <ProvisionDB />, 'Environment', settingsWrapper),
-  // Server Routes
-  Route(routes.createServers, () => import('app/pages/services/create-new-server'), 'New Server', homeWrapper),
+  // Misc
   Route('*', () => import('core/404-page'), 'Not Found'),
 ]
 

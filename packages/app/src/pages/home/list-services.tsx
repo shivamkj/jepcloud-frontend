@@ -6,24 +6,17 @@ import { Clock, Database, Globe, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/core/button'
 import { Input } from 'ui/inputs/input'
-import CreateServiceMenu from './components/create-service-menu'
-import { fetchServices, ServiceCategory } from './components/service'
-import { ServiceCard } from './components/service-card'
+import CreateServiceMenu from './utils/create-service-menu'
+import { fetchServices, ServiceCategory } from './utils/service'
+import { ServiceCard } from './utils/service-card'
 
 export default function ServiceListing() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'all'>('all')
 
-  const {
-    data: services = [],
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ['services'],
-    queryFn: fetchServices,
-  })
+  const { data: services = [], isLoading, error } = useQuery({ queryKey: ['services'], queryFn: fetchServices })
 
-  const categories: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
+  const categoryFilters: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
     { id: 'all', name: 'All Services', icon: <Server className="size-5" /> },
     { id: 'database', name: 'Databases', icon: <Database className="size-5" /> },
     { id: 'backend', name: 'Backend Services', icon: <Server className="size-5" /> },
@@ -62,7 +55,7 @@ export default function ServiceListing() {
       </div>
 
       <div className="mb-6 flex gap-2 overflow-x-auto pb-4">
-        {categories.map((category) => (
+        {categoryFilters.map((category) => (
           <Button
             key={category.id}
             variant={activeCategory === category.id ? 'default' : 'outline'}

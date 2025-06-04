@@ -18,13 +18,17 @@ function CreateServiceMenu() {
       </MenuTrigger>
       <MenuContent className="w-56">
         <MenuItem
+          label="Backend Service"
+          icon={<Server className="size-5 text-primary-600" />}
+          onClick={() => navigate(routes.newBackend)}
+        />
+        <MenuItem label="Background Job" icon={<Clock className="size-5 text-primary-600" />} />
+        <MenuItem
           label="Database"
           icon={<Database className="size-5 text-primary-600" />}
           onClick={() => navigate(routes.provisionDb)}
         />
-        <MenuItem label="Backend Service" icon={<Server className="size-5 text-primary-600" />} />
         <MenuItem label="Static Site" icon={<Globe className="size-5 text-primary-600" />} />
-        <MenuItem label="Background Job" icon={<Clock className="size-5 text-primary-600" />} />
       </MenuContent>
     </DropdownMenu>
   )
