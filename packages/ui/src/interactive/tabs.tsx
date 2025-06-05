@@ -76,6 +76,7 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
   return (
     <button
       role="tab"
+      type="button"
       aria-selected={isActive}
       className={clsxJoin(tabsTriggerClass, isActive && 'foreground text-gray-950 shadow', className)}
       onClick={() => handleChange(value)}>

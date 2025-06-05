@@ -60,7 +60,11 @@ export function DialogTrigger({ children, asChild = false, ...props }: DialogTri
 
   if (asChild) return cloneElement(children, finalProp)
 
-  return <button {...finalProp}>{children}</button>
+  return (
+    <button type="button" {...finalProp}>
+      {children}
+    </button>
+  )
 }
 
 interface DialogContentProps extends React.ComponentProps<'div'> {

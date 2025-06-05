@@ -438,6 +438,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                               <div className="flex justify-end">
                                 {currentMode === 'edit' && (
                                   <button
+                                    type="button"
                                     className="flex items-center"
                                     onClick={() => toggleEditVariable(variable.varId)}>
                                     <Edit className="mr-1 size-4" />

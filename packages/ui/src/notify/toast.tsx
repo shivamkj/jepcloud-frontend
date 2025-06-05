@@ -54,7 +54,7 @@ export function Toast({ id, title, description, type, onClose }: Props) {
           <p className={'line-clamp-1 text-sm font-semibold ' + textColor[type]}>{title}</p>
           {description && <p className={'text-xs opacity-90 ' + textColor[type]}>{description}</p>}
         </div>
-        <button onClick={handleClose} className="ml-4 rounded-full p-1 transition-colors">
+        <button type="button" onClick={handleClose} className="ml-4 rounded-full p-1 transition-colors">
           <RrCrossSmall className={'size-4 ' + textColor[type]} />
         </button>
       </div>

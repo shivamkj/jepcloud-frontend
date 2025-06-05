@@ -148,6 +148,7 @@ function Days() {
 
         return (
           <button
+            type="button"
             key={index}
             onClick={isCurrentMonth ? () => setSelectedDate(date) : (_) => null}
             className={clsxJoin(

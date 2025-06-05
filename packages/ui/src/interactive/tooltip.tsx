@@ -112,6 +112,7 @@ export function TooltipTrigger({ children, asChild = false, ...props }: TooltipT
 
   return (
     <button
+      type="button"
       ref={context.refs.setReference}
       // The user can style the trigger based on the state
       data-state={context.open ? 'open' : 'closed'}
