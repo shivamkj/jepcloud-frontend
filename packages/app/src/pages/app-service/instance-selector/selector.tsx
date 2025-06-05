@@ -41,20 +41,18 @@ export function InstanceSelectorBase({ provider, instanceType, setInstanceType }
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <div className="flex flex-col space-y-1.5">
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle>Select Instance Type</CardTitle>
-            <CardDescription>Choose the right instance for your application needs</CardDescription>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Switch id="advanced-mode" checked={advancedMode} onChange={(e) => onAdvanceChange(e.target.checked)} />
-            <Label htmlFor="advanced-mode" className="flex items-center">
-              <Settings className="mr-1 size-4" />
-              Advanced Mode
-            </Label>
-          </div>
+    <div className="flex flex-col space-y-1.5">
+      <div className="flex items-center justify-between">
+        <div>
+          <CardTitle>Select Instance Type</CardTitle>
+          <CardDescription>Choose the right instance for your application needs</CardDescription>
+        </div>
+        <div className="flex items-center space-x-2">
+          <Switch id="advanced-mode" checked={advancedMode} onChange={(e) => onAdvanceChange(e.target.checked)} />
+          <Label htmlFor="advanced-mode" className="flex items-center">
+            <Settings className="mr-1 size-4" />
+            Advanced Mode
+          </Label>
         </div>
       </div>
 

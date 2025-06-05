@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { EnvVariableInput } from 'app/components/env-vars/env-variable-input'
+import { EnvVariableInput } from 'app/components/env-vars'
 import { EnvInput } from 'app/components/env-vars/schema'
 import { routes } from 'app/utils/route-paths'
 import { Form, registerFunc, SubmitButton, useForm, UseFormReturn } from 'core/form'
