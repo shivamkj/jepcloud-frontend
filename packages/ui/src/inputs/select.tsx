@@ -33,17 +33,10 @@ export interface BaseSelectProps {
 export interface FormSelectProps<T> extends BaseSelectProps {
   name: Path<T>
   options: SelectOption[]
-  renderOption?: RenderOption
   deps?: React.DependencyList
 }
 
-export function Select<T>({
-  name,
-  options,
-  renderOption = defaultRenderOption,
-  deps = [],
-  ...props
-}: FormSelectProps<DisallowNever<T>>) {
+export function Select<T>({ name, options, deps = [], ...props }: FormSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled },
@@ -66,7 +59,7 @@ export function Select<T>({
   }, deps)
 
   return (
-    <SelectInner
+    <SelectBase
       {...props}
       name={name}
       value={value}
@@ -75,7 +68,6 @@ export function Select<T>({
       inputRef={ref}
       disabled={disabled}
       errorComponent={<InputError name={name} />}
-      renderOptions={renderOption}
     />
   )
 }
@@ -91,7 +83,7 @@ export function SelectRaw({ name, onChange, ...props }: SelectRawProps) {
   const [value, setValue] = useState<SelectValue | undefined>(props.value)
 
   return (
-    <SelectInner
+    <SelectBase
       {...props}
       name={name}
       value={value}
@@ -99,7 +91,6 @@ export function SelectRaw({ name, onChange, ...props }: SelectRawProps) {
         setValue(e)
         onChange?.(e)
       }}
-      renderOptions={defaultRenderOption}
     />
   )
 }
@@ -109,40 +100,26 @@ interface SelectInnerProps extends BaseSelectProps {
   value: SelectValue | undefined
   options: SelectOption[]
   onChange: (e: SelectValue) => void
-  renderOptions: RenderOption
   errorComponent?: React.ReactElement
   inputRef?: React.ForwardedRef<HTMLInputElement>
 }
 
-export function SelectInner({
-  options,
-  label,
-  placeholder,
-  triggerClass,
-  wrapClass,
-  maxHeight,
-  disabled,
-  value,
-  renderOptions,
-  onChange,
-  errorComponent,
-  inputRef,
-  readOnly,
-}: SelectInnerProps) {
+function SelectBase({ options, disabled, value, readOnly, ...props }: SelectInnerProps) {
   function renderSelectedValue() {
     const selected = options.find((v) => v.value == value)
     // selected would be null, when options are dynamic and have changed.
-    if (selected == null) return placeholder ?? 'Select Please'
+    if (selected == null) return props.placeholder ?? 'Select Please'
     return <SelectOption option={selected} renderSelected />
   }
 
   return (
-    <div className={wrapClass}>
+    <div className={props.wrapClass}>
       <input
+        name={props.name}
         type="hidden"
         className="sr-only"
         value={value ?? ''}
-        ref={inputRef}
+        ref={props.inputRef}
         disabled={disabled}
         readOnly={readOnly}
       />
@@ -153,18 +130,18 @@ export function SelectInner({
           size({
             apply({ rects, elements }) {
               Object.assign(elements.floating.style, {
-                maxHeight: maxHeight ?? '300px',
+                maxHeight: props.maxHeight ?? '300px',
                 minWidth: `${rects.reference.width}px`,
               })
             },
             padding: 10,
           }),
         ]}>
-        {label && <Label className="mb-1.5 block">{label}</Label>}
+        {props.label && <Label className="mb-1.5 block">{props.label}</Label>}
         <PopoverTrigger
           className={clsx(
             'outline-focus-select group flex w-full cursor-pointer items-center justify-between rounded border pr-2',
-            triggerClass
+            props.triggerClass
           )}
           style={disabled ? { cursor: 'not-allowed', opacity: 0.5 } : undefined}
           // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
@@ -172,22 +149,20 @@ export function SelectInner({
           <div className="flex items-center p-2 text-sm">
             <span className="text-gray-700">
               {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
-              {value == null || options == null ? (placeholder ?? 'Select Please') : renderSelectedValue()}
+              {value == null || options == null ? (props.placeholder ?? 'Select Please') : renderSelectedValue()}
             </span>
           </div>
           {!readOnly && <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />}
         </PopoverTrigger>
-        {errorComponent}
-        <PopoverContent className="overflow-y-auto">{renderOptions(options, onChange)}</PopoverContent>
+        {props.errorComponent}
+        <PopoverContent className="overflow-y-auto">
+          {options.map((opt, index) => (
+            <SelectOption key={index} onSelect={props.onChange} option={opt} />
+          ))}
+        </PopoverContent>
       </Popover>
     </div>
   )
-}
-
-type RenderOption = (options: SelectOption[], onChange: (e: SelectValue) => void) => React.ReactNode
-
-function defaultRenderOption(options: SelectOption[], onChange: (e: SelectValue) => void) {
-  return options.map((opt, index) => <SelectOption key={index} onSelect={onChange} option={opt} />)
 }
 
 interface SelectOptionProps {

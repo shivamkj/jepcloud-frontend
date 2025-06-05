@@ -42,6 +42,17 @@ function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
+export function debounce<T extends (...args: any[]) => any>(func: T, wait: number) {
+  let timeout: NodeJS.Timeout
+  function debounced(...args: Parameters<T>) {
+    clearTimeout(timeout)
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+    timeout = setTimeout(() => func(...args), wait)
+  }
+  debounced.cancel = () => clearTimeout(timeout)
+  return debounced
+}
+
 export function wait(ms: number) {
   return new Promise((resolve, _) => setTimeout(() => resolve(undefined), ms))
 }

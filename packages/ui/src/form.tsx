@@ -7,7 +7,7 @@ import { Button, ButtonProps } from './core/button'
 
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
-export { useFieldArray, useForm, useWatch } from 'react-hook-form'
+export { useController, useFieldArray, useForm, useWatch } from 'react-hook-form'
 export type { FieldValues, Path, SubmitHandler, UseFormRegister, UseFormReturn, UseFormWatch } from 'react-hook-form'
 
 export interface FormContextData<T extends FieldValues> {

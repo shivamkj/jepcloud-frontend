@@ -122,7 +122,14 @@ export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerPr
   )
 }
 
-export function PopoverContent({ className, ...props }: React.ComponentProps<'div'>) {
+interface PopoverContentProps {
+  children?: React.ReactNode
+  lazyRender?: () => React.ReactNode
+  className?: string
+  style?: React.CSSProperties
+}
+
+export function PopoverContent({ lazyRender, className, ...props }: PopoverContentProps) {
   const { context: floatingContext, ...context } = getContext(PopoverContext)
   if (!floatingContext.open) return null
 
@@ -137,7 +144,7 @@ export function PopoverContent({ className, ...props }: React.ComponentProps<'di
           ref={context.refs.setFloating}
           style={context.floatingStyles}
           {...context.getFloatingProps(props)}>
-          {props.children}
+          {props.children ?? lazyRender?.() ?? undefined}
         </div>
       </FloatingFocusManager>
     </FloatingPortal>

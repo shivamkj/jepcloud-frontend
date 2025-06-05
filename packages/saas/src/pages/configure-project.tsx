@@ -1,9 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
-import { SelectAsync } from 'core/form/select-async'
-import { useQuery } from 'core/react-query'
 import { post } from 'core/request'
 import { Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -63,24 +62,15 @@ export default function ConfigureCluster() {
 function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
   const [cloud] = useWatch({ control: form.control, name: ['cloud'] }) as [number | undefined]
 
-  const regionsQuery = useQuery({
-    queryKey: ['cloud', 'region', cloud],
-    queryFn: async ({ queryKey }) => {
-      const cloud = queryKey[2]
-      if (cloud == null) return []
-      return getRegionsWithIcons(apiUrl, cloud as number)
-    },
-  })
-
   if (cloud == null) return <div />
-
   return (
-    <SelectAsync<ConfigureCluster>
+    <AsyncSelect<ConfigureCluster>
       name="region"
       label="Region:"
-      options={regionsQuery}
       wrapClass="w-1/2"
       deps={[cloud]}
+      queryKey={['cloud', 'region', cloud]}
+      queryFn={async ({ queryKey }) => getRegionsWithIcons(apiUrl, queryKey[2] as number)}
     />
   )
 }
