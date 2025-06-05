@@ -8,6 +8,7 @@ import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
 import { useEffect, useRef, useState } from 'react'
 import { size } from 'ui/floating-ui'
 import { getFormContext, Path, useController } from 'ui/form'
+import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
 import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
 import { AlertDanger } from 'ui/notify/alert'
@@ -20,7 +21,6 @@ type SelectedValue = number | string
 export interface SelectOption {
   value: SelectedValue
   label: string
-  icon?: React.JSX.Element
 }
 
 interface BaseAsyncSelectProps {
@@ -41,7 +41,7 @@ interface AsyncSelectProps<T> extends BaseAsyncSelectProps {
   deps?: React.DependencyList
 }
 
-export function AsyncSelect<T>({ name, deps, ...props }: AsyncSelectProps<DisallowNever<T>>) {
+export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled },
@@ -63,7 +63,16 @@ export function AsyncSelect<T>({ name, deps, ...props }: AsyncSelectProps<Disall
     if (selected != null) ctx.formHook.resetField(name)
   }, deps)
 
-  return <AsyncSelectBase selected={value} onSelect={onChange} {...props} inputRef={ref} disabled={disabled} />
+  return (
+    <AsyncSelectBase
+      {...props}
+      selected={value}
+      onSelect={onChange}
+      inputRef={ref}
+      disabled={disabled}
+      inputErrors={<InputError name={name} />}
+    />
+  )
 }
 
 export function AsyncSelectRaw(props: BaseAsyncSelectProps) {
@@ -76,6 +85,7 @@ interface AsyncSelectBaseProps extends BaseAsyncSelectProps {
   selected: SelectOption | undefined
   onSelect: (v: SelectOption) => void
   inputRef?: React.ForwardedRef<HTMLInputElement>
+  inputErrors?: React.ReactElement
 }
 
 function AsyncSelectBase(props: AsyncSelectBaseProps) {
@@ -124,6 +134,7 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
             />
           )}
         />
+        {props.inputErrors}
       </Popover>
     </div>
   )
@@ -208,7 +219,6 @@ const selectOptionClassV2 = selectOptionClass + ' p-2 hover:bg-gray-100'
 export function SelectOption({ onSelect, option, renderSelected = false }: SelectOptionProps) {
   return (
     <div onClick={() => onSelect?.(option)} className={renderSelected ? selectOptionClass : selectOptionClassV2}>
-      {option.icon && option.icon}
       <span className="ml-2 line-clamp-1 text-gray-950">{option.label}</span>
     </div>
   )

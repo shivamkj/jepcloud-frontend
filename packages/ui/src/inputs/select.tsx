@@ -67,7 +67,7 @@ export function Select<T>({ name, options, deps = [], ...props }: FormSelectProp
       onChange={onChange}
       inputRef={ref}
       disabled={disabled}
-      errorComponent={<InputError name={name} />}
+      inputError={<InputError name={name} />}
     />
   )
 }
@@ -100,7 +100,7 @@ interface SelectInnerProps extends BaseSelectProps {
   value: SelectValue | undefined
   options: SelectOption[]
   onChange: (e: SelectValue) => void
-  errorComponent?: React.ReactElement
+  inputError?: React.ReactElement
   inputRef?: React.ForwardedRef<HTMLInputElement>
 }
 
@@ -154,7 +154,7 @@ function SelectBase({ options, disabled, value, readOnly, ...props }: SelectInne
           </div>
           {!readOnly && <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />}
         </PopoverTrigger>
-        {props.errorComponent}
+        {props.inputError}
         <PopoverContent className="overflow-y-auto">
           {options.map((opt, index) => (
             <SelectOption key={index} onSelect={props.onChange} option={opt} />

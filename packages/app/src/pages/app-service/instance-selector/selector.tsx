@@ -87,9 +87,13 @@ export function InstanceSelectorBase({ provider, instanceType, setInstanceType }
                     ) : (
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                         {instanceTypes?.map((instance) => (
-                          <div key={instance.id} className="relative" onClick={() => setInstanceType(instance.id)}>
+                          <button
+                            type="button"
+                            key={instance.id}
+                            className="relative disabled:opacity-50"
+                            onClick={() => setInstanceType(instance.id)}>
                             <InstanceTypeCard instance={instance} isSelected={instanceType === instance.id} />
-                          </div>
+                          </button>
                         ))}
                       </div>
                     )}
