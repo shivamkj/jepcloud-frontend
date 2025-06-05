@@ -3,7 +3,7 @@
 
 import { authUrl, useOrgId } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
-import { DarkModeToggleFloating } from 'core/dark-mode'
+import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate, Navigate, useLocation } from 'core/routing'

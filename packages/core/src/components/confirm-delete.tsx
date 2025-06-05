@@ -10,7 +10,7 @@ import { CodeInput } from 'ui/inputs/code-input'
 import { Input } from 'ui/inputs/input'
 import { Dialog, DialogContent } from 'ui/interactive/dialog'
 import { AlertDanger } from 'ui/notify/alert'
-import { describeError, ErrorMessage, InternalError } from './utils'
+import { describeError, ErrorMessage, InternalError } from '../utils'
 
 const otpLength = 6
 

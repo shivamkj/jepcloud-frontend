@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import NotFound from 'core/404-page'
+import NotFound from 'core/components/404-page'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 import CompleteSetup from '../pages/complete-setup'

@@ -3,7 +3,7 @@
 
 import logoSvg from '@assets/logo.svg'
 import { logoutMutationArgs } from 'app/utils/auth'
-import { DarkModeToggle } from 'core/dark-mode'
+import { DarkModeToggle } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
 import { navigate, useLocation } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'

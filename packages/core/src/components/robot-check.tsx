@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useEffect, useRef, useState } from 'react'
-import { useForm } from './form'
+import { useForm } from '../form'
 
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 

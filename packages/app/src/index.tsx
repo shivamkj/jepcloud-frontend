@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ConfirmDeleteDialog } from 'core/confirm-delete'
+import { ConfirmDeleteDialog } from 'core/components/confirm-delete'
 import { init } from 'core/init'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
 import { initRouter, Router } from 'core/routing'

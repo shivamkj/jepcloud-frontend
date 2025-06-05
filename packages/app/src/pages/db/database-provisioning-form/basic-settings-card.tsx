@@ -22,7 +22,7 @@ export function BasicSettingsCard({ formMethods, readOnly, engineOptions }: Basi
   return (
     <SectionCard title="Basic Settings" description="Configure the basic settings for your database instance">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Input className="" label="Database Name" placeholder="my-database" {...register('name')} />
+        <Input label="Database Name" placeholder="my-database" {...register('name')} />
 
         <Select<DBFormValues>
           name="provider"

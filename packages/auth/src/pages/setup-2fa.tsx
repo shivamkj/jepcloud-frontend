@@ -3,7 +3,7 @@
 
 import { authRedirect, authUrl, useOrgId } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
-import { DarkModeToggleFloating } from 'core/dark-mode'
+import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
 import { withRetry } from 'core/retry'

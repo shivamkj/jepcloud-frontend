@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { DarkModeToggle } from 'core/dark-mode'
+import { DarkModeToggle } from 'core/components/dark-mode'
 import { useMutation, UseMutationOptions } from 'core/react-query'
 import { Button } from 'ui/core/button'
 

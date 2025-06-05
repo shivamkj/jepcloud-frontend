@@ -48,7 +48,7 @@ export const allRoutes: RouteObject[] = [
   // Databases
   Route(routes.provisionDb, <ProvisionDB />, 'Environment', settingsWrapper),
   // Misc
-  Route('*', () => import('core/404-page'), 'Not Found'),
+  Route('*', () => import('core/components/404-page'), 'Not Found'),
 ]
 
 // Add test path only during development to easily test react & tailwind components in isolation

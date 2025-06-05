@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { DarkModeToggleFloating } from 'core/dark-mode'
+import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import 'ui/styles.css'
 import './styles.css'
 

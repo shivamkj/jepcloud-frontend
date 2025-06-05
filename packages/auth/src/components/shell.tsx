@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { DarkModeToggleFloating } from 'core/dark-mode'
+import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { Card } from 'ui/core/card'
 import { clsx } from 'ui/utils'
 
