@@ -18,8 +18,6 @@ import { SelectRaw } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
 import { AlertDanger } from 'ui/notify/alert'
 
-// TODO: UNUSED COMPONENT
-
 interface Environment {
   name: string
   id: string
@@ -463,9 +461,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                         </tr>
 
                         {envVars[actualIndex].values.map((valueItem, valueIndex) => (
-                          <tr
-                            key={`${variable.id}-${valueIndex}`}
-                            className={valueItem.environments.length === 0 ? 'bg-red-50' : ''}>
+                          <tr key={`${variable.id}-${valueIndex}`}>
                             <td className="border-l-4 border-transparent" />
                             <td>
                               {isEditing ? (

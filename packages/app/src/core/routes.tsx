@@ -24,9 +24,10 @@ export const allRoutes: RouteObject[] = [
   Route(routes.createAccount, () => import('app/onboarding/account-details'), 'Create Account'),
   // App Services
   Route(routes.newBackend, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
-  // Monitoring
-  Route(routes.envGroupList, () => import('app/env-vars/list'), 'Env Groups', homeWrapper),
-  // CI/CD
+  // Env Vars
+  Route(routes.envGroupList, () => import('app/env-vars/list-env-vars'), 'Env Groups', homeWrapper),
+  Route(routes.envGroupView, () => import('app/env-vars/view-env-vars'), 'Env Groups', homeWrapper),
+  // Events
   Route(routes.eventsList, () => import('app/events/list-events'), 'Events', homeWrapper),
   // Settings
   Route(routes.team, () => import('app/settings/team'), 'Team', settingsWrapper),

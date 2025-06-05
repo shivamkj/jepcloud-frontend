@@ -11,6 +11,7 @@ export const routes = {
   // Homepage routes
   createServers: '/servers/new',
   envGroupList: '/env',
+  envGroupView: '/env/view',
   eventsList: '/events',
   // Services
   newBackend: '/backend/new',
