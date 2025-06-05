@@ -27,7 +27,7 @@ export const allRoutes: RouteObject[] = [
   // Monitoring
   Route(routes.envGroupList, () => import('app/env-vars/list'), 'Env Groups', homeWrapper),
   // CI/CD
-  Route(routes.eventsList, () => import('app/events/list'), 'Events', homeWrapper),
+  Route(routes.eventsList, () => import('app/events/list-events'), 'Events', homeWrapper),
   // Settings
   Route(routes.team, () => import('app/settings/team'), 'Team', settingsWrapper),
   Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
