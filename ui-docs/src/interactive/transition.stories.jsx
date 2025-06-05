@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { Transition } from 'ui/interactive/transition'
 
 export default {

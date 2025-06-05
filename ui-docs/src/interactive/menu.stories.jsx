@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { DropdownMenu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from 'ui/interactive/menu'
 
 export default {

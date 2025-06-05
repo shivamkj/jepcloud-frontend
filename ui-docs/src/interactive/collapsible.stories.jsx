@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { AnglesUpDown } from 'icons/custom/angles-up-down'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'ui/interactive/collapsible'
 
 export default {

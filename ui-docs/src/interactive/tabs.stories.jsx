@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Button } from 'ui/core/button'
-import { Card, CardContent, CardFooter, CardHeader } from 'ui/core/card'
+import { Button } from 'ui/basic/button'
+import { Card, CardContent, CardFooter, CardHeader } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'ui/interactive/tabs'
 

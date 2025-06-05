@@ -3,7 +3,7 @@
 
 import { fn } from '@storybook/test'
 import { RrWorld } from 'icons/rr/fi-rr-world'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 
 export default {
   title: 'Core/Button',

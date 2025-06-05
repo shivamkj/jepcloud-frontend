@@ -43,19 +43,19 @@ function applyReplacements(content: string): string {
 }
 
 const uiImportChanges: Record<string, string> = {
-  card: 'ui/core/card',
+  card: 'ui/basic/card',
   label: 'ui/inputs/label',
-  badge: 'ui/core/badge',
+  badge: 'ui/basic/badge',
   separator: 'ui/utils/separator',
   accordion: 'ui/interactive/accordion',
   alert: 'ui/notify/alert',
-  button: 'ui/core/button',
+  button: 'ui/basic/button',
   checkbox: 'ui/inputs/checkbox',
   dropdown: 'ui/interactive/dropdown',
   input: 'ui/inputs/input',
   select: 'ui/inputs/select',
   switch: 'ui/inputs/switch',
-  table: 'ui/core/table',
+  table: 'ui/basic/table',
 }
 
 function main() {
