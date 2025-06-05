@@ -1,0 +1,53 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+import { ApplicationLayout } from 'app/core/application-layout'
+import ServicesList from 'app/home/list-services'
+import { settingsWrapper, settingsWrapperMd } from 'app/settings'
+import { CreateEnvironmentPage } from 'app/settings/environement/create-environment'
+import { ListEnvironmentsPage } from 'app/settings/environement/list-environments'
+import { ViewEnvironmentPage } from 'app/settings/environement/view-environment'
+import ProvidersList from 'app/settings/providers'
+import { CreateRegistryPage } from 'app/settings/registry/create-registry'
+import { ListRegistriesPage } from 'app/settings/registry/list-registry'
+import { ViewRegistryPage } from 'app/settings/registry/view-registry'
+import { Route, RouteObject } from 'core/routing/route-utils'
+import { mainSidebarMenus } from './menu'
+import { routes } from './route-paths'
+
+const homeWrapper = <ApplicationLayout menuList={mainSidebarMenus} />
+
+export const allRoutes: RouteObject[] = [
+  Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
+  // Onboarding Pages
+  Route(routes.verify, () => import('app/onboarding/verify-identity'), 'Verification'),
+  Route(routes.createAccount, () => import('app/onboarding/account-details'), 'Create Account'),
+  // App Services
+  Route(routes.newBackend, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
+  // Monitoring
+  Route(routes.envGroupList, () => import('app/env-vars/list'), 'Env Groups', homeWrapper),
+  // CI/CD
+  Route(routes.eventsList, () => import('app/events/list'), 'Events', homeWrapper),
+  // Settings
+  Route(routes.team, () => import('app/settings/team'), 'Team', settingsWrapper),
+  Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
+  Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
+  Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),
+  Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
+  // Environments
+  Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
+  Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
+  Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', settingsWrapper),
+  // Registries
+  Route(routes.registryList, <ListRegistriesPage />, 'Registries', settingsWrapper),
+  Route(routes.registryCreate, <CreateRegistryPage />, 'New Registry', settingsWrapperMd),
+  Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapperMd),
+  // Misc
+  Route('*', () => import('core/components/404-page'), 'Not Found'),
+]
+
+// Add test path only during development to easily test react & tailwind components in isolation
+if (import.meta.env.DEV) {
+  const { TestPage } = await import('ai-gen-test/page')
+  allRoutes.push(Route('/test', <TestPage />, 'Test', null, { isPublic: true }))
+}
