@@ -3,7 +3,7 @@
 
 import { createContext, useContext } from 'react'
 import { FieldValues, Path, UseFormRegister, UseFormReturn } from 'react-hook-form'
-import { Button, ButtonProps } from './core/button'
+import { Button, ButtonProps } from './basic/button'
 
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 

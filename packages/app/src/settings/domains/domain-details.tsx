@@ -3,7 +3,7 @@
 
 import { Globe, Search } from 'icons/lucide-react'
 import { useState } from 'react'
-import { Card } from 'ui/core/card'
+import { Card } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
 import { mockDomain } from './utils/query'
 import { SubdomainCard } from './utils/subdomain-card'

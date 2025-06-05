@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ChevronRight, UserRound } from 'icons/lucide-react'
-import { Avatar } from 'ui/core/avatar'
+import { Avatar } from 'ui/basic/avatar'
 
 interface AccountButtonProps {
   title: string

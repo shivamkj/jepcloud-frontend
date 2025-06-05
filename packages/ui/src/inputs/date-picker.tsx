@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { formatMMDDYY } from 'ui/date-utils'
 import { Popover, PopoverContent, PopoverTrigger } from 'ui/interactive/popover'
 import { Calendar } from 'ui/utils/calendar'
-import { Button } from '../core/button'
+import { Button } from '../basic/button'
 
 export function DatePicker() {
   const [date, setDate] = useState<Date>()

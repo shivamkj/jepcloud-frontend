@@ -4,7 +4,7 @@
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { createContext, useCallback, useMemo, useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { formatMonth, getDaysInMonth, getFirstDayOfMonth } from 'ui/date-utils'
 import { clsxJoin, getContext } from 'ui/utils'
 

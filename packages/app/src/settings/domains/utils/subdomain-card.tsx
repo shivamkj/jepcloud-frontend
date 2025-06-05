@@ -3,7 +3,7 @@
 
 import { formatDistanceToNow } from 'core/lib'
 import { Calendar, Clock, RefreshCw, Shield } from 'icons/lucide-react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { Subdomain } from './types'
 
 interface Props {

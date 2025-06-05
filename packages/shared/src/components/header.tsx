@@ -4,7 +4,7 @@
 import logoSvg from '@assets/logo.svg'
 import { DarkModeToggle } from 'core/components/dark-mode'
 import { useMutation, UseMutationOptions } from 'core/react-query'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 
 interface Props {
   logoutOptions: UseMutationOptions

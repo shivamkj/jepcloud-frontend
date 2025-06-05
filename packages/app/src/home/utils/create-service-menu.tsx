@@ -4,7 +4,7 @@
 import { routes } from 'app/core/route-paths'
 import { navigate } from 'core/routing'
 import { Clock, PlusCircle, Server } from 'icons/lucide-react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 
 function CreateServiceMenu() {

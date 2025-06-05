@@ -3,7 +3,7 @@
 
 import { RrBrightness } from 'icons/rr/fi-rr-brightness'
 import { RrMoon } from 'icons/rr/fi-rr-moon'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { create } from 'zustand'
 
 const DARK_MODE_KEY = 'z-dark'

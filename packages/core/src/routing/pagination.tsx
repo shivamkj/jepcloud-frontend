@@ -5,7 +5,7 @@ import { Link } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrMenuDots } from 'icons/rr/fi-rr-menu-dots'
-import { ButtonProps, buttonVariants } from 'ui/core/button'
+import { ButtonProps, buttonVariants } from 'ui/basic/button'
 import { clsx } from 'ui/utils'
 
 export function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {

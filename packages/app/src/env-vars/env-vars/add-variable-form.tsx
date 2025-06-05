@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useState } from 'react'
-import { Button, buttonVariants } from 'ui/core/button'
+import { Button, buttonVariants } from 'ui/basic/button'
 import { UseFormReturn } from 'ui/form'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'

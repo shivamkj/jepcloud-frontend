@@ -7,7 +7,7 @@ import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
 import { useQueryParams } from 'core/routing'
 import { RrShieldCheck } from 'icons/rr/fi-rr-shield-check'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { AlertDanger } from 'ui/notify/alert'
 
 function MagicLinkVerification() {

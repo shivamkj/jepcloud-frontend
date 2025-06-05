@@ -3,8 +3,8 @@
 
 import { logoutMutationArgs } from 'app/core/auth'
 import { Header } from 'shared/components/header'
-import { Badge } from 'ui/core/badge'
-import { Card } from 'ui/core/card'
+import { Badge } from 'ui/basic/badge'
+import { Card } from 'ui/basic/card'
 
 interface Props {
   title: string

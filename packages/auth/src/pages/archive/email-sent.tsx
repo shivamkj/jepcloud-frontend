@@ -8,7 +8,7 @@ import { describeError } from 'core/utils'
 import { RrArrowSmallLeft } from 'icons/rr/fi-rr-arrow-small-left'
 import { RrEnvelope } from 'icons/rr/fi-rr-envelope'
 import { useEffect, useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { AlertDanger, AlertSuccess } from 'ui/notify/alert'
 // import { startEmailLogin, startEmailSignup } from '../../utils/helpers'
 

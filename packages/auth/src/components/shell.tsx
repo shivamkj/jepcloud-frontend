@@ -3,7 +3,7 @@
 
 import logoSvg from '@assets/logo.svg'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
-import { Card } from 'ui/core/card'
+import { Card } from 'ui/basic/card'
 import { clsx } from 'ui/utils'
 
 interface _ShellProps {

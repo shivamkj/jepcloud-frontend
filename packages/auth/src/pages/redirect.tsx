@@ -8,7 +8,7 @@ import { navigate } from 'core/routing'
 import { describeError } from 'core/utils'
 import { ArrowBigRightDash } from 'icons/lucide-react'
 import { useRef, useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
 import { AlertDanger } from 'ui/notify/alert'
 

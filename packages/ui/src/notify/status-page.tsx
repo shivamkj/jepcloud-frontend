@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import errorSvg from '@assets/error-illustration.svg'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 
 interface Props {
   message: string

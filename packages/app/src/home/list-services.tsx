@@ -4,7 +4,7 @@
 import { useQuery } from 'core/react-query'
 import { Clock, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
 import CreateServiceMenu from './utils/create-service-menu'
 import { fetchServices, ServiceCategory } from './utils/service'

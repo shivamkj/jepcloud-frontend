@@ -9,8 +9,8 @@ import { RrPause } from 'icons/rr/fi-rr-pause'
 import { RrPlay } from 'icons/rr/fi-rr-play'
 import { RrTerminal } from 'icons/rr/fi-rr-terminal'
 import { useRef, useState } from 'react'
-import { Badge } from 'ui/core/badge'
-import { Button } from 'ui/core/button'
+import { Badge } from 'ui/basic/badge'
+import { Button } from 'ui/basic/button'
 
 interface LogViewerProps {
   endpoint: string

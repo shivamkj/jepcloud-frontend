@@ -3,7 +3,7 @@
 
 import { useRef } from 'react'
 import { allCountries } from 'shared/data/countries'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { PhoneInput } from 'ui/inputs/phone-input'
 import { OnboardingShell } from './utils/shell'

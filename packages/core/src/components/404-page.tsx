@@ -4,7 +4,7 @@
 import { navigate } from 'core/routing'
 import { RrArrowSmallLeft } from 'icons/rr/fi-rr-arrow-small-left'
 import { RrInterrogation } from 'icons/rr/fi-rr-interrogation'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { DarkModeToggleFloating } from './dark-mode'
 
 interface Props {

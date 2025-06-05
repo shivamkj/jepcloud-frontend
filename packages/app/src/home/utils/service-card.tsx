@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Clock, Server } from 'icons/lucide-react'
-import { Badge } from 'ui/core/badge'
-import { Card } from 'ui/core/card'
+import { Badge } from 'ui/basic/badge'
+import { Card } from 'ui/basic/card'
 import { Service, ServiceCategory, ServiceStatus } from './service'
 
 interface Props {

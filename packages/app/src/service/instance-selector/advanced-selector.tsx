@@ -4,7 +4,7 @@
 import { useQuery } from 'core/react-query'
 import { Search } from 'icons/lucide-react'
 import { useState } from 'react'
-import { Table } from 'ui/core/table'
+import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
 import { fetchAdvancedInstanceTypes } from './query'
 

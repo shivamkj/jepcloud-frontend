@@ -4,7 +4,7 @@
 import { useQuery } from 'core/react-query'
 import { Settings } from 'icons/lucide-react'
 import { useState } from 'react'
-import { CardDescription, CardTitle } from 'ui/core/card'
+import { CardDescription, CardTitle } from 'ui/basic/card'
 import { Label } from 'ui/inputs/label'
 import { Switch } from 'ui/inputs/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'ui/interactive/tabs'
