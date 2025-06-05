@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Dialog, DialogContent, DialogTrigger } from 'ui/interactive/dialog'
-import { Button } from '../core/button'
+import { Button } from '../basic/button'
 
 export function AlertDialog() {
   return (

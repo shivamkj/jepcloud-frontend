@@ -12,7 +12,7 @@ export function useQueryParam(key: string): string | null {
   }, [search])
 }
 
-export function useQueryParams(): Record<string, string> {
+export function useQueryParams(): Record<string, string | undefined> {
   const { search } = useLocation()
 
   return useMemo(() => {

@@ -3,7 +3,7 @@
 
 import { RrCheckCircle } from 'icons/rr/fi-rr-check-circle'
 import { useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { clsx } from 'ui/utils'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 

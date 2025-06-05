@@ -118,7 +118,7 @@ export function useLocation<T = any>() {
     pathname: currentPath,
     search,
     hash,
-    state: state as T,
+    state: state as T | undefined,
   }
 }
 

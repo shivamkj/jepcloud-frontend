@@ -4,6 +4,7 @@
 import { QueryClient, QueryClientConfig } from '@tanstack/react-query'
 import { shouldRetry } from 'core/retry'
 import { toast } from 'core/toast-manager'
+import { describeError } from 'core/utils'
 
 const queryClientConfig: QueryClientConfig = {
   defaultOptions: {
@@ -14,7 +15,7 @@ const queryClientConfig: QueryClientConfig = {
     mutations: {
       retry: shouldRetry,
       onError: (error) => {
-        const { message, description } = window.describeError(error)
+        const { message, description } = describeError(error)
         toast.error(message, { description })
       },
     },
@@ -38,7 +39,7 @@ if (import.meta.env.DEV) {
 
 export const queryClient = new QueryClient(queryClientConfig)
 export { QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query'
-export type { UseMutationOptions, UseQueryOptions } from '@tanstack/react-query'
+export type { QueryFunction, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query'
 export { updateListItem } from './cache'
 export { RenderQueryPage } from './render'
 export { ReactQueryDevtools }

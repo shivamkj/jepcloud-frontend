@@ -29,6 +29,30 @@ export function parseError(error: any): ErrorMessage {
   }
 }
 
+export function describeError(error: unknown): ErrorMessage {
+  if (error instanceof InternalError) {
+    return { message: capitalize(error.message), description: error.description ?? `Code: ${error.status}` }
+  }
+
+  console.error('Unexpected Error', error)
+  return { message: 'Oops! Something went wrong', description: ' Please try again later.' }
+}
+
+function capitalize(str: string) {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
+export function debounce<T extends (...args: any[]) => any>(func: T, wait: number) {
+  let timeout: NodeJS.Timeout
+  function debounced(...args: Parameters<T>) {
+    clearTimeout(timeout)
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+    timeout = setTimeout(() => func(...args), wait)
+  }
+  debounced.cancel = () => clearTimeout(timeout)
+  return debounced
+}
+
 export function wait(ms: number) {
   return new Promise((resolve, _) => setTimeout(() => resolve(undefined), ms))
 }

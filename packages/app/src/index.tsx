@@ -1,22 +1,21 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ConfirmDeleteDialog } from 'core/confirm-delete'
+import { ConfirmDeleteDialog } from 'core/components/confirm-delete'
+import { init } from 'core/init'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
 import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
-import { describeError } from './utils/helpers'
-import { addHttpInterceptors } from './utils/interceptors'
-import { renderRoute } from './utils/render-route'
-import { allRoutes } from './utils/routes'
+import { addHttpInterceptors } from './core/interceptors'
+import { renderRoute } from './core/render-route'
+import { allRoutes } from './core/routes'
 
 addHttpInterceptors()
 initRouter(allRoutes)
-window.describeError = describeError
 
-export default function App() {
+function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router renderRoute={renderRoute} />
@@ -28,3 +27,5 @@ export default function App() {
     </QueryClientProvider>
   )
 }
+
+init(<App />)

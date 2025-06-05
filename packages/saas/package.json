@@ -1,0 +1,11 @@
+{
+  "name": "saas",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "core": "workspace:^",
+    "icons": "workspace:^",
+    "shared": "workspace:^",
+    "ui": "workspace:^"
+  }
+}

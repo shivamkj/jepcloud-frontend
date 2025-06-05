@@ -1,6 +1,6 @@
 ## Jepcloud Frontend
 
-### Libraries/Framework
+### Libraries
 
 - **React** [Docs](https://react.dev/reference/react)
 - **Tailwind CSS** [Docs](https://tailwindcss.com/docs/installation)

@@ -31,7 +31,7 @@ export interface StringSchema extends BaseSchema {
 }
 
 // Enum schema
-export interface EnumSchema<T extends readonly string[]> extends BaseSchema {
+export interface EnumSchema<T extends readonly string[] | number[]> extends BaseSchema {
   type: 'enum'
   values: T
 }

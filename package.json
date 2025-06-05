@@ -4,9 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite -- app/src/index.tsx 5187",
+    "saas": "vite -- saas/src/index.tsx 5188",
+    "auth": "vite -- auth/src/index.tsx 5189",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",
+    "ai": "vite -- ai-gen-test/src/index.tsx 5186",
     "lint": "bash ./scripts/lint.sh --fix",
     "fmt": "prettier . --write --list-different --cache --cache-strategy metadata",
     "icon": "pnpm --filter icons gen-icons",

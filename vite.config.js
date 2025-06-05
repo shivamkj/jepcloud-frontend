@@ -15,6 +15,9 @@ import { defineConfig } from 'vite'
 export const isProduction = process.env.NODE_ENV === 'production'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+// Set entry point for index.html, from arguments passed
+process.env.PUBLIC_ENTRY_POINT = `packages/${process.argv[process.argv.length - 2]}`
+
 const packageAlias = []
 const allPackages = readdirSync(`${__dirname}/packages`)
 for (const pkg of allPackages) {
@@ -22,9 +25,11 @@ for (const pkg of allPackages) {
   packageAlias.push({ find: pkg, replacement: fileURLToPath(new URL(`packages/${pkg}/src/`, import.meta.url)) })
 }
 
+const port = parseInt(process.argv[process.argv.length - 1])
+
 /** @type {import('vite').UserConfig} */
 const config = {
-  server: { port: 5189, strictPort: true },
+  server: { port: port, strictPort: true },
   plugins: [react()],
   publicDir: 'web-root',
   envPrefix: ['VITE_', 'PUBLIC_'],

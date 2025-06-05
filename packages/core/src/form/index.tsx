@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { describeError } from 'core/utils'
 import { FieldValues, FormContext, SubmitHandler, UseFormReturn } from 'ui/form'
 import { ObjectSchema } from 'ui/form-schema/types'
 import { AlertDanger } from 'ui/notify/alert'
@@ -29,7 +30,7 @@ export function Form<T extends FieldValues>({
     try {
       await withRetry(handleSubmit, data, event)
     } catch (error) {
-      const { message, description } = window.describeError(error)
+      const { message, description } = describeError(error)
       hooks.setError('root', { message: message, type: description })
     }
   }

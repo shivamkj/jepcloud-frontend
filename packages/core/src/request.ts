@@ -62,7 +62,7 @@ export class HttpClient {
       })
 
       clearTimeout(timeoutId)
-      const data = await response.json()
+      const data = response.status == 204 ? null : await response.json()
       if (!response.ok) {
         if (typeof data == 'object') throw new InternalError(data.message, response.status, data.description)
         throw new InternalError(data as string, response.status)

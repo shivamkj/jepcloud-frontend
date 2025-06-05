@@ -3,21 +3,26 @@
 
 import { createContext, useContext } from 'react'
 import { FieldValues, Path, UseFormRegister, UseFormReturn } from 'react-hook-form'
-import { Button, ButtonProps } from './core/button'
+import { Button, ButtonProps } from './basic/button'
 
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
-export * from 'react-hook-form'
+export { useController, useFieldArray, useForm, useWatch } from 'react-hook-form'
+export type { FieldValues, Path, SubmitHandler, UseFormRegister, UseFormReturn, UseFormWatch } from 'react-hook-form'
 
-interface FormContextData {
-  formHook: UseFormReturn
+export interface FormContextData<T extends FieldValues> {
+  formHook: UseFormReturn<T>
   schema: ObjectSchema<any>
 }
 
-export const FormContext = createContext<FormContextData | null>(null)
+export const FormContext = createContext<FormContextData<any> | null>(null)
 
-export function getFormContext() {
-  return useContext(FormContext)
+export function getFormContext<T extends FieldValues>() {
+  return useContext(FormContext) as FormContextData<T>
+}
+
+export function useFormHook<T extends FieldValues>() {
+  return useContext(FormContext)!.formHook as UseFormReturn<T>
 }
 
 export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
@@ -41,7 +46,7 @@ export function SubmitButton({ ...props }: ButtonProps) {
     formHook: {
       formState: { isSubmitSuccessful, isSubmitting },
     },
-  } = getFormContext()!
+  } = getFormContext()
 
   return <Button {...props} type="submit" loading={isSubmitting} disabled={isSubmitSuccessful} />
 }

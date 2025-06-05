@@ -4,7 +4,7 @@
 import { RrEye } from 'icons/rr/fi-rr-eye'
 import { RrEyeCrossed } from 'icons/rr/fi-rr-eye-crossed'
 import { forwardRef, useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
 import { clsxJoin } from 'ui/utils'
@@ -18,6 +18,7 @@ interface SecretInputProps {
   className?: string
   placeholder?: string
   disabled?: boolean
+  readOnly?: boolean
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 

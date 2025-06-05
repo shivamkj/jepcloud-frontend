@@ -5,7 +5,7 @@ import { RrComputer } from 'icons/rr/fi-rr-computer'
 import { RrMobileNotch } from 'icons/rr/fi-rr-mobile-notch'
 import { RrSignInAlt } from 'icons/rr/fi-rr-sign-in-alt'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from 'ui/core/button'
+import { Button } from 'ui/basic/button'
 
 function isMobileDevice(): boolean {
   const viewportWidth = Math.min(window.innerWidth, window.screen.width)

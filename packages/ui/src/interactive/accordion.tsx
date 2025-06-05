@@ -79,7 +79,7 @@ interface AccordionInnerItemsProps {
 export function AccordionTrigger({ children, ...props }: AccordionInnerItemsProps) {
   return (
     <CollapsibleTrigger {...props} className="flex">
-      <button className="flex flex-1 items-center justify-between py-4 font-medium transition-all">
+      <button type="button" className="flex flex-1 items-center justify-between py-4 font-medium transition-all">
         {children}
         <RrAngleSmallDown className="collapsible-arrow dark size-4 shrink-0 transition-transform duration-200" />
       </button>

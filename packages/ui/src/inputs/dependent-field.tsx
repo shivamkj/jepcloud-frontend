@@ -20,7 +20,7 @@ interface DFieldProps<T, K = Path<T>> {
 export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<DisallowNever<T>>) {
   const {
     formHook: { control, unregister },
-  } = getFormContext()!
+  } = getFormContext()
   const watchedValue = useWatch({ control, name: watch[0] as string[] })
   const shouldShow = watch[1](...watchedValue)
   const unregistered = useRef<boolean>()
@@ -28,7 +28,8 @@ export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<Dis
   useEffect(() => {
     if (!shouldShow && !unregistered.current) {
       unregistered.current = true
-      unregister(fieldNames)
+      // keepDefaultValue is required to be true, when a form is reset (case: when cancelled while editing prefilled form)
+      unregister(fieldNames, { keepDefaultValue: true })
     } else {
       unregistered.current = false
     }
