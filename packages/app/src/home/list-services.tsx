@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { useQuery } from 'core/react-query'
+import { RenderQueryPage, useQuery } from 'core/react-query'
 import { Clock, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
@@ -14,21 +14,13 @@ export default function ServiceListing() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'all'>('all')
 
-  const { data: services = [], isLoading, error } = useQuery({ queryKey: ['services'], queryFn: fetchServices })
+  const queryResult = useQuery({ queryKey: ['services', activeCategory, searchQuery], queryFn: fetchServices })
 
   const categoryFilters: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
     { id: 'all', name: 'All Services', icon: <Server className="size-5" /> },
     { id: 'backend', name: 'Backend Services', icon: <Server className="size-5" /> },
     { id: 'cron', name: 'Background Jobs', icon: <Clock className="size-5" /> },
   ]
-
-  const filteredServices = services.filter((service) => {
-    const matchesSearch =
-      service.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      service.description.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesCategory = activeCategory === 'all' || service.category === activeCategory
-    return matchesSearch && matchesCategory
-  })
 
   return (
     <>
@@ -52,43 +44,32 @@ export default function ServiceListing() {
         </div>
       </div>
 
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-4">
-        {categoryFilters.map((category) => (
-          <Button
-            key={category.id}
-            variant={activeCategory === category.id ? 'default' : 'outline'}
-            className="flex items-center whitespace-nowrap"
-            size="sm"
-            onClick={() => setActiveCategory(category.id)}>
-            {category.icon}
-            <span className="ml-2">{category.name}</span>
-          </Button>
-        ))}
-      </div>
+      <RenderQueryPage
+        result={queryResult}
+        render={(allServices) => (
+          <>
+            <div className="mb-6 flex gap-2 overflow-x-auto pb-4">
+              {categoryFilters.map((category) => (
+                <Button
+                  key={category.id}
+                  variant={activeCategory === category.id ? 'default' : 'outline'}
+                  className="flex items-center whitespace-nowrap"
+                  size="sm"
+                  onClick={() => setActiveCategory(category.id)}>
+                  {category.icon}
+                  <span className="ml-2">{category.name}</span>
+                </Button>
+              ))}
+            </div>
 
-      {isLoading ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-64 animate-pulse rounded-lg bg-gray-100 dark:bg-gray-800"></div>
-          ))}
-        </div>
-      ) : error ? (
-        <div className="py-12 text-center">
-          <p className="text-red-500">Error loading services. Please try again later.</p>
-        </div>
-      ) : filteredServices.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-gray-500 dark:text-gray-400">
-            No services found. Try adjusting your search or create a new service.
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
-        </div>
-      )}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {allServices.map((service) => (
+                <ServiceCard key={service.id} service={service} />
+              ))}
+            </div>
+          </>
+        )}
+      />
     </>
   )
 }

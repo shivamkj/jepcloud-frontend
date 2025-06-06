@@ -1,6 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { QueryFunctionContext } from 'core/react-query'
+import { wait } from 'core/utils'
+
 // src/types/service.ts
 export type ServiceCategory = 'backend' | 'cron'
 export type ServiceStatus = 'running' | 'stopped' | 'deploying' | 'error'
@@ -80,12 +83,16 @@ const mockServices: Service[] = [
   },
 ]
 
-export async function fetchServices(): Promise<Service[]> {
-  // Simulate API call
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockServices)
-    }, 800)
+export async function fetchServices(ctx: QueryFunctionContext): Promise<Service[]> {
+  await wait(500)
+  const activeCategory = ctx.queryKey[1] as string
+  const searchQuery = ctx.queryKey[2] as string
+  return mockServices.filter((service) => {
+    const matchesSearch =
+      service.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      service.description.toLowerCase().includes(searchQuery.toLowerCase())
+    const matchesCategory = activeCategory == 'all' || service.category == activeCategory
+    return matchesSearch && matchesCategory
   })
 }
 
