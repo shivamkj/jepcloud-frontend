@@ -6,7 +6,7 @@ import { clsx } from 'ui/utils'
 import { Label } from './label'
 
 interface TextareaProps extends React.ComponentProps<'textarea'> {
-  label: string
+  label?: string
   wrapClass?: string
 }
 

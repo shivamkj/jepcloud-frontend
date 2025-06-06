@@ -51,11 +51,16 @@ export function CardHeader({ title, className, description, children }: CardHead
   )
 }
 
-export function CardTitle(props: { children?: React.ReactNode }) {
+interface CardComponentProps {
+  className?: string
+  children?: React.ReactNode
+}
+
+export function CardTitle(props: CardComponentProps) {
   return <div className={cardTitleClass} {...props} />
 }
 
-export function CardDescription(props: { children?: React.ReactNode }) {
+export function CardDescription(props: CardComponentProps) {
   return <div className={cardDescriptionClass} {...props} />
 }
 

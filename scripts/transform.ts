@@ -56,6 +56,7 @@ const uiImportChanges: Record<string, string> = {
   select: 'ui/inputs/select',
   switch: 'ui/inputs/switch',
   table: 'ui/basic/table',
+  textarea: 'ui/inputs/text-area',
 }
 
 function main() {
