@@ -17,22 +17,11 @@ import { Label } from 'ui/inputs/label'
 import { SelectRaw } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
 import { AlertDanger } from 'ui/notify/alert'
+import { EnvVariable } from './query'
 
 interface Environment {
   name: string
   id: string
-}
-
-interface EnvVariableValue {
-  value: string
-  environments: string[] // Array of environment IDs this value applies to
-}
-
-interface EnvVariable {
-  varId: string
-  key: string
-  values: EnvVariableValue[]
-  isSecret: boolean
 }
 
 interface EnvironmentVariablesProps {
