@@ -81,7 +81,6 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
     defaultValues: { variables: currentMode === 'add' ? [] : variables },
   })
   const { control, handleSubmit, reset, getValues, register } = formHook
-  // const register = registerFunc(formHook.register, {})
 
   const { fields, append, remove, update } = useFieldArray({ control, name: 'variables' })
 
@@ -341,7 +340,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
         </div>
       </CardHeader>
 
-      <CardContent className="p-6">
+      <CardContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="my-6 flex items-center justify-between">
             <div className="relative w-1/3">

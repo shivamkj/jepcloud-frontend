@@ -21,7 +21,10 @@ export default function EventsPage() {
           <div className="flex flex-col space-y-6">
             <div className="flex items-center justify-between">
               <h1 className="text-3xl font-medium tracking-tight">Platform Events</h1>
-              <Button onClick={(_) => result.refetch()} variant="outline" size="sm">
+              <Button
+                onClick={result.refetch as React.MouseEventHandler<HTMLButtonElement>}
+                variant="outline"
+                size="sm">
                 <RefreshCw className="mr-2 size-4" />
                 Refresh
               </Button>
