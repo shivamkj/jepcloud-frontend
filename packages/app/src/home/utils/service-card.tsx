@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { routes } from 'app/core/route-paths'
+import { navigate } from 'core/routing'
 import { Clock, Server } from 'icons/lucide-react'
 import { Badge } from 'ui/basic/badge'
 import { Card } from 'ui/basic/card'
@@ -12,7 +14,9 @@ interface Props {
 
 export function ServiceCard({ service }: Props) {
   return (
-    <Card className="cursor-pointer overflow-hidden p-4 transition-shadow duration-300 hover:shadow-md">
+    <Card
+      className="cursor-pointer overflow-hidden p-4 transition-shadow duration-300 hover:shadow-md"
+      onClick={(_) => navigate(routes.toServiceDetails(service.id))}>
       <div className="mb-2 flex flex-row items-center justify-between gap-1.5">
         <div className="flex items-center">
           <div className="mr-2 rounded-md bg-primary-700 p-2">{getCategoryIcon(service.category)}</div>

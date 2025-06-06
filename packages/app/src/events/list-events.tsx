@@ -32,7 +32,7 @@ export default function EventsPage() {
 
             <div className="space-y-4">
               {events.map((event) => (
-                <EventCard key={event.id} event={event} />
+                <EventCard key={event.id} event={event} showBadges />
               ))}
             </div>
           </div>

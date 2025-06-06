@@ -480,9 +480,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                                 {valueItem.environments.map((envId) => {
                                   const env = environments.find((e) => e.id === envId)
                                   return (
-                                    <Badge
-                                      key={`${variable.id}-${valueIndex}-${envId}`}
-                                      className="bg-primary-100 text-primary-800 hover:bg-primary-200">
+                                    <Badge key={`${variable.id}-${valueIndex}-${envId}`}>
                                       {env?.name}
                                       {isEditing && (
                                         <button
@@ -530,7 +528,6 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                             <td />
                             <td colSpan={3}>
                               <Button
-                                type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => addNewValueToVariable(actualIndex)}
@@ -547,15 +544,10 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                             <td />
                             <td colSpan={3} className="border-b-2 border-gray-200">
                               <div className="flex justify-end gap-2 py-2">
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => toggleEditVariable(variable.id)}>
+                                <Button variant="outline" size="sm" onClick={() => toggleEditVariable(variable.id)}>
                                   Cancel
                                 </Button>
                                 <Button
-                                  type="button"
                                   size="sm"
                                   onClick={() => {
                                     // Check if this variable has validation errors
@@ -573,7 +565,6 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                                       })
                                     }
                                   }}
-                                  className="bg-primary-600 hover:bg-primary-700"
                                   disabled={!!validationErrors[variable.id]}>
                                   <Check className="mr-1 size-4" />
                                   Save Variable

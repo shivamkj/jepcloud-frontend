@@ -20,7 +20,7 @@ function CreateServiceMenu() {
         <MenuItem
           label="Backend Service"
           icon={<Server className="size-5 text-primary-600" />}
-          onClick={() => navigate(routes.newBackend)}
+          onClick={() => navigate(routes.newService)}
         />
         <MenuItem label="Background Job" icon={<Clock className="size-5 text-primary-600" />} />
       </MenuContent>

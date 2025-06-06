@@ -66,7 +66,7 @@ export default function NewBackendPage() {
       </SectionCard>
 
       <SectionCard title="Networking">
-        <div className="w-1/2">
+        <div>
           <Label className="mb-1.5 block">Visibility:</Label>
           <RadioGroup className="flex flex-row gap-2">
             <RadioCheckBox value="option1" className="w-1/2" name="example" label="Public" />

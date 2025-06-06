@@ -14,7 +14,9 @@ export const routes = {
   envGroupView: '/env/view',
   eventsList: '/events',
   // Services
-  newBackend: '/backend/new',
+  newService: '/service/new',
+  serviceDetails: '/service/:id',
+  toServiceDetails: (id: string) => `/service/${id}`,
   // settings
   billing: '/settings/billing',
   team: '/settings/team',

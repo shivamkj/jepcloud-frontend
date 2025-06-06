@@ -3,6 +3,7 @@
 
 import { ApplicationLayout } from 'app/core/application-layout'
 import ServicesList from 'app/home/list-services'
+import { serviceWrapper } from 'app/service'
 import { settingsWrapper, settingsWrapperMd } from 'app/settings'
 import { CreateEnvironmentPage } from 'app/settings/environement/create-environment'
 import { ListEnvironmentsPage } from 'app/settings/environement/list-environments'
@@ -23,7 +24,8 @@ export const allRoutes: RouteObject[] = [
   Route(routes.verify, () => import('app/onboarding/verify-identity'), 'Verification'),
   Route(routes.createAccount, () => import('app/onboarding/account-details'), 'Create Account'),
   // App Services
-  Route(routes.newBackend, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
+  Route(routes.newService, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
+  Route(routes.serviceDetails, () => import('app/service/events-list'), 'Service', serviceWrapper),
   // Env Vars
   Route(routes.envGroupList, () => import('app/env-vars/list-env-vars'), 'Env Groups', homeWrapper),
   Route(routes.envGroupView, () => import('app/env-vars/view-env-vars'), 'Env Groups', homeWrapper),

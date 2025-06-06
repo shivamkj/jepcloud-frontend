@@ -9,9 +9,10 @@ import { EventCategory, EventStatus, EventType } from './query'
 
 interface Props {
   event: EventType
+  showBadges?: boolean
 }
 
-export function EventCard({ event }: Props) {
+export function EventCard({ event, showBadges }: Props) {
   return (
     <Card className={clsx('border-l-4', getStatusColor(event.status))}>
       <div className="p-4">
@@ -21,24 +22,26 @@ export function EventCard({ event }: Props) {
             <div>
               <div className="font-medium">{event.title}</div>
               <div className="mt-1 text-sm">{event.description}</div>
-              <div className="mt-2 flex items-center space-x-2">
-                <Badge variant="outline" className="flex items-center space-x-1">
-                  {getCategoryIcon(event.category)}
-                  <span>{event.category}</span>
-                </Badge>
-
-                {event.service && (
-                  <Badge variant="secondary" className="text-xs">
-                    {event.service}
+              {showBadges && (
+                <div className="mt-2 flex items-center space-x-2">
+                  <Badge variant="outline" className="flex items-center space-x-1">
+                    {getCategoryIcon(event.category)}
+                    <span>{event.category}</span>
                   </Badge>
-                )}
 
-                {event.environment && (
-                  <Badge variant="outline" className="text-xs">
-                    {event.environment}
-                  </Badge>
-                )}
-              </div>
+                  {event.service && (
+                    <Badge variant="secondary" className="text-xs">
+                      {event.service}
+                    </Badge>
+                  )}
+
+                  {event.environment && (
+                    <Badge variant="outline" className="text-xs">
+                      {event.environment}
+                    </Badge>
+                  )}
+                </div>
+              )}
             </div>
           </div>
           <div className="text-xs">{new Date(event.timestamp).toLocaleString()}</div>
