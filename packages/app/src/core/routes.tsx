@@ -33,6 +33,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.eventsList, () => import('app/events/list-events'), 'Events', homeWrapper),
   // Settings
   Route(routes.team, () => import('app/settings/team'), 'Team', settingsWrapper),
+  Route(routes.newTeam, () => import('app/settings/teams/create-team'), 'Team', settingsWrapper),
   Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),

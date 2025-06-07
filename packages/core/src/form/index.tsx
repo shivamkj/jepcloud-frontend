@@ -12,7 +12,9 @@ export type { UseFormReturn } from 'ui/form'
 export { s } from 'ui/form-schema/builder'
 export type { InferType } from 'ui/form-schema/types'
 
-interface FormProps<T extends FieldValues> extends React.ComponentProps<'form'> {
+interface FormProps<T extends FieldValues> {
+  children: React.ReactNode
+  className?: string
   handleSubmit: SubmitHandler<T>
   hooks: UseFormReturn<T>
   schema: ObjectSchema<any>

@@ -20,6 +20,7 @@ export const routes = {
   // settings
   billing: '/settings/billing',
   team: '/settings/team',
+  newTeam: '/settings/team/new',
   domains: '/settings/domains',
   domainDetails: '/settings/domains/:id',
   toDomainDetails: (id: string) => `/settings/domains/${id}`,

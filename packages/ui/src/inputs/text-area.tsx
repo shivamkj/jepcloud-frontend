@@ -3,6 +3,7 @@
 
 import { forwardRef } from 'react'
 import { clsx } from 'ui/utils'
+import { InputError } from './error'
 import { Label } from './label'
 
 interface TextareaProps extends React.ComponentProps<'textarea'> {
@@ -13,7 +14,7 @@ interface TextareaProps extends React.ComponentProps<'textarea'> {
 export const Textarea = forwardRef(__Textarea)
 
 export function __Textarea(
-  { className, label, wrapClass, ...props }: TextareaProps,
+  { className, name, label, wrapClass, ...props }: TextareaProps,
   ref: React.ForwardedRef<HTMLTextAreaElement>
 ) {
   return (
@@ -25,12 +26,14 @@ export function __Textarea(
       )}
       <textarea
         ref={ref}
+        name={name}
         className={clsx(
-          'flex min-h-16 w-full rounded-md border border-gray-200 bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-gray-500 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+          'outline-focus-input flex min-h-16 w-full rounded-md border bg-transparent px-3 py-2 shadow-sm disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         {...props}
       />
+      <InputError name={name} />
     </div>
   )
 }
