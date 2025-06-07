@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { wait } from 'core/utils'
+import { DomainData } from '../new-domain'
 import { DomainDetails, DomainListing } from './types'
 
 export const allDomainKey = ['domain']
@@ -28,7 +29,23 @@ const mockDomainList: DomainListing[] = [
 
 export async function fetchDomainList(): Promise<DomainListing[]> {
   await wait(800)
-  return mockDomainList
+  return [...mockDomainList]
+}
+
+const providerName: Record<number, string> = {
+  1: 'Cloudflare',
+  2: 'Route53',
+}
+
+export async function createDomain(domain: DomainData) {
+  await wait(500)
+  const date = new Date()
+  mockDomainList.push({
+    id: date.getMilliseconds().toString(),
+    name: domain.name,
+    provider: providerName[domain.provider],
+    updatedAt: date.toUTCString(),
+  })
 }
 
 // Mock data for demonstration

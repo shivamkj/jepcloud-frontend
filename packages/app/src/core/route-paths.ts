@@ -25,6 +25,7 @@ export const routes = {
   newTeam: '/settings/team/new',
   addUserToTeam: '/settings/team/add',
   domains: '/settings/domains',
+  newDomain: '/settings/domains/new',
   domainDetails: '/settings/domains/:id',
   toDomainDetails: (id: string) => `/settings/domains/${id}`,
   integrationsList: '/integrations',

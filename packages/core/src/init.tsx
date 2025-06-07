@@ -18,10 +18,14 @@ void initErrorTracking({
   dsn: import.meta.env.PUBLIC_SENTRY_DSN,
 })
 
+let rendered = false
+
 export function init(App: React.ReactNode) {
+  if (rendered) return
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ErrorBoundary>{App}</ErrorBoundary>
     </StrictMode>
   )
+  rendered = true
 }
