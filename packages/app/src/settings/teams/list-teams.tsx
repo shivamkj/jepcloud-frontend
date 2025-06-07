@@ -24,7 +24,7 @@ export default function Team() {
             <Users className="mr-2 size-4" />
             Create Team
           </Button>
-          <Button onClick={() => navigate('/test/teams/add-user')}>
+          <Button onClick={() => navigate(routes.addUserToTeam)}>
             <UserPlus className="mr-2 size-4" />
             Add User to Team
           </Button>

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { QueryFunction, QueryKey, useQuery } from '@tanstack/react-query'
-import { debounce, describeError } from 'core/utils'
+import { describeError } from 'core/utils'
 import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
 import { useEffect, useRef, useState } from 'react'
@@ -15,6 +15,7 @@ import { AlertDanger } from 'ui/notify/alert'
 import { Spinner } from 'ui/notify/spinner'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
 import { Separator } from 'ui/utils/separator'
+import { s } from '../form'
 
 type SelectedValue = number | string
 
@@ -40,6 +41,11 @@ interface AsyncSelectProps<T> extends BaseAsyncSelectProps {
   name: Path<T>
   deps?: React.DependencyList
 }
+
+export const selectValue = s.object({
+  value: s.string(),
+  label: s.string(),
+})
 
 export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
@@ -140,8 +146,6 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
   )
 }
 
-const debounceTime = 500
-
 interface RenderSelection {
   queryKey: QueryKey
   showSearch?: boolean
@@ -172,7 +176,7 @@ function RenderSelection(props: RenderSelection) {
           <Search className="ml-2 size-5" />
           <input
             className="w-full bg-inherit px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
-            onChange={(e) => debounce(() => setSearchTerm!(e.target.value), debounceTime)}
+            onChange={(e) => setSearchTerm!(e.target.value)}
             value={searchTerm}
           />
         </div>

@@ -3,7 +3,7 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-vars'
 import { envInput, EnvInput } from 'app/env-vars/env-vars/schema'
-import { AsyncSelect } from 'core/components/async-select'
+import { AsyncSelect, selectValue } from 'core/components/async-select'
 import { Form, getFormContext, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { wait } from 'core/utils'
 import { SectionCard } from 'ui/basic/card'
@@ -16,10 +16,7 @@ import { InstanceSelectorBase } from './instance-selector/selector'
 const appDetail = s.object({
   id: s.string(),
   name: s.string(),
-  cloud: s.object({
-    label: s.string(),
-    value: s.string(),
-  }),
+  cloud: selectValue,
   instance: s.string(),
   ...envInput.shape,
 })

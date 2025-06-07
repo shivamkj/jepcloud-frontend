@@ -42,7 +42,9 @@ function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
-export function debounce<T extends (...args: any[]) => any>(func: T, wait: number) {
+const defaultDebounceTime = 500
+
+export function debounce<T extends (...args: any[]) => any>(func: T, wait: number = defaultDebounceTime) {
   let timeout: NodeJS.Timeout
   function debounced(...args: Parameters<T>) {
     clearTimeout(timeout)
