@@ -22,7 +22,7 @@ const avatarVariants = cva(
   }
 )
 
-interface AvatarProps extends Omit<React.ComponentProps<'div'>, 'size'> {
+interface AvatarProps {
   src?: string
   className?: string
   name?: string

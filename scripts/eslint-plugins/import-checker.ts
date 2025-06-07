@@ -38,7 +38,8 @@ function shouldFlagImport(importPath: string, filePath: string): boolean {
   try {
     // Handle alias
     if (importPath.startsWith('@')) {
-      return false
+      // don't allow Shadcn components import
+      return importPath.startsWith('@/')
     }
 
     // Handle relative imports

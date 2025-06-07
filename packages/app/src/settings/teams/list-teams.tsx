@@ -16,9 +16,9 @@ export default function Team() {
   })
 
   return (
-    <>
+    <div className="py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Teams</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Teams</h1>
         <div className="space-x-2">
           <Button variant="outline" onClick={() => navigate(routes.newTeam)}>
             <Users className="mr-2 size-4" />
@@ -41,6 +41,6 @@ export default function Team() {
           </div>
         )}
       />
-    </>
+    </div>
   )
 }

@@ -96,7 +96,6 @@ function addCopyright(fileContent: string) {
 
 // Get files for checking & adding copyright message
 function listFiles(): string[] {
-  /* eslint-disable @cspell/spellchecker */
   const command = `
 find . -type f \\( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" \\) \
   -not -path '*/node_modules/*' \
@@ -106,7 +105,7 @@ find . -type f \\( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx
   -not -path './shadcn/*' \
   -not -path './packages/icons*'
 `
-  /* eslint-enable @cspell/spellchecker */
+
   const output = execSync(command, { encoding: 'utf8' })
   return output.trim().split('\n').filter(Boolean)
 }

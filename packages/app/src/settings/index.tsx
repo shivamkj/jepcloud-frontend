@@ -13,6 +13,7 @@ import { cloneElement } from 'react'
 
 export const settingsMenu = [
   { name: 'Billing', icon: <RrFileInvoice />, id: routes.billing },
+  { name: 'Users', icon: <RrTeamCheck />, id: routes.usersList },
   { name: 'Team', icon: <RrTeamCheck />, id: routes.teamsList },
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
   { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },

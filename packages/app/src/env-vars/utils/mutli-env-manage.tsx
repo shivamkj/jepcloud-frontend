@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { toast } from '@/hooks/use-toast'
 import { useFieldArray, useForm } from 'core/form'
 import { useMutation, useQuery } from 'core/react-query'
+import { toast } from 'core/toast-manager'
 import { wait } from 'core/utils'
 import { AlertCircle, Check, Edit, Eye, EyeOff, Plus, Save, Search, Trash2, X } from 'icons/lucide-react'
 import React, { useEffect, useState } from 'react'
@@ -146,10 +146,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
       return data.variables
     },
     onSuccess: () => {
-      toast({
-        title: 'Success',
-        description: 'Environment variables saved successfully',
-      })
+      toast.success('Environment variables saved successfully')
       if (currentMode === 'add') setCurrentMode('view')
       setEditingVariableId(null)
     },
@@ -158,11 +155,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
   function onSubmit(data: { variables: EnvVariable[] }) {
     // Check for validation errors before submitting
     if (Object.keys(validationErrors).length > 0) {
-      toast({
-        title: 'Validation Error',
-        description: 'Please fix all errors before saving',
-        variant: 'destructive',
-      })
+      toast.error('Validation Error', { description: 'Please fix all errors before saving' })
       return
     }
 
@@ -221,10 +214,8 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
 
       update(variableIndex, { ...currentVariable, values: updatedValues })
 
-      toast({
-        title: 'Environment Reassigned',
+      toast.default('Environment Reassigned', {
         description: `Environment was moved from another value`,
-        duration: 3000,
       })
     } else {
       // Simply add to current value if not assigned elsewhere
@@ -542,15 +533,12 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                                     // Check if this variable has validation errors
                                     if (!validationErrors[variable.id]) {
                                       toggleEditVariable(variable.id)
-                                      toast({
-                                        title: 'Variable Updated',
+                                      toast.success('Variable Updated', {
                                         description: 'Remember to save all changes when done',
                                       })
                                     } else {
-                                      toast({
-                                        title: 'Validation Error',
+                                      toast.error('Validation Error', {
                                         description: validationErrors[variable.id]?.join(', '),
-                                        variant: 'destructive',
                                       })
                                     }
                                   }}

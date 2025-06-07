@@ -20,7 +20,7 @@ export default function DomainsList() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-3xl font-semibold text-gray-900">Domains</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Domains</h1>
         <Button onClick={() => navigate(routes.environmentCreate)}>
           <RrPlus className="mr-2 size-4" />
           New Domain

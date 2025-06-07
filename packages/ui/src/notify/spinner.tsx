@@ -26,7 +26,7 @@ export function Spinner({ className, size }: SpinnerProps) {
 
 export function SpinnerScreen() {
   return (
-    <div className="flex h-screen items-center justify-center">
+    <div className="flex items-center justify-center" style={{ marginTop: '15rem' }}>
       <Spinner size="lg" />
     </div>
   )
