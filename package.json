@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite -- app/src/index.tsx 5187",
-    "saas": "vite -- saas/src/index.tsx 5188",
-    "auth": "vite -- auth/src/index.tsx 5189",
+    "dev": "vite -- 5187 app/src/index.tsx",
+    "saas": "vite -- 5188 saas/src/index.tsx",
+    "auth": "vite -- 5189 auth/src/index.tsx",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",
     "ai": "vite -- ai-gen-test/src/index.tsx 5186",

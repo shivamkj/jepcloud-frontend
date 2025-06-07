@@ -24,7 +24,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
-      - run: pnpm run build ${{ env.stage }}
+      - run: pnpm run build app/src/index.tsx ${{ env.stage }}
         env:
           SENTRY_ORG: ${{ secrets[format('SENTRY_ORG_{0}', env.stage)] }}
           SENTRY_PROJECT: ${{ secrets[format('SENTRY_PROJECT_{0}', env.stage)] }}
