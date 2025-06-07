@@ -13,10 +13,10 @@ import { CreateRegistryPage } from 'app/settings/registry/create-registry'
 import { ListRegistriesPage } from 'app/settings/registry/list-registry'
 import { ViewRegistryPage } from 'app/settings/registry/view-registry'
 import { Route, RouteObject } from 'core/routing/route-utils'
-import { mainSidebarMenus } from './menu'
+import { homeSidebarMenus } from './menu'
 import { routes } from './route-paths'
 
-const homeWrapper = <ApplicationLayout menuList={mainSidebarMenus} />
+const homeWrapper = <ApplicationLayout menuList={homeSidebarMenus} />
 
 export const allRoutes: RouteObject[] = [
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
@@ -40,7 +40,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),
-  Route(routes.providersList, <ProvidersList />, 'Providers', settingsWrapper),
+  Route(routes.integrationsList, <ProvidersList />, 'Providers', settingsWrapper),
   // Environments
   Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
