@@ -1,8 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { routes } from 'app/core/route-paths'
 import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { queryClient, useMutation } from 'core/react-query'
+import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Users } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
@@ -26,7 +28,8 @@ export default function TeamForm() {
     mutationFn: createTeam,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: allTeamsKey })
-      toast.success('Team has been created successfully')
+      toast.success('Team has been created successfully', { id: 'tc428' })
+      navigate(routes.teamsList)
     },
   })
 
@@ -48,7 +51,7 @@ export default function TeamForm() {
 
           <Textarea
             id="description"
-            label="Team Name"
+            label="Description"
             placeholder="A brief description of the team"
             {...register('description')}
             rows={4}

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { wait } from 'core/utils'
 import { mockTeams, mockUsers } from './mock-data'
 
 export const allTeamsKey = ['teams']
@@ -14,6 +15,13 @@ export interface User {
   avatar?: string
 }
 
+export interface TeamListing {
+  id: string
+  name: string
+  description: string
+  membersCount: number
+}
+
 export interface Team {
   id: string
   name: string
@@ -21,15 +29,14 @@ export interface Team {
   members: User[]
 }
 
-export async function getTeams(): Promise<Team[]> {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500))
-  return [...mockTeams]
+export async function getTeams(): Promise<TeamListing[]> {
+  await wait(500)
+  const list = mockTeams.map((r) => ({ ...r, membersCount: r.members.length }))
+  return [...list]
 }
 
 export async function createTeam(teamData: Omit<Team, 'id' | 'members'>): Promise<Team> {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500))
+  await wait(500)
 
   const newTeam: Team = {
     id: `${mockTeams.length + 1}`,

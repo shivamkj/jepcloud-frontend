@@ -19,7 +19,7 @@ export const routes = {
   toServiceDetails: (id: string) => `/service/${id}`,
   // settings
   billing: '/settings/billing',
-  team: '/settings/team',
+  teamsList: '/settings/team',
   newTeam: '/settings/team/new',
   domains: '/settings/domains',
   domainDetails: '/settings/domains/:id',

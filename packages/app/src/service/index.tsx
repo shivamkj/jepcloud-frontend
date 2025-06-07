@@ -11,10 +11,10 @@ import { RrWorld } from 'icons/rr/fi-rr-world'
 export const serviceMenu = [
   { name: 'Events', icon: <RrTeamCheck />, id: routes.serviceDetails },
   { name: 'Logs', icon: <RrWorld />, id: routes.domains },
-  { name: 'Metrics', icon: <RrTeamCheck />, id: routes.team },
-  { name: 'Env Vars', icon: <RrRestock />, id: routes.team },
+  { name: 'Metrics', icon: <RrTeamCheck />, id: routes.teamsList },
+  { name: 'Env Vars', icon: <RrRestock />, id: routes.teamsList },
   { name: 'Scaling', icon: <RrFileInvoice />, id: routes.billing },
-  { name: 'Settings', icon: <RrTeamCheck />, id: routes.team },
+  { name: 'Settings', icon: <RrTeamCheck />, id: routes.teamsList },
 ]
 
 export const serviceWrapper = <ApplicationLayout menuList={serviceMenu} backLink={routes.servicesList} />
