@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/core/route-paths'
-import { EnvVariableInput } from 'app/env-vars/env-vars'
-import { EnvInput } from 'app/env-vars/env-vars/schema'
+import { EnvVariableInput } from 'app/env-vars/env-vars-form'
+import { EnvInput } from 'app/env-vars/env-vars-form/schema'
 import { Form, registerFunc, SubmitButton, useForm, UseFormReturn } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
