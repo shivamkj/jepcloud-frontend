@@ -21,8 +21,6 @@ export const routes = {
   toServiceMetrics: (id: string) => `/service/${id}/metrics`,
   serviceLogs: '/service/:id/logs',
   toServiceLogs: (id: string) => `/service/${id}/logs`,
-  serviceScalling: '/service/:id/scalling',
-  toServiceScalling: (id: string) => `/service/${id}/scalling`,
   serviceEnvVars: '/service/:id/env',
   toServiceEnvVars: (id: string) => `/service/${id}/env`,
   serviceSettings: '/service/:id/settings',

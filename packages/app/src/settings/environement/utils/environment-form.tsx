@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/core/route-paths'
-import { EnvVariableInput } from 'app/env-vars/env-vars-form'
-import { EnvInput } from 'app/env-vars/env-vars-form/schema'
+import { EnvVariableInput } from 'app/env-vars/env-input'
+import { EnvInput } from 'app/env-vars/env-input/schema'
 import { Form, registerFunc, SubmitButton, useForm, UseFormReturn } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -26,16 +26,16 @@ interface Props {
   onCancel?: () => void
 }
 
-export function EnvironmentForm({ environment, isNew = false, onSubmit, onCancel }: Props) {
+export function EnvironmentForm({ isNew = false, ...props }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)
 
-  const formHook = useForm<EnvDetail>({ defaultValues: environment })
+  const formHook = useForm<EnvDetail>({ defaultValues: props.environment })
   const register = registerFunc(formHook.register, envDetail)
   const isProd = formHook.watch('isProd')
   const readOnly = !isEditing && !isNew
 
   async function handleSubmit(data: EnvDetail) {
-    await onSubmit(data)
+    await props.onSubmit(data)
     if (isNew) {
       navigate(routes.environmentList)
       toast.success('Environment added successfully')
@@ -49,7 +49,7 @@ export function EnvironmentForm({ environment, isNew = false, onSubmit, onCancel
     if (isNew) navigate(routes.environmentList)
     else setIsEditing(false)
     formHook.reset()
-    onCancel?.()
+    props.onCancel?.()
   }
 
   return (

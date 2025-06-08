@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { AddVariableForm } from 'app/env-vars/env-vars-form/add-variable-form'
+import { AddVariableForm } from 'app/env-vars/env-input/add-variable-form'
 import { Eye, EyeOff, Pencil } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { useState } from 'react'
@@ -41,7 +41,7 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Environment Variables</h3>
+        <h3>Variables</h3>
         {!isEditing && !isNew && variables.some((v) => v.isSecret) && (
           <Button type="button" variant="ghost" size="sm" onClick={() => setShowSecrets(!showSecrets)}>
             {showSecrets ? <EyeOff className="mr-2 size-4" /> : <Eye className="mr-2 size-4" />}

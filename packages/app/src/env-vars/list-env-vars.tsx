@@ -64,7 +64,7 @@ export default function EnvGroupList() {
                   <th>Environments</th>
                   <th>Variables</th>
                   <th>Last Updated</th>
-                  <th className="text-right">Actions</th>
+                  <th style={{ textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
               <tbody>

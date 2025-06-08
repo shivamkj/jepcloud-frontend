@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { EnvVariableInput } from 'app/env-vars/env-vars-form'
-import { envInput, EnvInput } from 'app/env-vars/env-vars-form/schema'
+import { EnvVariableInput } from 'app/env-vars/env-input'
+import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
 import { AsyncSelect, selectValue } from 'core/components/async-select'
 import { Form, getFormContext, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
 import { wait } from 'core/utils'

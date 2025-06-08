@@ -28,8 +28,7 @@ export const allRoutes: RouteObject[] = [
   Route(routes.serviceDetails, () => import('app/service/events-list'), 'Service', serviceWrapper),
   Route(routes.serviceMetrics, () => import('app/service/metrics'), 'Metrics', serviceWrapper),
   Route(routes.serviceLogs, () => import('app/service/logs'), 'Logs', serviceWrapper),
-  Route(routes.serviceScalling, () => import('app/service/env-vars'), 'Env-Vars', serviceWrapper),
-  Route(routes.serviceEnvVars, () => import('app/service/scaling'), 'Scaling', serviceWrapper),
+  Route(routes.serviceEnvVars, () => import('app/service/env-vars'), 'Env-Vars', serviceWrapper),
   Route(routes.serviceSettings, () => import('app/service/settings'), 'Settings', serviceWrapper),
   // Env Vars
   Route(routes.envGroupList, () => import('app/env-vars/list-env-vars'), 'Env Groups', homeWrapper),
