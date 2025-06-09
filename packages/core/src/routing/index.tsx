@@ -93,7 +93,7 @@ function updateRouter(state: any) {
   })
 }
 
-export type RenderRoute = (route: RouteObject) => JSX.Element
+export type RenderRoute = (route: RouteObject) => React.ReactNode
 
 interface RouterProps {
   renderRoute: RenderRoute

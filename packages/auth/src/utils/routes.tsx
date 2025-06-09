@@ -5,7 +5,6 @@ import EmailVerify from 'auth/pages/email-verify'
 import EnterTOTP from 'auth/pages/enter-totp'
 import Login from 'auth/pages/login'
 import OAuthRedirect from 'auth/pages/oauth-redirect'
-import AuthRedirect from 'auth/pages/redirect'
 import Setup2FA from 'auth/pages/setup-2fa'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
@@ -41,7 +40,6 @@ export const allRoutes: RouteObject[] = [
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
   Route(routes.error, <ErrorPage />, 'Error'),
-  Route('*', <AuthRedirect />, 'Not Found'),
 ]
 
 if (import.meta.env.DEV) {

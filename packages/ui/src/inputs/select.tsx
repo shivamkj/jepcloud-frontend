@@ -16,7 +16,7 @@ type SelectValue = number | string
 export interface SelectOption {
   value: SelectValue
   label: string
-  icon?: React.JSX.Element
+  icon?: React.ReactNode
 }
 
 export interface BaseSelectProps {

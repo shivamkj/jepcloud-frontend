@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@clerk/clerk-react": "^5.31.9",
     "core": "workspace:^",
     "icons": "workspace:^",
     "ui": "workspace:^"

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { AuthProvider } from 'auth/auth-provider'
 import { ConfirmDeleteDialog } from 'core/components/confirm-delete'
 import { init } from 'core/init'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
@@ -17,14 +18,16 @@ initRouter(allRoutes)
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <Router renderRoute={renderRoute} />
-      <ToastManager />
-      {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
-      {import.meta.env.DEV && ReactQueryDevtools && <ReactQueryDevtools initialIsOpen={true} client={queryClient} />}
-      <ConfirmDeleteDialog />
-      <SmallScreenWarning />
-    </QueryClientProvider>
+    <AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <Router renderRoute={renderRoute} />
+        <ToastManager />
+        {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition */}
+        {import.meta.env.DEV && ReactQueryDevtools && <ReactQueryDevtools initialIsOpen={true} client={queryClient} />}
+        <ConfirmDeleteDialog />
+        <SmallScreenWarning />
+      </QueryClientProvider>
+    </AuthProvider>
   )
 }
 

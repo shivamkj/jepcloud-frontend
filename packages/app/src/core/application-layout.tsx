@@ -2,9 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { logoutMutationArgs } from 'app/core/auth'
+import { useLogout, useUserInfo } from 'auth/helpers'
 import { DarkModeToggle } from 'core/components/dark-mode'
-import { useMutation } from 'core/react-query'
 import { navigate, useLocation } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallUp } from 'icons/rr/fi-rr-angle-small-up'
@@ -121,14 +120,7 @@ function SideBar({ menuList, backLink }: { menuList: Menu[]; backLink?: string }
 }
 
 function UserDetails() {
-  // const { data: user } = useQuery(userQueryArgs)
-  const user = {
-    id: 99,
-    firstName: 'John',
-    lastName: 'Deo' as string | undefined,
-    email: 'john@jepcloud.com',
-    onboarding: 9,
-  }
+  const user = useUserInfo()
 
   return (
     <MenuTrigger className="flex items-center border-t border-gray-300 p-4 max-xl:hidden">
@@ -145,7 +137,7 @@ function UserDetails() {
 }
 
 function AccountDropdownMenu() {
-  const { mutate, isPending } = useMutation(logoutMutationArgs)
+  const { logOut, isPending } = useLogout()
 
   return (
     <MenuContent className="min-w-72 p-2">
@@ -165,7 +157,7 @@ function AccountDropdownMenu() {
       <MenuItem
         label="Logout"
         icon={isPending ? <Spinner size="sm" /> : <RrSignOutAlt className="size-5 fill-gray-500" />}
-        onClick={isPending ? undefined : () => mutate()}
+        onClick={logOut}
       />
     </MenuContent>
   )
