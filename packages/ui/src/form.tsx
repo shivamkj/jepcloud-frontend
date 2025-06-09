@@ -32,7 +32,7 @@ export function useFormHook<T extends FieldValues>() {
 }
 
 function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
-  return function (key: Path<T>, options = {}) {
+  return function (key: Path<T>, options: RegisterOptions<T> = {}) {
     const finalOptions = { ...getNestedSchema(key, schema), ...options } as RegisterOptions<T>
     return originalRegister(key, finalOptions)
   } as UseFormRegister<T>
@@ -40,12 +40,20 @@ function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T
 
 export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): SchemaType {
   if (!key.includes('.')) return objSchema.shape[key] as SchemaType
-  const keys = key.split('.')
-  let schemaType = objSchema
-  for (const element of keys) {
-    schemaType = schemaType.shape[element]
-  }
-  return schemaType
+
+  // Old implementation can be removed in future, if we don't get a bug with new implementation
+  // == Old Implementation ==
+  // const keys = key.split('.')
+  // let schemaType = objSchema
+  // for (const element of keys) {
+  //   schemaType = schemaType.shape[element]
+  // }
+  // return schemaType
+  console.log("ss")
+
+  // == New Implementation ==
+  const lastKey = key.substring(key.lastIndexOf('.') + 1)
+  return objSchema.shape[lastKey] as SchemaType
 }
 
 export function SubmitButton({ ...props }: ButtonProps) {

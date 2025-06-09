@@ -83,7 +83,7 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
 
       {/* Content */}
       <main className="grow pb-2 xl:pl-64 xl:pr-2 xl:pt-2">
-        <div className="background h-full rounded-xl p-8">
+        <div className="background h-full rounded-xl p-6 m-2">
           <div className="mx-auto h-full" style={{ maxWidth: maxWidth ?? '72rem' }}>
             {children}
           </div>
