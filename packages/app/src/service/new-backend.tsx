@@ -4,7 +4,7 @@
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
 import { AsyncSelect, selectValue } from 'core/components/async-select'
-import { Form, getFormContext, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, getFormContext, InferType, s, SubmitButton, useForm } from 'core/form'
 import { wait } from 'core/utils'
 import { SectionCard } from 'ui/basic/card'
 import { useController, UseFormReturn, useWatch } from 'ui/form'
@@ -24,15 +24,15 @@ const appDetail = s.object({
 type AppDetail = InferType<typeof appDetail>
 
 export default function NewBackendPage() {
-  const formHooks = useForm<AppDetail>()
-  const register = registerFunc(formHooks.register, appDetail)
+  const formCtx = useForm<AppDetail>(appDetail)
+  const { register } = formCtx.hooks
 
   function handleSubmit(data: AppDetail) {
     console.log('submitted', data)
   }
 
   return (
-    <Form hooks={formHooks} handleSubmit={handleSubmit} schema={appDetail}>
+    <Form ctx={formCtx} handleSubmit={handleSubmit}>
       <SectionCard title="Basic Details" bodyClass="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <Input label="ID" {...register('id')} />
@@ -59,7 +59,11 @@ export default function NewBackendPage() {
       <InstanceSelector />
 
       <SectionCard title="Env Variable">
-        <EnvVariableInput formHook={formHooks as unknown as UseFormReturn<EnvInput>} isEditing={false} isNew={true} />
+        <EnvVariableInput
+          formHook={formCtx.hooks as unknown as UseFormReturn<EnvInput>}
+          isEditing={false}
+          isNew={true}
+        />
       </SectionCard>
 
       <SectionCard title="Networking">
@@ -79,13 +83,13 @@ export default function NewBackendPage() {
 
 function InstanceSelector() {
   const ctx = getFormContext<AppDetail>()
-  const cloud = useWatch({ control: ctx.formHook.control, name: 'cloud.value' })
+  const cloud = useWatch({ control: ctx.hooks.control, name: 'cloud.value' })
 
   const {
     field: { onChange, value },
   } = useController({
     name: 'instance',
-    control: ctx.formHook.control,
+    control: ctx.hooks.control,
     rules: ctx.schema.shape.instance,
   })
 

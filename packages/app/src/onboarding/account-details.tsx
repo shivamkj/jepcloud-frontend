@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/core/helpers'
-import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
@@ -37,8 +37,8 @@ type AccountDetail = InferType<typeof accountDetail>
 const countries = allCountries.map((c) => ({ value: c.code, label: `${c.flag} ${c.name}` }))
 
 export default function AccountDetails() {
-  const formHooks = useForm<AccountDetail>()
-  const register = registerFunc(formHooks.register, accountDetail)
+  const formCtx = useForm<AccountDetail>(accountDetail)
+  const { register } = formCtx.hooks
 
   async function handleSubmit(data: AccountDetail) {
     data.category = parseInt(data.category as unknown as string)
@@ -49,7 +49,7 @@ export default function AccountDetails() {
 
   return (
     <OnboardingShell title="Account Details" step={2}>
-      <Form className="flex flex-col gap-6" hooks={formHooks} handleSubmit={handleSubmit} schema={accountDetail}>
+      <Form className="flex flex-col gap-6" ctx={formCtx} handleSubmit={handleSubmit}>
         <div>
           <RadioGroup className="grid grid-cols-2 gap-2">
             <RadioBtn value={Category.business} {...register('category')}>

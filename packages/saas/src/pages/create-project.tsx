@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
@@ -20,8 +20,8 @@ const projectDetail = s.object({
 type ProjectDetail = InferType<typeof projectDetail>
 
 export default function CreateProject() {
-  const formHooks = useForm<ProjectDetail>()
-  const register = registerFunc(formHooks.register, projectDetail)
+  const formCtx = useForm<ProjectDetail>(projectDetail)
+  const { register } = formCtx.hooks
 
   async function handleSubmit(data: ProjectDetail) {
     const id = await post<number>(`${apiUrl}/project`, data)
@@ -36,7 +36,7 @@ export default function CreateProject() {
 
   return (
     <ProjectShell title="Project Details" step={1}>
-      <Form className="flex flex-col gap-6" hooks={formHooks} handleSubmit={handleSubmit} schema={projectDetail}>
+      <Form className="flex flex-col gap-6" ctx={formCtx} handleSubmit={handleSubmit}>
         <Input label="Project Name" {...register('name')} />
         <Input label="Description" {...register('description')} />
 

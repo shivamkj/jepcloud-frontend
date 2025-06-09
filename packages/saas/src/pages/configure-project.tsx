@@ -8,7 +8,7 @@ import { Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { platforms } from 'shared/data/providers'
 import { getRegionsWithIcons } from 'shared/data/regions'
-import { registerFunc, UseFormReturn, useWatch } from 'ui/form'
+import { UseFormReturn, useWatch } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { ProjectShell } from '../components/shell'
@@ -30,8 +30,8 @@ export default function ConfigureCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()
   if (projectId == null) return <Navigate to="/" replace />
 
-  const formHooks = useForm<ConfigureCluster>()
-  const register = registerFunc(formHooks.register, projectDetail)
+  const formCtx = useForm<ConfigureCluster>(projectDetail)
+  const { register } = formCtx.hooks
 
   async function handleSubmit(data: ConfigureCluster) {
     await post(`${apiUrl}/project/${projectId}/configure`, clusterRequest(data), {
@@ -43,10 +43,10 @@ export default function ConfigureCluster() {
 
   return (
     <ProjectShell title="Configure Project" step={2} maxWidth={1000}>
-      <Form className="mb-4 flex flex-col gap-6" hooks={formHooks} handleSubmit={handleSubmit} schema={projectDetail}>
+      <Form className="mb-4 flex flex-col gap-6" ctx={formCtx} handleSubmit={handleSubmit}>
         <div className="flex gap-4">
           <Select<ConfigureCluster> name="cloud" label="Cloud Platform" options={platforms} wrapClass="w-1/2" />
-          <SelectRegion form={formHooks} />
+          <SelectRegion form={formCtx.hooks} />
         </div>
 
         <div className="flex gap-4">

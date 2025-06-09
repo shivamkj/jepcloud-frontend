@@ -42,7 +42,7 @@ export function Select<T>({ name, options, deps = [], ...props }: FormSelectProp
     field: { onChange, value, ref, disabled },
   } = useController({
     name: name,
-    control: ctx.formHook.control,
+    control: ctx.hooks.control,
     rules: ctx.schema.shape[name],
     disabled: props.disabled,
   })
@@ -54,8 +54,8 @@ export function Select<T>({ name, options, deps = [], ...props }: FormSelectProp
       firstRender.current = false
       return
     }
-    const selected = ctx.formHook.getValues(name)
-    if (selected != null) ctx.formHook.resetField(name)
+    const selected = ctx.hooks.getValues(name)
+    if (selected != null) ctx.hooks.resetField(name)
   }, deps)
 
   return (

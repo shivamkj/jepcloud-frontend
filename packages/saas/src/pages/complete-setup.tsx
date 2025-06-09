@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { Navigate, useLocation } from 'core/routing'
 import { DnsProvider, dnsProviders } from 'shared/data/providers'
@@ -36,8 +36,8 @@ export default function CompleteSetup() {
   const { state: projectId }: { state: number | undefined } = useLocation()
   if (projectId == null) return <Navigate to="/" replace />
 
-  const formHooks = useForm<CompleteStep>()
-  const register = registerFunc(formHooks.register, completeStepForm)
+  const formCtx = useForm<CompleteStep>(completeStepForm)
+  const { register } = formCtx.hooks
 
   const queryResult = getProject(projectId)
 
@@ -50,7 +50,7 @@ export default function CompleteSetup() {
       <RenderQueryPage
         result={queryResult}
         render={({ cloud }) => (
-          <Form hooks={formHooks} handleSubmit={handleSubmit} schema={completeStepForm} className="space-y-6">
+          <Form handleSubmit={handleSubmit} ctx={formCtx} className="space-y-6">
             <FormBlock title="Cloud Credentials">{CloudCredInput(cloud, register)}</FormBlock>
 
             <FormBlock title="Root Password">
@@ -94,7 +94,7 @@ export default function CompleteSetup() {
 }
 
 function CustomDomainInput() {
-  const { formHook } = getFormContext<CompleteStep>()
+  const { hooks: formHook } = getFormContext<CompleteStep>()
   const dnsProvider = useWatch({ control: formHook.control, name: 'dnsVendor' })
 
   return DNSCredInput(dnsProvider as number, formHook.register)

@@ -4,7 +4,7 @@
 import { routes } from 'app/core/route-paths'
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
-import { Form, registerFunc, SubmitButton, useForm, UseFormReturn } from 'core/form'
+import { Form, SubmitButton, useForm, UseFormReturn } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Save } from 'icons/lucide-react'
@@ -29,8 +29,8 @@ interface Props {
 export function EnvironmentForm({ isNew = false, ...props }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)
 
-  const formHook = useForm<EnvDetail>({ defaultValues: props.environment })
-  const register = registerFunc(formHook.register, envDetail)
+  const formCtx = useForm<EnvDetail>(envDetail, { defaultValues: props.environment })
+  const { register, ...formHook } = formCtx.hooks
   const isProd = formHook.watch('isProd')
   const readOnly = !isEditing && !isNew
 
@@ -65,7 +65,7 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
         </CardTitle>
       </CardHeader>
 
-      <Form handleSubmit={handleSubmit} hooks={formHook} schema={envDetail}>
+      <Form handleSubmit={handleSubmit} ctx={formCtx}>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-4 items-end gap-4">
             <Input

@@ -31,7 +31,7 @@ async function getUsersOptions() {
 }
 
 export default function AddUserToTeam() {
-  const formHook = useForm<AddUserForm>()
+  const formCtx = useForm<AddUserForm>(addUserForm)
 
   const mutation = useMutation({
     mutationFn: (data: AddUserForm) => addUserToTeam(data.team.value, data.user.value),
@@ -51,11 +51,7 @@ export default function AddUserToTeam() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Form
-          handleSubmit={mutation.mutate as SubmitHandler<AddUserForm>}
-          schema={addUserForm}
-          hooks={formHook}
-          className="space-y-4">
+        <Form handleSubmit={mutation.mutate as SubmitHandler<AddUserForm>} ctx={formCtx} className="space-y-4">
           <AsyncSelect<AddUserForm>
             label="Select Team"
             name="team"

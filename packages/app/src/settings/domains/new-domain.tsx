@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/core/route-paths'
-import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -40,8 +40,8 @@ const dnsProvidersOptions = [
 ]
 
 export default function NewDomainForm() {
-  const formHook = useForm<DomainData>()
-  const register = registerFunc(formHook.register, domainData)
+  const formCtx = useForm<DomainData>(domainData)
+  const { register } = formCtx.hooks
 
   const createTeamMutation = useMutation({
     mutationFn: createDomain,
@@ -61,11 +61,7 @@ export default function NewDomainForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Form
-          handleSubmit={createTeamMutation.mutate as SubmitHandler<DomainData>}
-          schema={domainData}
-          hooks={formHook}
-          className="space-y-4">
+        <Form handleSubmit={createTeamMutation.mutate as SubmitHandler<DomainData>} ctx={formCtx} className="space-y-4">
           <Input label="Domain name" placeholder="example.com" {...register('name')} />
 
           <Select<DomainData>
@@ -75,7 +71,7 @@ export default function NewDomainForm() {
             placeholder="Ex. - Cloudflare, Route 53"
           />
 
-          <DNSCredInput formHook={formHook} register={register} />
+          <DNSCredInput formHook={formCtx.hooks} />
 
           <SubmitButton>Add Domain</SubmitButton>
         </Form>

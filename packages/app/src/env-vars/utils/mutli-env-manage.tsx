@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { useFieldArray, useForm } from 'core/form'
+import { useFieldArray } from 'core/form'
 import { useMutation, useQuery } from 'core/react-query'
 import { toast } from 'core/toast-manager'
 import { wait } from 'core/utils'
@@ -11,6 +11,7 @@ import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
+import { useRhfForm } from 'ui/form'
 import { Checkbox } from 'ui/inputs/checkbox'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
@@ -66,7 +67,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
     enabled: currentMode !== 'add',
   })
 
-  const formHook = useForm({
+  const formHook = useRhfForm({
     defaultValues: { variables: currentMode === 'add' ? [] : variables },
   })
   const { control, handleSubmit, reset, getValues, register } = formHook

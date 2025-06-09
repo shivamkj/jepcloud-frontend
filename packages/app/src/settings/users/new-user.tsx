@@ -8,7 +8,7 @@ import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { UserPlus } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
-import { registerFunc, SubmitHandler } from 'ui/form'
+import { SubmitHandler } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { createUser } from './utils/query'
@@ -22,8 +22,8 @@ export const userDetails = s.object({
 type UserData = InferType<typeof userDetails>
 
 export default function UserForm() {
-  const formHook = useForm<UserData>()
-  const register = registerFunc(formHook.register, userDetails)
+  const formCtx = useForm<UserData>(userDetails)
+  const { register } = formCtx.hooks
 
   const createUserMutation = useMutation({
     mutationFn: createUser,
@@ -43,11 +43,7 @@ export default function UserForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Form
-          handleSubmit={createUserMutation.mutate as SubmitHandler<UserData>}
-          hooks={formHook}
-          schema={userDetails}
-          className="space-y-4">
+        <Form handleSubmit={createUserMutation.mutate as SubmitHandler<UserData>} ctx={formCtx} className="space-y-4">
           <Input label="Name" placeholder="John Doe" {...register('name', { required: 'Name is required' })} />
 
           <Input

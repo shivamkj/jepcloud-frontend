@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/core/route-paths'
-import { Form, InferType, registerFunc, s, SubmitButton, useForm } from 'core/form'
+import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -21,8 +21,8 @@ export const teamDetails = s.object({
 type TeamData = InferType<typeof teamDetails>
 
 export default function TeamForm() {
-  const formHook = useForm<TeamData>()
-  const register = registerFunc(formHook.register, teamDetails)
+  const formCtx = useForm<TeamData>(teamDetails)
+  const { register } = formCtx.hooks
 
   const createTeamMutation = useMutation({
     mutationFn: createTeam,
@@ -42,11 +42,7 @@ export default function TeamForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Form
-          handleSubmit={createTeamMutation.mutate as SubmitHandler<TeamData>}
-          schema={teamDetails}
-          hooks={formHook}
-          className="space-y-4">
+        <Form handleSubmit={createTeamMutation.mutate as SubmitHandler<TeamData>} ctx={formCtx} className="space-y-4">
           <Input id="name" label="Team Name" placeholder="Engineering Team" {...register('name')} />
 
           <Textarea

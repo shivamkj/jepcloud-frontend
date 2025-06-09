@@ -17,11 +17,11 @@ const envVal = s.object({
 type EnvVal = InferType<typeof envVal>
 
 export default function EnvVars() {
-  const formHooks = useForm<EnvVal>()
+  const formCtx = useForm<EnvVal>(envVal)
   const [editEnvVal, setEditEnvVal] = useState(false)
 
   function handleCancel() {
-    formHooks.reset()
+    formCtx.hooks.reset()
     setEditEnvVal(false)
   }
 
@@ -32,12 +32,12 @@ export default function EnvVars() {
 
   return (
     <div className="space-y-4">
-      <Form schema={envVal} hooks={formHooks} handleSubmit={onSubmit}>
+      <Form ctx={formCtx} handleSubmit={onSubmit}>
         <Card>
           <CardHeader title="Environment Variables" />
           <CardContent>
             <EnvVariableInput
-              formHook={formHooks as unknown as UseFormReturn<EnvInput>}
+              formHook={formCtx.hooks as unknown as UseFormReturn<EnvInput>}
               isEditing={editEnvVal}
               isNew={false}
             />

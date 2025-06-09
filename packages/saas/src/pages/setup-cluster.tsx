@@ -10,7 +10,7 @@ import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
 import { LogViewer } from 'shared/components/log-viewer'
 import { AlertDanger } from 'ui/notify/alert'
-import { CloudCredentials, CredentialsForm } from '../components/cloud-cred'
+import { cloudCredentials, CloudCredentials, CredentialsForm } from '../components/cloud-cred'
 import { getProject } from '../components/query'
 import { ProjectShell } from '../components/shell'
 import { getCloudParam, nextStep } from '../components/utils'
@@ -20,7 +20,7 @@ export default function SetupCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()
   if (projectId == null) return <Navigate to="/" replace />
 
-  const formHooks = useForm<CloudCredentials>()
+  const formCtx = useForm<CloudCredentials>(cloudCredentials)
   const [showLogs, setShowLogs] = useState(false)
   const [error, setError] = useState<ErrorMessage | undefined>(undefined)
 
@@ -46,7 +46,7 @@ export default function SetupCluster() {
       const errorMessage = data.substring(6) // extract error message by removing error=
       setError(parseError(errorMessage))
       setShowLogs(false)
-      formHooks.reset()
+      formCtx.hooks.reset()
     }
   }
 
@@ -58,7 +58,7 @@ export default function SetupCluster() {
           <>
             {(status == 2 || error != null) && (
               <CredentialsForm
-                formHooks={formHooks}
+                formCtx={formCtx}
                 handleSubmit={handleSubmit}
                 cloud={cloud}
                 submitTitle={error != null ? 'Try Again' : 'Start Setup'}

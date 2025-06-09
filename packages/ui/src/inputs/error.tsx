@@ -13,7 +13,7 @@ export function InputError({ name = '' }: Props) {
   const context = getFormContext() as FormContextData<any> | undefined
   if (context == null) return null
 
-  const allErrors = context.formHook.formState.errors
+  const allErrors = context.hooks.formState.errors
   const error = name.includes('.') ? getNestedValue(allErrors, name) : allErrors[name]
   if (error == null) return null
 

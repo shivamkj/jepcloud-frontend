@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Form, InferType, registerFunc, s, SubmitButton } from 'core/form'
+import { Form, InferType, s, SubmitButton } from 'core/form'
 import { Cloud } from 'shared/data/providers'
-import { UseFormRegister, UseFormReturn } from 'ui/form'
+import { FormContextData, UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'
 
@@ -19,18 +19,16 @@ export const cloudCredentials = s.object({
 export type CloudCredentials = InferType<typeof cloudCredentials>
 
 interface Props {
-  formHooks: UseFormReturn<CloudCredentials>
+  formCtx: FormContextData<CloudCredentials>
   handleSubmit: (data: CloudCredentials) => Promise<void>
   cloud: number
   submitTitle: string
 }
 
-export function CredentialsForm({ formHooks, handleSubmit, cloud, submitTitle }: Props) {
-  const register = registerFunc(formHooks.register, cloudCredentials)
-
+export function CredentialsForm({ formCtx, handleSubmit, cloud, submitTitle }: Props) {
   return (
-    <Form className="mb-4 flex flex-col gap-6" hooks={formHooks} handleSubmit={handleSubmit} schema={cloudCredentials}>
-      {CloudCredInput(cloud, register)}
+    <Form className="mb-4 flex flex-col gap-6" ctx={formCtx} handleSubmit={handleSubmit}>
+      {CloudCredInput(cloud, formCtx.hooks.register)}
 
       <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title={submitTitle} />
     </Form>

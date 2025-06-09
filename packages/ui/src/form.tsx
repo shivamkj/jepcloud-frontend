@@ -2,17 +2,23 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { createContext, useContext } from 'react'
-import { FieldValues, Path, UseFormRegister, UseFormReturn } from 'react-hook-form'
+import type { FieldValues, Path, RegisterOptions, UseFormProps, UseFormRegister, UseFormReturn } from 'react-hook-form'
+import { useForm as rhfUseForm } from 'react-hook-form'
 import { Button, ButtonProps } from './basic/button'
-
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
-export { useController, useFieldArray, useForm, useWatch } from 'react-hook-form'
+export { useController, useFieldArray, useForm as useRhfForm, useWatch } from 'react-hook-form'
 export type { FieldValues, Path, SubmitHandler, UseFormRegister, UseFormReturn, UseFormWatch } from 'react-hook-form'
 
 export interface FormContextData<T extends FieldValues> {
-  formHook: UseFormReturn<T>
+  hooks: UseFormReturn<T>
   schema: ObjectSchema<any>
+}
+
+export function useForm<T extends FieldValues>(schema: ObjectSchema<any>, props?: UseFormProps<T>): FormContextData<T> {
+  const hooks = rhfUseForm<T>(props)
+  hooks.register = registerFunc(hooks.register, schema)
+  return { hooks, schema } as FormContextData<T>
 }
 
 export const FormContext = createContext<FormContextData<any> | null>(null)
@@ -22,12 +28,13 @@ export function getFormContext<T extends FieldValues>() {
 }
 
 export function useFormHook<T extends FieldValues>() {
-  return useContext(FormContext)!.formHook as UseFormReturn<T>
+  return useContext(FormContext)!.hooks as UseFormReturn<T>
 }
 
-export function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
-  return function (key: Path<T>) {
-    return originalRegister(key, getNestedSchema(key, schema))
+function registerFunc<T extends FieldValues>(originalRegister: UseFormRegister<T>, schema: ObjectSchema<any>) {
+  return function (key: Path<T>, options = {}) {
+    const finalOptions = { ...getNestedSchema(key, schema), ...options } as RegisterOptions<T>
+    return originalRegister(key, finalOptions)
   } as UseFormRegister<T>
 }
 
@@ -43,7 +50,7 @@ export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): Sche
 
 export function SubmitButton({ ...props }: ButtonProps) {
   const {
-    formHook: {
+    hooks: {
       formState: { isSubmitSuccessful, isSubmitting },
     },
   } = getFormContext()

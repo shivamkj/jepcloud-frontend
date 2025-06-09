@@ -14,7 +14,7 @@ import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
-import { CloudCredentials, CredentialsForm } from '../components/cloud-cred'
+import { cloudCredentials, CloudCredentials, CredentialsForm } from '../components/cloud-cred'
 import { allProjectsKey, getProject } from '../components/query'
 import { getCloudParam } from '../components/utils'
 import { apiUrl, logoutMutationArgs } from '../utils/helpers'
@@ -26,7 +26,7 @@ export default function DeleteProject() {
   const queryResult = getProject(projectId)
   const status = queryResult.data?.status
 
-  const formHooks = useForm<CloudCredentials>()
+  const formCtx = useForm<CloudCredentials>(cloudCredentials)
   const [showLogs, setShowLogs] = useState(false)
   const [error, setError] = useState<ErrorMessage | undefined>(undefined)
 
@@ -62,7 +62,7 @@ export default function DeleteProject() {
       const errorMessage = data.substring(6) // extract error message by removing error=
       setError(parseError(errorMessage))
       setShowLogs(false)
-      formHooks.reset()
+      formCtx.hooks.reset()
     }
   }
 
@@ -80,7 +80,7 @@ export default function DeleteProject() {
               <>
                 {status > 2 && (
                   <CredentialsForm
-                    formHooks={formHooks}
+                    formCtx={formCtx}
                     handleSubmit={handleCredSubmit}
                     cloud={cloud}
                     submitTitle={error == null ? 'Start Deletion' : 'Try again'}

@@ -1,18 +1,18 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { UseFormRegister, UseFormReturn, useWatch } from 'ui/form'
+import { UseFormReturn, useWatch } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'
 import { DomainData } from '../new-domain'
 
 interface Props {
   formHook: UseFormReturn<DomainData>
-  register: UseFormRegister<DomainData>
 }
 
-export function DNSCredInput({ register, formHook }: Props) {
+export function DNSCredInput({ formHook }: Props) {
   const dnsProvider = useWatch({ control: formHook.control, name: 'provider' })
+  const { register } = formHook
 
   return (
     <>

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/core/route-paths'
-import { Form, registerFunc, SubmitButton, useForm } from 'core/form'
+import { Form, SubmitButton, useForm } from 'core/form'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Save } from 'icons/lucide-react'
@@ -29,8 +29,8 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
   const [isEditing, setIsEditing] = useState(isNew)
   const readOnly = !isEditing && !isNew
 
-  const formHook = useForm<RegistryDetails>({ defaultValues: registry })
-  const register = registerFunc(formHook.register, registryDetails)
+  const formCtx = useForm<RegistryDetails>(registryDetails, { defaultValues: registry })
+  const { register, ...formHook } = formCtx.hooks
 
   async function handleSubmit(data: RegistryDetails) {
     await onSubmit(data)
@@ -56,7 +56,7 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
         <CardTitle>Registry Details</CardTitle>
       </CardHeader>
 
-      <Form handleSubmit={handleSubmit} hooks={formHook} schema={registryDetails}>
+      <Form handleSubmit={handleSubmit} ctx={formCtx}>
         <CardContent className="space-y-6">
           <Input label="Registry Name" readOnly={readOnly} {...register('name')} />
 

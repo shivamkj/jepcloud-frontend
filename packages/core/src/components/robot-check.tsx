@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useEffect, useRef, useState } from 'react'
-import { useForm } from '../form'
+import { useRhfForm } from '../form'
 
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 
@@ -34,7 +34,7 @@ const divId = 'captcha-div'
 export function CaptchaWidget({ provider = CaptchaProvider.turnstile, siteKey, className }: Props) {
   const captchaRef = useRef(null)
 
-  const { register, setValue } = useForm()
+  const { register, setValue } = useRhfForm()
 
   const [isLoaded, setIsLoaded] = useState(false)
   const [widgetId, setWidgetId] = useState<string>()
