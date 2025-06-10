@@ -246,6 +246,9 @@ importers:
 
   packages/saas:
     dependencies:
+      auth:
+        specifier: workspace:^
+        version: link:../auth
       core:
         specifier: workspace:^
         version: link:../core

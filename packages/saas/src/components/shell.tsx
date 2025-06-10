@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { useLogout } from 'auth/helpers'
 import { Header } from 'shared/components/header'
 import { Badge } from 'ui/basic/badge'
 import { Card } from 'ui/basic/card'
-import { logoutMutationArgs } from '../utils/helpers'
 
 interface Props {
   title: string
@@ -42,7 +42,7 @@ export function ProjectShell({ title, description, step, maxWidth, children }: P
 function Shell({ title, description, header, step, totalSteps, maxWidth, children }: _ShellProps) {
   return (
     <>
-      <Header logoutOptions={logoutMutationArgs} />
+      <Header useLogout={useLogout} />
 
       <div className="flex items-center justify-center p-4">
         <Card className="w-full max-w-lg p-8" style={{ maxWidth }}>

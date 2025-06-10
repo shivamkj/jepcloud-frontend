@@ -1,12 +1,21 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { UserDetails, userQueryKey } from 'app/core/auth'
 import { routes } from 'app/core/route-paths'
 import { queryClient } from 'core/react-query'
 import { navigate } from 'core/routing'
 
 const lastStep = 3
+
+const userQueryKey = ['user']
+
+interface UserDetails {
+  id: number
+  firstName: string
+  lastName: string | undefined
+  email: string
+  onboarding: number | undefined
+}
 
 export function getCurrentStep() {
   const user = queryClient.getQueryData<UserDetails>(userQueryKey)!

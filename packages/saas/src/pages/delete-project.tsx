@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { useLogout } from 'auth/helpers'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage } from 'core/react-query'
 import { deletes, post } from 'core/request'
@@ -17,7 +18,7 @@ import { AlertDanger } from 'ui/notify/alert'
 import { cloudCredentials, CloudCredentials, CredentialsForm } from '../components/cloud-cred'
 import { allProjectsKey, getProject } from '../components/query'
 import { getCloudParam } from '../components/utils'
-import { apiUrl, logoutMutationArgs } from '../utils/helpers'
+import { apiUrl } from '../utils/helpers'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
@@ -68,7 +69,7 @@ export default function DeleteProject() {
 
   return (
     <>
-      <Header logoutOptions={logoutMutationArgs} />
+      <Header useLogout={useLogout} />
 
       <div className="flex items-center justify-center p-4">
         <Card className="w-full max-w-4xl p-8 text-center">

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { useLogout } from 'auth/helpers'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get } from 'core/request'
 import { navigate } from 'core/routing'
@@ -15,7 +16,7 @@ import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive
 import { StatusPage } from 'ui/notify/status-page'
 import { allProjectsKey } from '../components/query'
 import { type Project, projectSetupRoute } from '../components/utils'
-import { apiUrl, logoutMutationArgs } from '../utils/helpers'
+import { apiUrl } from '../utils/helpers'
 import { routes } from '../utils/routes'
 
 function ProjectsList() {
@@ -26,7 +27,7 @@ function ProjectsList() {
 
   return (
     <>
-      <Header logoutOptions={logoutMutationArgs} />
+      <Header useLogout={useLogout} />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <h1 className="text-3xl font-medium text-gray-900">PROJECTS</h1>

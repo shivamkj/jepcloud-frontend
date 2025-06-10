@@ -3,15 +3,14 @@
 
 import logoSvg from '@assets/logo.svg'
 import { DarkModeToggle } from 'core/components/dark-mode'
-import { useMutation, UseMutationOptions } from 'core/react-query'
 import { Button } from 'ui/basic/button'
 
 interface Props {
-  logoutOptions: UseMutationOptions
+  useLogout: () => { logOut: () => Promise<void>; isPending: boolean }
 }
 
-export function Header({ logoutOptions }: Props) {
-  const { mutate, isPending } = useMutation(logoutOptions)
+export function Header({ useLogout }: Props) {
+  const { logOut, isPending } = useLogout()
 
   return (
     <header className="relative inset-x-0 top-0 shadow-md">
@@ -24,7 +23,7 @@ export function Header({ logoutOptions }: Props) {
         <div className="grow" />
 
         <DarkModeToggle />
-        <Button variant="outline" size="sm" className="ml-4 text-sm" onClick={(_) => mutate()} loading={isPending}>
+        <Button variant="outline" size="sm" className="ml-4 text-sm" onClick={logOut} loading={isPending}>
           Sign Out
         </Button>
       </div>

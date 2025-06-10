@@ -5,7 +5,8 @@ import { create } from 'core/lib'
 import { queryClient, UseMutationOptions, UseQueryOptions } from 'core/react-query'
 import { deletes, get } from 'core/request'
 import { withRetry } from 'core/retry'
-import { apiUrl } from './helpers'
+
+export const apiUrl = import.meta.env.PUBLIC_API_URL as string
 
 export interface UserDetails {
   id: number

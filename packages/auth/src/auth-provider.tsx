@@ -30,3 +30,16 @@ export function AuthProvider(props: Props) {
 export function getAuthService(): AuthService {
   return AuthService.clerk
 }
+
+type WindowWithClerk = Window & {
+  Clerk?: {
+    session?: {
+      getToken(): Promise<string | null>
+    }
+  }
+}
+
+export async function getSessionToken() {
+  if (!(window as WindowWithClerk).Clerk?.session) return null
+  return (await (window as WindowWithClerk).Clerk?.session?.getToken()) ?? null
+}

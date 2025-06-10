@@ -49,7 +49,6 @@ export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): Sche
   //   schemaType = schemaType.shape[element]
   // }
   // return schemaType
-  console.log("ss")
 
   // == New Implementation ==
   const lastKey = key.substring(key.lastIndexOf('.') + 1)

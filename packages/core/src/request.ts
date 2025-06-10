@@ -5,9 +5,9 @@ import { InternalError } from './utils'
 
 const defaultTimeout = 10000 // in ms
 
-type RequestInterceptor = (config: RequestConfig) => RequestConfig | Promise<RequestConfig>
-type ResponseInterceptor = <T>(response: HttpResponse<T>) => HttpResponse<T> | Promise<HttpResponse<T>>
-type ErrorInterceptor = (error: any) => Promise<any>
+export type RequestInterceptor = (request: RequestConfig) => RequestConfig | Promise<RequestConfig>
+export type ResponseInterceptor = <T>(response: HttpResponse<T>) => HttpResponse<T> | Promise<HttpResponse<T>>
+export type ErrorInterceptor = (error: any) => Promise<any>
 
 interface AddInterceptorsParams {
   onRequest?: RequestInterceptor

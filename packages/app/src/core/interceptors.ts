@@ -1,23 +1,15 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { httpClient, HttpResponse, put, RequestConfig } from 'core/request'
-import { toast } from 'core/toast-manager'
+import { getErrorInterceptor, getRequestInterceptor } from 'auth/helpers'
+import { httpClient, HttpResponse, RequestConfig } from 'core/request'
 import { InternalError } from 'core/utils'
-import { logout, saveSessionTime, useAuth } from './auth'
-import { apiUrl } from './helpers'
+
+const authReqInterceptor = getRequestInterceptor()
+const authErrorInterceptor = getErrorInterceptor()
 
 async function onRequest(request: RequestConfig) {
-  const authState = useAuth.getState()
-
-  if (!authState.loggedIn || request.url.endsWith('/refresh') || request.url.endsWith('/logout')) {
-    return request
-  }
-
-  if (authState.sessionEndTime! < Date.now()) {
-    await put(`${apiUrl}/auth/refresh`)
-    saveSessionTime()
-  }
+  await authReqInterceptor(request)
   return request
 }
 
@@ -27,8 +19,7 @@ function onResponse(response: HttpResponse) {
 
 async function onError(error: any) {
   if (error instanceof InternalError && error.status == 401) {
-    await logout()
-    toast.error('Session Expired', { description: 'Login again please!' })
+    await authErrorInterceptor(error)
     return
   }
   console.error('onError', error)
