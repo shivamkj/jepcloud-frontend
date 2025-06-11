@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@auth0/auth0-react": "^2.3.0",
     "@clerk/clerk-react": "^5.31.9",
     "core": "workspace:^",
     "icons": "workspace:^",

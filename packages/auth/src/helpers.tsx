@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { useAuth0 } from '@auth0/auth0-react'
 import { useAuth, useClerk, useUser } from '@clerk/clerk-react'
 import type { ErrorInterceptor, RequestConfig, RequestInterceptor } from 'core/request'
 import { toast } from 'core/toast-manager'
@@ -29,6 +30,20 @@ export function useLogout() {
     }
 
     return { logOut: handleSignOut, isPending: isLoading }
+  } else if (authService == AuthService.auth0) {
+    const { logout } = useAuth0()
+
+    async function handleSignOut() {
+      setIsLoading(true)
+      try {
+        await logout()
+      } catch (error) {
+        console.error('Error during sign out:', error)
+        setIsLoading(false)
+      }
+    }
+
+    return { logOut: handleSignOut, isPending: isLoading }
   }
 
   throw new Error('Unsupported provider')
@@ -37,7 +52,7 @@ export function useLogout() {
 export function getErrorInterceptor(): ErrorInterceptor {
   const authService = getAuthService()
 
-  if (authService == AuthService.clerk) {
+  if (authService == AuthService.clerk || authService == AuthService.auth0) {
     return async (error: any) => {
       toast.error('Session Expired', { description: 'Login again please!' })
       console.error(error)
@@ -51,7 +66,7 @@ export function getErrorInterceptor(): ErrorInterceptor {
 export function getRequestInterceptor(): RequestInterceptor {
   const authService = getAuthService()
 
-  if (authService == AuthService.clerk) {
+  if (authService == AuthService.clerk || authService == AuthService.auth0) {
     return (request: RequestConfig) => {
       return request
     }
@@ -92,6 +107,15 @@ export function useUserInfo(): UserInfo {
       fullName: user!.fullName!,
       email: user!.primaryEmailAddress!.emailAddress,
     }
+  } else if (authService == AuthService.auth0) {
+    const { user } = useAuth0()
+    return {
+      id: user!.id,
+      firstName: user!.name!,
+      lastName: user!.family_name,
+      fullName: user!.given_name!,
+      email: user!.email!,
+    }
   }
 
   throw new Error('Unsupported provider')
@@ -112,6 +136,18 @@ export function protectedRoute(route: React.ReactNode): React.ReactNode {
     }
 
     void clerk.redirectToSignIn()
+    return <SpinnerScreen />
+  } else if (authService == AuthService.auth0) {
+    const auth0 = useAuth0()
+
+    if (auth0.isLoading) return <SpinnerScreen />
+
+    if (auth0.isAuthenticated) {
+      auth0.getAccessTokenSilently({ detailedResponse: true }).then((token) => console.log(token.id_token))
+      return route
+    }
+
+    void auth0.loginWithRedirect()
     return <SpinnerScreen />
   }
 

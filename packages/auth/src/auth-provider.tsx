@@ -1,12 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { Auth0Provider } from '@auth0/auth0-react'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { getClerkPublishableKey } from './utils/helpers'
 
 export const enum AuthService {
-  clerk = 0,
-  firebase = 2,
+  clerk = 1,
+  auth0 = 2,
 }
 
 interface Props {
@@ -22,6 +23,17 @@ export function AuthProvider(props: Props) {
         {props.children}
       </ClerkProvider>
     )
+  } else if (authService == AuthService.auth0) {
+    return (
+      <Auth0Provider
+        domain={import.meta.env.PUBLIC_AUTH0_DOMAIN}
+        clientId={import.meta.env.PUBLIC_AUTH0_CLIENTID}
+        authorizationParams={{
+          redirect_uri: window.location.origin,
+        }}>
+        {props.children}
+      </Auth0Provider>
+    )
   }
 
   throw new Error('Unsupported provider')
@@ -29,17 +41,4 @@ export function AuthProvider(props: Props) {
 
 export function getAuthService(): AuthService {
   return AuthService.clerk
-}
-
-type WindowWithClerk = Window & {
-  Clerk?: {
-    session?: {
-      getToken(): Promise<string | null>
-    }
-  }
-}
-
-export async function getSessionToken() {
-  if (!(window as WindowWithClerk).Clerk?.session) return null
-  return (await (window as WindowWithClerk).Clerk?.session?.getToken()) ?? null
 }
