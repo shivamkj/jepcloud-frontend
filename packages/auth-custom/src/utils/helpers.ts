@@ -21,9 +21,3 @@ export function useOrgId(): number {
 
   return parseInt(param?.orgId)
 }
-
-export function getClerkPublishableKey(): string {
-  const PUBLISHABLE_KEY = import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY
-  if (!PUBLISHABLE_KEY) throw new Error('Missing Publishable Key')
-  return PUBLISHABLE_KEY as string
-}

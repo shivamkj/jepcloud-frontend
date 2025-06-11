@@ -69,6 +69,7 @@ function updateCache(filename: string, cache: Cache): void {
 function processCopyrightMsg(files: string[]): boolean {
   let addedCopyright = false
   const cache = loadCache()
+  const initialCacheSize = cache.size
 
   for (const file of files) {
     if (!needsProcessing(file, cache)) continue
@@ -83,7 +84,7 @@ function processCopyrightMsg(files: string[]): boolean {
     }
   }
 
-  saveCache(cache)
+  if (cache.size != initialCacheSize) saveCache(cache)
   return addedCopyright
 }
 

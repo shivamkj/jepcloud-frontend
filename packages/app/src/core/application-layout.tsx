@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { useLogout, useUserInfo } from 'auth/helpers'
+import { useLogout, useUserInfo } from 'auth/index'
 import { DarkModeToggle } from 'core/components/dark-mode'
 import { navigate, useLocation } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'

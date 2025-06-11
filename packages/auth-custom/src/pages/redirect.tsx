@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Shell } from 'auth/components/shell'
-import { getOrgId } from 'auth/utils/org-id'
-import { routes } from 'auth/utils/routes'
+import { Shell } from 'auth-custom/components/shell'
+import { getOrgId } from 'auth-custom/utils/org-id'
+import { routes } from 'auth-custom/utils/routes'
 import { navigate } from 'core/routing'
 import { describeError } from 'core/utils'
 import { ArrowBigRightDash } from 'icons/lucide-react'

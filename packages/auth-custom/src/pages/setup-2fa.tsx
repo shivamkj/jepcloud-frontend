@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authRedirect, authUrl, useOrgId } from 'auth/utils/helpers'
-import { routes } from 'auth/utils/routes'
+import { authRedirect, authUrl, useOrgId } from 'auth-custom/utils/helpers'
+import { routes } from 'auth-custom/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'

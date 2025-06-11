@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl } from 'auth/utils/helpers'
+import { authUrl } from 'auth-custom/utils/helpers'
 import { post } from 'core/request'
 import { wait } from 'core/utils'
 

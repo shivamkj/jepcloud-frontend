@@ -190,6 +190,15 @@ importers:
       core:
         specifier: workspace:^
         version: link:../core
+      ui:
+        specifier: workspace:^
+        version: link:../ui
+
+  packages/auth-custom:
+    dependencies:
+      core:
+        specifier: workspace:^
+        version: link:../core
       icons:
         specifier: workspace:^
         version: link:../icons

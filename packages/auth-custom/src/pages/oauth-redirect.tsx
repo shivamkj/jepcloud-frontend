@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes } from 'auth/utils/routes'
+import { routes } from 'auth-custom/utils/routes'
 import { navigate, useQueryParams } from 'core/routing'
 import { ErrorMessage } from 'core/utils'
 import { useEffect } from 'react'

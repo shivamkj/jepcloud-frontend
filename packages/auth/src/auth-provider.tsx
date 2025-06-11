@@ -3,9 +3,10 @@
 
 import { Auth0Provider } from '@auth0/auth0-react'
 import { ClerkProvider } from '@clerk/clerk-react'
-import { getClerkPublishableKey } from './utils/helpers'
+import { getClerkPublishableKey } from './internal/utils'
 
 export const enum AuthService {
+  unknown = 0,
   clerk = 1,
   auth0 = 2,
 }
@@ -27,7 +28,7 @@ export function AuthProvider(props: Props) {
     return (
       <Auth0Provider
         domain={import.meta.env.PUBLIC_AUTH0_DOMAIN}
-        clientId={import.meta.env.PUBLIC_AUTH0_CLIENTID}
+        clientId={import.meta.env.PUBLIC_AUTH0_CLIENT_ID}
         authorizationParams={{
           redirect_uri: window.location.origin,
         }}>
