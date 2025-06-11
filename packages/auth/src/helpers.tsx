@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useAuth0 } from '@auth0/auth0-react'
-import { useAuth, useClerk, useUser } from '@clerk/clerk-react'
+import { useClerk, useAuth as useClerkAuth, useUser } from '@clerk/clerk-react'
 import type { ErrorInterceptor, RequestConfig, RequestInterceptor } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { wait } from 'core/utils'
@@ -126,7 +126,7 @@ export function protectedRoute(route: React.ReactNode): React.ReactNode {
 
   if (authService == AuthService.clerk) {
     const clerk = useClerk()
-    const { getToken } = useAuth()
+    const { getToken } = useClerkAuth()
 
     if (!clerk.loaded) return <SpinnerScreen />
 
