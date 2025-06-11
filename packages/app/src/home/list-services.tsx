@@ -1,12 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { routes } from 'app/core/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
-import { Clock, Search, Server } from 'icons/lucide-react'
+import { navigate } from 'core/routing'
+import { Clock, PlusCircle, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
-import CreateServiceMenu from './utils/create-service-menu'
 import { fetchServices, ServiceCategory } from './utils/service'
 import { ServiceCard } from './utils/service-card'
 
@@ -29,7 +30,10 @@ export default function ServiceListing() {
           <h1 className="text-3xl font-semibold text-gray-900 dark:text-white">Cloud Services</h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400">Deploy and manage your infrastructure with ease</p>
         </div>
-        <CreateServiceMenu />
+        <Button variant="outline" size="sm" onClick={() => navigate(routes.newService)}>
+          <PlusCircle className="mr-2 size-4" />
+          Add New Service
+        </Button>
       </div>
 
       <div className="mb-8">
