@@ -8,9 +8,7 @@ import { settingsWrapper, settingsWrapperMd } from 'app/settings'
 import { CreateEnvironmentPage } from 'app/settings/environement/create-environment'
 import { ListEnvironmentsPage } from 'app/settings/environement/list-environments'
 import { ViewEnvironmentPage } from 'app/settings/environement/view-environment'
-import ProvidersList from 'app/settings/providers'
 import { CreateRegistryPage } from 'app/settings/registry/create-registry'
-import { ListRegistriesPage } from 'app/settings/registry/list-registry'
 import { ViewRegistryPage } from 'app/settings/registry/view-registry'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { homeSidebarMenus } from './menu'
@@ -45,13 +43,13 @@ export const allRoutes: RouteObject[] = [
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.newDomain, () => import('app/settings/domains/new-domain'), 'New Domain', settingsWrapper),
   Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),
-  Route(routes.integrationsList, <ProvidersList />, 'Providers', settingsWrapper),
+  Route(routes.providersList, () => import('app/settings/provider/list'), 'Providers', settingsWrapper),
   // Environments
   Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
   Route(routes.environmentView, <ViewEnvironmentPage />, 'Environment', settingsWrapper),
   // Registries
-  Route(routes.registryList, <ListRegistriesPage />, 'Registries', settingsWrapper),
+  Route(routes.registryList, () => import('app/settings/registry/list-registry'), 'Registries', settingsWrapper),
   Route(routes.registryCreate, <CreateRegistryPage />, 'New Registry', settingsWrapperMd),
   Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapperMd),
   // Misc

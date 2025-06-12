@@ -13,7 +13,7 @@ import { Table } from 'ui/basic/table'
 import { allRegistryKey, fetchRegistries } from './utils/query'
 import { RegistryListing } from './utils/schema'
 
-export function ListRegistriesPage() {
+export default function ListRegistriesPage() {
   const queryResult = useQuery({ queryKey: allRegistryKey, queryFn: fetchRegistries })
 
   return (
@@ -28,7 +28,7 @@ export function ListRegistriesPage() {
 
       <RenderQueryPage<RegistryListing[]>
         result={queryResult}
-        render={(registry) => (
+        render={(allRegistry) => (
           <Card>
             <CardHeader title="Your Registries" />
             <CardContent>
@@ -42,15 +42,18 @@ export function ListRegistriesPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {registry.map((env) => (
-                    <tr key={env.id}>
-                      <td className="font-medium">{env.name}</td>
+                  {allRegistry.map((registry) => (
+                    <tr key={registry.id}>
+                      <td className="font-medium">{registry.name}</td>
                       <td>
-                        <Badge>{env.isPrivate ? 'Private' : 'Public'}</Badge>
+                        <Badge>{registry.isPrivate ? 'Private' : 'Public'}</Badge>
                       </td>
-                      <td>{env.type}</td>
+                      <td>{registry.type}</td>
                       <td className="text-right">
-                        <Button variant="ghost" size="sm" onClick={() => navigate(routes.toRegistryDetail(env.id))}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => navigate(routes.toRegistryDetail(registry.id))}>
                           View Details <RrAngleSmallRight className="ml-2 size-4" />
                         </Button>
                       </td>

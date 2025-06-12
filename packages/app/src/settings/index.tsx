@@ -17,7 +17,7 @@ export const settingsMenu = [
   { name: 'Team', icon: <RrTeamCheck />, id: routes.teamsList },
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
   { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
-  { name: 'Integrations', icon: <RrSystemCloud />, id: routes.integrationsList },
+  { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
   { name: 'Container Registry', icon: <RrList />, id: routes.registryList },
 ]
 
