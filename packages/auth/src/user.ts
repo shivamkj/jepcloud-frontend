@@ -35,6 +35,14 @@ export function useUserInfo(): UserInfo {
       fullName: user!.given_name!,
       email: user!.email!,
     }
+  } else if (authService == AuthService.stytch) {
+    return {
+      id: '34j4',
+      firstName: 'Stytch',
+      lastName: undefined,
+      fullName: 'Stytch',
+      email: 'email@Stytch.com',
+    }
   }
 
   throw new Error('Unsupported provider')

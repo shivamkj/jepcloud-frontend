@@ -3,8 +3,10 @@
 
 import { useAuth0 } from '@auth0/auth0-react'
 import { useClerk, useAuth as useClerkAuth } from '@clerk/clerk-react'
+import { StytchB2B, useStytchMemberSession } from '@stytch/react/b2b'
+import { AuthFlowType, B2BProducts } from '@stytch/vanilla-js/b2b'
 import { SpinnerScreen } from 'ui/notify/spinner'
-import { AuthService, getAuthService } from './auth-provider'
+import { AuthService, getAuthService, stytch } from './auth-provider'
 
 export function protectedRoute(route: React.ReactNode): React.ReactNode {
   const authService = getAuthService()
@@ -34,6 +36,20 @@ export function protectedRoute(route: React.ReactNode): React.ReactNode {
 
     void auth0.loginWithRedirect()
     return <SpinnerScreen />
+  } else if (authService == AuthService.stytch) {
+    const { session } = useStytchMemberSession()
+
+    if (session) {
+      console.log(stytch!.session.getTokens())
+      return route
+    }
+
+    const config = {
+      products: [B2BProducts.emailMagicLinks, B2BProducts.oauth],
+      sessionOptions: { sessionDurationMinutes: 60 },
+      authFlowType: AuthFlowType.Discovery,
+    }
+    return <StytchB2B config={config} />
   }
 
   throw new Error('Unsupported provider')

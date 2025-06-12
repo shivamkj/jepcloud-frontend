@@ -9,7 +9,7 @@ import { AuthService, getAuthService } from './auth-provider'
 export function getErrorInterceptor(): ErrorInterceptor {
   const authService = getAuthService()
 
-  if (authService == AuthService.clerk || authService == AuthService.auth0) {
+  if (authService == AuthService.clerk || authService == AuthService.auth0 || authService == AuthService.stytch) {
     return async (error: any) => {
       toast.error('Session Expired', { description: 'Login again please!' })
       console.error(error)
@@ -23,7 +23,7 @@ export function getErrorInterceptor(): ErrorInterceptor {
 export function getRequestInterceptor(): RequestInterceptor {
   const authService = getAuthService()
 
-  if (authService == AuthService.clerk || authService == AuthService.auth0) {
+  if (authService == AuthService.clerk || authService == AuthService.auth0 || authService == AuthService.stytch) {
     return (request: RequestConfig) => {
       return request
     }

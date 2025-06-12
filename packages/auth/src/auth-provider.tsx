@@ -3,13 +3,19 @@
 
 import { Auth0Provider } from '@auth0/auth0-react'
 import { ClerkProvider } from '@clerk/clerk-react'
+import { StytchB2BProvider } from '@stytch/react/b2b'
+import { StytchB2BUIClient } from '@stytch/vanilla-js/b2b'
+import { useRef } from 'react'
 import { getClerkPublishableKey } from './internal/utils'
 
 export const enum AuthService {
   unknown = 0,
   clerk = 1,
   auth0 = 2,
+  stytch = 3,
 }
+
+export let stytch: StytchB2BUIClient | undefined
 
 interface Props {
   children: React.ReactNode
@@ -35,6 +41,20 @@ export function AuthProvider(props: Props) {
         {props.children}
       </Auth0Provider>
     )
+  } else if (authService == AuthService.stytch) {
+    const stytchRef = useRef(
+      new StytchB2BUIClient(import.meta.env.PUBLIC_STYTCH_PUBLIC_TOKEN, {
+        cookieOptions: {
+          opaqueTokenCookieName: 'stytch_session',
+          jwtCookieName: 'stytch_session_jwt',
+          path: '',
+          availableToSubdomains: false,
+          domain: '',
+        },
+      })
+    )
+    stytch = stytchRef.current
+    return <StytchB2BProvider stytch={stytch}>{props.children}</StytchB2BProvider>
   }
 
   throw new Error('Unsupported provider')

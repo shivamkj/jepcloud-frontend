@@ -4,7 +4,7 @@
 import { useAuth0 } from '@auth0/auth0-react'
 import { useClerk } from '@clerk/clerk-react'
 import { useState } from 'react'
-import { AuthService, getAuthService } from './auth-provider'
+import { AuthService, getAuthService, stytch } from './auth-provider'
 
 export type LogoutFunc = () => { logOut: () => Promise<void>; isPending: boolean }
 
@@ -33,6 +33,18 @@ export function useLogout() {
       setIsLoading(true)
       try {
         await logout()
+      } catch (error) {
+        console.error('Error during sign out:', error)
+        setIsLoading(false)
+      }
+    }
+
+    return { logOut: handleSignOut, isPending: isLoading }
+  } else if (authService == AuthService.stytch) {
+    async function handleSignOut() {
+      setIsLoading(true)
+      try {
+        await stytch!.session.revoke()
       } catch (error) {
         console.error('Error during sign out:', error)
         setIsLoading(false)
