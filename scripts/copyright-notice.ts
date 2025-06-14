@@ -20,8 +20,8 @@ const copyrightMessage = fs.readFileSync(MESSAGE_FILE, 'utf8') + '\n'
 main()
 
 interface CacheEntry {
-  lastChecked: number
-  mtime: number
+  c: number // last checked time
+  m: number // modified time
 }
 
 type Cache = Map<string, CacheEntry>
@@ -42,7 +42,7 @@ function loadCache(): Cache {
 // Save cache
 function saveCache(cache: Cache): void {
   if (isCI) return
-  fs.writeFileSync(CACHE_FILE, JSON.stringify(Array.from(cache.entries()), null, 2))
+  fs.writeFileSync(CACHE_FILE, JSON.stringify(Array.from(cache.entries())))
 }
 
 // Check if file needs to be processed based on cache
@@ -53,15 +53,15 @@ function needsProcessing(filename: string, cache: Cache): boolean {
   const cacheEntry = cache.get(filename)
   if (!cacheEntry) return true
 
-  return mtime > cacheEntry.mtime
+  return mtime > cacheEntry.m
 }
 
 // Update cache entry
 function updateCache(filename: string, cache: Cache): void {
   const stats = fs.statSync(filename)
   cache.set(filename, {
-    lastChecked: Date.now(),
-    mtime: stats.mtimeMs,
+    c: Date.now(),
+    m: stats.mtimeMs,
   })
 }
 
@@ -69,7 +69,7 @@ function updateCache(filename: string, cache: Cache): void {
 function processCopyrightMsg(files: string[]): boolean {
   let addedCopyright = false
   const cache = loadCache()
-  const initialCacheSize = cache.size
+  let cacheUpdated = false
 
   for (const file of files) {
     if (!needsProcessing(file, cache)) continue
@@ -77,6 +77,7 @@ function processCopyrightMsg(files: string[]): boolean {
     if (!isCI) console.info(`Checking copyright notice in ${file}`)
     const fileContent = fs.readFileSync(file, 'utf8')
     updateCache(file, cache)
+    cacheUpdated = true
 
     if (!fileContent.startsWith(copyrightMessage)) {
       fs.writeFileSync(file, addCopyright(fileContent))
@@ -84,7 +85,7 @@ function processCopyrightMsg(files: string[]): boolean {
     }
   }
 
-  if (cache.size != initialCacheSize) saveCache(cache)
+  if (cacheUpdated) saveCache(cache)
   return addedCopyright
 }
 

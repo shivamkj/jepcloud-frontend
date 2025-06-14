@@ -165,4 +165,4 @@ type HttpHeaderKey =
   | 'Content-Encoding'
   | 'Keep-Alive'
 
-type HttpHeader = Record<HttpHeaderKey, string>
+type HttpHeader = Partial<Record<HttpHeaderKey, string>>
