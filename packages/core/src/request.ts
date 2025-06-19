@@ -49,7 +49,6 @@ export class HttpClient {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), config.timeout ?? defaultTimeout)
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     headers['Content-Type'] ??= 'application/json'
 
     try {

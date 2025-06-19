@@ -18,8 +18,8 @@ export default function FindOrg() {
   const domainRef = useRef<HTMLInputElement>(null)
 
   const { error, isPending, mutate } = useMutation({
-    mutationFn: async (domain: string) => get<number>(`${authUrl}/org/find?domain=${domain}`),
-    onSuccess: async (orgId: number) => navigate(routes.toLogin(orgId)),
+    mutationFn: (domain: string) => get<number>(`${authUrl}/org/find?domain=${domain}`),
+    onSuccess: (orgId: number) => navigate(routes.toLogin(orgId)),
   })
 
   return (

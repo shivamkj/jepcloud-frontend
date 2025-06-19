@@ -8,6 +8,7 @@ export const ignoreWords = [
   'overscan',
   'qrcode',
   // Nouns
+  'stytch',
   'Shadcn',
   'Ente',
   'Rica',

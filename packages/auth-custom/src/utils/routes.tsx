@@ -3,9 +3,9 @@
 
 import EmailVerify from 'auth-custom/pages/email-verify'
 import EnterTOTP from 'auth-custom/pages/enter-totp'
+import FindOrg from 'auth-custom/pages/find-org'
 import Login from 'auth-custom/pages/login'
 import OAuthRedirect from 'auth-custom/pages/oauth-redirect'
-import FindOrg from 'auth-custom/pages/find-org'
 import Setup2FA from 'auth-custom/pages/setup-2fa'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
