@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { LogViewer } from 'app/monitering/log-viewer'
+import { apiUrl } from 'app/shared/helpers'
 import { useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { post } from 'core/request'
@@ -11,7 +12,6 @@ import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
 import { AlertDanger } from 'ui/notify/alert'
 import { cloudCredentials, CloudCredentials, CredentialsForm } from './components/cloud-cred'
-import { apiUrl } from './components/helpers'
 import { getProject } from './components/query'
 import { ProjectShell } from './components/shell'
 import { getCloudParam, nextStep } from './components/utils'

@@ -3,6 +3,7 @@
 
 import { LogViewer } from 'app/monitering/log-viewer'
 import { Header } from 'app/shared/header'
+import { apiUrl } from 'app/shared/helpers'
 import { useLogout } from 'auth/index'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage } from 'core/react-query'
@@ -16,7 +17,6 @@ import { Card } from 'ui/basic/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
 import { cloudCredentials, CloudCredentials, CredentialsForm } from './components/cloud-cred'
-import { apiUrl } from './components/helpers'
 import { allProjectsKey, getProject } from './components/query'
 import { getCloudParam } from './components/utils'
 

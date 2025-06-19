@@ -123,9 +123,6 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.79.0
         version: 5.79.0(react@19.1.0)
-      app:
-        specifier: workspace:^
-        version: link:../app
       core:
         specifier: workspace:^
         version: link:../core
@@ -168,9 +165,6 @@ importers:
       icons:
         specifier: workspace:^
         version: link:../icons
-      shared:
-        specifier: workspace:^
-        version: link:../shared
       ui:
         specifier: workspace:^
         version: link:../ui
@@ -261,39 +255,6 @@ importers:
       '@svgr/cli':
         specifier: ^8.1.0
         version: 8.1.0(typescript@5.8.3)
-
-  packages/saas:
-    dependencies:
-      auth:
-        specifier: workspace:^
-        version: link:../auth
-      core:
-        specifier: workspace:^
-        version: link:../core
-      icons:
-        specifier: workspace:^
-        version: link:../icons
-      shared:
-        specifier: workspace:^
-        version: link:../shared
-      ui:
-        specifier: workspace:^
-        version: link:../ui
-
-  packages/shared:
-    dependencies:
-      core:
-        specifier: workspace:^
-        version: link:../core
-      icons:
-        specifier: workspace:^
-        version: link:../icons
-      shared:
-        specifier: workspace:^
-        version: 'link:'
-      ui:
-        specifier: workspace:^
-        version: link:../ui
 
   packages/ui:
     dependencies:

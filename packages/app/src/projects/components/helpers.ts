@@ -4,8 +4,6 @@
 import { UseMutationOptions } from 'core/react-query'
 import { wait } from 'core/utils'
 
-export const apiUrl = import.meta.env.PUBLIC_SAAS_URL as string
-
 export const logoutMutationArgs: UseMutationOptions = {
   mutationKey: ['logout'],
   mutationFn: async () => {

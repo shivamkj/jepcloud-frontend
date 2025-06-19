@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite -- 5187 app/src/index.tsx",
-    "saas": "vite -- 5188 saas/src/index.tsx",
     "auth": "vite -- 5189 auth-custom/src/index.tsx",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",

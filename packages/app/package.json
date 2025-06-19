@@ -7,7 +7,6 @@
     "core": "workspace:^",
     "external-lib": "workspace:^",
     "icons": "workspace:^",
-    "shared": "workspace:^",
     "ui": "workspace:^"
   },
   "devDependencies": {

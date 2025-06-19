@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Header } from 'app/shared/header'
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { useLogout } from 'auth/index'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -15,7 +16,6 @@ import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
-import { apiUrl } from './components/helpers'
 import { allProjectsKey } from './components/query'
 import { type Project, projectSetupRoute } from './components/utils'
 

@@ -3,6 +3,7 @@
 
 import { platforms } from 'app/shared/data/providers'
 import { getRegionsWithIcons } from 'app/shared/data/regions'
+import { apiUrl } from 'app/shared/helpers'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
@@ -11,7 +12,6 @@ import { toast } from 'core/toast-manager'
 import { UseFormReturn, useWatch } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
-import { apiUrl } from './components/helpers'
 import { ProjectShell } from './components/shell'
 import { clusterRequest, nextStep } from './components/utils'
 

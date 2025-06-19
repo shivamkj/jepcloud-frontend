@@ -1,13 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Input } from 'ui/inputs/input'
-import { apiUrl } from './components/helpers'
 import { projectKey } from './components/query'
 import { ProjectShell } from './components/shell'
 import { Project, projectSetupRoute } from './components/utils'

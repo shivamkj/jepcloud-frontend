@@ -48,7 +48,7 @@ export const routes = {
   registryView: '/registry/:id',
   toRegistryDetail: (id: string) => `/registry/${id}`,
   // Projects
-  listProjects: '/project',
+  listProjects: '/projects',
   createProject: `/project/new/create`,
   deleteProject: `/project/new/delete`,
   setupCluster: `/project/new/setup`,
