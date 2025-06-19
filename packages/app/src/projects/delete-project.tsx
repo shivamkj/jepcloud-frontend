@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { LogViewer } from 'app/monitering/log-viewer'
+import { Header } from 'app/shared/header'
 import { useLogout } from 'auth/index'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage } from 'core/react-query'
@@ -9,16 +11,14 @@ import { navigate, Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
-import { Header } from 'shared/components/header'
-import { LogViewer } from 'shared/components/log-viewer'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
-import { cloudCredentials, CloudCredentials, CredentialsForm } from '../components/cloud-cred'
-import { allProjectsKey, getProject } from '../components/query'
-import { getCloudParam } from '../components/utils'
-import { apiUrl } from '../utils/helpers'
+import { cloudCredentials, CloudCredentials, CredentialsForm } from './components/cloud-cred'
+import { apiUrl } from './components/helpers'
+import { allProjectsKey, getProject } from './components/query'
+import { getCloudParam } from './components/utils'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()

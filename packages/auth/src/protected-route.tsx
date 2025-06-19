@@ -21,8 +21,14 @@ export function protectedRoute(route: React.ReactNode): React.ReactNode {
       void getToken().then(console.log)
       return route
     }
-
-    void clerk.redirectToSignIn()
+    const redirectUrl = 'http://localhost:5189/verify'
+    void clerk.redirectToSignIn({
+      signInForceRedirectUrl: redirectUrl,
+      signInFallbackRedirectUrl: redirectUrl,
+      redirectUrl: redirectUrl,
+      signUpFallbackRedirectUrl: redirectUrl,
+      signUpForceRedirectUrl: redirectUrl,
+    })
     return <SpinnerScreen />
   } else if (authService == AuthService.auth0) {
     const auth0 = useAuth0()

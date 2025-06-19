@@ -26,7 +26,10 @@ export function AuthProvider(props: Props) {
 
   if (authService == AuthService.clerk) {
     return (
-      <ClerkProvider publishableKey={getClerkPublishableKey()} afterSignOutUrl="/">
+      <ClerkProvider
+        publishableKey={getClerkPublishableKey()}
+        afterSignOutUrl="/"
+        allowedRedirectOrigins={['http://localhost:5189']}>
         {props.children}
       </ClerkProvider>
     )

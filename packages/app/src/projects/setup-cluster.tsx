@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { LogViewer } from 'app/monitering/log-viewer'
 import { useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { post } from 'core/request'
@@ -8,13 +9,12 @@ import { Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { ErrorMessage, parseError } from 'core/utils'
 import { useEffect, useState } from 'react'
-import { LogViewer } from 'shared/components/log-viewer'
 import { AlertDanger } from 'ui/notify/alert'
-import { cloudCredentials, CloudCredentials, CredentialsForm } from '../components/cloud-cred'
-import { getProject } from '../components/query'
-import { ProjectShell } from '../components/shell'
-import { getCloudParam, nextStep } from '../components/utils'
-import { apiUrl } from '../utils/helpers'
+import { cloudCredentials, CloudCredentials, CredentialsForm } from './components/cloud-cred'
+import { apiUrl } from './components/helpers'
+import { getProject } from './components/query'
+import { ProjectShell } from './components/shell'
+import { getCloudParam, nextStep } from './components/utils'
 
 export default function SetupCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()

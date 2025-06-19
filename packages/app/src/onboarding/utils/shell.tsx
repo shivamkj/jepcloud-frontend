@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { Header } from 'app/shared/header'
 import { useLogout } from 'auth/index'
-import { Header } from 'shared/components/header'
 import { Badge } from 'ui/basic/badge'
 import { Card } from 'ui/basic/card'
 

@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { allCountries } from 'app/shared/data/countries'
 import { useRef } from 'react'
-import { allCountries } from 'shared/data/countries'
 import { Button } from 'ui/basic/button'
 import { CodeInput } from 'ui/inputs/code-input'
 import { PhoneInput } from 'ui/inputs/phone-input'

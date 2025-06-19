@@ -1,7 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ApplicationLayout } from 'app/core/application-layout'
 import ServicesList from 'app/home/list-services'
 import { serviceWrapper } from 'app/service'
 import { settingsWrapper, settingsWrapperMd } from 'app/settings'
@@ -10,6 +9,7 @@ import { ListEnvironmentsPage } from 'app/settings/environement/list-environment
 import { ViewEnvironmentPage } from 'app/settings/environement/view-environment'
 import { CreateRegistryPage } from 'app/settings/registry/create-registry'
 import { ViewRegistryPage } from 'app/settings/registry/view-registry'
+import { ApplicationLayout } from 'app/shared/application-layout'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { homeSidebarMenus } from './menu'
 import { routes } from './route-paths'
@@ -52,6 +52,13 @@ export const allRoutes: RouteObject[] = [
   Route(routes.registryList, () => import('app/settings/registry/list-registry'), 'Registries', settingsWrapper),
   Route(routes.registryCreate, <CreateRegistryPage />, 'New Registry', settingsWrapperMd),
   Route(routes.registryView, <ViewRegistryPage />, 'Registry', settingsWrapperMd),
+  // Projects
+  Route(routes.listProjects, () => import('app/projects/list-projects'), 'Projects'),
+  Route(routes.createProject, () => import('app/projects/create-project'), 'Create'),
+  Route(routes.setupCluster, () => import('app/projects/setup-cluster'), 'Setup'),
+  Route(routes.configureCluster, () => import('app/projects/configure-project'), 'Configure'),
+  Route(routes.deleteProject, () => import('app/projects/delete-project'), 'Delete'),
+  Route(routes.completeCluster, () => import('app/projects/complete-setup'), 'Complete'),
   // Misc
   Route('*', () => import('core/components/404-page'), 'Not Found'),
 ]

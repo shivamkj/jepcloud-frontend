@@ -7,10 +7,10 @@ import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Input } from 'ui/inputs/input'
-import { projectKey } from '../components/query'
-import { ProjectShell } from '../components/shell'
-import { Project, projectSetupRoute } from '../components/utils'
-import { apiUrl } from '../utils/helpers'
+import { apiUrl } from './components/helpers'
+import { projectKey } from './components/query'
+import { ProjectShell } from './components/shell'
+import { Project, projectSetupRoute } from './components/utils'
 
 const projectDetail = s.object({
   name: s.string(),

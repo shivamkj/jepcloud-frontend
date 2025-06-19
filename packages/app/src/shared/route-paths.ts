@@ -47,6 +47,13 @@ export const routes = {
   registryCreate: '/registry/new',
   registryView: '/registry/:id',
   toRegistryDetail: (id: string) => `/registry/${id}`,
+  // Projects
+  listProjects: '/project',
+  createProject: `/project/new/create`,
+  deleteProject: `/project/new/delete`,
+  setupCluster: `/project/new/setup`,
+  configureCluster: `/project/new/configure`,
+  completeCluster: `/project/new/complete`,
   // auth route
   login: '/auth',
 }

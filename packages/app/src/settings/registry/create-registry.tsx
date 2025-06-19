@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes } from 'app/core/route-paths'
+import { routes } from 'app/shared/route-paths'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'

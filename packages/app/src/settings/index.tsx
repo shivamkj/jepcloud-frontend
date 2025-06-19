@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ApplicationLayout } from 'app/core/application-layout'
-import { routes } from 'app/core/route-paths'
+import { ApplicationLayout } from 'app/shared/application-layout'
+import { routes } from 'app/shared/route-paths'
 import { RrFileInvoice } from 'icons/rr/fi-rr-file-invoice'
 import { RrList } from 'icons/rr/fi-rr-list'
 import { RrRestock } from 'icons/rr/fi-rr-restock'

@@ -3,7 +3,7 @@
 
 import { useQuery } from 'core/react-query'
 import { get } from 'core/request'
-import { apiUrl } from '../utils/helpers'
+import { apiUrl } from './helpers'
 import { Project } from './utils'
 
 interface ProjectDetails extends Project {

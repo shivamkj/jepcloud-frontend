@@ -1,13 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/core/helpers'
+import { allCountries } from 'app/shared/data/countries'
+import { apiUrl } from 'app/shared/helpers'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
 import { toast } from 'core/toast-manager'
 import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
 import { RrUser } from 'icons/rr/fi-rr-user'
-import { allCountries } from 'shared/data/countries'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'

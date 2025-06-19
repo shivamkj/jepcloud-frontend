@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { Header } from 'app/shared/header'
+import { routes } from 'app/shared/route-paths'
 import { useLogout } from 'auth/index'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get } from 'core/request'
@@ -9,15 +11,13 @@ import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
 import { RrSettings } from 'icons/rr/fi-rr-settings'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
-import { Header } from 'shared/components/header'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
-import { allProjectsKey } from '../components/query'
-import { type Project, projectSetupRoute } from '../components/utils'
-import { apiUrl } from '../utils/helpers'
-import { routes } from '../utils/routes'
+import { apiUrl } from './components/helpers'
+import { allProjectsKey } from './components/query'
+import { type Project, projectSetupRoute } from './components/utils'
 
 function ProjectsList() {
   const queryResult = useQuery<Project[]>({

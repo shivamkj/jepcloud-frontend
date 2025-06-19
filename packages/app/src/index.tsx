@@ -9,9 +9,9 @@ import { initRouter, Router } from 'core/routing'
 import { ToastManager } from 'core/toast-manager'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
-import { addHttpInterceptors } from './core/interceptors'
-import { renderRoute } from './core/render-route'
-import { allRoutes } from './core/routes'
+import { addHttpInterceptors } from './shared/interceptors'
+import { renderRoute } from './shared/render-route'
+import { allRoutes } from './shared/routes'
 
 addHttpInterceptors()
 initRouter(allRoutes)
