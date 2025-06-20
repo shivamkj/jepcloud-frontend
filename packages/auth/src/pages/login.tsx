@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl, useOrgId } from 'auth/utils/helpers'
+import { authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { useMutation, useQuery } from 'core/react-query'
-import { Navigate, navigate, useLocation } from 'core/routing'
+import { navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { ErrorMessage, validEmail } from 'core/utils'
 import { Google } from 'icons/custom/brands/google'
@@ -22,8 +22,6 @@ import { TextOverLine } from '../components/text-over-line'
 import { getAccountsOptions, sendEmailOtp } from '../components/utils'
 
 export default function Login() {
-  const orgId = useOrgId()
-  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
   const { state: error } = useLocation<ErrorMessage | undefined>()
 
   const emailRef = useRef<HTMLInputElement>(null)
@@ -33,7 +31,7 @@ export default function Login() {
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendEmailOtp,
-    onSuccess: (res) => navigate(routes.toEmailVerify(orgId), { state: res }),
+    onSuccess: (res) => navigate(routes.emailVerify, { state: res }),
   })
 
   function emailLogin() {
@@ -96,14 +94,14 @@ export default function Login() {
           <TextOverLine text="Or Continue With" />
 
           <div className="mb-6 grid grid-cols-2 gap-3">
-            <a href={`${authUrl}/oauth/redirect/google/${orgId}`} className="w-full">
+            <a href={`${authUrl}/oauth/redirect/google`} className="w-full">
               <Button variant="outline" className="w-full justify-center">
                 <Google className="mr-2 size-4" />
                 Google
               </Button>
             </a>
 
-            <a href={`${authUrl}/oauth/redirect/microsoft/${orgId}`} className="w-full">
+            <a href={`${authUrl}/oauth/redirect/microsoft`} className="w-full">
               <Button variant="outline" className="w-full justify-center">
                 <Microsoft className="mr-2 size-4" />
                 Microsoft

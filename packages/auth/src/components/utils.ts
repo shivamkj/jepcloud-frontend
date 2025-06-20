@@ -20,7 +20,7 @@ export const getAccountsOptions = { queryKey: ['accounts'], queryFn: getExisting
 export async function getExistingAccount() {
   await wait(500)
   return [
-    { id: 1, name: 'Jane Smith', email: 'jane.smith@example.com' },
-    { id: 2, name: 'John Doe', email: 'john.doe@example.com' },
+    // { id: 1, name: 'Jane Smith', email: 'jane.smith@example.com' },
+    // { id: 2, name: 'John Doe', email: 'john.doe@example.com' },
   ]
 }

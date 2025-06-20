@@ -5,9 +5,10 @@ import { protectedRoute } from 'auth/protected-route'
 import { RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 
-export function renderRoute(route: RouteObject) {
-  const element = routeToReactElement(route)
-  const page = route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
+export function renderRoute(route: RouteObject): React.ReactNode {
+  const authBlocker = protectedRoute(route)
+  if (authBlocker != null) return authBlocker
 
-  return protectedRoute(page)
+  const element = routeToReactElement(route)
+  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
 }

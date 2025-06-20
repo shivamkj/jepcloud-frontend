@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authRedirect, authUrl, useOrgId } from 'auth/utils/helpers'
+import { login } from 'auth/auth'
+import { authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
@@ -16,18 +17,15 @@ import { Label } from 'ui/inputs/label'
 import { AlertDanger } from 'ui/notify/alert'
 
 export default function Enter2FA() {
-  const orgId = useOrgId()
-  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
-
   const { state: userId } = useLocation<number>()
-  if (userId == null) return <Navigate to={routes.toLogin(orgId)} replace />
+  if (userId == null) return <Navigate to={routes.login} replace />
 
   const otpRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | undefined>(undefined)
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (totp: string) => post(`${authUrl}/totp/verify`, { org: orgId, userId, totp }),
-    onSuccess: (_) => authRedirect(orgId),
+    mutationFn: async (totp: string) => post(`${authUrl}/totp/verify`, { userId, totp }),
+    onSuccess: (_) => login(),
     onError: (error) => setError(describeError(error).message),
   })
 

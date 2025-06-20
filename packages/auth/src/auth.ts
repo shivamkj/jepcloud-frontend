@@ -68,7 +68,7 @@ export async function logout() {
 }
 
 async function logoutApi() {
-  await deletes(`${apiUrl}/auth/logout`)
+  await deletes(`${apiUrl}/secure/logout`)
 }
 
 export function postLogout() {

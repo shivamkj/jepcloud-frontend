@@ -10,13 +10,15 @@ import { ViewEnvironmentPage } from 'app/settings/environement/view-environment'
 import { CreateRegistryPage } from 'app/settings/registry/create-registry'
 import { ViewRegistryPage } from 'app/settings/registry/view-registry'
 import { ApplicationLayout } from 'app/shared/application-layout'
+import { routeObjects as authRouteObjects } from 'auth/utils/routes'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { homeSidebarMenus } from './menu'
 import { routes } from './route-paths'
 
 const homeWrapper = <ApplicationLayout menuList={homeSidebarMenus} />
 
-export const allRoutes: RouteObject[] = [
+export const routeObjects: RouteObject[] = [
+  ...authRouteObjects,
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // Onboarding Pages
   Route(routes.verify, () => import('app/onboarding/verify-identity'), 'Verification'),
@@ -66,5 +68,5 @@ export const allRoutes: RouteObject[] = [
 // Add test path only during development to easily test react & tailwind components in isolation
 if (import.meta.env.DEV) {
   const { TestPage } = await import('ai-gen-test/page')
-  allRoutes.push(Route('/test', <TestPage />, 'Test', null, { isPublic: true }))
+  routeObjects.push(Route('/test', <TestPage />, 'Test', null, { isPublic: true }))
 }

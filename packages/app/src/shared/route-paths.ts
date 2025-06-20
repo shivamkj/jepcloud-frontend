@@ -1,9 +1,12 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { routes as authRoutes } from 'auth/utils/routes'
+
 export const onboardingInitial = '/onboarding'
 
 export const routes = {
+  ...authRoutes, // auth route
   servicesList: '/',
   // onboarding
   createAccount: `${onboardingInitial}/create-account`,
@@ -54,6 +57,4 @@ export const routes = {
   setupCluster: `/project/new/setup`,
   configureCluster: `/project/new/configure`,
   completeCluster: `/project/new/complete`,
-  // auth route
-  login: '/auth',
 }

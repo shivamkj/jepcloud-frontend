@@ -1,8 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { wait } from 'core/utils'
+import { useQuery } from 'core/react-query'
 import { useState } from 'react'
+import { logout, userQueryArgs } from './auth'
 
 export type LogoutFunc = () => {
   logOut: () => Promise<void>
@@ -12,17 +13,22 @@ export type LogoutFunc = () => {
 export function useLogout() {
   const [isLoading, setIsLoading] = useState(false)
 
-  return {
-    logOut: async () => {
-      await wait(100)
+  async function logOut() {
+    try {
+      setIsLoading(true)
+      await logout()
+    } catch (error) {
+      console.error(error)
+    } finally {
       setIsLoading(false)
-    },
-    isPending: isLoading,
+    }
   }
+
+  return { logOut: logOut, isPending: isLoading }
 }
 
 interface UserInfo {
-  id: string
+  id: number
   firstName: string
   lastName: string | undefined | null
   fullName: string
@@ -30,11 +36,16 @@ interface UserInfo {
 }
 
 export function useUserInfo(): UserInfo {
+  const { data } = useQuery({
+    ...userQueryArgs,
+    throwOnError: true,
+  })
+
   return {
-    id: '46779',
-    firstName: 'John',
-    lastName: undefined,
-    fullName: 'John',
-    email: 'john@jepcloud.com',
+    id: data!.id,
+    firstName: data!.firstName,
+    lastName: data!.lastName,
+    fullName: data!.firstName + ' ' + data!.lastName,
+    email: data!.email,
   }
 }

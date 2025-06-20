@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authRedirect, authUrl, useOrgId } from 'auth/utils/helpers'
+import { login } from 'auth/auth'
+import { authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -29,11 +30,8 @@ interface TotpDetails {
 }
 
 export default function Setup2Fa() {
-  const orgId = useOrgId()
-  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
-
   const { state: userId } = useLocation<number>()
-  if (userId == null) return <Navigate to={routes.toLogin(orgId)} replace />
+  if (userId == null) return <Navigate to={routes.login} replace />
 
   const [isVerifying, setIsVerifying] = useState(false)
   const [error, setError] = useState<string>()
@@ -60,11 +58,10 @@ export default function Setup2Fa() {
       const body = {
         totp: totpCode,
         email: queryResult.data!.email,
-        org: orgId,
         userId: userId,
       }
       await withRetry(() => post(`${authUrl}/totp/complete`, body))
-      authRedirect(orgId)
+      login()
     } catch (error) {
       setError(describeError(error).message)
     } finally {

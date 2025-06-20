@@ -3,45 +3,31 @@
 
 import EmailVerify from 'auth/pages/email-verify'
 import EnterTOTP from 'auth/pages/enter-totp'
-import FindOrg from 'auth/pages/find-org'
 import Login from 'auth/pages/login'
 import OAuthRedirect from 'auth/pages/oauth-redirect'
 import Setup2FA from 'auth/pages/setup-2fa'
-import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
-import { cloneElement } from 'react'
+import { Route, RouteObject } from 'core/routing/route-utils'
 import { ErrorPage } from 'ui/notify/status-page'
 
-export function renderRoute(route: RouteObject) {
-  const element = routeToReactElement(route)
-
-  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
-}
-
 export const routes = {
-  root: `/`,
-  login: `/auth/:orgId`,
-  toLogin: (orgId: number) => `/auth/${orgId}`,
-  emailVerify: `/email-verify/:orgId`,
-  toEmailVerify: (orgId: number) => `/email-verify/${orgId}`,
-  oAuthRedirect: `/oauth-redirect`,
-  enter2FA: `/2fa/:orgId`,
-  toEnter2FA: (orgId: number) => `/2fa/${orgId}`,
-  setup2FA: `/setup-2fa/:orgId`,
-  toSetup2FA: (orgId: number) => `/setup-2fa/${orgId}`,
-  error: `/error`,
-  // // --------------- Archived pages ---------------
-  // emailSent: `/email-sent`,
-  // emailLinkVerify: `/email-link-verify`,
+  login: `/auth`,
+  emailVerify: `/auth/email-verify`,
+  oAuthRedirect: `/auth/oauth-redirect`,
+  enter2FA: `/auth/2fa`,
+  setup2FA: `/auth/2fa/setup`,
+  error: `/auth/error`,
+  // --------------- Archived pages ---------------
+  // emailSent: `/auth/email/sent`,
+  // emailLinkVerify: `/auth/email/verify`,
 }
 
-export const allRoutes: RouteObject[] = [
-  Route(routes.login, <Login />, 'Login', null),
-  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth'),
-  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA'),
-  Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA'),
-  Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP'),
-  Route(routes.error, <ErrorPage />, 'Error'),
-  Route('*', <FindOrg />, 'Error'),
+export const routeObjects: RouteObject[] = [
+  Route(routes.login, <Login />, 'Login', null, { isPublic: true }),
+  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth', null, { isPublic: true }),
+  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null, { isPublic: true }),
+  Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA', null, { isPublic: true }),
+  Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP', null, { isPublic: true }),
+  Route(routes.error, <ErrorPage />, 'Error', null, { isPublic: true }),
 ]
 
 if (import.meta.env.DEV) {

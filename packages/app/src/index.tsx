@@ -10,10 +10,10 @@ import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
 import { addHttpInterceptors } from './shared/interceptors'
 import { renderRoute } from './shared/render-route'
-import { allRoutes } from './shared/routes'
+import { routeObjects } from './shared/routes'
 
 addHttpInterceptors()
-initRouter(allRoutes)
+initRouter(routeObjects)
 
 function App() {
   return (

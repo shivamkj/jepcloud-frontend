@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl, useOrgId } from 'auth/utils/helpers'
+import { authUrl } from 'auth/utils/helpers'
 import { routes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
@@ -17,22 +17,19 @@ import { Label } from 'ui/inputs/label'
 import { sendEmailOtp, SendOtpResponse } from '../components/utils'
 
 export default function VerifyEmail() {
-  const orgId = useOrgId()
-  if (Number.isNaN(orgId)) return <Navigate to={routes.root} replace />
-
   const { state } = useLocation<SendOtpResponse>()
-  if (state == null) return <Navigate to={routes.toLogin(orgId)} replace />
+  if (state == null) return <Navigate to={routes.login} replace />
 
   const otpRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | undefined>(undefined)
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (otp: string) => {
-      const body = { org: orgId, states: [state.code], otp, email: state.email }
+      const body = { states: [state.code], otp, email: state.email }
       return await post<{ first: boolean; userId: number }>(`${authUrl}/email/verify`, body)
     },
     onSuccess: (res) => {
-      const route = res.first ? routes.toSetup2FA(orgId) : routes.toEnter2FA(orgId)
+      const route = res.first ? routes.setup2FA : routes.enter2FA
       navigate(route, { replace: true, state: res.userId })
     },
     onError: (error) => setError(describeError(error).message),
