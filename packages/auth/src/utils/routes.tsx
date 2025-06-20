@@ -1,12 +1,12 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import EmailVerify from 'auth-custom/pages/email-verify'
-import EnterTOTP from 'auth-custom/pages/enter-totp'
-import FindOrg from 'auth-custom/pages/find-org'
-import Login from 'auth-custom/pages/login'
-import OAuthRedirect from 'auth-custom/pages/oauth-redirect'
-import Setup2FA from 'auth-custom/pages/setup-2fa'
+import EmailVerify from 'auth/pages/email-verify'
+import EnterTOTP from 'auth/pages/enter-totp'
+import FindOrg from 'auth/pages/find-org'
+import Login from 'auth/pages/login'
+import OAuthRedirect from 'auth/pages/oauth-redirect'
+import Setup2FA from 'auth/pages/setup-2fa'
 import { Route, RouteObject, routeToReactElement } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 import { ErrorPage } from 'ui/notify/status-page'

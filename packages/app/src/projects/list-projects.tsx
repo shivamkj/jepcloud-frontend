@@ -4,7 +4,7 @@
 import { Header } from 'app/shared/header'
 import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { useLogout } from 'auth/index'
+import { useLogout } from 'auth/hooks'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get } from 'core/request'
 import { navigate } from 'core/routing'

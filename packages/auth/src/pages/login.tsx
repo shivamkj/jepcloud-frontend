@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { authUrl, useOrgId } from 'auth-custom/utils/helpers'
-import { routes } from 'auth-custom/utils/routes'
+import { authUrl, useOrgId } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { useMutation, useQuery } from 'core/react-query'
 import { Navigate, navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'

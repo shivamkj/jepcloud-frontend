@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { privacyLink, termsLink } from 'auth-custom/utils/helpers'
+import { privacyLink, termsLink } from 'auth/utils/helpers'
 import { clsx } from 'ui/utils'
 
 export function TermsAndConditions({ className }: { className?: string }) {

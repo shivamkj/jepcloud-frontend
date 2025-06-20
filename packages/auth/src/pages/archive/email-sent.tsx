@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Shell } from 'auth-custom/components/shell'
+import { Shell } from 'auth/components/shell'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { describeError } from 'core/utils'

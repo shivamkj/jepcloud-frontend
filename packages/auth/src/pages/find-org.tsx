@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Shell } from 'auth-custom/components/shell'
-import { authUrl } from 'auth-custom/utils/helpers'
-import { routes } from 'auth-custom/utils/routes'
+import { Shell } from 'auth/components/shell'
+import { authUrl } from 'auth/utils/helpers'
+import { routes } from 'auth/utils/routes'
 import { useMutation } from 'core/react-query'
 import { get } from 'core/request'
 import { navigate } from 'core/routing'
