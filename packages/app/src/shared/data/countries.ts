@@ -122,3 +122,5 @@ export const allCountries: CountryDetails[] = [
   { name: 'Vietnam', dial_code: '84', code: 'VN', flag: '🇻🇳' },
   { name: 'Zimbabwe', dial_code: '263', code: 'ZW', flag: '🇿🇼' },
 ]
+
+export const countriesOptions = allCountries.map((c) => ({ value: c.code, label: `${c.flag} ${c.name}` }))

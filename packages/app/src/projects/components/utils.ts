@@ -12,7 +12,7 @@ export interface Project {
   id: number
   name: string
   status: number
-  description: string
+  description: string | undefined
 }
 
 export function projectSetupRoute(status: number): string {
