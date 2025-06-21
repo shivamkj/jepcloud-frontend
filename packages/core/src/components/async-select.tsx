@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { QueryFunction, QueryKey, useQuery } from '@tanstack/react-query'
+import { QueryFunction, QueryKey, useQuery, UseQueryResult } from '@tanstack/react-query'
 import { describeError } from 'core/utils'
 import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
@@ -15,7 +15,6 @@ import { AlertDanger } from 'ui/notify/alert'
 import { Spinner } from 'ui/notify/spinner'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
 import { Separator } from 'ui/utils/separator'
-import { s } from '../form'
 
 type SelectedValue = number | string
 
@@ -41,11 +40,6 @@ interface AsyncSelectProps<T> extends BaseAsyncSelectProps {
   name: Path<T>
   deps?: React.DependencyList
 }
-
-export const selectValue = s.object({
-  value: s.string(),
-  label: s.string(),
-})
 
 export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
@@ -82,23 +76,34 @@ export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<D
 }
 
 export function AsyncSelectRaw(props: BaseAsyncSelectProps) {
-  const [selected, setSelected] = useState<SelectOption | undefined>(undefined)
+  const [selected, setSelected] = useState<SelectedValue | undefined>(undefined)
 
   return <AsyncSelectBase selected={selected} onSelect={setSelected} {...props} />
 }
 
 interface AsyncSelectBaseProps extends BaseAsyncSelectProps {
-  selected: SelectOption | undefined
-  onSelect: (v: SelectOption) => void
+  selected: SelectedValue | undefined
+  onSelect: (v: SelectedValue) => void
   inputRef?: React.ForwardedRef<HTMLInputElement>
   inputErrors?: React.ReactElement
 }
 
 function AsyncSelectBase(props: AsyncSelectBaseProps) {
+  // opened only tracks if select options have ever been opened, not currently opened
+  const [opened, setOpened] = useState(false)
+  const [searchTerm, setSearchTerm] = props.showSearch ? useState('') : [undefined, undefined]
+
+  const queryResult = useQuery<SelectOption[]>({
+    enabled: opened,
+    queryKey: searchTerm == null ? props.queryKey : [...props.queryKey, searchTerm],
+    queryFn: props.queryFn,
+  })
+
   return (
     <div className={props.wrapClass}>
       <Popover
         placement="bottom-start"
+        onOpenCallback={(_) => setOpened(true)}
         fallbackPlacements={['top-start']}
         middleware={[
           size({
@@ -122,24 +127,25 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
               {props.selected == null ? (
                 (props.placeholder ?? 'Select Please')
               ) : (
-                <SelectOption option={props.selected} renderSelected />
+                <SelectOptionComponent
+                  option={queryResult.data!.find((e) => e.value == props.selected)!}
+                  renderSelected
+                />
               )}
             </span>
           </div>
           <RrCaretDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />
         </PopoverTrigger>
-        <PopoverContent
-          className="overflow-y-auto"
-          lazyRender={() => (
-            <RenderSelection
-              queryKey={props.queryKey}
-              queryFn={props.queryFn}
-              showSearch={props.showSearch}
-              renderOptions={props.renderOptions ?? defaultOptionRender}
-              onChange={props.onSelect}
-            />
-          )}
-        />
+        <PopoverContent className="overflow-y-auto">
+          <RenderSelection
+            showSearch={props.showSearch}
+            renderOptions={props.renderOptions ?? defaultOptionRender}
+            onChange={props.onSelect}
+            queryResult={queryResult}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+          />
+        </PopoverContent>
         {props.inputErrors}
       </Popover>
     </div>
@@ -147,26 +153,22 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
 }
 
 interface RenderSelection {
-  queryKey: QueryKey
   showSearch?: boolean
-  queryFn: QueryFunction<SelectOption[]>
   renderOptions: RenderOption
-  onChange: (s: SelectOption) => void
+  onChange: (s: SelectedValue) => void
+  queryResult: UseQueryResult<SelectOption[]>
+  setSearchTerm: React.Dispatch<React.SetStateAction<string>> | undefined
+  searchTerm: string | undefined
 }
 
 function RenderSelection(props: RenderSelection) {
-  const [searchTerm, setSearchTerm] = props.showSearch ? useState('') : [undefined, undefined]
   const { setOpen } = getContext(PopoverContext)
+  const { isLoading, isError, error, data } = props.queryResult
 
-  const { isLoading, isError, error, data } = useQuery<SelectOption[]>({
-    queryKey: searchTerm == null ? props.queryKey : [...props.queryKey, searchTerm],
-    queryFn: props.queryFn,
-  })
-
-  function onSelect(value: SelectOption) {
+  function onSelect(option: SelectOption) {
     setOpen(false)
-    props.onChange(value)
-    setSearchTerm?.('')
+    props.onChange(option.value)
+    props.setSearchTerm?.('')
   }
 
   return (
@@ -176,8 +178,8 @@ function RenderSelection(props: RenderSelection) {
           <Search className="ml-2 size-5" />
           <input
             className="w-full bg-inherit px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
-            onChange={(e) => setSearchTerm!(e.target.value)}
-            value={searchTerm}
+            onChange={(e) => props.setSearchTerm!(e.target.value)}
+            value={props.searchTerm}
           />
         </div>
       )}
@@ -195,7 +197,6 @@ function RenderSelection(props: RenderSelection) {
     </div>
   )
 }
-
 function renderError(error: Error) {
   const { message, description } = describeError(error)
   return (
@@ -208,7 +209,7 @@ function renderError(error: Error) {
 type RenderOption = (options: SelectOption[], onChange: (e: SelectOption) => void) => React.ReactNode
 
 export function defaultOptionRender(options: SelectOption[], onChange: (e: SelectOption) => void) {
-  return options.map((opt, index) => <SelectOption key={index} onSelect={onChange} option={opt} />)
+  return options.map((opt, index) => <SelectOptionComponent key={index} onSelect={onChange} option={opt} />)
 }
 
 interface SelectOptionProps {
@@ -220,7 +221,7 @@ interface SelectOptionProps {
 const selectOptionClass = 'flex cursor-pointer items-center text-sm'
 const selectOptionClassV2 = selectOptionClass + ' p-2 hover:bg-gray-100'
 
-export function SelectOption({ onSelect, option, renderSelected = false }: SelectOptionProps) {
+export function SelectOptionComponent({ onSelect, option, renderSelected = false }: SelectOptionProps) {
   return (
     <div onClick={() => onSelect?.(option)} className={renderSelected ? selectOptionClass : selectOptionClassV2}>
       <span className="ml-2 line-clamp-1 text-gray-950">{option.label}</span>

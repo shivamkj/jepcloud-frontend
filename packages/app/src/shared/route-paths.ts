@@ -7,7 +7,8 @@ export const onboardingInitial = '/onboarding'
 
 export const routes = {
   ...authRoutes, // auth route
-  servicesList: '/',
+  listProjects: '/',
+  servicesList: '/services',
   // onboarding
   createAccount: `${onboardingInitial}/create-account`,
   verify: `${onboardingInitial}/verify`,
@@ -51,7 +52,6 @@ export const routes = {
   registryView: '/registry/:id',
   toRegistryDetail: (id: string) => `/registry/${id}`,
   // Projects
-  listProjects: '/projects',
   createProject: `/project/new/create`,
   deleteProject: `/project/new/delete`,
   setupCluster: `/project/new/setup`,

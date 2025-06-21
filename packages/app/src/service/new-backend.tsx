@@ -3,7 +3,7 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
-import { AsyncSelect, selectValue } from 'core/components/async-select'
+import { AsyncSelect } from 'core/components/async-select'
 import { Form, getFormContext, InferType, s, SubmitButton, useForm } from 'core/form'
 import { wait } from 'core/utils'
 import { SectionCard } from 'ui/basic/card'
@@ -16,7 +16,7 @@ import { InstanceSelectorBase } from './instance-selector/selector'
 const appDetail = s.object({
   id: s.string(),
   name: s.string(),
-  cloud: selectValue,
+  cloud: s.string(),
   instance: s.string(),
   ...envInput.shape,
 })
@@ -83,7 +83,7 @@ export default function NewBackendPage() {
 
 function InstanceSelector() {
   const ctx = getFormContext<AppDetail>()
-  const cloud = useWatch({ control: ctx.hooks.control, name: 'cloud.value' })
+  const cloud = useWatch({ control: ctx.hooks.control, name: 'cloud' })
 
   const {
     field: { onChange, value },

@@ -27,6 +27,7 @@ interface PopoverOptions {
   modal?: boolean
   open?: boolean
   middleware?: Middleware[]
+  onOpenCallback?: (open: boolean) => void
   setOpen?: (open: boolean) => void
 }
 
@@ -56,7 +57,13 @@ function usePopover({
   const data = useFloating({
     placement,
     open,
-    onOpenChange: setOpen,
+    onOpenChange:
+      props.onOpenCallback != null
+        ? (open) => {
+            setOpen(open)
+            props.onOpenCallback!(open)
+          }
+        : setOpen,
     whileElementsMounted: autoUpdate,
     middleware: middleware,
     strategy: 'fixed',
@@ -124,12 +131,11 @@ export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerPr
 
 interface PopoverContentProps {
   children?: React.ReactNode
-  lazyRender?: () => React.ReactNode
   className?: string
   style?: React.CSSProperties
 }
 
-export function PopoverContent({ lazyRender, className, ...props }: PopoverContentProps) {
+export function PopoverContent({ className, ...props }: PopoverContentProps) {
   const { context: floatingContext, ...context } = getContext(PopoverContext)
   if (!floatingContext.open) return null
 
@@ -144,7 +150,7 @@ export function PopoverContent({ lazyRender, className, ...props }: PopoverConte
           ref={context.refs.setFloating}
           style={context.floatingStyles}
           {...context.getFloatingProps(props)}>
-          {props.children ?? lazyRender?.() ?? undefined}
+          {props.children}
         </div>
       </FloatingFocusManager>
     </FloatingPortal>

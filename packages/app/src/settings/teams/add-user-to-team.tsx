@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { AsyncSelect, selectValue } from 'core/components/async-select'
+import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton } from 'core/form'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
@@ -14,8 +14,8 @@ import { getUsers } from '../users/utils/query'
 import { addUserToTeam, allTeamsKey, getTeams } from './utils/query'
 
 export const addUserForm = s.object({
-  team: selectValue,
-  user: selectValue,
+  team: s.string(),
+  user: s.string(),
 })
 
 type AddUserForm = InferType<typeof addUserForm>
@@ -34,7 +34,7 @@ export default function AddUserToTeam() {
   const formCtx = useForm<AddUserForm>(addUserForm)
 
   const mutation = useMutation({
-    mutationFn: (data: AddUserForm) => addUserToTeam(data.team.value, data.user.value),
+    mutationFn: (data: AddUserForm) => addUserToTeam(data.team, data.user),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: allTeamsKey })
       toast.success('User has been added to the team')
