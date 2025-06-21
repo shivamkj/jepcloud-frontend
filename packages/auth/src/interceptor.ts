@@ -1,10 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import type { RequestConfig } from 'core/request'
+import { put, type RequestConfig } from 'core/request'
 import { wait } from 'core/utils'
-
-// const authErrorInterceptor: (error: any) => Promise<any>
+import { apiUrl, saveSessionTime, useAuth } from './auth'
 
 export async function errorInterceptor(_: any): Promise<any> {
   // const authService = getAuthService()
@@ -21,19 +20,17 @@ export async function errorInterceptor(_: any): Promise<any> {
   return null
 }
 
-// const authReqInterceptor: (request: RequestConfig) => RequestConfig | Promise<RequestConfig>
+export async function requestInterceptor(request: RequestConfig): Promise<RequestConfig> {
+  const authState = useAuth.getState()
 
-export function requestInterceptor(request: RequestConfig): RequestConfig | Promise<RequestConfig> {
-  // const authState = useAuth.getState()
+  if (!authState.loggedIn || request.url.endsWith('/refresh') || request.url.endsWith('/logout')) {
+    return request
+  }
 
-  // if (!authState.loggedIn || request.url.endsWith('/refresh') || request.url.endsWith('/logout')) {
-  //   return request
-  // }
-
-  // if (authState.sessionEndTime! < Date.now()) {
-  //   await put(`${apiUrl}/auth/refresh`)
-  //   saveSessionTime()
-  // }
+  if (authState.sessionEndTime! < Date.now()) {
+    await put(`${apiUrl}/secure/refresh`)
+    saveSessionTime()
+  }
 
   return request
 }
