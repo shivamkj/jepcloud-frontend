@@ -45,7 +45,7 @@ export function useUserInfo(): UserInfo {
     id: data!.id,
     firstName: data!.firstName,
     lastName: data!.lastName,
-    fullName: data!.firstName + ' ' + data!.lastName,
+    fullName: data!.firstName + ' ' + (data!.lastName ?? ''),
     email: data!.email,
   }
 }
