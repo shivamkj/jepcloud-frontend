@@ -12,6 +12,7 @@ import { toast } from 'core/toast-manager'
 import { UseFormReturn, useWatch } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
+import { cloudCredentials, CloudCredInput } from './components/cloud-cred'
 import { ProjectShell } from './components/shell'
 import { clusterRequest, nextStep } from './components/utils'
 
@@ -21,7 +22,10 @@ const projectDetail = s.object({
   cloud: s.number(),
   region: s.string(),
   key: s.string().optional(),
-  aws: awsDetails.optional(),
+  cloudDetails: s.object({
+    aws: awsDetails.optional(),
+  }),
+  ...cloudCredentials.shape,
 })
 
 export type ConfigureCluster = InferType<typeof projectDetail>
@@ -53,6 +57,8 @@ export default function ConfigureCluster() {
           <Input placeholder="SSH Key Name" wrapClass="w-1/2" {...register('key')} />
         </div>
 
+        <EnterCredentails form={formCtx.hooks} />
+
         <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Start Setup" />
       </Form>
     </ProjectShell>
@@ -73,4 +79,11 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
       queryFn={async ({ queryKey }) => getRegionsWithIcons(apiUrl, queryKey[2] as number)}
     />
   )
+}
+
+function EnterCredentails({ form }: { form: UseFormReturn<ConfigureCluster> }) {
+  const [cloud] = useWatch({ control: form.control, name: ['cloud'] }) as [number | undefined]
+
+  if (cloud == null) return undefined
+  return CloudCredInput(cloud, form.register)
 }

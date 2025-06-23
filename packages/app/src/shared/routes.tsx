@@ -20,9 +20,6 @@ const homeWrapper = <ApplicationLayout menuList={homeSidebarMenus} />
 export const routeObjects: RouteObject[] = [
   ...authRouteObjects,
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
-  // Onboarding Pages
-  Route(routes.verify, () => import('app/onboarding/verify-identity'), 'Verification'),
-  Route(routes.createAccount, () => import('app/onboarding/account-details'), 'Create Account'),
   // App Services
   Route(routes.newService, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
   Route(routes.serviceDetails, () => import('app/service/events-list'), 'Service', serviceWrapper),
@@ -57,10 +54,8 @@ export const routeObjects: RouteObject[] = [
   // Projects
   Route(routes.listProjects, () => import('app/projects/list-projects'), 'Projects'),
   Route(routes.createProject, () => import('app/projects/create-project'), 'Create'),
-  Route(routes.setupCluster, () => import('app/projects/setup-cluster'), 'Setup'),
   Route(routes.configureCluster, () => import('app/projects/configure-project'), 'Configure'),
   Route(routes.deleteProject, () => import('app/projects/delete-project'), 'Delete'),
-  Route(routes.completeCluster, () => import('app/projects/complete-setup'), 'Complete'),
   // Misc
   Route('*', () => import('core/components/404-page'), 'Not Found'),
 ]

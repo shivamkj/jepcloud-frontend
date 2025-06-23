@@ -1,24 +1,20 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { LogViewer } from 'app/monitering/log-viewer'
 import { Header } from 'app/shared/header'
 import { apiUrl } from 'app/shared/helpers'
 import { useLogout } from 'auth/hooks'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage } from 'core/react-query'
-import { deletes, post } from 'core/request'
+import { deletes } from 'core/request'
 import { navigate, Navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
-import { ErrorMessage, parseError } from 'core/utils'
+import { ErrorMessage } from 'core/utils'
 import { useEffect, useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
-import { useForm } from 'ui/form'
 import { AlertDanger } from 'ui/notify/alert'
-import { cloudCredentials, CloudCredentials, CredentialsForm } from './components/cloud-cred'
 import { allProjectsKey, getProject } from './components/query'
-import { getCloudParam } from './components/utils'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
@@ -27,8 +23,6 @@ export default function DeleteProject() {
   const queryResult = getProject(projectId)
   const status = queryResult.data?.status
 
-  const formCtx = useForm<CloudCredentials>(cloudCredentials)
-  const [showLogs, setShowLogs] = useState(false)
   const [error, setError] = useState<ErrorMessage | undefined>(undefined)
 
   async function deleteProject() {
@@ -46,27 +40,6 @@ export default function DeleteProject() {
     if (status != null && status < 3) deletePopup()
   }, [status])
 
-  async function handleCredSubmit(data: CloudCredentials) {
-    setError(undefined)
-    const cloud = queryResult.data!.cloud
-    await post(`${apiUrl}/project/${projectId}/destroy`, getCloudParam(cloud, data))
-    setShowLogs(true)
-  }
-
-  function onClose(e: MessageEvent) {
-    const data = e.data as string
-    if (data == 'success') {
-      navigate('/', { replace: true })
-      toast.success('Successfully deleted')
-      queryClient.removeQueries({ queryKey: allProjectsKey })
-    } else if (data.startsWith('error')) {
-      const errorMessage = data.substring(6) // extract error message by removing error=
-      setError(parseError(errorMessage))
-      setShowLogs(false)
-      formCtx.hooks.reset()
-    }
-  }
-
   return (
     <>
       <Header useLogout={useLogout} />
@@ -77,20 +50,9 @@ export default function DeleteProject() {
 
           <RenderQueryPage
             result={queryResult}
-            render={({ status, cloud }) => (
+            render={({ status }) => (
               <>
-                {status > 2 && (
-                  <CredentialsForm
-                    formCtx={formCtx}
-                    handleSubmit={handleCredSubmit}
-                    cloud={cloud}
-                    submitTitle={error == null ? 'Start Deletion' : 'Try again'}
-                  />
-                )}
-
-                {showLogs && (
-                  <LogViewer endpoint={`${apiUrl}/sse/project/${projectId}-delete/logs`} onClose={onClose} hideClear />
-                )}
+                <div>TODO DELETE</div>
 
                 {status < 3 && (
                   <Button variant="destructive" onClick={deletePopup} className="my-4">

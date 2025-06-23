@@ -5,7 +5,6 @@ import { routes } from 'app/shared/route-paths'
 import { updateListItem } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { ConfigureCluster } from '../configure-project'
-import { CloudCredentials } from './cloud-cred'
 import { projectKey } from './query'
 
 export interface Project {
@@ -19,10 +18,7 @@ export function projectSetupRoute(status: number): string {
   switch (status) {
     case 1:
       return routes.configureCluster
-    case 2:
     case 3:
-      return routes.setupCluster
-    case 4:
       return routes.completeCluster
     default:
       throw new Error('invalid step while rendering onboarding')
@@ -30,10 +26,21 @@ export function projectSetupRoute(status: number): string {
 }
 
 export function clusterRequest(params: ConfigureCluster): any {
-  return { region: params.region, key: params.key, ...getCloudParam(params.cloud, params) }
+  return {
+    cloud: params.cloud,
+    region: params.region,
+    key: params.key,
+    cred: getCloudCred(params.cloud, params),
+    ...getCloudParam(params.cloud, params),
+  }
 }
 
-export function getCloudParam(cloud: number, params: ConfigureCluster | CloudCredentials): any {
+export function getCloudParam(cloud: number, params: ConfigureCluster): any {
+  if (cloud == 1) return params.cloudDetails?.aws
+  throw new Error('unknown cloud')
+}
+
+export function getCloudCred(cloud: number, params: ConfigureCluster): any {
   if (cloud == 1) return params.aws
   throw new Error('unknown cloud')
 }

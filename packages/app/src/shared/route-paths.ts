@@ -3,15 +3,10 @@
 
 import { routes as authRoutes } from 'auth/utils/routes'
 
-export const onboardingInitial = '/onboarding'
-
 export const routes = {
   ...authRoutes, // auth route
   listProjects: '/',
   servicesList: '/services',
-  // onboarding
-  createAccount: `${onboardingInitial}/create-account`,
-  verify: `${onboardingInitial}/verify`,
   // Homepage routes
   createServers: '/servers/new',
   envGroupList: '/env',
@@ -53,8 +48,7 @@ export const routes = {
   toRegistryDetail: (id: string) => `/registry/${id}`,
   // Projects
   createProject: `/project/new/create`,
-  deleteProject: `/project/new/delete`,
-  setupCluster: `/project/new/setup`,
   configureCluster: `/project/new/configure`,
+  deleteProject: `/project/new/delete`,
   completeCluster: `/project/new/complete`,
 }

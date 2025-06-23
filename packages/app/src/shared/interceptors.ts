@@ -3,7 +3,6 @@
 
 import { errorInterceptor, requestInterceptor } from 'auth/interceptor'
 import { httpClient, HttpResponse, RequestConfig } from 'core/request'
-import { InternalError } from 'core/utils'
 
 async function onRequest(request: RequestConfig) {
   await requestInterceptor(request)
@@ -15,10 +14,8 @@ function onResponse(response: HttpResponse) {
 }
 
 async function onError(error: any) {
-  if (error instanceof InternalError && error.status == 401) {
-    await errorInterceptor(error)
-    return
-  }
+  const authHandeled = await errorInterceptor(error)
+  if (authHandeled) return
   console.error('onError', error)
 }
 
