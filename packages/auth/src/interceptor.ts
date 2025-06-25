@@ -6,7 +6,8 @@ import { InternalError } from 'core/utils'
 import { apiUrl, logout, saveSessionTime, useAuth } from './auth'
 
 export async function errorInterceptor(err: any): Promise<boolean> {
-  if (err instanceof InternalError && err.status == 403) {
+  const authErr = err instanceof InternalError
+  if (authErr && err.status == 401) {
     await logout()
     return true
   }
