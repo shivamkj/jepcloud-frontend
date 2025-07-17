@@ -10,6 +10,9 @@ export async function errorInterceptor(err: any): Promise<boolean> {
   if (authErr && err.status == 401) {
     await logout()
     return true
+  } else if (authErr && err.status == 403) {
+    await refreshSession()
+    return true
   }
   return false
 }
@@ -21,10 +24,14 @@ export async function requestInterceptor(request: RequestConfig): Promise<Reques
     return request
   }
 
-  if (authState.sessionEndTime! < Date.now()) {
-    await put(`${apiUrl}/secure/refresh`)
-    saveSessionTime()
+  if (authState.sessionEndTime == null || authState.sessionEndTime < Date.now()) {
+    await refreshSession()
   }
 
   return request
+}
+
+async function refreshSession() {
+  await put(`${apiUrl}/secure/refresh`)
+  saveSessionTime()
 }
