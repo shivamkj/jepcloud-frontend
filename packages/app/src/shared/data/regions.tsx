@@ -2,36 +2,23 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { get } from 'core/request'
-import { countryFlags } from './icon-mappings'
+import { SelectOption } from 'ui/inputs/select'
 import { Cloud } from './providers'
 
 interface CloudRegion {
   id: string
   name: string
-  country: string
+  country?: string
 }
 
-interface CloudRegionWithIcon {
-  value: string
-  label: string
-  icon: React.ReactElement
-}
-
-export async function getRegionsWithIcons(
-  apiUrl: string,
-  cloud: Cloud,
-  className = 'mr-2 h-5 w-7 rounded-sm'
-): Promise<CloudRegionWithIcon[]> {
+export async function getRegions(apiUrl: string, cloud: Cloud): Promise<SelectOption[]> {
   const allRegions = await get<CloudRegion[]>(`${apiUrl}/cloud/${cloud}/region`)
   const total = allRegions.length
 
-  const regionWithIcons = new Array<CloudRegionWithIcon>(total)
-
+  const options = new Array<SelectOption>(total)
   for (let index = 0; index < total; index++) {
     const region = allRegions[index]
-    const Flag = countryFlags[region.country]
-    regionWithIcons[index] = { value: region.id, label: region.name, icon: <Flag className={className} /> }
+    options[index] = { value: region.id, label: region.name }
   }
-
-  return regionWithIcons
+  return options
 }

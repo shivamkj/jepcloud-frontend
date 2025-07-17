@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { platforms } from 'app/shared/data/providers'
-import { getRegionsWithIcons } from 'app/shared/data/regions'
+import { getRegions } from 'app/shared/data/regions'
 import { apiUrl } from 'app/shared/helpers'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
@@ -76,7 +76,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
       wrapClass="w-1/2"
       deps={[cloud]}
       queryKey={['cloud', 'region', cloud]}
-      queryFn={async ({ queryKey }) => getRegionsWithIcons(apiUrl, queryKey[2] as number)}
+      queryFn={async ({ queryKey }) => getRegions(apiUrl, queryKey[2] as number)}
     />
   )
 }

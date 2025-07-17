@@ -76,7 +76,7 @@ function ProjectDetails(project: Project) {
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
               project.status == 3 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
             }`}>
-            {project.status}
+            {getStatusText(project.status)}
           </span>
         </div>
         <p className="mt-2 text-sm text-gray-500">{project.description}</p>
@@ -108,4 +108,15 @@ function ProjectDetails(project: Project) {
 
 function openProject(project: Project) {
   if (project.status < 100) return navigate(projectSetupRoute(project.status), { state: project.id })
+}
+
+function getStatusText(status: number): string {
+  switch (status) {
+    case 1:
+      return 'Pending'
+    case 2:
+      return 'Creating'
+    default:
+      return 'Unknown'
+  }
 }
