@@ -67,17 +67,21 @@ function ProjectsList() {
 export default ProjectsList
 
 function ProjectDetails(project: Project) {
+  const status = getStatusText(project.status)
+
   return (
     <Card key={project.id} className="flex flex-col overflow-hidden bg-gray-900">
       <div className="p-6">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-medium text-gray-900">{project.name}</h3>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              project.status == 3 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-            }`}>
-            {getStatusText(project.status)}
-          </span>
+          {status != '' && (
+            <span
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                project.status == 3 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+              }`}>
+              {status}
+            </span>
+          )}
         </div>
         <p className="mt-2 text-sm text-gray-500">{project.description}</p>
       </div>
@@ -117,6 +121,6 @@ function getStatusText(status: number): string {
     case 2:
       return 'Creating'
     default:
-      return 'Unknown'
+      return ''
   }
 }
