@@ -17,7 +17,7 @@ import { Card } from 'ui/basic/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
 import { allProjectsKey } from './components/query'
-import { type Project, projectSetupRoute } from './components/utils'
+import { type Project } from './components/utils'
 
 function ProjectsList() {
   const queryResult = useQuery<Project[]>({
@@ -111,7 +111,9 @@ function ProjectDetails(project: Project) {
 }
 
 function openProject(project: Project) {
-  if (project.status < 100) return navigate(projectSetupRoute(project.status), { state: project.id })
+  if (project.status == 2) return navigate(routes.configureCluster, { state: project.id })
+  if (project.status == 3) return navigate(routes.servicesList, { state: project.id })
+  else throw new Error('invalid status')
 }
 
 function getStatusText(status: number): string {

@@ -14,8 +14,8 @@ function onResponse(response: HttpResponse) {
 }
 
 async function onError(error: any) {
-  const authHandeled = await errorInterceptor(error)
-  if (authHandeled) return
+  const authResolved = await errorInterceptor(error)
+  if (authResolved) return
   console.error('onError', error)
 }
 

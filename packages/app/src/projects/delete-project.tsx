@@ -23,7 +23,7 @@ export default function DeleteProject() {
   const queryResult = getProject(projectId)
   const status = queryResult.data?.status
 
-  const [error, setError] = useState<ErrorMessage | undefined>(undefined)
+  const [error] = useState<ErrorMessage | undefined>(undefined)
 
   async function deleteProject() {
     await deletes(`${apiUrl}/project/${projectId}`)

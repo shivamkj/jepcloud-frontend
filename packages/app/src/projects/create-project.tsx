@@ -3,6 +3,7 @@
 
 import { countriesOptions } from 'app/shared/data/countries'
 import { apiUrl } from 'app/shared/helpers'
+import { routes } from 'app/shared/route-paths'
 import { TermsAndConditions } from 'auth/components/terms-and-conditions'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { updateListItem } from 'core/react-query'
@@ -19,7 +20,7 @@ import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
 import { Select } from 'ui/inputs/select'
 import { projectKey } from './components/query'
 import { ProjectShell } from './components/shell'
-import { Project, projectSetupRoute } from './components/utils'
+import { Project } from './components/utils'
 
 const enum Category {
   business,
@@ -50,7 +51,7 @@ export default function CreateProject() {
     const status = 1
     const newProject = { id, description: data.description, name: data.name, status }
     await updateListItem<Project>(projectKey(id), (_) => newProject)
-    navigate(projectSetupRoute(status), { replace: true, state: id })
+    navigate(routes.configureCluster, { replace: true, state: id })
   }
 
   return (

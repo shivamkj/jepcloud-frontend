@@ -14,7 +14,7 @@ import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { cloudCredentials, CloudCredInput } from './components/cloud-cred'
 import { ProjectShell } from './components/shell'
-import { clusterRequest, nextStep } from './components/utils'
+import { clusterRequest } from './components/utils'
 
 const awsDetails = s.object({})
 
@@ -42,7 +42,6 @@ export default function ConfigureCluster() {
       query: { cloud: data.cloud.toString() },
     })
     toast.success('Details Submitted Successfully')
-    await nextStep(projectId!, 2)
   }
 
   return (
@@ -57,7 +56,7 @@ export default function ConfigureCluster() {
           <Input placeholder="SSH Key Name" wrapClass="w-1/2" {...register('key')} />
         </div>
 
-        <EnterCredentails form={formCtx.hooks} />
+        <EnterCredentials form={formCtx.hooks} />
 
         <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Start Setup" />
       </Form>
@@ -81,7 +80,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
   )
 }
 
-function EnterCredentails({ form }: { form: UseFormReturn<ConfigureCluster> }) {
+function EnterCredentials({ form }: { form: UseFormReturn<ConfigureCluster> }) {
   const [cloud] = useWatch({ control: form.control, name: ['cloud'] }) as [number | undefined]
 
   if (cloud == null) return undefined
