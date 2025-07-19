@@ -42,7 +42,7 @@ export default function DomainDetails() {
           <div className="mb-6 flex flex-col items-start justify-between sm:flex-row sm:items-center">
             <h2 className="mb-2 flex items-center text-xl font-semibold sm:mb-0">
               <Globe className="mr-2 size-5" />
-              Subdomains & SSL Certificates
+              SSL Certificates
             </h2>
           </div>
 

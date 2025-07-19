@@ -82,8 +82,8 @@ export default function EnvGroupList() {
                     </td>
                     <td>{group.variablesCount}</td>
                     <td>{new Date(group.updatedAt).toLocaleDateString()}</td>
-                    <td className="text-right">
-                      <Button size="sm" onClick={() => navigate(routes.envGroupView)}>
+                    <td className="text-right space-x-1">
+                      <Button size="sm" variant="outline" onClick={() => navigate(routes.envGroupView)}>
                         View
                       </Button>
                       <DropdownMenu>
