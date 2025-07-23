@@ -4,7 +4,7 @@
 export interface DomainListing {
   id: string
   name: string
-  provider: string
+  provider: number
   updatedAt: string
 }
 
@@ -22,4 +22,9 @@ export interface Subdomain {
   sslIssuer: string
   issuedAt: string
   expiresAt: string
+}
+
+export const DomainProvider = {
+  CLOUDFLARE: 1,
+  ROUTE_53: 2
 }

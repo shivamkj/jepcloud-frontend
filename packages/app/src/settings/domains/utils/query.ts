@@ -1,9 +1,14 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { wait } from 'core/utils'
+import { routes } from 'app/shared/route-paths'
+import { apiUrl } from 'auth/auth'
+import { queryClient } from 'core/react-query'
+import { post } from 'core/request'
+import { navigate } from 'core/routing'
+import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
-import { DomainDetails, DomainListing } from './types'
+import { DomainDetails, DomainProvider } from './types'
 
 export const allDomainKey = ['domain']
 
@@ -11,41 +16,27 @@ export function DomainKey(id: string) {
   return ['domain', id]
 }
 
-// Mock API functions - replace with real API calls in production
-const mockDomainList: DomainListing[] = [
-  {
-    id: '1',
-    name: 'example.com',
-    provider: 'Cloudflare',
-    updatedAt: '2022-01-15T00:00:00Z'
-  },
-  {
-    id: '2',
-    name: 'test.com',
-    provider: 'Cloudflare',
-    updatedAt: '2024-01-15T00:00:00Z'
-  }
-]
-
-export async function fetchDomainList(): Promise<DomainListing[]> {
-  await wait(800)
-  return [...mockDomainList]
-}
-
-const providerName: Record<number, string> = {
-  1: 'Cloudflare',
-  2: 'Route53'
-}
-
 export async function createDomain(domain: DomainData) {
-  await wait(500)
-  const date = new Date()
-  mockDomainList.push({
-    id: date.getMilliseconds().toString(),
+  await post(`${apiUrl}/domain`, {
     name: domain.name,
-    provider: providerName[domain.provider],
-    updatedAt: date.toUTCString()
+    provider: domain.provider,
+    email: domain.email,
+    cred: getCred(domain)
   })
+  await queryClient.invalidateQueries({ queryKey: allDomainKey })
+  toast.success('Domain added successfully', { id: 'd583' })
+  navigate(routes.domains)
+}
+
+function getCred(domain: DomainData) {
+  switch (domain.provider) {
+    case DomainProvider.CLOUDFLARE:
+      return domain.cloudflare
+    case DomainProvider.ROUTE_53:
+      return domain.route53
+    default:
+      throw new Error('invalid domain provider')
+  }
 }
 
 // Mock data for demonstration

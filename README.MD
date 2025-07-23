@@ -11,3 +11,6 @@
 ### Useful Commands
 
 - Show all outdated packages: `pnpm outdated -r`
+
+### Notes
+- Don't use react-query mutation for react-hook-form submit handler.

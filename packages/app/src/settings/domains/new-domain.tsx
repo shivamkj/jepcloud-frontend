@@ -1,18 +1,14 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes } from 'app/shared/route-paths'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
-import { queryClient, useMutation } from 'core/react-query'
-import { navigate } from 'core/routing'
-import { toast } from 'core/toast-manager'
 import { Earth } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
-import { SubmitHandler } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { DNSCredInput } from './utils/dns-cred-input'
-import { allDomainKey, createDomain } from './utils/query'
+import { createDomain } from './utils/query'
+import { DomainProvider } from './utils/types'
 
 const route53Cred = s.object({
   zoneId: s.string(),
@@ -28,6 +24,7 @@ const cloudflareCred = s.object({
 export const domainData = s.object({
   name: s.string(),
   provider: s.number(),
+  email: s.string(),
   route53: route53Cred,
   cloudflare: cloudflareCred
 })
@@ -35,22 +32,13 @@ export const domainData = s.object({
 export type DomainData = InferType<typeof domainData>
 
 const dnsProvidersOptions = [
-  { label: 'Cloudflare', value: 1 },
-  { label: 'Route 53', value: 2 }
+  { label: 'Cloudflare', value: DomainProvider.CLOUDFLARE },
+  { label: 'Route 53', value: DomainProvider.ROUTE_53 }
 ]
 
 export default function NewDomainForm() {
   const formCtx = useForm<DomainData>(domainData)
   const { register } = formCtx.hooks
-
-  const createTeamMutation = useMutation({
-    mutationFn: createDomain,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: allDomainKey })
-      toast.success('Domain added successfully', { id: 'd583' })
-      navigate(routes.domains)
-    }
-  })
 
   return (
     <Card className="mx-auto w-full max-w-md">
@@ -61,7 +49,7 @@ export default function NewDomainForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Form handleSubmit={createTeamMutation.mutate as SubmitHandler<DomainData>} ctx={formCtx} className="space-y-4">
+        <Form handleSubmit={createDomain} ctx={formCtx} className="space-y-4">
           <Input label="Domain name" placeholder="example.com" {...register('name')} />
 
           <Select<DomainData>
@@ -70,6 +58,8 @@ export default function NewDomainForm() {
             label="DNS Provider"
             placeholder="Ex. - Cloudflare, Route 53"
           />
+
+          <Input label="Email for Issuing SSL/TLS Cert" placeholder="admin@company.com" {...register('email')} />
 
           <DNSCredInput formHook={formCtx.hooks} />
 
