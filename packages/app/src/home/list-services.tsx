@@ -20,7 +20,7 @@ export default function ServiceListing() {
   const categoryFilters: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
     { id: 'all', name: 'All Services', icon: <Server className="size-5" /> },
     { id: 'backend', name: 'Backend Services', icon: <Server className="size-5" /> },
-    { id: 'cron', name: 'Background Jobs', icon: <Clock className="size-5" /> },
+    { id: 'cron', name: 'Background Jobs', icon: <Clock className="size-5" /> }
   ]
 
   return (

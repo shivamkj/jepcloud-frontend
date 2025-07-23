@@ -31,7 +31,7 @@ export function StatusPage({ message, description, actions }: Props) {
 
 export function ErrorPage({
   message = 'Unexpected Error Occurred',
-  description = 'Please try again after sometime, we are looking into it.',
+  description = 'Please try again after sometime, we are looking into it.'
 }) {
   return (
     <StatusPage

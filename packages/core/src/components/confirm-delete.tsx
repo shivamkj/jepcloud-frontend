@@ -69,7 +69,7 @@ export const useDeleteConfirm = create<DeleteConfirmStore>((set, get) => ({
     } catch (error) {
       set({ error: describeError(error), deleting: false })
     }
-  },
+  }
 }))
 
 export function confirmDelete(

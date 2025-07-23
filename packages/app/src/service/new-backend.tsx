@@ -18,7 +18,7 @@ const appDetail = s.object({
   name: s.string(),
   cloud: s.string(),
   instance: s.string(),
-  ...envInput.shape,
+  ...envInput.shape
 })
 
 type AppDetail = InferType<typeof appDetail>
@@ -49,7 +49,7 @@ export default function NewBackendPage() {
               return [
                 { label: 'AWS', value: 'aws' },
                 { label: 'Google Cloud', value: 'gcp' },
-                { label: 'Microsoft Azure', value: 'azure' },
+                { label: 'Microsoft Azure', value: 'azure' }
               ]
             }}
           />
@@ -86,11 +86,11 @@ function InstanceSelector() {
   const cloud = useWatch({ control: ctx.hooks.control, name: 'cloud' })
 
   const {
-    field: { onChange, value },
+    field: { onChange, value }
   } = useController({
     name: 'instance',
     control: ctx.hooks.control,
-    rules: ctx.schema.shape.instance,
+    rules: ctx.schema.shape.instance
   })
 
   if ((cloud as string | undefined) == null) return null

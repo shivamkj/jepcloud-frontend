@@ -41,16 +41,16 @@ async function fetchEnvironmentVariables(_: string) {
       key: 'DATABASE_URL',
       values: [
         { value: 'postgres://prod-db', environments: ['prod'] },
-        { value: 'postgres://staging-dev-db', environments: ['staging', 'dev'] },
+        { value: 'postgres://staging-dev-db', environments: ['staging', 'dev'] }
       ],
-      isSecret: true,
+      isSecret: true
     },
     {
       varId: '2',
       key: 'API_KEY',
       values: [{ value: 'shared-api-key', environments: ['prod', 'staging', 'dev'] }],
-      isSecret: true,
-    },
+      isSecret: true
+    }
   ] as EnvVariable[]
 }
 
@@ -64,11 +64,11 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
   const { data: variables = [], isLoading } = useQuery({
     queryKey: ['env-variables', projectId],
     queryFn: () => fetchEnvironmentVariables(projectId),
-    enabled: currentMode !== 'add',
+    enabled: currentMode !== 'add'
   })
 
   const formHook = useRhfForm({
-    defaultValues: { variables: currentMode === 'add' ? [] : variables },
+    defaultValues: { variables: currentMode === 'add' ? [] : variables }
   })
   const { control, handleSubmit, reset, getValues, register } = formHook
 
@@ -150,7 +150,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
       toast.success('Environment variables saved successfully')
       if (currentMode === 'add') setCurrentMode('view')
       setEditingVariableId(null)
-    },
+    }
   })
 
   function onSubmit(data: { variables: EnvVariable[] }) {
@@ -169,7 +169,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
       varId: newVarId,
       key: '',
       values: [{ value: '', environments: [] }],
-      isSecret: false,
+      isSecret: false
     })
     // Set this new variable as the one being edited
     setEditingVariableId(newVarId)
@@ -203,7 +203,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
         if (idx !== valueIndex) {
           return {
             ...value,
-            environments: value.environments.filter((envId) => envId !== environmentId),
+            environments: value.environments.filter((envId) => envId !== environmentId)
           }
         }
         return value
@@ -216,7 +216,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
       update(variableIndex, { ...currentVariable, values: updatedValues })
 
       toast.default('Environment Reassigned', {
-        description: `Environment was moved from another value`,
+        description: `Environment was moved from another value`
       })
     } else {
       // Simply add to current value if not assigned elsewhere
@@ -226,7 +226,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
 
         updatedValues[valueIndex] = {
           ...currentValue,
-          environments: [...currentValue.environments, environmentId],
+          environments: [...currentValue.environments, environmentId]
         }
 
         update(variableIndex, { ...currentVariable, values: updatedValues })
@@ -478,7 +478,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                                   <SelectRaw
                                     options={availableEnvs.map((env) => ({
                                       value: env.id,
-                                      label: env.name,
+                                      label: env.name
                                     }))}
                                     placeholder="Add env"
                                     onChange={(e) => addEnvironmentToValue(actualIndex, valueIndex, e as string)}
@@ -535,11 +535,11 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                                     if (!validationErrors[variable.id]) {
                                       toggleEditVariable(variable.id)
                                       toast.success('Variable Updated', {
-                                        description: 'Remember to save all changes when done',
+                                        description: 'Remember to save all changes when done'
                                       })
                                     } else {
                                       toast.error('Validation Error', {
-                                        description: validationErrors[variable.id]?.join(', '),
+                                        description: validationErrors[variable.id]?.join(', ')
                                       })
                                     }
                                   }}

@@ -11,7 +11,7 @@ export default {
   component: Tabs,
   subcomponents: { TabsContent, TabsList, TabsTrigger },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const TabsDemo = {
@@ -48,5 +48,5 @@ export const TabsDemo = {
       </TabsContent>
     </Tabs>
   ),
-  args: {},
+  args: {}
 }

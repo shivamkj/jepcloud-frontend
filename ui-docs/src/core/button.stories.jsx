@@ -10,7 +10,7 @@ export default {
   component: Button,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-  args: { onClick: fn(), children: 'Button' },
+  args: { onClick: fn(), children: 'Button' }
 }
 
 // *** Color Varients ***
@@ -18,36 +18,36 @@ export default {
 export const Default = {
   args: {
     variant: 'default',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const Destructive = {
   args: {
     variant: 'destructive',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const Ghost = {
   args: {
     variant: 'ghost',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const Link = {
   args: {
     variant: 'link',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const Outline = {
   args: {
     variant: 'outline',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 // *** Size Varients ***
@@ -55,27 +55,27 @@ export const Outline = {
 export const SizeDefault = {
   args: {
     size: 'default',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const SizeIcon = {
   args: {
     size: 'icon',
-    children: <RrWorld className="size-5" />,
-  },
+    children: <RrWorld className="size-5" />
+  }
 }
 
 export const SizeLarge = {
   args: {
     size: 'lg',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }
 
 export const SizeSmall = {
   args: {
     size: 'sm',
-    children: 'Button Component',
-  },
+    children: 'Button Component'
+  }
 }

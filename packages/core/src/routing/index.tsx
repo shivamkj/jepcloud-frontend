@@ -42,7 +42,7 @@ export function initRouter(allRoutes: RouteObject[]) {
       allRoutes,
       currentRoute: route,
       params,
-      setLocation: (state: RouterState) => set(state),
+      setLocation: (state: RouterState) => set(state)
     }
   })
 
@@ -89,7 +89,7 @@ function updateRouter(state: any) {
     hash: window.location.hash,
     state: state,
     currentRoute: route,
-    params,
+    params
   })
 }
 
@@ -118,7 +118,7 @@ export function useLocation<T = any>() {
     pathname: currentPath,
     search,
     hash,
-    state: state as T | undefined,
+    state: state as T | undefined
   }
 }
 

@@ -8,12 +8,12 @@ const codeInputVariants = cva('flex items-center justify-center rounded border',
   variants: {
     size: {
       base: 'size-9 text-base',
-      xl: 'size-12 text-xl font-medium',
-    },
+      xl: 'size-12 text-xl font-medium'
+    }
   },
   defaultVariants: {
-    size: 'xl',
-  },
+    size: 'xl'
+  }
 })
 
 interface CodeInputProps {
@@ -67,8 +67,8 @@ export function CodeInput({ length = 6, initialFocus = false, size, onComplete, 
             size: size,
             className: [
               otp[index] ? 'border-primary-500' : 'border-gray-500',
-              focused && otp.length === index && 'ring-2 ring-primary-500',
-            ],
+              focused && otp.length === index && 'ring-2 ring-primary-500'
+            ]
           })}>
           {otp[index] || ''}
         </div>

@@ -11,12 +11,12 @@ const alertVariants = cva('flex w-full items-center gap-2 rounded-lg border px-4
     variant: {
       default: 'foreground border-gray-200 text-gray-950',
       destructive: 'foreground border-red-600 text-red-600',
-      success: 'foreground border-green-600 text-green-600',
-    },
+      success: 'foreground border-green-600 text-green-600'
+    }
   },
   defaultVariants: {
-    variant: 'default',
-  },
+    variant: 'default'
+  }
 })
 
 type AlertProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants> & CustomPrams

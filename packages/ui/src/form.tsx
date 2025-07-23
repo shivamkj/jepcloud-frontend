@@ -58,8 +58,8 @@ export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): Sche
 export function SubmitButton({ ...props }: ButtonProps) {
   const {
     hooks: {
-      formState: { isSubmitSuccessful, isSubmitting },
-    },
+      formState: { isSubmitSuccessful, isSubmitting }
+    }
   } = getFormContext()
 
   return <Button {...props} type="submit" loading={isSubmitting} disabled={isSubmitSuccessful} />

@@ -9,7 +9,7 @@ export default {
   title: 'Interactive/Transition',
   component: Transition,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const TransitionDemo = {
@@ -39,5 +39,5 @@ export const TransitionDemo = {
       </div>
     )
   },
-  args: {},
+  args: {}
 }

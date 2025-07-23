@@ -39,12 +39,12 @@ export interface FormSelectProps<T> extends BaseSelectProps {
 export function Select<T>({ name, options, deps = [], ...props }: FormSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
   const {
-    field: { onChange, value, ref, disabled },
+    field: { onChange, value, ref, disabled }
   } = useController({
     name: name,
     control: ctx.hooks.control,
     rules: ctx.schema.shape[name],
-    disabled: props.disabled,
+    disabled: props.disabled
   })
   const firstRender = useRef<boolean>(true)
 
@@ -131,11 +131,11 @@ function SelectBase({ options, disabled, value, readOnly, ...props }: SelectInne
             apply({ rects, elements }) {
               Object.assign(elements.floating.style, {
                 maxHeight: props.maxHeight ?? '300px',
-                minWidth: `${rects.reference.width}px`,
+                minWidth: `${rects.reference.width}px`
               })
             },
-            padding: 10,
-          }),
+            padding: 10
+          })
         ]}>
         {props.label && <Label className="mb-1.5 block">{props.label}</Label>}
         <PopoverTrigger

@@ -15,7 +15,7 @@ import { allTeamsKey, createTeam } from './utils/query'
 
 export const teamDetails = s.object({
   name: s.string(),
-  description: s.string(),
+  description: s.string()
 })
 
 type TeamData = InferType<typeof teamDetails>
@@ -30,7 +30,7 @@ export default function TeamForm() {
       await queryClient.invalidateQueries({ queryKey: allTeamsKey })
       toast.success('Team has been created successfully', { id: 'tc428' })
       navigate(routes.teamsList)
-    },
+    }
   })
 
   return (

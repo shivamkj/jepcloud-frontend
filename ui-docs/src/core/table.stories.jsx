@@ -7,7 +7,7 @@ export default {
   title: 'Core/Table',
   component: Table,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 const invoices = [
@@ -15,7 +15,7 @@ const invoices = [
   { invoice: 'INV002', paymentStatus: 'Pending', totalAmount: '$150.00', paymentMethod: 'PayPal' },
   { invoice: 'INV003', paymentStatus: 'Unpaid', totalAmount: '$350.00', paymentMethod: 'Bank Transfer' },
   { invoice: 'INV004', paymentStatus: 'Paid', totalAmount: '$450.00', paymentMethod: 'Credit Card' },
-  { invoice: 'INV005', paymentStatus: 'Paid', totalAmount: '$550.00', paymentMethod: 'PayPal' },
+  { invoice: 'INV005', paymentStatus: 'Paid', totalAmount: '$550.00', paymentMethod: 'PayPal' }
 ]
 
 export const TableDemo = {
@@ -48,5 +48,5 @@ export const TableDemo = {
       </tfoot>
     </Table>
   ),
-  args: {},
+  args: {}
 }

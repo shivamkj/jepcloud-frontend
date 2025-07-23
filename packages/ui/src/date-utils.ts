@@ -34,7 +34,7 @@ const months = [
   'September',
   'October',
   'November',
-  'December',
+  'December'
 ]
 
 function suffix(day: number) {

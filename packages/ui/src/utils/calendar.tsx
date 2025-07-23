@@ -60,7 +60,7 @@ function CalendarProvider({ children, value, onChange }: CalendarProviderProps) 
     for (let i = firstDay - 1; i >= 0; i--) {
       days.push({
         date: new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, prevMonthDays - i),
-        isCurrentMonth: false,
+        isCurrentMonth: false
       })
     }
 
@@ -68,7 +68,7 @@ function CalendarProvider({ children, value, onChange }: CalendarProviderProps) 
     for (let i = 1; i <= daysInMonth; i++) {
       days.push({
         date: new Date(currentDate.getFullYear(), currentDate.getMonth(), i),
-        isCurrentMonth: true,
+        isCurrentMonth: true
       })
     }
 
@@ -77,7 +77,7 @@ function CalendarProvider({ children, value, onChange }: CalendarProviderProps) 
     for (let i = 1; i <= remainingDays; i++) {
       days.push({
         date: new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, i),
-        isCurrentMonth: false,
+        isCurrentMonth: false
       })
     }
 
@@ -92,7 +92,7 @@ function CalendarProvider({ children, value, onChange }: CalendarProviderProps) 
     setSelectedDate: (date: Date) => {
       setSelectedDate(date)
       onChange?.(date)
-    },
+    }
   }
 
   return <CalendarContext.Provider value={contextValue}>{children}</CalendarContext.Provider>

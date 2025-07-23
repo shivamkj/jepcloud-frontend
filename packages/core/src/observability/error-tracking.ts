@@ -35,7 +35,7 @@ export async function initErrorTracking(params: SentryParams) {
       return integrations.filter((integration) => {
         return integration.name != 'BrowserSession'
       })
-    },
+    }
   })
 
   // Show error toast, whenever any error is logged in console during development,

@@ -18,7 +18,7 @@ export const settingsMenu = [
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
   { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
   { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
-  { name: 'Container Registry', icon: <RrList />, id: routes.registryList },
+  { name: 'Container Registry', icon: <RrList />, id: routes.registryList }
 ]
 
 export const settingsWrapper = <ApplicationLayout menuList={settingsMenu} backLink={routes.servicesList} />

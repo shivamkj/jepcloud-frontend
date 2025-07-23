@@ -23,9 +23,9 @@ const projectDetail = s.object({
   region: s.string(),
   key: s.string().optional(),
   cloudDetails: s.object({
-    aws: awsDetails.optional(),
+    aws: awsDetails.optional()
   }),
-  ...cloudCredentials.shape,
+  ...cloudCredentials.shape
 })
 
 export type ConfigureCluster = InferType<typeof projectDetail>
@@ -39,7 +39,7 @@ export default function ConfigureCluster() {
 
   async function handleSubmit(data: ConfigureCluster) {
     await post(`${apiUrl}/project/${projectId}/configure`, clusterRequest(data), {
-      query: { cloud: data.cloud.toString() },
+      query: { cloud: data.cloud.toString() }
     })
     toast.success('Details Submitted Successfully')
   }

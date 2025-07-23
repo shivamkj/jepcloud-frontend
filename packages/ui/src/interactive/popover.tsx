@@ -13,7 +13,7 @@ import {
   useClick,
   useDismiss,
   useFloating,
-  useInteractions,
+  useInteractions
 } from '@floating-ui/react'
 import { cloneElement, createContext, isValidElement, useMemo, useState } from 'react'
 import { clsx, getContext } from 'ui/utils'
@@ -48,9 +48,9 @@ function usePopover({
       crossAxis: placement.includes('-'),
       fallbackAxisSideDirection: 'end',
       fallbackPlacements: props.fallbackPlacements,
-      padding: 5,
+      padding: 5
     }),
-    shift({ padding: 5 }),
+    shift({ padding: 5 })
   ]
   if (propMiddleware != null) middleware.push(...propMiddleware)
 
@@ -66,7 +66,7 @@ function usePopover({
         : setOpen,
     whileElementsMounted: autoUpdate,
     middleware: middleware,
-    strategy: 'fixed',
+    strategy: 'fixed'
   })
   const click = useClick(data.context, { enabled: ctrOpen == null })
   const dismiss = useDismiss(data.context)
@@ -113,7 +113,7 @@ export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerPr
         ref: context.refs.setReference,
         ...props,
         ...(children as React.ReactElement).props,
-        'data-state': context.open ? 'open' : 'closed',
+        'data-state': context.open ? 'open' : 'closed'
       })
     )
   }

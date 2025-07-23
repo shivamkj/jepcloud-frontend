@@ -27,7 +27,7 @@ export function InstanceSelectorBase({ provider, instanceType, setInstanceType }
   // Fetch instance types based on the selected category
   const { data: instanceTypes, isLoading } = useQuery({
     queryKey: ['instanceTypes', selectedCategory],
-    queryFn: () => fetchInstanceTypes(selectedCategory),
+    queryFn: () => fetchInstanceTypes(selectedCategory)
   })
 
   function handleCategoryChange(category: string) {

@@ -11,7 +11,7 @@ interface ToastState {
 }
 
 const useToast = create<ToastState>(() => ({
-  toasts: [],
+  toasts: []
 }))
 
 function addToast(id: string | undefined, toast: Omit<ToastConfig, 'id'>) {
@@ -37,7 +37,7 @@ export const toast = {
   },
   default: function _default(title: string, { description, id }: OptionalParam = {}) {
     addToast(id, { title, description, type: 'default' })
-  },
+  }
 }
 
 export function removeToast(id: string) {

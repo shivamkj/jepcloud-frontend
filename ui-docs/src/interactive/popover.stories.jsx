@@ -10,7 +10,7 @@ export default {
   component: Popover,
   subcomponents: { PopoverContent, PopoverTrigger },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const CollapsibleDemo = {
@@ -47,5 +47,5 @@ export const CollapsibleDemo = {
       </PopoverContent>
     </Popover>
   ),
-  args: {},
+  args: {}
 }

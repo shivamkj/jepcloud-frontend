@@ -14,7 +14,7 @@ export function CreateEnvironmentPage() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
       navigate(routes.environmentList)
-    },
+    }
   })
 
   return (

@@ -9,7 +9,7 @@ export default {
   component: DropdownMenu,
   subcomponents: { MenuLabel, MenuContent, MenuItem, MenuTrigger, MenuSeparator },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const DropdownMenuDemo = {
@@ -38,5 +38,5 @@ export const DropdownMenuDemo = {
       </MenuContent>
     </DropdownMenu>
   ),
-  args: {},
+  args: {}
 }

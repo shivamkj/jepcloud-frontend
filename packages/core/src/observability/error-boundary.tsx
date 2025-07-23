@@ -32,8 +32,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       Sentry.captureException(error, {
         captureContext: {
           tags: { errorBoundary: true },
-          contexts: { react: { componentStack } },
-        },
+          contexts: { react: { componentStack } }
+        }
       })
     } catch {
       console.error('Error caught by boundary:', error, errorInfo)

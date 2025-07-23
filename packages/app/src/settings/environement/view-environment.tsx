@@ -14,7 +14,7 @@ export function ViewEnvironmentPage() {
 
   const updateMutation = useMutation({
     mutationFn: (data: EnvDetail) => updateEnvironment(id, data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: environmentKey(id) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: environmentKey(id) })
   })
 
   return (

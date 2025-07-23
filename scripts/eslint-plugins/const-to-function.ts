@@ -10,9 +10,9 @@ const rule: Rule.RuleModule = {
     fixable: 'code',
     docs: {
       description: 'Convert const function declarations to traditional function declarations',
-      recommended: false,
+      recommended: false
     },
-    schema: [], // no options
+    schema: [] // no options
   },
   create(context) {
     return {
@@ -46,17 +46,17 @@ const rule: Rule.RuleModule = {
                 }
 
                 return [fixer.replaceText(node, replacement)]
-              },
+              }
             })
           }
         }
-      },
+      }
     }
-  },
+  }
 }
 
 export default {
   rules: {
-    'convert-const-to-function': rule,
-  },
+    'convert-const-to-function': rule
+  }
 }

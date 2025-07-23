@@ -12,5 +12,5 @@ export const logoutMutationArgs: UseMutationOptions = {
   },
   onSuccess: () => {
     console.log('TODO: Logout Success API callback')
-  },
+  }
 }

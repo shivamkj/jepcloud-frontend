@@ -7,7 +7,7 @@ export default {
   title: 'Interactive/Accordion',
   component: Accordion,
   parameters: { layout: 'centered' },
-  tags: ['autodocs'],
+  tags: ['autodocs']
 }
 
 export const CollapsibleDemo = {
@@ -29,5 +29,5 @@ export const CollapsibleDemo = {
       </AccordionItem>
     </Accordion>
   ),
-  args: {},
+  args: {}
 }

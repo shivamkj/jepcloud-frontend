@@ -10,17 +10,17 @@ import { SecretInput } from 'ui/inputs/secret-input'
 const route53Cred = s.object({
   zoneId: s.string(),
   accessKey: s.string(),
-  secretKey: s.string(),
+  secretKey: s.string()
 })
 
 const cloudflareCred = s.object({
   zoneId: s.string(),
-  apiToken: s.string(),
+  apiToken: s.string()
 })
 
 export const dnsCredentials = s.object({
   route53: route53Cred.optional(),
-  cloudflare: cloudflareCred.optional(),
+  cloudflare: cloudflareCred.optional()
 })
 
 export type DNSCredentials = InferType<typeof dnsCredentials>

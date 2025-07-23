@@ -22,7 +22,7 @@ import { type Project } from './components/utils'
 function ProjectsList() {
   const queryResult = useQuery<Project[]>({
     queryKey: allProjectsKey,
-    queryFn: () => get<Project[]>(`${apiUrl}/project`),
+    queryFn: () => get<Project[]>(`${apiUrl}/project`)
   })
 
   return (

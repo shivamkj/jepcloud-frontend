@@ -14,5 +14,5 @@ export const ignoreWords = [
   'Rica',
   'JepCloud',
   'Zenlit',
-  'Shivam',
+  'Shivam'
 ]

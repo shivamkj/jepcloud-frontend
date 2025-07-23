@@ -23,7 +23,7 @@ const mockRegistries: MockRegistry[] = [
     type: 'ecr',
     url: 'https://2847384639483.dkr.ecr.us-west-2.amazonaws.com',
     token: 'TOKEN',
-    userName: 'USERNAME',
+    userName: 'USERNAME'
   },
   // @ts-expect-error
   {
@@ -31,8 +31,8 @@ const mockRegistries: MockRegistry[] = [
     name: 'Docker Public',
     isPrivate: false,
     type: 'docker-hub',
-    url: 'https://index.docker.io/v1/',
-  },
+    url: 'https://index.docker.io/v1/'
+  }
 ]
 
 export async function fetchRegistries(): Promise<RegistryListing[]> {

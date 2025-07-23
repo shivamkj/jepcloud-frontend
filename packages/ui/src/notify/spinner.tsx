@@ -8,12 +8,12 @@ export const spinnerVariants = cva('animate-spin rounded-full border-4 border-pr
     size: {
       default: 'size-8',
       sm: 'size-5',
-      lg: 'size-14',
-    },
+      lg: 'size-14'
+    }
   },
   defaultVariants: {
-    size: 'default',
-  },
+    size: 'default'
+  }
 })
 interface SpinnerProps {
   size?: 'sm' | 'lg'

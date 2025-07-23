@@ -7,7 +7,7 @@ export default {
   title: 'Interactive/Dialog',
   component: Dialog,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const CollapsibleDemo = {
@@ -21,5 +21,5 @@ export const CollapsibleDemo = {
       </DialogContent>
     </Dialog>
   ),
-  args: {},
+  args: {}
 }

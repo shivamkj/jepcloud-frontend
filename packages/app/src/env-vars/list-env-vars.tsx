@@ -18,7 +18,7 @@ export default function EnvGroupList() {
 
   const result = useQuery({
     queryKey: ['envVariableGroups'],
-    queryFn: fetchEnvVariableGroups,
+    queryFn: fetchEnvVariableGroups
   })
 
   return (
@@ -82,7 +82,7 @@ export default function EnvGroupList() {
                     </td>
                     <td>{group.variablesCount}</td>
                     <td>{new Date(group.updatedAt).toLocaleDateString()}</td>
-                    <td className="text-right space-x-1">
+                    <td className="space-x-1 text-right">
                       <Button size="sm" variant="outline" onClick={() => navigate(routes.envGroupView)}>
                         View
                       </Button>

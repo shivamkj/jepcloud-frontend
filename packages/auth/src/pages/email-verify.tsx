@@ -32,7 +32,7 @@ export default function VerifyEmail() {
       const route = res.first ? routes.setup2FA : routes.enter2FA
       navigate(route, { replace: true, state: res.userId })
     },
-    onError: (error) => setError(describeError(error).message),
+    onError: (error) => setError(describeError(error).message)
   })
 
   function handleSubmit(e: React.FormEvent) {

@@ -39,7 +39,7 @@ export default function Setup2Fa() {
 
   const queryResult = useQuery<TotpDetails>({
     queryKey: ['totp'],
-    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: userId.toString() } }),
+    queryFn: () => get<TotpDetails>(`${authUrl}/totp/code`, { query: { userId: userId.toString() } })
   })
   const totpDetails = queryResult.data
 
@@ -58,7 +58,7 @@ export default function Setup2Fa() {
       const body = {
         totp: totpCode,
         email: queryResult.data!.email,
-        userId: userId,
+        userId: userId
       }
       await withRetry(() => post(`${authUrl}/totp/complete`, body))
       login()

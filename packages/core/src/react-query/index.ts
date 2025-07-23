@@ -10,16 +10,16 @@ const queryClientConfig: QueryClientConfig = {
   defaultOptions: {
     queries: {
       retry: shouldRetry,
-      staleTime: Infinity,
+      staleTime: Infinity
     },
     mutations: {
       retry: shouldRetry,
       onError: (error) => {
         const { message, description } = describeError(error)
         toast.error(message, { description })
-      },
-    },
-  },
+      }
+    }
+  }
 }
 
 if (import.meta.env.DEV) {

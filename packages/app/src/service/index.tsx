@@ -18,7 +18,7 @@ function ServiceWrapper({ children }: { children?: ReactNode }) {
     { name: 'Realtime Logs', icon: <RrWorld />, id: routes.toServiceLogs(id) },
     { name: 'Metrics', icon: <RrTeamCheck />, id: routes.toServiceMetrics(id) },
     { name: 'Env Vars', icon: <RrRestock />, id: routes.toServiceEnvVars(id) },
-    { name: 'Settings', icon: <RrTeamCheck />, id: routes.toServiceSettings(id) },
+    { name: 'Settings', icon: <RrTeamCheck />, id: routes.toServiceSettings(id) }
   ]
 
   return (

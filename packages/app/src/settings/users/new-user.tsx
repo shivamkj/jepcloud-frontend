@@ -16,7 +16,7 @@ import { createUser } from './utils/query'
 export const userDetails = s.object({
   name: s.string(),
   email: s.string(),
-  role: s.string(),
+  role: s.string()
 })
 
 type UserData = InferType<typeof userDetails>
@@ -31,7 +31,7 @@ export default function UserForm() {
       await queryClient.invalidateQueries({ queryKey: ['users'] })
       toast.success('User has been created successfully')
       navigate(routes.usersList)
-    },
+    }
   })
 
   return (
@@ -55,8 +55,8 @@ export default function UserForm() {
               required: 'Email is required',
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+.[A-Z]{2,}$/i,
-                message: 'Invalid email address',
-              },
+                message: 'Invalid email address'
+              }
             })}
           />
 
@@ -66,7 +66,7 @@ export default function UserForm() {
             options={[
               { label: 'Admin', value: 'admin' },
               { label: 'Member', value: 'member' },
-              { label: 'Guest', value: 'guest' },
+              { label: 'Guest', value: 'guest' }
             ]}
           />
 

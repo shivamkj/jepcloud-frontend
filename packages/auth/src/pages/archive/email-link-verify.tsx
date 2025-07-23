@@ -20,7 +20,7 @@ function MagicLinkVerification() {
       await post(`${authUrl}/${signup ? 'signup' : 'login'}/verify`, body)
     },
     // onSuccess: login,
-    onError: undefined,
+    onError: undefined
   })
 
   return (

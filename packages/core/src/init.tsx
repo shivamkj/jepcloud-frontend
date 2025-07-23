@@ -15,7 +15,7 @@ window.version = import.meta.env.PUBLIC_RELEASE_VERSION
 
 void initErrorTracking({
   release: import.meta.env.PUBLIC_RELEASE_VERSION,
-  dsn: import.meta.env.PUBLIC_SENTRY_DSN,
+  dsn: import.meta.env.PUBLIC_SENTRY_DSN
 })
 
 let rendered = false

@@ -31,7 +31,7 @@ export default function Login() {
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendEmailOtp,
-    onSuccess: (res) => navigate(routes.emailVerify, { state: res }),
+    onSuccess: (res) => navigate(routes.emailVerify, { state: res })
   })
 
   function emailLogin() {

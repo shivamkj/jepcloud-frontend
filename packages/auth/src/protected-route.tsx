@@ -14,7 +14,7 @@ export function protectedRoute(route: RouteObject): React.ReactNode | undefined 
   const { isLoading } = useQuery({
     ...userQueryArgs,
     enabled: loggedIn,
-    throwOnError: true,
+    throwOnError: true
   })
 
   if (isLoading) return <SpinnerScreen />

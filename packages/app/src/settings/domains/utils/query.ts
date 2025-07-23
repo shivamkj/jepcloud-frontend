@@ -17,14 +17,14 @@ const mockDomainList: DomainListing[] = [
     id: '1',
     name: 'example.com',
     provider: 'Cloudflare',
-    updatedAt: '2022-01-15T00:00:00Z',
+    updatedAt: '2022-01-15T00:00:00Z'
   },
   {
     id: '2',
     name: 'test.com',
     provider: 'Cloudflare',
-    updatedAt: '2024-01-15T00:00:00Z',
-  },
+    updatedAt: '2024-01-15T00:00:00Z'
+  }
 ]
 
 export async function fetchDomainList(): Promise<DomainListing[]> {
@@ -34,7 +34,7 @@ export async function fetchDomainList(): Promise<DomainListing[]> {
 
 const providerName: Record<number, string> = {
   1: 'Cloudflare',
-  2: 'Route53',
+  2: 'Route53'
 }
 
 export async function createDomain(domain: DomainData) {
@@ -44,7 +44,7 @@ export async function createDomain(domain: DomainData) {
     id: date.getMilliseconds().toString(),
     name: domain.name,
     provider: providerName[domain.provider],
-    updatedAt: date.toUTCString(),
+    updatedAt: date.toUTCString()
   })
 }
 
@@ -59,21 +59,21 @@ export const mockDomain: DomainDetails = {
       name: 'api.example.com',
       sslIssuer: "Let's Encrypt",
       issuedAt: '2023-06-10T00:00:00Z',
-      expiresAt: '2023-09-10T00:00:00Z',
+      expiresAt: '2023-09-10T00:00:00Z'
     },
     {
       id: '102',
       name: 'www.example.com',
       sslIssuer: "Let's Encrypt",
       issuedAt: '2023-05-15T00:00:00Z',
-      expiresAt: '2023-08-15T00:00:00Z',
+      expiresAt: '2023-08-15T00:00:00Z'
     },
     {
       id: '103',
       name: 'app.example.com',
       sslIssuer: "Let's Encrypt",
       issuedAt: '2023-07-01T00:00:00Z',
-      expiresAt: '2023-10-01T00:00:00Z',
-    },
-  ],
+      expiresAt: '2023-10-01T00:00:00Z'
+    }
+  ]
 }

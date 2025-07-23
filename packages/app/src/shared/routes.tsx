@@ -57,7 +57,7 @@ export const routeObjects: RouteObject[] = [
   Route(routes.configureCluster, () => import('app/projects/configure-project'), 'Configure'),
   Route(routes.deleteProject, () => import('app/projects/delete-project'), 'Delete'),
   // Misc
-  Route('*', () => import('core/components/404-page'), 'Not Found'),
+  Route('*', () => import('core/components/404-page'), 'Not Found')
 ]
 
 // Add test path only during development to easily test react & tailwind components in isolation

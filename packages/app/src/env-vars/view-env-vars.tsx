@@ -11,7 +11,7 @@ export default function ViewEnvVars() {
       environments={[
         { id: 'dev', name: 'Dev' },
         { id: 'staging', name: 'Staging' },
-        { id: 'prod', name: 'Prod' },
+        { id: 'prod', name: 'Prod' }
       ]}
     />
   )

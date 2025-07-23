@@ -57,7 +57,7 @@ export class HttpClient {
         headers,
         signal: controller.signal,
         body: typeof config.body == 'object' ? JSON.stringify(config.body) : config.body,
-        credentials: 'include',
+        credentials: 'include'
       })
 
       clearTimeout(timeoutId)
@@ -71,7 +71,7 @@ export class HttpClient {
         data,
         status: response.status,
         statusText: response.statusText,
-        headers: response.headers as unknown as HttpHeader,
+        headers: response.headers as unknown as HttpHeader
       }
 
       // Apply response interceptors

@@ -69,9 +69,9 @@ const importCheckerPlugin: ImportCheckerPlugin = {
         type: 'suggestion',
         docs: {
           description: 'Check imports based on custom business logic',
-          recommended: false,
+          recommended: false
         },
-        schema: [], // Define any options your rule accepts
+        schema: [] // Define any options your rule accepts
       },
       create(context: ESLintContext) {
         return {
@@ -86,14 +86,14 @@ const importCheckerPlugin: ImportCheckerPlugin = {
             if (shouldFlagImport(importPath, currentFilePath)) {
               context.report({
                 node,
-                message: 'This import violates our import rules',
+                message: 'This import violates our import rules'
               })
             }
-          },
+          }
         }
-      },
-    },
-  },
+      }
+    }
+  }
 }
 
 export default importCheckerPlugin

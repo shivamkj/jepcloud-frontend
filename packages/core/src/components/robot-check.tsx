@@ -9,7 +9,7 @@ import { useRhfForm } from '../form'
 export const enum CaptchaProvider {
   turnstile,
   reCaptcha,
-  hCaptcha,
+  hCaptcha
 }
 
 declare global {
@@ -43,7 +43,7 @@ export function CaptchaWidget({ provider = CaptchaProvider.turnstile, siteKey, c
     const service = getCaptchaService(provider)
     const widgetId = service.render({
       siteKey,
-      updateToken: (token) => setValue(captchaFormKey, token),
+      updateToken: (token) => setValue(captchaFormKey, token)
     })
     setWidgetId(widgetId)
   }
@@ -110,7 +110,7 @@ const turnstile: CaptchaService = {
       sitekey: siteKey,
       callback: function (token: string) {
         updateToken(token)
-      },
+      }
     }) as string
   },
   beforeScriptLoad(onLoad: () => void) {
@@ -118,7 +118,7 @@ const turnstile: CaptchaService = {
     window.onloadTurnstileCallback = function () {
       onLoad()
     }
-  },
+  }
 }
 
 const recaptcha: CaptchaService = {
@@ -135,7 +135,7 @@ const recaptcha: CaptchaService = {
     window.reCaptcha.ready(function () {
       onLoad()
     })
-  },
+  }
 }
 
 const hCaptcha: CaptchaService = {
@@ -145,7 +145,7 @@ const hCaptcha: CaptchaService = {
   },
   render() {
     return ''
-  },
+  }
 }
 
 function getCaptchaService(provider: CaptchaProvider) {

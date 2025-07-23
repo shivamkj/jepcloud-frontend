@@ -22,7 +22,7 @@ const useDarkMode = create<DarkModeState>((set) => {
     setDarkMode: (mode: boolean) => {
       set({ isDarkMode: mode })
       applyDarkMode(mode)
-    },
+    }
   }
 })
 

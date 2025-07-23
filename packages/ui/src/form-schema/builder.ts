@@ -15,7 +15,7 @@ import type {
   ObjectSchema,
   SchemaType,
   StringSchema,
-  ValidateFunction,
+  ValidateFunction
 } from './types'
 
 // Base Schema Builder
@@ -173,7 +173,7 @@ const schema = {
   boolean,
   enum: enumeration,
   array,
-  object,
+  object
 }
 
 export { schema as s }

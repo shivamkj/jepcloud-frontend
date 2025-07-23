@@ -7,7 +7,7 @@ import { InferType, s } from 'core/form'
 export const envDetail = s.object({
   name: s.string(),
   isProd: s.boolean().optional(),
-  ...envInput.shape,
+  ...envInput.shape
 })
 
 export type EnvDetail = InferType<typeof envDetail>

@@ -10,7 +10,7 @@ import { Button } from 'ui/basic/button'
 export default function EventsPage() {
   const result = useQuery({
     queryKey: ['events'],
-    queryFn: fetchEvents,
+    queryFn: fetchEvents
   })
 
   return (

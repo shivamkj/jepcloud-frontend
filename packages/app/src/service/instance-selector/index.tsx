@@ -10,21 +10,21 @@ export const instanceCategories = [
     id: 'shared',
     name: 'Shared',
     icon: <Cloud className="size-5" />,
-    description: 'Shared resources, cost-effective',
+    description: 'Shared resources, cost-effective'
   },
   {
     id: 'dedicated',
     name: 'Dedicated',
     icon: <Server className="size-5" />,
-    description: 'Dedicated resources, better performance',
+    description: 'Dedicated resources, better performance'
   },
   {
     id: 'memory',
     name: 'Memory',
     icon: <Server className="size-5" />,
-    description: 'High memory allocation',
+    description: 'High memory allocation'
   },
-  { id: 'compute', name: 'Compute', icon: <Cpu className="size-5" />, description: 'High CPU performance' },
+  { id: 'compute', name: 'Compute', icon: <Cpu className="size-5" />, description: 'High CPU performance' }
 ]
 
 export function InstanceSelector() {

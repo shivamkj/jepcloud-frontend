@@ -60,7 +60,7 @@ export function Transition({ show = true, enterTo, leaveTo, duration = 300, clas
       className={clsxJoin(state === 'visible' ? enterTo : leaveTo, className)}
       style={{
         display: displayNone ? 'none' : undefined,
-        transitionDuration: duration.toString(), // converts duration in number to string
+        transitionDuration: duration.toString() // converts duration in number to string
       }}>
       {children}
     </div>

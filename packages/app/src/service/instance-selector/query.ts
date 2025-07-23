@@ -38,13 +38,13 @@ function generateInstances(category: string, count: number): Instance[] {
       specs: {
         cpu: `${cpuOptions[cpuIndex]} vCPU`,
         memory: `${memoryOptions[memoryIndex]} GB`,
-        storage: `${storageOptions[storageIndex]} GB SSD`,
+        storage: `${storageOptions[storageIndex]} GB SSD`
       },
       price: {
         hourly: hourlyPrice,
-        monthly: Math.round(hourlyPrice * 720 * 100) / 100,
+        monthly: Math.round(hourlyPrice * 720 * 100) / 100
       },
-      provider: 'Multi-cloud',
+      provider: 'Multi-cloud'
     }
   })
 }
@@ -54,7 +54,7 @@ const mockInstanceTypes: Record<string, Instance[]> = {
   dedicated: generateInstances('dedicated', 12),
   memory: generateInstances('memory', 12),
   compute: generateInstances('compute', 12),
-  database: generateInstances('database', 12),
+  database: generateInstances('database', 12)
 }
 
 // Generate more advanced instance types
@@ -83,13 +83,13 @@ function generateAdvancedInstances(provider: string, prefix: string, count: numb
       specs: {
         cpu: `${cpuCount} vCPU`,
         memory: `${memoryGB} GB`,
-        storage: provider === 'AWS' ? 'EBS only' : 'Configurable',
+        storage: provider === 'AWS' ? 'EBS only' : 'Configurable'
       },
       price: {
         hourly: hourlyPrice,
-        monthly: Math.round(hourlyPrice * 720 * 100) / 100,
+        monthly: Math.round(hourlyPrice * 720 * 100) / 100
       },
-      provider: provider,
+      provider: provider
     }
   })
 }
@@ -99,7 +99,7 @@ const mockAdvancedInstanceTypes: Record<string, Instance[]> = {
   aws: generateAdvancedInstances('AWS', 'a', 30),
   gcp: generateAdvancedInstances('GCP', 'n', 25),
   azure: generateAdvancedInstances('Azure', 'vm', 20),
-  digital_ocean: generateAdvancedInstances('Digital Ocean', 'do', 15),
+  digital_ocean: generateAdvancedInstances('Digital Ocean', 'do', 15)
 }
 
 // Simulate API calls with a delay

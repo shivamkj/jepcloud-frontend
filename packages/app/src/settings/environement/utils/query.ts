@@ -26,8 +26,8 @@ const mockEnvironments: MockEnv[] = [
     variables: [
       { key: 'API_URL', value: 'https://api.example.com', isSecret: false },
       { key: 'DB_PASSWORD', value: '288297939', isSecret: true },
-      { key: 'LOG_LEVEL', value: 'info', isSecret: false },
-    ],
+      { key: 'LOG_LEVEL', value: 'info', isSecret: false }
+    ]
   },
   {
     id: '2',
@@ -37,9 +37,9 @@ const mockEnvironments: MockEnv[] = [
     variables: [
       { key: 'API_URL', value: 'https://staging.api.example.com', isSecret: false },
       { key: 'DB_PASSWORD', value: '288297939', isSecret: true },
-      { key: 'LOG_LEVEL', value: 'debug', isSecret: false },
-    ],
-  },
+      { key: 'LOG_LEVEL', value: 'debug', isSecret: false }
+    ]
+  }
 ]
 
 export async function fetchEnvironments(): Promise<EnvListing[]> {
@@ -59,7 +59,7 @@ export async function createEnvironment(data: EnvDetail): Promise<MockEnv> {
   const newEnv: MockEnv = {
     ...data,
     id: Date.now().toString(),
-    updatedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   }
   mockEnvironments.push(newEnv)
   return newEnv
@@ -73,7 +73,7 @@ export async function updateEnvironment(id: string, data: EnvDetail): Promise<Mo
   const updatedEnv: MockEnv = {
     ...data,
     id,
-    updatedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   }
 
   mockEnvironments[index] = updatedEnv

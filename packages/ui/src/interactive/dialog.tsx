@@ -8,7 +8,7 @@ import {
   useClick,
   useDismiss,
   useFloating,
-  useInteractions,
+  useInteractions
 } from '@floating-ui/react'
 import { cloneElement, createContext, useMemo, useState } from 'react'
 import { clsx, getContext } from 'ui/utils'
@@ -53,7 +53,7 @@ export function DialogTrigger({ children, asChild = false, ...props }: DialogTri
     // ref: context.refs.setReference,
     'data-state': context.open ? 'open' : 'closed', // To style trigger based on the state
     ...context.getReferenceProps(props),
-    ...props,
+    ...props
   }
 
   finalProp.onClick ??= () => context.setOpen(!context.open)

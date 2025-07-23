@@ -36,7 +36,7 @@ function getRegions() {
     { value: 6, label: 'Frankfurt', icon: undefined, countryCode: 'DE' },
     { value: 7, label: 'Toronto', icon: undefined, countryCode: 'CA' },
     { value: 8, label: 'Bangalore', icon: undefined, countryCode: 'IN' },
-    { value: 9, label: 'Sydney', icon: undefined, countryCode: 'AU' },
+    { value: 9, label: 'Sydney', icon: undefined, countryCode: 'AU' }
   ]
 
   for (const region of allRegions) {
@@ -50,18 +50,18 @@ function getRegions() {
 export const allDatacenters = [
   { value: 1, label: 'Datacenter 1 - SF01' },
   { value: 2, label: 'Datacenter 2 - SF02' },
-  { value: 3, label: 'Datacenter 3 - SF03' },
+  { value: 3, label: 'Datacenter 3 - SF03' }
 ]
 
 export const allServers = [
   { value: 1, label: 'Regular' },
   { value: 2, label: 'Premium Intel' },
-  { value: 3, label: 'Premium AMD' },
+  { value: 3, label: 'Premium AMD' }
 ]
 
 export const allOs = [
   { value: 1, label: 'Ubuntu 22.04 LTS' },
-  { value: 2, label: 'Ubuntu 24.04 LTS' },
+  { value: 2, label: 'Ubuntu 24.04 LTS' }
 ]
 
 export default function NewServer() {

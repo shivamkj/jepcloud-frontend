@@ -8,7 +8,7 @@ export default {
   component: SelectRaw,
   subcomponents: { Select },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const SelectDemo = {
@@ -20,10 +20,10 @@ export const SelectDemo = {
         { label: 'Banana', value: 1 },
         { label: 'Blueberry', value: 2 },
         { label: 'Grapes', value: 3 },
-        { label: 'Pineapple', value: 4 },
+        { label: 'Pineapple', value: 4 }
       ]}
       label="Select a fruit"
     />
   ),
-  args: {},
+  args: {}
 }

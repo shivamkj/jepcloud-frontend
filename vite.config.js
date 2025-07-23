@@ -41,24 +41,24 @@ const config = {
         find: 'external-lib/',
         replacement: fileURLToPath(
           new URL(isProduction ? 'packages/external-lib/build/' : 'packages/external-lib/src/', import.meta.url)
-        ),
-      },
-    ],
-  },
+        )
+      }
+    ]
+  }
 }
 
 if (!isProduction) {
   config.resolve.alias = [
     ...config.resolve.alias,
     // Make it easy to test shadcn UI during development
-    { find: '@/', replacement: fileURLToPath(new URL('shadcn/src/', import.meta.url)) },
+    { find: '@/', replacement: fileURLToPath(new URL('shadcn/src/', import.meta.url)) }
   ]
 }
 
 if (isProduction) {
   const plugins = [
     utwm({ classGenerator: { classPrefix: '' } }),
-    visualizer({ template: 'treemap', open: true, filename: './node_modules/.tmp/stats.html' }),
+    visualizer({ template: 'treemap', open: true, filename: './node_modules/.tmp/stats.html' })
   ]
 
   const releaseVersion = process.env.PUBLIC_RELEASE_VERSION
@@ -71,8 +71,8 @@ if (isProduction) {
         telemetry: false,
         release: { inject: false, name: releaseVersion },
         sourcemaps: {
-          filesToDeleteAfterUpload: ['dist/assets/*.js.map'],
-        },
+          filesToDeleteAfterUpload: ['dist/assets/*.js.map']
+        }
       })
     )
   }
@@ -107,9 +107,9 @@ if (isProduction) {
           if (module.startsWith('react') || module.startsWith('scheduler')) return 'react'
 
           return 'vendors' // All other dependencies
-        },
-      },
-    },
+        }
+      }
+    }
   }
 }
 

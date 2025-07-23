@@ -15,7 +15,7 @@ import { addUserToTeam, allTeamsKey, getTeams } from './utils/query'
 
 export const addUserForm = s.object({
   team: s.string(),
-  user: s.string(),
+  user: s.string()
 })
 
 type AddUserForm = InferType<typeof addUserForm>
@@ -39,7 +39,7 @@ export default function AddUserToTeam() {
       await queryClient.invalidateQueries({ queryKey: allTeamsKey })
       toast.success('User has been added to the team')
       navigate(routes.teamsList)
-    },
+    }
   })
 
   return (

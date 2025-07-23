@@ -4,7 +4,7 @@
 import { isProduction } from './vite.config.js'
 
 const config = {
-  plugins: { tailwindcss: {} },
+  plugins: { tailwindcss: {} }
 }
 
 if (isProduction) {

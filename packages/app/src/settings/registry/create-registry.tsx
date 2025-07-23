@@ -14,7 +14,7 @@ export function CreateRegistryPage() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: allRegistryKey })
       navigate(routes.registryList)
-    },
+    }
   })
 
   return (

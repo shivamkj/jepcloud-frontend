@@ -49,7 +49,7 @@ export function CollapsibleTrigger({ children, asChild, className, ...props }: C
     onClick: onClick,
     'aria-expanded': isOpen,
     className: clsx('[&[aria-expanded=true]_.collapsible-arrow]:rotate-180', className),
-    ...props,
+    ...props
   }
 
   if (asChild) return cloneElement(children, finalProps)
@@ -77,7 +77,7 @@ export function CollapsibleContent({ children, ...props }: CollapsibleContentPro
       style={{
         height: isOpen ? `${contentRef.current?.scrollHeight}px` : '0',
         overflow: 'hidden',
-        transition: 'height 200ms ease-out',
+        transition: 'height 200ms ease-out'
       }}
       {...props}>
       {children}

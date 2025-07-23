@@ -28,7 +28,7 @@ export function ProjectShell({ title, description, step, maxWidth, children }: P
       totalSteps={4}
       header={{
         title: 'Setup New Project',
-        description: "Let's set up your new Project",
+        description: "Let's set up your new Project"
       }}
       title={title}
       description={description}

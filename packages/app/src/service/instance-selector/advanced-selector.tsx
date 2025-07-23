@@ -19,7 +19,7 @@ export function AdvancedInstanceSelector({ provider, value, onChange }: Props) {
 
   const { data: instanceTypes = [], isLoading } = useQuery({
     queryKey: ['advancedInstanceTypes', provider],
-    queryFn: () => fetchAdvancedInstanceTypes(provider, searchQuery),
+    queryFn: () => fetchAdvancedInstanceTypes(provider, searchQuery)
   })
 
   return (

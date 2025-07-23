@@ -41,7 +41,7 @@ export async function createTeam(teamData: Omit<Team, 'id' | 'members'>): Promis
   const newTeam: Team = {
     id: `${mockTeams.length + 1}`,
     ...teamData,
-    members: [],
+    members: []
   }
 
   mockTeams.push(newTeam)

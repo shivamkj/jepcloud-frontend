@@ -24,7 +24,7 @@ import { Project } from './components/utils'
 
 const enum Category {
   business,
-  personal,
+  personal
 }
 
 const projectDetail = s.object({
@@ -34,7 +34,7 @@ const projectDetail = s.object({
   businessName: s.string(),
   countryCode: s.string(),
   city: s.string(),
-  terms: s.boolean().requiredMsg('Please accept terms & conditions'),
+  terms: s.boolean().requiredMsg('Please accept terms & conditions')
 })
 
 type ProjectDetail = InferType<typeof projectDetail>

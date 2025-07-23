@@ -11,7 +11,7 @@ import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardFooter, CardHeader } from 'ui/basic/card'
 
 const envVal = s.object({
-  ...envInput.shape,
+  ...envInput.shape
 })
 
 type EnvVal = InferType<typeof envVal>

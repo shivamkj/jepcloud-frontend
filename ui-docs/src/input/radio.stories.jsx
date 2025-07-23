@@ -9,7 +9,7 @@ export default {
   component: Radio,
   subcomponents: { RadioGroup },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const RadioOptionsDemo = {
@@ -20,7 +20,7 @@ export const RadioOptionsDemo = {
       <Radio name="test" value="compact" children="Compact" className="flex items-center gap-x-2" />
     </RadioGroup>
   ),
-  args: {},
+  args: {}
 }
 
 export const RadioCustomDemo = {
@@ -28,7 +28,7 @@ export const RadioCustomDemo = {
     const plans = [
       { id: 1, name: 'Startup', ram: '12GB', cpus: '6 CPUs', disk: '256GB SSD disk' },
       { id: 2, name: 'Business', ram: '16GB', cpus: '8 CPUs', disk: '512GB SSD disk' },
-      { id: 3, name: 'Enterprise', ram: '32GB', cpus: '12 CPUs', disk: '1TB SSD disk' },
+      { id: 3, name: 'Enterprise', ram: '32GB', cpus: '12 CPUs', disk: '1TB SSD disk' }
     ]
     const [selected, setSelected] = useState(plans[0].id)
 
@@ -59,5 +59,5 @@ export const RadioCustomDemo = {
       </div>
     )
   },
-  args: {},
+  args: {}
 }

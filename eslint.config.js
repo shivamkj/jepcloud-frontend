@@ -16,7 +16,7 @@ const unusedPattern = `^\\b_+\\b`
 
 export default tseslint.config(
   {
-    ignores: ['dist/', 'packages/icons/', 'packages/ai-gen-test/', 'shadcn/', 'ui-docs/', '**/*.js'],
+    ignores: ['dist/', 'packages/icons/', 'packages/ai-gen-test/', 'shadcn/', 'ui-docs/', '**/*.js']
   },
   pluginJs.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
@@ -26,7 +26,7 @@ export default tseslint.config(
   {
     languageOptions: {
       globals: { ...globals.browser },
-      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname }
     },
     plugins: {
       'react-hooks': reactHooks,
@@ -34,14 +34,14 @@ export default tseslint.config(
       'check-file': checkFile,
       rules: reactHooks.configs.recommended.rules,
       'import-checker': importChecker,
-      'const-to-function': constFuncFix,
-    },
+      'const-to-function': constFuncFix
+    }
   },
   {
     plugins: { '@cspell': cspellPlugin },
     rules: {
-      '@cspell/spellchecker': ['warn', { cspell: { words, ignoreWords } }],
-    },
+      '@cspell/spellchecker': ['warn', { cspell: { words, ignoreWords } }]
+    }
   },
   {
     rules: {
@@ -61,17 +61,17 @@ export default tseslint.config(
         'error',
         {
           argsIgnorePattern: unusedPattern,
-          destructuredArrayIgnorePattern: unusedPattern,
-        },
+          destructuredArrayIgnorePattern: unusedPattern
+        }
       ],
       'func-style': ['error', 'declaration', { allowArrowFunctions: false }],
       'check-file/filename-naming-convention': [
         'error',
-        { '**/*.{ts,tsx,js,jsx}': '@(+([a-z0-9-])|+([a-z]).config|+([a-z-]).d)' },
+        { '**/*.{ts,tsx,js,jsx}': '@(+([a-z0-9-])|+([a-z]).config|+([a-z-]).d)' }
       ],
       'check-file/folder-naming-convention': ['error', { '**/*': '@(+([a-z0-9-])|.storybook)' }],
       'no-throw-literal': 'error',
-      '@typescript-eslint/prefer-promise-reject-errors': 'off',
-    },
+      '@typescript-eslint/prefer-promise-reject-errors': 'off'
+    }
   }
 )

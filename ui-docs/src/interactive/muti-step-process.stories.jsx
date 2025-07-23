@@ -10,7 +10,7 @@ export default {
   component: MultiStepProcess,
   subcomponents: { MenuLabel, MenuContent, MenuItem, MenuTrigger, MenuSeparator },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 const steps = [
@@ -18,20 +18,20 @@ const steps = [
     id: 'step1',
     title: 'Personal Information',
     icon: <RrCircle className="size-5" />,
-    content: <div>Personal Information Form</div>,
+    content: <div>Personal Information Form</div>
   },
   {
     id: 'step2',
     title: 'Contact Details',
     icon: <RrCircle className="size-5" />,
-    content: <div>Contact Details Form</div>,
+    content: <div>Contact Details Form</div>
   },
   {
     id: 'step3',
     title: 'Review',
     icon: <RrCircle className="size-5" />,
-    content: <div>Review Information</div>,
-  },
+    content: <div>Review Information</div>
+  }
 ]
 
 export const DropdownMenuDemo = {
@@ -40,5 +40,5 @@ export const DropdownMenuDemo = {
       <h1 className="mb-8 text-4xl font-semibold">Multi-Step Process</h1>
       <MultiStepProcess steps={steps} />
     </main>
-  ),
+  )
 }

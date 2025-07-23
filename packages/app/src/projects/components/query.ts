@@ -22,6 +22,6 @@ export function getProject(projectId: number) {
     queryKey: projectKey(projectId),
     queryFn: () => get<ProjectDetails>(`${apiUrl}/project/${projectId}`),
     staleTime: 0,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: false
   })
 }

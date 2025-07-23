@@ -30,5 +30,5 @@ export const countryFlags: Record<string, React.FunctionComponent<React.SVGProps
   NL: Nl, // Netherlands
   SG: Sg, // Singapore
   SE: Se, // Sweden
-  US: Us, // USA (United States of America)
+  US: Us // USA (United States of America)
 }

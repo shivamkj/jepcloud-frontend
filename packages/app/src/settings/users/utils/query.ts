@@ -29,7 +29,7 @@ export async function createUser(userData: Omit<User, 'id'>): Promise<User> {
 
   const newUser: User = {
     id: `${mockUsers.length + 1}`,
-    ...userData,
+    ...userData
   }
 
   mockUsers.push(newUser)

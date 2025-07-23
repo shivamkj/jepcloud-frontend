@@ -15,7 +15,7 @@ export function clusterRequest(params: ConfigureCluster): any {
     region: params.region,
     key: params.key,
     cred: getCloudCred(params.cloud, params),
-    ...getCloudParam(params.cloud, params),
+    ...getCloudParam(params.cloud, params)
   }
 }
 

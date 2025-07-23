@@ -51,7 +51,7 @@ export function compileTypeScriptPlugin(tsFilePath, outputDir) {
       platform: 'node',
       format: 'esm',
       bundle: true,
-      external: ['eslint', 'typescript', '@typescript-eslint/*'], // External dependencies
+      external: ['eslint', 'typescript', '@typescript-eslint/*'] // External dependencies
     })
 
     console.info(`Compiled to ${outputPath}`)

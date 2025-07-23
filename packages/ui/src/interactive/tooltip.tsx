@@ -13,7 +13,7 @@ import {
   useFocus,
   useHover,
   useInteractions,
-  useRole,
+  useRole
 } from '@floating-ui/react'
 import { cloneElement, createContext, isValidElement, useMemo, useState } from 'react'
 import { getContext } from 'ui/utils'
@@ -31,7 +31,7 @@ function useTooltip({
   initialOpen = false,
   placement = 'top',
   open: _open,
-  onOpenChange: _onOpen,
+  onOpenChange: _onOpen
 }: TooltipOptions = {}) {
   const controlledOpen = _open && _onOpen
   const [open, setOpen] = controlledOpen ? [_open, _onOpen] : useState(initialOpen)
@@ -46,10 +46,10 @@ function useTooltip({
       flip({
         crossAxis: placement.includes('-'),
         fallbackAxisSideDirection: 'start',
-        padding: 5,
+        padding: 5
       }),
-      shift({ padding: 5 }),
-    ],
+      shift({ padding: 5 })
+    ]
   })
 
   const context = data.context
@@ -66,7 +66,7 @@ function useTooltip({
       open,
       setOpen,
       ...interactions,
-      ...data,
+      ...data
     }),
     [open, setOpen, interactions, data]
   )
@@ -105,7 +105,7 @@ export function TooltipTrigger({ children, asChild = false, ...props }: TooltipT
         ref: context.refs.setReference,
         ...props,
         ...(children as React.ReactElement).props,
-        'data-state': context.open ? 'open' : 'closed',
+        'data-state': context.open ? 'open' : 'closed'
       })
     )
   }
@@ -138,7 +138,7 @@ export function TooltipContent({ style, ...props }: TooltipContentProps) {
         ref={context.refs.setFloating}
         style={{
           ...context.floatingStyles,
-          ...style,
+          ...style
         }}
         {...context.getFloatingProps(props)}
       />

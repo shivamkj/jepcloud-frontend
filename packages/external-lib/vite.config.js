@@ -14,7 +14,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, entryFile),
       formats: ['es'],
-      fileName: parse(basename(entryFile)).name,
-    },
-  },
+      fileName: parse(basename(entryFile)).name
+    }
+  }
 })

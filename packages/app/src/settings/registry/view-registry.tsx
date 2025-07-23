@@ -14,7 +14,7 @@ export function ViewRegistryPage() {
 
   const updateMutation = useMutation({
     mutationFn: (data: RegistryDetails) => updateRegistry(id, data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: registryKey(id) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: registryKey(id) })
   })
 
   async function handleSubmit(data: RegistryDetails) {

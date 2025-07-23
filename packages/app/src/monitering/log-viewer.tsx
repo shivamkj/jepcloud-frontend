@@ -29,7 +29,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
     count: logs.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 24,
-    overscan: 3,
+    overscan: 3
   })
 
   function onMessage(event: MessageEvent) {
@@ -40,7 +40,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
     setTimeout(() => {
       parentRef.current?.scrollTo({
         top: parentRef.current.scrollHeight,
-        behavior: 'instant',
+        behavior: 'instant'
       })
     }, 0)
   }
@@ -85,7 +85,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
           style={{
             height: `${rowVirtualizer.getTotalSize()}px`,
             width: '100%',
-            position: 'relative',
+            position: 'relative'
           }}>
           {rowVirtualizer.getVirtualItems().map((virtualRow, index) => {
             const log = logs[virtualRow.index]
@@ -98,7 +98,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
                   left: 0,
                   width: '100%',
                   height: `${virtualRow.size}px`,
-                  transform: `translateY(${virtualRow.start}px)`,
+                  transform: `translateY(${virtualRow.start}px)`
                 }}
                 className="whitespace-nowrap px-4 py-1 text-left text-sm">
                 {log}

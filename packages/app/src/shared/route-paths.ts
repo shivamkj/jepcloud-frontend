@@ -50,5 +50,5 @@ export const routes = {
   createProject: `/project/new/create`,
   configureCluster: `/project/new/configure`,
   deleteProject: `/project/new/delete`,
-  completeCluster: `/project/new/complete`,
+  completeCluster: `/project/new/complete`
 }

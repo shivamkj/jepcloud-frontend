@@ -17,26 +17,26 @@ import { allDomainKey, createDomain } from './utils/query'
 const route53Cred = s.object({
   zoneId: s.string(),
   accessKey: s.string(),
-  secretKey: s.string(),
+  secretKey: s.string()
 })
 
 const cloudflareCred = s.object({
   zoneId: s.string(),
-  apiToken: s.string(),
+  apiToken: s.string()
 })
 
 export const domainData = s.object({
   name: s.string(),
   provider: s.number(),
   route53: route53Cred,
-  cloudflare: cloudflareCred,
+  cloudflare: cloudflareCred
 })
 
 export type DomainData = InferType<typeof domainData>
 
 const dnsProvidersOptions = [
   { label: 'Cloudflare', value: 1 },
-  { label: 'Route 53', value: 2 },
+  { label: 'Route 53', value: 2 }
 ]
 
 export default function NewDomainForm() {
@@ -49,7 +49,7 @@ export default function NewDomainForm() {
       await queryClient.invalidateQueries({ queryKey: allDomainKey })
       toast.success('Domain added successfully', { id: 'd583' })
       navigate(routes.domains)
-    },
+    }
   })
 
   return (

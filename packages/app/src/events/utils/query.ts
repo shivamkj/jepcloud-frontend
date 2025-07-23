@@ -34,7 +34,7 @@ export const mockEvents: EventType[] = [
     category: 'deployment',
     service: 'API Service',
     environment: 'production',
-    user: 'deploy-bot',
+    user: 'deploy-bot'
   },
   {
     id: '2',
@@ -45,7 +45,7 @@ export const mockEvents: EventType[] = [
     category: 'deployment',
     service: 'Database',
     environment: 'staging',
-    user: 'jane.doe',
+    user: 'jane.doe'
   },
   {
     id: '3',
@@ -56,7 +56,7 @@ export const mockEvents: EventType[] = [
     category: 'config',
     service: 'Authentication',
     environment: 'production',
-    user: 'john.smith',
+    user: 'john.smith'
   },
   {
     id: '4',
@@ -67,7 +67,7 @@ export const mockEvents: EventType[] = [
     category: 'deployment',
     service: 'Frontend',
     environment: 'production',
-    user: 'deploy-bot',
+    user: 'deploy-bot'
   },
   {
     id: '5',
@@ -77,7 +77,7 @@ export const mockEvents: EventType[] = [
     status: 'warning',
     category: 'security',
     service: 'Authentication',
-    environment: 'production',
+    environment: 'production'
   },
   {
     id: '6',
@@ -87,7 +87,7 @@ export const mockEvents: EventType[] = [
     status: 'success',
     category: 'system',
     service: 'Database',
-    environment: 'all',
+    environment: 'all'
   },
   {
     id: '7',
@@ -97,6 +97,6 @@ export const mockEvents: EventType[] = [
     status: 'warning',
     category: 'system',
     service: 'API Gateway',
-    environment: 'production',
-  },
+    environment: 'production'
+  }
 ]

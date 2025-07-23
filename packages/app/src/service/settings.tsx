@@ -14,7 +14,7 @@ const selectedInstance = {
   name: 'Shared XS',
   specs: { cpu: '1 vCPU', memory: '1 GB', storage: '20 GB SSD' },
   price: { hourly: 0.0025, monthly: 1.8 },
-  provider: 'Multi-cloud',
+  provider: 'Multi-cloud'
 }
 
 export default function Settings() {

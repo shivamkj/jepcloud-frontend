@@ -22,7 +22,7 @@ async function minifyHtmlFiles(filePath: string) {
   htmlContent = await minify(htmlContent, {
     removeComments: true,
     preserveLineBreaks: false,
-    collapseWhitespace: true,
+    collapseWhitespace: true
   })
   await writeFile(filePath, htmlContent)
 }

@@ -33,28 +33,28 @@ export async function fetchEnvVariableGroups(): Promise<EnvVariableGroup[]> {
       name: 'API Service',
       environments: ['development', 'staging', 'production'],
       variablesCount: 12,
-      updatedAt: '2023-10-15T14:30:00Z',
+      updatedAt: '2023-10-15T14:30:00Z'
     },
     {
       id: '2',
       name: 'Frontend App',
       environments: ['development', 'production'],
       variablesCount: 8,
-      updatedAt: '2023-10-14T09:15:00Z',
+      updatedAt: '2023-10-14T09:15:00Z'
     },
     {
       id: '3',
       name: 'Database Config',
       environments: ['development', 'staging', 'production', 'testing'],
       variablesCount: 15,
-      updatedAt: '2023-10-12T11:45:00Z',
+      updatedAt: '2023-10-12T11:45:00Z'
     },
     {
       id: '4',
       name: 'Authentication Service',
       environments: ['development', 'production'],
       variablesCount: 10,
-      updatedAt: '2023-10-10T16:20:00Z',
-    },
+      updatedAt: '2023-10-10T16:20:00Z'
+    }
   ]
 }

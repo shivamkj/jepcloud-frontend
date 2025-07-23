@@ -26,7 +26,7 @@ export default function Enter2FA() {
   const { mutate, isPending } = useMutation({
     mutationFn: async (totp: string) => post(`${authUrl}/totp/verify`, { userId, totp }),
     onSuccess: (_) => login(),
-    onError: (error) => setError(describeError(error).message),
+    onError: (error) => setError(describeError(error).message)
   })
 
   function handleSubmit(e: React.FormEvent) {

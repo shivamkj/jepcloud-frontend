@@ -9,39 +9,39 @@ export const enum Cloud {
   aws = 1,
   gcp = 2,
   azure = 3,
-  do = 4,
+  do = 4
 }
 
 export const platforms = [
   {
     label: 'AWS',
     value: Cloud.aws,
-    icon: <Aws className="size-5" />,
+    icon: <Aws className="size-5" />
   },
   {
     label: 'Digital Ocean',
     value: Cloud.do,
-    icon: <DigitalOcean className="size-5" />,
+    icon: <DigitalOcean className="size-5" />
   },
   {
     label: 'Google Cloud',
     value: Cloud.gcp,
-    icon: <GoogleCloud className="size-5" />,
-  },
+    icon: <GoogleCloud className="size-5" />
+  }
 ]
 
 export const enum DnsProvider {
   route53 = 1,
-  cf = 2,
+  cf = 2
 }
 
 export const dnsProviders = [
   {
     label: 'AWS Route 53',
-    value: DnsProvider.route53,
+    value: DnsProvider.route53
   },
   {
     label: 'Cloudflare',
-    value: DnsProvider.cf,
-  },
+    value: DnsProvider.cf
+  }
 ]

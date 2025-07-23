@@ -9,7 +9,7 @@ export const registryDetails = s.object({
   url: s.string(),
   isPrivate: s.boolean().optional(),
   userName: s.string(),
-  token: s.string(),
+  token: s.string()
 })
 
 export type RegistryDetails = InferType<typeof registryDetails>
@@ -27,9 +27,9 @@ export const registryTypes = [
   {
     value: 'ecr',
     label: 'AWS ECR (Elastic Container Registry)',
-    url: 'https://{account-id}.dkr.ecr.{region}.amazonaws.com',
+    url: 'https://{account-id}.dkr.ecr.{region}.amazonaws.com'
   },
   { value: 'acr', label: 'Azure Container Registry', url: 'https://{registry-name}.azurecr.io' },
   { value: 'harbor', label: 'Harbor', url: 'https://{harbor-host}/v2' },
-  { value: 'custom', label: 'Custom', url: '' },
+  { value: 'custom', label: 'Custom', url: '' }
 ]

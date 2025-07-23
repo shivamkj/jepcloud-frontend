@@ -26,16 +26,16 @@ export default {
         barBg: DARK_BG,
         appContentBg: DARK_BG,
         buttonBg: DARK_BG,
-        inputBg: DARK_BG,
+        inputBg: DARK_BG
       },
-      current: 'dark', // initial theme
+      current: 'dark' // initial theme
     },
     controls: {
       matchers: {
         color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
+        date: /Date$/i
+      }
+    }
   },
-  decorators: [],
+  decorators: []
 }

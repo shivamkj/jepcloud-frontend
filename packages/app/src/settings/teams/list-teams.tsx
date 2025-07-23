@@ -12,7 +12,7 @@ import { TeamCard } from './utils/team-card'
 export default function Team() {
   const queryResult = useQuery({
     queryKey: allTeamsKey,
-    queryFn: getTeams,
+    queryFn: getTeams
   })
 
   return (

@@ -10,7 +10,7 @@ export default {
   component: Collapsible,
   subcomponents: { CollapsibleTrigger, CollapsibleContent },
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered' }
 }
 
 export const CollapsibleDemo = {
@@ -32,5 +32,5 @@ export const CollapsibleDemo = {
       </CollapsibleContent>
     </Collapsible>
   ),
-  args: {},
+  args: {}
 }

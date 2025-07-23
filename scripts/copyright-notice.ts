@@ -61,7 +61,7 @@ function updateCache(filename: string, cache: Cache): void {
   const stats = fs.statSync(filename)
   cache.set(filename, {
     c: Date.now(),
-    m: stats.mtimeMs,
+    m: stats.mtimeMs
   })
 }
 

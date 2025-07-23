@@ -13,5 +13,5 @@ export const homeSidebarMenus: NestedMenu[] = [
   { name: 'Services', icon: <RrWindowAlt />, id: routes.servicesList },
   { name: 'Env Groups', icon: <RrPulse />, id: routes.envGroupList },
   { name: 'Global Events', icon: <RrWorkflowSetting />, id: routes.eventsList },
-  { name: 'Settings', icon: <RrModule />, id: '#settings', innerMenus: settingsMenu },
+  { name: 'Settings', icon: <RrModule />, id: '#settings', innerMenus: settingsMenu }
 ]

@@ -11,7 +11,7 @@ export function provider(id: string) {
 
 export const enum ProviderType {
   cloud = 1,
-  observability = 2,
+  observability = 2
 }
 
 export interface Provider {
@@ -29,13 +29,13 @@ export interface ProviderList {
 
 export const providerTypeName: Record<number, string> = {
   1: 'Cloud',
-  2: 'Observability',
+  2: 'Observability'
 }
 
 // Mock API functions - replace with real API calls in production
 const mockProviders: Provider[] = [
   { id: 0, name: 'AWS Prod Account', type: ProviderType.cloud, cred: { apiKey: 'j39m3' } },
-  { id: 1, name: 'AWS Dev Account', type: ProviderType.cloud, cred: { apiKey: '94dj3' } },
+  { id: 1, name: 'AWS Dev Account', type: ProviderType.cloud, cred: { apiKey: '94dj3' } }
 ]
 
 export async function fetchAllProvider(): Promise<ProviderList[]> {

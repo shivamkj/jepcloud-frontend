@@ -12,7 +12,7 @@ import { UserCard } from './utils/user-card'
 export default function UsersPage() {
   const queryResult = useQuery({
     queryKey: ['users'],
-    queryFn: getUsers,
+    queryFn: getUsers
   })
 
   return (

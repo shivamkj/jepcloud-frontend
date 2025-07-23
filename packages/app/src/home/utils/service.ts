@@ -29,7 +29,7 @@ const mockServices: Service[] = [
     status: 'running',
     tags: ['production', 'postgres', 'v13'],
     createdAt: '2023-06-15T10:00:00Z',
-    updatedAt: '2023-06-15T10:00:00Z',
+    updatedAt: '2023-06-15T10:00:00Z'
   },
   {
     id: '2',
@@ -39,7 +39,7 @@ const mockServices: Service[] = [
     status: 'running',
     tags: ['production', 'api', 'nodejs'],
     createdAt: '2023-06-10T08:30:00Z',
-    updatedAt: '2023-06-14T15:45:00Z',
+    updatedAt: '2023-06-14T15:45:00Z'
   },
   {
     id: '3',
@@ -49,7 +49,7 @@ const mockServices: Service[] = [
     status: 'running',
     tags: ['production', 'marketing', 'react'],
     createdAt: '2023-05-20T09:15:00Z',
-    updatedAt: '2023-06-12T11:30:00Z',
+    updatedAt: '2023-06-12T11:30:00Z'
   },
   {
     id: '4',
@@ -59,7 +59,7 @@ const mockServices: Service[] = [
     status: 'stopped',
     tags: ['development', 'analytics'],
     createdAt: '2023-06-05T14:20:00Z',
-    updatedAt: '2023-06-13T16:10:00Z',
+    updatedAt: '2023-06-13T16:10:00Z'
   },
   {
     id: '5',
@@ -69,7 +69,7 @@ const mockServices: Service[] = [
     status: 'running',
     tags: ['production', 'cache', 'redis'],
     createdAt: '2023-06-08T11:45:00Z',
-    updatedAt: '2023-06-08T11:45:00Z',
+    updatedAt: '2023-06-08T11:45:00Z'
   },
   {
     id: '6',
@@ -79,8 +79,8 @@ const mockServices: Service[] = [
     status: 'deploying',
     tags: ['production', 'email'],
     createdAt: '2023-06-14T13:25:00Z',
-    updatedAt: '2023-06-14T13:25:00Z',
-  },
+    updatedAt: '2023-06-14T13:25:00Z'
+  }
 ]
 
 export async function fetchServices(ctx: QueryFunctionContext): Promise<Service[]> {
@@ -115,7 +115,7 @@ export async function createService(data: CreateServiceData): Promise<Service> {
         status: 'deploying',
         tags: data.tags,
         createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
       }
 
       mockServices.push(newService)

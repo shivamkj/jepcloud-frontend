@@ -30,7 +30,7 @@ export const useAuth = create<AuthState>(() => {
   const loggedIn = !Number.isNaN(sessionTime)
   return {
     loggedIn: loggedIn,
-    sessionEndTime: loggedIn ? sessionTime : undefined,
+    sessionEndTime: loggedIn ? sessionTime : undefined
   }
 })
 
@@ -38,13 +38,13 @@ export const userQueryKey = ['user']
 
 export const userQueryArgs: UseQueryOptions<UserDetails> = {
   queryKey: userQueryKey,
-  queryFn: () => get<UserDetails>(`${apiUrl}/auth/user`),
+  queryFn: () => get<UserDetails>(`${apiUrl}/auth/user`)
 }
 
 export const logoutMutationArgs: UseMutationOptions = {
   mutationKey: ['logout'],
   mutationFn: logoutApi,
-  onSuccess: postLogout,
+  onSuccess: postLogout
 }
 
 export function isLoggedIn() {

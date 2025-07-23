@@ -9,11 +9,11 @@ import { SecretInput } from 'ui/inputs/secret-input'
 
 const awsCred = s.object({
   accessKey: s.string(),
-  secretKey: s.string(),
+  secretKey: s.string()
 })
 
 export const cloudCredentials = s.object({
-  aws: awsCred.optional(),
+  aws: awsCred.optional()
 })
 
 export type CloudCredentials = InferType<typeof cloudCredentials>

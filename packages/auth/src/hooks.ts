@@ -38,7 +38,7 @@ interface UserInfo {
 export function useUserInfo(): UserInfo {
   const { data } = useQuery({
     ...userQueryArgs,
-    throwOnError: true,
+    throwOnError: true
   })
 
   return {
@@ -46,6 +46,6 @@ export function useUserInfo(): UserInfo {
     firstName: data!.firstName,
     lastName: data!.lastName,
     fullName: data!.firstName + ' ' + (data!.lastName ?? ''),
-    email: data!.email,
+    email: data!.email
   }
 }

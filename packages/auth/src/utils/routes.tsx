@@ -15,7 +15,7 @@ export const routes = {
   oAuthRedirect: `/auth/oauth-redirect`,
   enter2FA: `/auth/2fa`,
   setup2FA: `/auth/2fa/setup`,
-  error: `/auth/error`,
+  error: `/auth/error`
   // --------------- Archived pages ---------------
   // emailSent: `/auth/email/sent`,
   // emailLinkVerify: `/auth/email/verify`,
@@ -27,7 +27,7 @@ export const routeObjects: RouteObject[] = [
   Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null, { isPublic: true }),
   Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA', null, { isPublic: true }),
   Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP', null, { isPublic: true }),
-  Route(routes.error, <ErrorPage />, 'Error', null, { isPublic: true }),
+  Route(routes.error, <ErrorPage />, 'Error', null, { isPublic: true })
 ]
 
 if (import.meta.env.DEV) {

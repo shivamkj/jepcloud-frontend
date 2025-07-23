@@ -10,7 +10,7 @@ import { fetchEvents } from './utils/query'
 export default function EventsPage() {
   const result = useQuery({
     queryKey: ['events'],
-    queryFn: fetchEvents,
+    queryFn: fetchEvents
   })
 
   return (
