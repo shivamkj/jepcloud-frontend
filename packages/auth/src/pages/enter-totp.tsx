@@ -24,8 +24,8 @@ export default function Enter2FA() {
   const [error, setError] = useState<string | undefined>(undefined)
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (totp: string) => post(`${authUrl}/totp/verify`, { userId, totp }),
-    onSuccess: (_) => login(),
+    mutationFn: async (totp: string) => post<string>(`${authUrl}/totp/verify`, { userId, totp }),
+    onSuccess: (token) => login(token),
     onError: (error) => setError(describeError(error).message)
   })
 

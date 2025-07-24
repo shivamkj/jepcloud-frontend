@@ -60,8 +60,8 @@ export default function Setup2Fa() {
         email: queryResult.data!.email,
         userId: userId
       }
-      await withRetry(() => post(`${authUrl}/totp/complete`, body))
-      login()
+      const authToken = await withRetry<string, [string, typeof body]>(post, `${authUrl}/totp/complete`, body)
+      login(authToken)
     } catch (error) {
       setError(describeError(error).message)
     } finally {

@@ -16,21 +16,26 @@ export interface UserDetails {
   onboarding: number | undefined
 }
 
-interface AuthState {
-  loggedIn: boolean
-  sessionEndTime: number | undefined
+interface TokenState {
+  token: string
+  expiryTime: number
 }
 
-export const sessionTime = 60 * 60 * 1000 // 1 hour (in ms)
+interface AuthState {
+  loggedIn: boolean
+  tokenDetails: Map<number, TokenState>
+}
+
+// Actual time would be 1 hour, 5 minute buffer to avoid invalid token
+export const sessionTime = 55 * 60 * 1000 // 55 minutes (in ms)
 
 const loginKey = '_z-a'
 
 export const useAuth = create<AuthState>(() => {
-  const sessionTime = parseInt(localStorage.getItem(loginKey) ?? '', 10)
-  const loggedIn = !Number.isNaN(sessionTime)
+  const loggedIn = localStorage.getItem(loginKey) == '1'
   return {
     loggedIn: loggedIn,
-    sessionEndTime: loggedIn ? sessionTime : undefined
+    tokenDetails: new Map()
   }
 })
 
@@ -51,15 +56,18 @@ export function isLoggedIn() {
   return useAuth.getState().loggedIn
 }
 
-export function login() {
-  saveSessionTime()
+export function login(accessToken: string) {
+  saveToken(0, accessToken) // By default projectId would be 0, meaning no project
   queryClient.removeQueries({ queryKey: userQueryKey })
 }
 
-export function saveSessionTime() {
+export function saveToken(projectId: number, token: string) {
   const sessionEndTime = Date.now() + sessionTime
-  localStorage.setItem(loginKey, sessionEndTime.toString())
-  useAuth.setState({ loggedIn: true, sessionEndTime })
+  const currentState = useAuth.getState()
+  const updatedTokens = new Map(currentState.tokenDetails)
+  if (!currentState.loggedIn) localStorage.setItem(loginKey, '1')
+  updatedTokens.set(projectId, { expiryTime: sessionEndTime, token })
+  useAuth.setState({ tokenDetails: updatedTokens, loggedIn: true })
 }
 
 export async function logout() {

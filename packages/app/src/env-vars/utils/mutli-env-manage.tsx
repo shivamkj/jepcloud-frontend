@@ -143,7 +143,6 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
     mutationFn: async (data: { variables: EnvVariable[] }) => {
       // Mock API call
       await wait(500)
-      console.log('Saving variables:', data.variables)
       return data.variables
     },
     onSuccess: () => {
