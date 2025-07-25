@@ -6,7 +6,6 @@ import { routes } from 'app/shared/route-paths'
 import { RrFileInvoice } from 'icons/rr/fi-rr-file-invoice'
 import { RrList } from 'icons/rr/fi-rr-list'
 import { RrRestock } from 'icons/rr/fi-rr-restock'
-import { RrSystemCloud } from 'icons/rr/fi-rr-system-cloud'
 import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
 import { RrWorld } from 'icons/rr/fi-rr-world'
 import { cloneElement } from 'react'
@@ -17,7 +16,6 @@ export const settingsMenu = [
   { name: 'Team', icon: <RrTeamCheck />, id: routes.teamsList },
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
   { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
-  { name: 'Providers', icon: <RrSystemCloud />, id: routes.providersList },
   { name: 'Container Registry', icon: <RrList />, id: routes.registryList }
 ]
 

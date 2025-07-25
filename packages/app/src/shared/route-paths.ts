@@ -27,16 +27,17 @@ export const routes = {
   toServiceSettings: (id: string) => `/:pid/service/${id}/settings`,
   // settings
   billing: '/:pid/settings/billing',
+  // Users & Teams
   usersList: '/:pid/settings/user',
   newUser: '/:pid/settings/user/new',
   teamsList: '/:pid/settings/team',
   newTeam: '/:pid/settings/team/new',
   addUserToTeam: '/:pid/settings/team/add',
+  // Domains
   domains: '/:pid/settings/domains',
   newDomain: '/:pid/settings/domains/new',
   domainDetails: '/:pid/settings/domains/:id',
   toDomainDetails: (id: string) => `/:pid/settings/domains/${id}`,
-  providersList: '/:pid/providers',
   // Environments
   environmentList: '/:pid/environments',
   environmentCreate: '/:pid/environment/new',

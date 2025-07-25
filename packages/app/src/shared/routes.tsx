@@ -42,7 +42,6 @@ export const routeObjects: RouteObject[] = [
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.newDomain, () => import('app/settings/domains/new-domain'), 'New Domain', settingsWrapper),
   Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),
-  Route(routes.providersList, () => import('app/settings/provider/list'), 'Providers', settingsWrapper),
   // Environments
   Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),
