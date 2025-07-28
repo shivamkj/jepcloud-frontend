@@ -29,7 +29,7 @@ const port = parseInt(process.argv[process.argv.length - 2])
 
 /** @type {import('vite').UserConfig} */
 const config = {
-  server: { port: port, strictPort: true },
+  server: { port: port, strictPort: true, host: '0.0.0.0', allowedHosts: ['jepcloud.local'] },
   plugins: [react()],
   publicDir: 'web-root',
   envPrefix: ['VITE_', 'PUBLIC_'],
