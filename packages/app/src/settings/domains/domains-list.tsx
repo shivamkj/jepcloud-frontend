@@ -66,7 +66,7 @@ export default function DomainsList() {
   )
 }
 
-function getProvider(provider: number): string {
+export function getProvider(provider: number): string {
   switch (provider) {
     case 1:
       return 'Cloudflare'

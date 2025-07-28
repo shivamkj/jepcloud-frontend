@@ -16,7 +16,7 @@ export const routes = {
   // Services
   newService: '/:pid/service/new',
   serviceDetails: '/:pid/service/:id',
-  toServiceDetails: (id: string) => `/service/${id}`,
+  toServiceDetails: (id: string) => `/:pid/service/${id}`,
   serviceMetrics: '/:pid/service/:id/metrics',
   toServiceMetrics: (id: string) => `/:pid/service/${id}/metrics`,
   serviceLogs: '/:pid/service/:id/logs',

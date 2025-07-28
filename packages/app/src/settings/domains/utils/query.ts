@@ -11,6 +11,7 @@ import { DomainData } from '../new-domain'
 import { DomainDetails, DomainProvider } from './types'
 
 export const allDomainKey = ['domain']
+export const allCertKey = ['domain', 'cert']
 
 export function DomainKey(id: string) {
   return ['domain', id]
