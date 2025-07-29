@@ -10,14 +10,14 @@ import { useState } from 'react'
 import { Card } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
 import { getProvider } from './domains-list'
-import { allCertKey, mockDomain } from './utils/query'
+import { domainDetailsKey } from './utils/query'
 import { SubdomainCard } from './utils/subdomain-card'
 
 export default function DomainDetails() {
   const { id } = useParams<{ id: string }>()
   // const subdomains = mockDomain.subdomains
 
-  const queryResult = useQuery({ queryKey: allCertKey, queryFn: (_) => get(`${apiUrl}/domain/cert/${id}`) })
+  const queryResult = useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get(`${apiUrl}/domain/cert/${id}`) })
 
   const [searchTerm, setSearchTerm] = useState('')
   const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)

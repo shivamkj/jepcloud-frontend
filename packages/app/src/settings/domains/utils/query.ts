@@ -11,10 +11,13 @@ import { DomainData } from '../new-domain'
 import { DomainDetails, DomainProvider } from './types'
 
 export const allDomainKey = ['domain']
-export const allCertKey = ['domain', 'cert']
 
-export function DomainKey(id: string) {
+export function domainKey(id: string) {
   return ['domain', id]
+}
+
+export function domainDetailsKey(id: string) {
+  return ['domain',  'cert', id]
 }
 
 export async function createDomain(domain: DomainData) {
