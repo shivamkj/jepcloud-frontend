@@ -30,21 +30,21 @@ export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Pr
 
             <div className="grid grid-cols-3 gap-4 text-sm">
               <div>
-                <p className="mb-1">Provider</p>
-                <p>{subdomain.sslIssuer}</p>
+                <p className="mb-1">Issuer</p>
+                <p>{subdomain.issuer == 1 ? "Let's Encrypt" : 'Unknown'}</p>
               </div>
               <div>
                 <p className="mb-1">Issued At</p>
                 <div className="flex items-center">
                   <Calendar className="mr-1 size-4" />
-                  <span>{new Date(subdomain.issuedAt).toLocaleDateString()}</span>
+                  <span>{new Date(new Date(subdomain.issued * 1000)).toLocaleDateString()}</span>
                 </div>
               </div>
               <div>
                 <p className="mb-1">Expires</p>
                 <div className="flex items-center">
                   <Clock className="mr-1 size-4" />
-                  <span>{formatDistanceToNow(new Date(subdomain.expiresAt), { addSuffix: true })}</span>
+                  <span>{formatDistanceToNow(new Date(subdomain.expires * 1000), { addSuffix: true })}</span>
                 </div>
               </div>
             </div>

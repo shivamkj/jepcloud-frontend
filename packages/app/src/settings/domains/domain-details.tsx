@@ -69,8 +69,8 @@ export default function DomainDetails() {
               </div>
 
               <div className="space-y-4">
-                {result.certs?.length > 0 ? (
-                  result.certs.map((cert, index) => (
+                {(result.subdomains?.length ?? 0) > 0 ? (
+                  result.subdomains!.map((cert, index) => (
                     <SubdomainCard
                       key={index}
                       subdomain={cert}

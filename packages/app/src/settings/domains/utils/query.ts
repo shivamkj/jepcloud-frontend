@@ -34,13 +34,10 @@ export async function createDomain(domain: DomainData) {
 }
 
 export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
-  alert(JSON.stringify({ domainId, ...subdomain }))
-  // await post(`${apiUrl}/domain/new/temp`, {
-  //   name: subdomain.name
-  // })
-  // await queryClient.invalidateQueries({ queryKey: domainDetailsKey(domainId) })
-  // toast.success('Sub Domain added successfully', { id: 'd583' })
-  // navigate(routes.domains)
+  await post(`${apiUrl}/domain/sub`, { id: parseInt(domainId), ...subdomain })
+  await queryClient.invalidateQueries({ queryKey: domainDetailsKey(domainId as any as string) })
+  toast.success('Sub Domain added successfully', { id: 'd583' })
+  navigate(routes.toDomainDetails(domainId as any as string))
 }
 
 function getCred(domain: DomainData) {
@@ -55,35 +52,5 @@ function getCred(domain: DomainData) {
 }
 
 export function getDomainDetails(id: string) {
-  return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<any>(`${apiUrl}/domain/cert/${id}`) })
-}
-
-// Mock data for demonstration
-export const mockDomain: DomainDetails = {
-  id: '1',
-  name: 'example.com',
-  provider: 'Cloudflare',
-  subdomains: [
-    {
-      id: '101',
-      name: 'api.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-06-10T00:00:00Z',
-      expiresAt: '2023-09-10T00:00:00Z'
-    },
-    {
-      id: '102',
-      name: 'www.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-05-15T00:00:00Z',
-      expiresAt: '2023-08-15T00:00:00Z'
-    },
-    {
-      id: '103',
-      name: 'app.example.com',
-      sslIssuer: "Let's Encrypt",
-      issuedAt: '2023-07-01T00:00:00Z',
-      expiresAt: '2023-10-01T00:00:00Z'
-    }
-  ]
+  return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<DomainDetails>(`${apiUrl}/domain/${id}`) })
 }

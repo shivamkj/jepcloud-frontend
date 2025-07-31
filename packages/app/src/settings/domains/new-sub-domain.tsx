@@ -4,7 +4,6 @@
 import { Form, InferType, s, useForm } from 'core/form'
 import { RenderQueryPage } from 'core/react-query'
 import { useParams } from 'core/routing'
-import { wait } from 'core/utils'
 import { Earth } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
@@ -17,7 +16,7 @@ import { createSubDomain, getDomainDetails } from './utils/query'
 
 const subDomainData = s.object({
   name: s.string(),
-  isWildcard: s.boolean().optional()
+  wildcard: s.boolean().optional()
 })
 
 export type SubDomainData = InferType<typeof subDomainData>
@@ -31,10 +30,14 @@ export default function NewSubDomainForm() {
   const { register, formState } = formCtx.hooks
 
   async function handleSubmit(data: SubDomainData) {
-    setLoading(true)
-    await wait(1000)
-    createSubDomain(id, data)
-    setLoading(false)
+    try {
+      setLoading(true)
+      await createSubDomain(id, data)
+    } catch (error) {
+      throw error
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -60,7 +63,7 @@ export default function NewSubDomainForm() {
 
               <div className="flex justify-between">
                 <Label>Is WildCard Sub Domain</Label>
-                <Switch {...register('isWildcard')} />
+                <Switch {...register('wildcard')} />
               </div>
 
               <Button type="submit" disabled={formState.isSubmitting || formState.isSubmitSuccessful}>

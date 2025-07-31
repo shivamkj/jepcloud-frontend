@@ -9,19 +9,20 @@ export interface DomainListing {
 }
 
 export interface DomainDetails {
-  id: string
-  name: string
-  provider: string
-  subdomains: Subdomain[]
+  domain: {
+    name: string
+    provider: number
+  }
+  subdomains: Subdomain[] | undefined
 }
 
 export interface Subdomain {
   id: string
   name: string
   // SSL details
-  sslIssuer: string
-  issuedAt: string
-  expiresAt: string
+  issuer: number
+  issued: number
+  expires: number
 }
 
 export const DomainProvider = {
