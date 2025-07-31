@@ -23,12 +23,18 @@ interface RouterStore extends RouterState {
   setLocation: (state: RouterState) => void
 }
 
-let useRouterStore: UseBoundStore<StoreApi<RouterStore>>
+let useRouterStore: UseBoundStore<StoreApi<RouterStore>> | undefined
 
 export function initRouter(allRoutes: RouteObject[]) {
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  if (import.meta.env.DEV) {
+    // during dev, reload page when new route is added or removed
+    if (useRouterStore != null && useRouterStore.getState().allRoutes.length != allRoutes.length) {
+      window.location.reload()
+    }
+  }
+
   if (useRouterStore != null) {
-    console.warn('router already initialized')
+    if (import.meta.env.PROD) console.warn('router already initialized')
     return
   }
 
@@ -86,7 +92,7 @@ function triggerUpdateRouter(state: any) {
 }
 
 function updateRouter(state: any) {
-  const { setLocation, allRoutes } = useRouterStore.getState()
+  const { setLocation, allRoutes } = useRouterStore!.getState()
   const currentPath = window.location.pathname
   const { params, route } = findRoute(allRoutes, currentPath)
 
@@ -109,7 +115,7 @@ interface RouterProps {
 export function Router({ renderRoute }: RouterProps) {
   // TODO: remove in future after Oct 2025, if no issue observed in navigation
   // const currentPath = useRouterStore((s) => s.currentPath)
-  const currentRoute = useRouterStore((s) => s.currentRoute)
+  const currentRoute = useRouterStore!((s) => s.currentRoute)
 
   useEffect(() => {
     document.title = currentRoute.title
@@ -119,7 +125,7 @@ export function Router({ renderRoute }: RouterProps) {
 }
 
 export function useLocation<T = any>() {
-  const { currentPath, search, hash, state } = useRouterStore.getState()
+  const { currentPath, search, hash, state } = useRouterStore!.getState()
 
   return {
     pathname: currentPath,
@@ -130,7 +136,7 @@ export function useLocation<T = any>() {
 }
 
 export function useParams<T>(): T {
-  const { params } = useRouterStore.getState()
+  const { params } = useRouterStore!.getState()
 
   return params as T
 }
