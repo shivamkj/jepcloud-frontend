@@ -39,9 +39,11 @@ export const routeObjects: RouteObject[] = [
   Route(routes.newTeam, () => import('app/settings/teams/new-team'), 'New Team', settingsWrapper),
   Route(routes.addUserToTeam, () => import('app/settings/teams/add-user-to-team'), 'Add User', settingsWrapper),
   Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
+  // Domains
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.newDomain, () => import('app/settings/domains/new-domain'), 'New Domain', settingsWrapper),
   Route(routes.domainDetails, () => import('app/settings/domains/domain-details'), 'Details', settingsWrapper),
+  Route(routes.newSubDomain, () => import('app/settings/domains/new-sub-domain'), 'New SubDomain', settingsWrapper),
   // Environments
   Route(routes.environmentList, <ListEnvironmentsPage />, 'Environments', settingsWrapper),
   Route(routes.environmentCreate, <CreateEnvironmentPage />, 'New Environment', settingsWrapper),

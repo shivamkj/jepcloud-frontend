@@ -3,11 +3,12 @@
 
 import { routes } from 'app/shared/route-paths'
 import { apiUrl } from 'auth/auth'
-import { queryClient } from 'core/react-query'
-import { post } from 'core/request'
+import { queryClient, useQuery } from 'core/react-query'
+import { get, post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
+import { SubDomainData } from '../new-sub-domain'
 import { DomainDetails, DomainProvider } from './types'
 
 export const allDomainKey = ['domain']
@@ -17,7 +18,7 @@ export function domainKey(id: string) {
 }
 
 export function domainDetailsKey(id: string) {
-  return ['domain',  'cert', id]
+  return ['domain', 'cert', id]
 }
 
 export async function createDomain(domain: DomainData) {
@@ -32,6 +33,16 @@ export async function createDomain(domain: DomainData) {
   navigate(routes.domains)
 }
 
+export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
+  alert(JSON.stringify({ domainId, ...subdomain }))
+  // await post(`${apiUrl}/domain/new/temp`, {
+  //   name: subdomain.name
+  // })
+  // await queryClient.invalidateQueries({ queryKey: domainDetailsKey(domainId) })
+  // toast.success('Sub Domain added successfully', { id: 'd583' })
+  // navigate(routes.domains)
+}
+
 function getCred(domain: DomainData) {
   switch (domain.provider) {
     case DomainProvider.CLOUDFLARE:
@@ -41,6 +52,10 @@ function getCred(domain: DomainData) {
     default:
       throw new Error('invalid domain provider')
   }
+}
+
+export function getDomainDetails(id: string) {
+  return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<any>(`${apiUrl}/domain/cert/${id}`) })
 }
 
 // Mock data for demonstration

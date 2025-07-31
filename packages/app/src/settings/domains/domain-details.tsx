@@ -1,23 +1,23 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'auth/auth'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { get } from 'core/request'
-import { useParams } from 'core/routing'
+import { routes } from 'app/shared/route-paths'
+import { RenderQueryPage } from 'core/react-query'
+import { navigate, useParams } from 'core/routing'
 import { Globe, Search } from 'icons/lucide-react'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
 import { getProvider } from './domains-list'
-import { domainDetailsKey } from './utils/query'
+import { getDomainDetails } from './utils/query'
 import { SubdomainCard } from './utils/subdomain-card'
 
 export default function DomainDetails() {
   const { id } = useParams<{ id: string }>()
   // const subdomains = mockDomain.subdomains
 
-  const queryResult = useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get(`${apiUrl}/domain/cert/${id}`) })
+  const queryResult = getDomainDetails(id)
 
   const [searchTerm, setSearchTerm] = useState('')
   const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)
@@ -53,8 +53,9 @@ export default function DomainDetails() {
               <div className="mb-6 flex flex-col items-start justify-between sm:flex-row sm:items-center">
                 <h2 className="mb-2 flex items-center text-xl font-semibold sm:mb-0">
                   <Globe className="mr-2 size-5" />
-                  SSL Certificates
+                  Sub Domains & Certificates
                 </h2>
+                <Button onClick={() => navigate(routes.toNewSubDomain(id))}>Add New</Button>
               </div>
 
               <div className="relative mb-6">
@@ -84,6 +85,7 @@ export default function DomainDetails() {
             </Card>
           </div>
         </>
-      )}></RenderQueryPage>
+      )}
+    />
   )
 }

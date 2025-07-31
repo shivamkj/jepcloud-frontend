@@ -13,4 +13,6 @@
 - Show all outdated packages: `pnpm outdated -r`
 
 ### Notes
+
 - Don't use react-query mutation for react-hook-form submit handler.
+- For HMR (hot refresh), the file must export only react component, and not any other constant or object.
