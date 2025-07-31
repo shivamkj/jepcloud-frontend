@@ -23,9 +23,16 @@ export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Pr
       {expandedSubdomain === subdomain.id && (
         <div className="border-t p-4">
           <div className="space-y-4">
-            <div className="flex items-center">
-              <Shield className="mr-2 size-5" />
-              <h4 className="font-medium">SSL Certificate Details</h4>
+            <div className="flex justify-between">
+              <div className="flex items-center">
+                <Shield className="mr-2 size-5" />
+                <h4 className="font-medium">SSL Certificate Details</h4>
+              </div>
+
+              <Button size="sm" variant="outline" className="mr-2">
+                <RefreshCw className="mr-2 size-4" />
+                Renew Certificate
+              </Button>
             </div>
 
             <div className="grid grid-cols-3 gap-4 text-sm">
@@ -47,13 +54,6 @@ export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Pr
                   <span>{formatDistanceToNow(new Date(subdomain.expires * 1000), { addSuffix: true })}</span>
                 </div>
               </div>
-            </div>
-
-            <div className="pt-2">
-              <Button size="sm" variant="outline" className="mr-2">
-                <RefreshCw className="mr-2 size-4" />
-                Renew Certificate
-              </Button>
             </div>
           </div>
         </div>
