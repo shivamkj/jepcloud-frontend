@@ -11,9 +11,6 @@ export async function errorInterceptor(err: any): Promise<boolean> {
   if (authErr && err.status == 401) {
     await logout()
     return true
-  } else if (authErr && err.status == 403) {
-    // This shouldn't be triggered, as we check for token refresh before sending API call
-    console.warn('Error 403 received')
   }
   return false
 }
