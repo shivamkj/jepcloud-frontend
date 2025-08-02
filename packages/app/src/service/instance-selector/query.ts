@@ -110,7 +110,7 @@ export async function fetchInstanceTypes(category: string): Promise<Instance[]> 
 }
 
 export async function fetchAdvancedInstanceTypes(
-  provider: string,
+  provider: number,
   searchQuery: string | undefined
 ): Promise<Instance[]> {
   let instanceTypes = mockAdvancedInstanceTypes[provider]

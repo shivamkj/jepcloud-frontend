@@ -15,12 +15,12 @@ import { InstanceTypeCard } from './instance-type-card'
 import { fetchInstanceTypes } from './query'
 
 interface Props {
-  provider: string
+  cloud: number
   instanceType: string
   setInstanceType: (instanceType: string) => void
 }
 
-export function InstanceSelectorBase({ provider, instanceType, setInstanceType }: Props) {
+export function InstanceSelectorBase({ cloud, instanceType, setInstanceType }: Props) {
   const [selectedCategory, setSelectedCategory] = useState('shared')
   const [advancedMode, setAdvancedMode] = useState(false)
 
@@ -101,7 +101,7 @@ export function InstanceSelectorBase({ provider, instanceType, setInstanceType }
             </Tabs>
           </div>
         ) : (
-          <AdvancedInstanceSelector provider={provider} value={instanceType} onChange={setInstanceType} />
+          <AdvancedInstanceSelector cloud={cloud} value={instanceType} onChange={setInstanceType} />
         )}
       </div>
     </div>

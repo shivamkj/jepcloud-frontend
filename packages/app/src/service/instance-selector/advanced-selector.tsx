@@ -9,17 +9,17 @@ import { Input } from 'ui/inputs/input'
 import { fetchAdvancedInstanceTypes } from './query'
 
 interface Props {
-  provider: string
+  cloud: number
   value?: string
   onChange: (value: string) => void
 }
 
-export function AdvancedInstanceSelector({ provider, value, onChange }: Props) {
+export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
 
   const { data: instanceTypes = [], isLoading } = useQuery({
-    queryKey: ['advancedInstanceTypes', provider],
-    queryFn: () => fetchAdvancedInstanceTypes(provider, searchQuery)
+    queryKey: ['advancedInstanceTypes', cloud],
+    queryFn: () => fetchAdvancedInstanceTypes(cloud, searchQuery)
   })
 
   return (

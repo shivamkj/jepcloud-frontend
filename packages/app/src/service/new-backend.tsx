@@ -3,11 +3,12 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
-import { AsyncSelect } from 'core/components/async-select'
+import { getProject } from 'app/projects/components/query'
 import { Form, getFormContext, InferType, s, SubmitButton, useForm } from 'core/form'
-import { wait } from 'core/utils'
+import { RenderQueryPage } from 'core/react-query'
+import { getProjectId } from 'core/routing/custom_utils'
 import { SectionCard } from 'ui/basic/card'
-import { useController, UseFormReturn, useWatch } from 'ui/form'
+import { useController, UseFormReturn } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
@@ -16,7 +17,6 @@ import { InstanceSelectorBase } from './instance-selector/selector'
 const appDetail = s.object({
   id: s.string(),
   name: s.string(),
-  cloud: s.string(),
   instance: s.string(),
   ...envInput.shape
 })
@@ -24,6 +24,7 @@ const appDetail = s.object({
 type AppDetail = InferType<typeof appDetail>
 
 export default function NewBackendPage() {
+  const projectId = getProjectId()
   const formCtx = useForm<AppDetail>(appDetail)
   const { register } = formCtx.hooks
 
@@ -38,25 +39,9 @@ export default function NewBackendPage() {
           <Input label="ID" {...register('id')} />
           <Input label="Name" {...register('name')} />
         </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <AsyncSelect<AppDetail>
-            name="cloud"
-            label="Cloud"
-            queryKey={['cloudProvider']}
-            queryFn={async () => {
-              await wait(800)
-              return [
-                { label: 'AWS', value: 'aws' },
-                { label: 'Google Cloud', value: 'gcp' },
-                { label: 'Microsoft Azure', value: 'azure' }
-              ]
-            }}
-          />
-        </div>
       </SectionCard>
 
-      <InstanceSelector />
+      <InstanceSelector projectId={projectId} />
 
       <SectionCard title="Env Variable">
         <EnvVariableInput
@@ -81,9 +66,9 @@ export default function NewBackendPage() {
   )
 }
 
-function InstanceSelector() {
+function InstanceSelector({ projectId }: { projectId: number }) {
   const ctx = getFormContext<AppDetail>()
-  const cloud = useWatch({ control: ctx.hooks.control, name: 'cloud' })
+  const project = getProject(projectId)
 
   const {
     field: { onChange, value }
@@ -93,10 +78,16 @@ function InstanceSelector() {
     rules: ctx.schema.shape.instance
   })
 
-  if ((cloud as string | undefined) == null) return null
   return (
-    <SectionCard title="Instance Size">
-      <InstanceSelectorBase provider={cloud} instanceType={value} setInstanceType={(v) => onChange(v)} />
-    </SectionCard>
+    <RenderQueryPage
+      result={project}
+      render={(project) => {
+        return (
+          <SectionCard title="Instance Size">
+            <InstanceSelectorBase cloud={project.cloud} instanceType={value} setInstanceType={(v) => onChange(v)} />
+          </SectionCard>
+        )
+      }}
+    />
   )
 }
