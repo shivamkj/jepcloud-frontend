@@ -54,3 +54,12 @@ function getCred(domain: DomainData) {
 export function getDomainDetails(id: string) {
   return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<DomainDetails>(`${apiUrl}/domain/${id}`) })
 }
+
+export async function selectSubdomains() {
+  const subDomains = await get<{ id: string; name: string }[]>(`${apiUrl}/domain/select`)
+  const options = []
+  for (const domain of subDomains) {
+    options.push({ label: domain.name, value: domain.id })
+  }
+  return options
+}

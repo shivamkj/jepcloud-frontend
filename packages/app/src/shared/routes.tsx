@@ -27,6 +27,9 @@ export const routeObjects: RouteObject[] = [
   Route(routes.serviceLogs, () => import('app/service/logs'), 'Logs', serviceWrapper),
   Route(routes.serviceEnvVars, () => import('app/service/env-vars'), 'Env-Vars', serviceWrapper),
   Route(routes.serviceSettings, () => import('app/service/settings'), 'Settings', serviceWrapper),
+  // Load Balancers
+  Route(routes.loadBalancers, () => import('app/lb/load-balancers'), 'Load Balancer', homeWrapper),
+  Route(routes.newLoadBalancer, () => import('app/lb/new-load-balancer'), 'New Load Balancer', homeWrapper),
   // Env Vars
   Route(routes.envGroupList, () => import('app/env-vars/list-env-vars'), 'Env Groups', homeWrapper),
   Route(routes.envGroupView, () => import('app/env-vars/view-env-vars'), 'Env Groups', homeWrapper),

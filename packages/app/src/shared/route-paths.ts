@@ -25,6 +25,9 @@ export const routes = {
   toServiceEnvVars: (id: string) => `/:pid/service/${id}/env`,
   serviceSettings: '/:pid/service/:id/settings',
   toServiceSettings: (id: string) => `/:pid/service/${id}/settings`,
+  // Load Balancer
+  loadBalancers: `/:pid/lb`,
+  newLoadBalancer: `/:pid/lb/new`,
   // settings
   billing: '/:pid/settings/billing',
   // Users & Teams

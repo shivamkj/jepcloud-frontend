@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { settingsMenu } from 'app/settings'
+import { RrDatabase } from 'icons/rr/fi-rr-database'
 import { RrModule } from 'icons/rr/fi-rr-module'
 import { RrPulse } from 'icons/rr/fi-rr-pulse'
 import { RrWindowAlt } from 'icons/rr/fi-rr-window-alt'
@@ -13,5 +14,6 @@ export const homeSidebarMenus: NestedMenu[] = [
   { name: 'Services', icon: <RrWindowAlt />, id: routes.servicesList },
   { name: 'Env Groups', icon: <RrPulse />, id: routes.envGroupList },
   { name: 'Global Events', icon: <RrWorkflowSetting />, id: routes.eventsList },
+  { name: 'Load Balancer', icon: <RrDatabase />, id: routes.loadBalancers },
   { name: 'Settings', icon: <RrModule />, id: '#settings', innerMenus: settingsMenu }
 ]
