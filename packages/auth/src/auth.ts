@@ -5,8 +5,7 @@ import { create } from 'core/lib'
 import { queryClient, UseMutationOptions, UseQueryOptions } from 'core/react-query'
 import { deletes, get } from 'core/request'
 import { withRetry } from 'core/retry'
-
-export const apiUrl = import.meta.env.PUBLIC_API_URL as string
+import { authUrl } from './utils/helpers'
 
 export interface UserDetails {
   id: number
@@ -43,7 +42,7 @@ export const userQueryKey = ['user']
 
 export const userQueryArgs: UseQueryOptions<UserDetails> = {
   queryKey: userQueryKey,
-  queryFn: () => get<UserDetails>(`${apiUrl}/auth/user`)
+  queryFn: () => get<UserDetails>(`${authUrl}/auth/user`)
 }
 
 export const logoutMutationArgs: UseMutationOptions = {
@@ -76,7 +75,7 @@ export async function logout() {
 }
 
 async function logoutApi() {
-  await deletes(`${apiUrl}/secure/logout`)
+  await deletes(`${authUrl}/secure/logout`)
 }
 
 export function postLogout() {

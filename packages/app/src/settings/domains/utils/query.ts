@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { apiUrl } from 'auth/auth'
 import { queryClient, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
 import { navigate } from 'core/routing'

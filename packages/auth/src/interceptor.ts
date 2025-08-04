@@ -4,7 +4,8 @@
 import { put, type RequestConfig } from 'core/request'
 import { getProjectId } from 'core/routing/custom_utils'
 import { InternalError } from 'core/utils'
-import { apiUrl, logout, saveToken, useAuth } from './auth'
+import { logout, saveToken, useAuth } from './auth'
+import { authUrl } from './utils/helpers'
 
 export async function errorInterceptor(err: any): Promise<boolean> {
   const authErr = err instanceof InternalError
@@ -36,7 +37,7 @@ export async function requestInterceptor(request: RequestConfig): Promise<Reques
 }
 
 async function refreshSession(projectId: number) {
-  const accessToken = await put<string>(`${apiUrl}/secure/refresh`, undefined, {
+  const accessToken = await put<string>(`${authUrl}/secure/refresh`, undefined, {
     query: { pId: projectId.toString() }
   })
   saveToken(projectId, accessToken)
