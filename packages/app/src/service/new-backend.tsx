@@ -3,9 +3,9 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
-import { getProject } from 'app/projects/components/query'
+import { getProjectApi, projectKey } from 'app/projects/components/query'
 import { Form, getFormContext, InferType, s, SubmitButton, useForm } from 'core/form'
-import { RenderQueryPage } from 'core/react-query'
+import { RenderQueryPage, useQuery } from 'core/react-query'
 import { getProjectId } from 'core/routing/custom_utils'
 import { SectionCard } from 'ui/basic/card'
 import { useController, UseFormReturn } from 'ui/form'
@@ -68,7 +68,7 @@ export default function NewBackendPage() {
 
 function InstanceSelector({ projectId }: { projectId: number }) {
   const ctx = getFormContext<AppDetail>()
-  const project = getProject(projectId)
+  const project = useQuery({ queryKey: projectKey(projectId), queryFn: () => getProjectApi() })
 
   const {
     field: { onChange, value }

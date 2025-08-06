@@ -15,4 +15,5 @@
 ### Notes
 
 - Don't use react-query mutation for react-hook-form submit handler.
+- Don't export warpped react-query function, becomes difficult to change option at sepcific instance, export api and keys only instead. This gives consumer flexibility to change option easily when required.
 - For HMR (hot refresh), the file must export only react component, and not any other constant or object.
