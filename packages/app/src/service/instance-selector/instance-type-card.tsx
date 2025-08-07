@@ -25,20 +25,20 @@ export function InstanceTypeCard({ instance, isSelected }: InstanceTypeCardProps
 
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className="text-sm font-medium text-gray-900">{instance.name}</h3>
+          <h3 className="text-sm font-medium text-gray-900">{instance.type}</h3>
           <div className="mt-1 space-y-0.5 text-xs text-gray-800">
             <div className="flex justify-between gap-2">
-              <span>CPU: {instance.specs.cpu}</span>
+              <span>CPU: {instance.cpu}</span>
               <span className="text-gray-300">|</span>
-              <span>RAM: {instance.specs.memory}</span>
+              <span>RAM: {instance.memory}</span>
             </div>
           </div>
         </div>
       </div>
 
       <div className="mt-2 flex items-center justify-between border-t border-gray-100 pt-2">
-        <div className="text-xs text-gray-800">${instance.price.hourly.toFixed(3)}/hr</div>
-        <div className="text-xs text-gray-900">~${instance.price.monthly}/mo</div>
+        <div className="text-xs text-gray-800">${instance.price.toFixed(2)}/hr</div>
+        <div className="text-xs text-gray-900">~${(instance.price * 720).toFixed(2)}/mo</div>
       </div>
     </div>
   )

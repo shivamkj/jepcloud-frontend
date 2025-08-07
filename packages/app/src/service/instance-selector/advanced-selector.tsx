@@ -71,10 +71,10 @@ export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
                       key={instance.id}
                       className={value === instance.id ? 'bg-gray-10 text-xs' : 'text-xs'}
                       onClick={() => onChange(instance.id)}>
-                      <td className="font-semibold">{instance.name}</td>
-                      <td>{instance.specs.cpu}</td>
-                      <td>{instance.specs.memory}</td>
-                      <td>${instance.price.hourly.toFixed(3)}/hr</td>
+                      <td className="font-semibold">{instance.type}</td>
+                      <td>{instance.cpu}</td>
+                      <td>{instance.memory}</td>
+                      <td>${instance.price.toFixed(2)}/hr</td>
                       <td className="text-center">
                         <input type="radio" checked={value === instance.id} onChange={() => onChange(instance.id)} />
                       </td>

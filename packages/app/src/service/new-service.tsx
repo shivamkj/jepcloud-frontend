@@ -6,7 +6,7 @@ import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
 import { getProjectApi, projectKey } from 'app/projects/components/query'
 import { Form, getFormContext, InferType, s, SubmitButton, useForm } from 'core/form'
 import { RenderQueryPage, useQuery } from 'core/react-query'
-import { getProjectId } from 'core/routing/custom_utils'
+import { getProjectId } from 'core/routing/custom-utils'
 import { SectionCard } from 'ui/basic/card'
 import { useController, UseFormReturn } from 'ui/form'
 import { Input } from 'ui/inputs/input'
@@ -84,7 +84,12 @@ function InstanceSelector({ projectId }: { projectId: number }) {
       render={(project) => {
         return (
           <SectionCard title="Instance Size">
-            <InstanceSelectorBase cloud={project.cloud} instanceType={value} setInstanceType={(v) => onChange(v)} />
+            <InstanceSelectorBase
+              cloud={project.cloud}
+              region={project.region}
+              instanceType={value}
+              setInstanceType={onChange}
+            />
           </SectionCard>
         )
       }}

@@ -3,7 +3,7 @@
 
 import { useEffect } from 'react'
 import { create, StoreApi, UseBoundStore } from 'zustand'
-import { getProjectId } from './custom_utils'
+import { getProjectId } from './custom-utils'
 import { findRoute, RouteObject } from './route-utils'
 
 export { Link, Navigate } from './components'
@@ -72,7 +72,7 @@ export function navigate(to: NavigateTo, options?: NavigateOptions) {
 
   if (to.startsWith('/:pid')) {
     const projectId = getProjectId()
-    if (projectId == 0) throw new Error(`invalid path to naviagate, project ID, not set, path: ${to}`)
+    if (projectId == 0) throw new Error(`invalid path to navigate, project ID, not set, path: ${to}`)
     to = to.replace(':pid', projectId.toString())
   }
 

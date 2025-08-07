@@ -33,8 +33,6 @@ export default function NewSubDomainForm() {
     try {
       setLoading(true)
       await createSubDomain(id, data)
-    } catch (error) {
-      throw error
     } finally {
       setLoading(false)
     }

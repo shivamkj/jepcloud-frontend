@@ -20,7 +20,7 @@ export function clusterRequest(params: ConfigureCluster): any {
 }
 
 export function getCloudParam(cloud: number, params: ConfigureCluster): any {
-  if (cloud == 1) return params.cloudDetails?.aws
+  if (cloud == 1) return params.cloudDetails.aws
   throw new Error('unknown cloud')
 }
 

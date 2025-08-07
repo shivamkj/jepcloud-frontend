@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { put, type RequestConfig } from 'core/request'
-import { getProjectId } from 'core/routing/custom_utils'
+import { getProjectId } from 'core/routing/custom-utils'
 import { InternalError } from 'core/utils'
 import { logout, saveToken, useAuth } from './auth'
 import { authUrl } from './utils/helpers'

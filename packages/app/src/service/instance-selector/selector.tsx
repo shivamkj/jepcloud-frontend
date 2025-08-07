@@ -16,18 +16,19 @@ import { fetchInstanceTypes } from './query'
 
 interface Props {
   cloud: number
+  region: number
   instanceType: string
   setInstanceType: (instanceType: string) => void
 }
 
-export function InstanceSelectorBase({ cloud, instanceType, setInstanceType }: Props) {
-  const [selectedCategory, setSelectedCategory] = useState('shared')
+export function InstanceSelectorBase({ instanceType, setInstanceType, ...params }: Props) {
+  const [selectedCategory, setSelectedCategory] = useState('1')
   const [advancedMode, setAdvancedMode] = useState(false)
 
   // Fetch instance types based on the selected category
   const { data: instanceTypes, isLoading } = useQuery({
     queryKey: ['instanceTypes', selectedCategory],
-    queryFn: () => fetchInstanceTypes(selectedCategory)
+    queryFn: () => fetchInstanceTypes(params.cloud, params.region, selectedCategory)
   })
 
   function handleCategoryChange(category: string) {
@@ -101,7 +102,7 @@ export function InstanceSelectorBase({ cloud, instanceType, setInstanceType }: P
             </Tabs>
           </div>
         ) : (
-          <AdvancedInstanceSelector cloud={cloud} value={instanceType} onChange={setInstanceType} />
+          <AdvancedInstanceSelector cloud={params.cloud} value={instanceType} onChange={setInstanceType} />
         )}
       </div>
     </div>

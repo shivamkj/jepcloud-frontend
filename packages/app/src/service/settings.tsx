@@ -6,15 +6,15 @@ import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { Switch } from 'ui/inputs/switch'
-import { InstanceSelector } from './instance-selector'
 import { InstanceTypeCard } from './instance-selector/instance-type-card'
+import { Instance } from './instance-selector/query'
 
-const selectedInstance = {
+const selectedInstance: Instance = {
   id: 'shared-1',
-  name: 'Shared XS',
-  specs: { cpu: '1 vCPU', memory: '1 GB', storage: '20 GB SSD' },
-  price: { hourly: 0.0025, monthly: 1.8 },
-  provider: 'Multi-cloud'
+  type: 'Shared XS',
+  cpu: '1 vCPU',
+  memory: '1 GB',
+  price: 0.0025
 }
 
 export default function Settings() {
@@ -46,7 +46,7 @@ export function EditInstanceSize() {
 
       {edit && (
         <div className="p-6">
-          <InstanceSelector />
+          {/* <InstanceSelector /> */}
 
           <div className="mt-4 space-x-2 text-right">
             <Button onClick={(_) => setEdit(false)}>Cancel</Button>

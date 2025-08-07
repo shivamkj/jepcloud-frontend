@@ -5,6 +5,6 @@ import { useLocation } from '.'
 
 export function getProjectId() {
   const { pathname } = useLocation()
-  const match = pathname.match(/^\/(\d+)\//)
+  const match = /^\/(\d+)\//.exec(pathname)
   return match ? parseInt(match[1], 10) : 0
 }

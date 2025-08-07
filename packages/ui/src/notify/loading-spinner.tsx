@@ -1,3 +1,6 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
 import { Loader2 } from 'icons/lucide-react'
 import { clsx, clsxJoin } from 'ui/utils'
 
@@ -23,8 +26,8 @@ export function LoadingSpinner({
 }: LoadingSpinnerProps) {
   const spinnerContent = (
     <div className="flex flex-col items-center justify-center space-y-3">
-      <Loader2 className={clsx('text-primary animate-spin', sizeClasses[size])} />
-      {message && <p className="text-muted-foreground animate-pulse text-sm font-medium">{message}</p>}
+      <Loader2 className={clsx('animate-spin text-primary-700', sizeClasses[size])} />
+      {message && <p className="animate-pulse text-sm font-medium">{message}</p>}
     </div>
   )
 
@@ -36,7 +39,7 @@ export function LoadingSpinner({
           'bg-background/80 backdrop-blur-sm',
           className
         )}>
-        <div className="bg-card rounded-lg border p-8 shadow-lg">{spinnerContent}</div>
+        <div className="rounded-lg border p-8 shadow-lg">{spinnerContent}</div>
       </div>
     )
   }
@@ -44,8 +47,8 @@ export function LoadingSpinner({
   if (variant === 'inline') {
     return (
       <div className={clsx('flex items-center space-x-2', className)}>
-        <Loader2 className={clsx('text-primary animate-spin', sizeClasses[size])} />
-        {message && <span className="text-muted-foreground text-sm">{message}</span>}
+        <Loader2 className={clsx('animate-spin text-primary-700', sizeClasses[size])} />
+        {message && <span className="text-sm">{message}</span>}
       </div>
     )
   }
