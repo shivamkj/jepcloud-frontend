@@ -7,20 +7,21 @@ import { useState } from 'react'
 import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
 import { SelectedInstance } from '../new-service'
-import { fetchAdvancedInstanceTypes } from './query'
+import { searchInstances } from './query'
 
 interface Props {
   cloud: number
+  region: number
   value?: SelectedInstance
   onChange: (value: SelectedInstance) => void
 }
 
-export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
+export function AdvancedInstanceSelector({ value, onChange, ...params }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
 
-  const { data: instanceTypes = [], isLoading } = useQuery({
-    queryKey: ['advancedInstanceTypes', cloud],
-    queryFn: () => fetchAdvancedInstanceTypes(cloud, searchQuery)
+  const { data: instanceTypes, isLoading } = useQuery({
+    queryKey: ['advancedInstanceTypes', params.cloud, searchQuery],
+    queryFn: () => searchInstances(params.cloud, params.region, searchQuery)
   })
 
   return (
@@ -60,14 +61,14 @@ export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
                       Loading instance types...
                     </td>
                   </tr>
-                ) : instanceTypes.length === 0 ? (
+                ) : (instanceTypes?.length ?? 0) == 0 ? (
                   <tr>
                     <td colSpan={5} className="text-center text-gray-500">
                       No instance types found matching your search.
                     </td>
                   </tr>
                 ) : (
-                  instanceTypes.map((instance) => (
+                  instanceTypes!.map((instance) => (
                     <tr
                       key={instance.id}
                       className={value?.id == instance.id ? 'bg-gray-10 text-xs' : 'text-xs'}

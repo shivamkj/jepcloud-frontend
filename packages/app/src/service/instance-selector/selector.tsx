@@ -98,7 +98,12 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
             </Tabs>
           </div>
         ) : (
-          <AdvancedInstanceSelector cloud={params.cloud} value={instanceType} onChange={setInstanceType} />
+          <AdvancedInstanceSelector
+            cloud={params.cloud}
+            region={params.region}
+            value={instanceType}
+            onChange={setInstanceType}
+          />
         )}
       </div>
     </div>
