@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import ServicesList from 'app/home/list-services'
+import ServicesList from 'app/service/list-services'
 import { serviceWrapper } from 'app/service'
 import { settingsWrapper, settingsWrapperMd } from 'app/settings'
 import { CreateEnvironmentPage } from 'app/settings/environement/create-environment'
@@ -21,7 +21,7 @@ export const routeObjects: RouteObject[] = [
   ...authRouteObjects,
   Route(routes.servicesList, <ServicesList />, 'Services', homeWrapper),
   // App Services
-  Route(routes.newService, () => import('app/service/new-backend'), 'New Backend', homeWrapper),
+  Route(routes.newService, () => import('app/service/new-service'), 'New Backend', homeWrapper),
   Route(routes.serviceDetails, () => import('app/service/events-list'), 'Service', serviceWrapper),
   Route(routes.serviceMetrics, () => import('app/service/metrics'), 'Metrics', serviceWrapper),
   Route(routes.serviceLogs, () => import('app/service/logs'), 'Logs', serviceWrapper),
