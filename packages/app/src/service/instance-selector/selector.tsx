@@ -18,8 +18,8 @@ import { fetchInstanceTypes } from './query'
 interface Props {
   cloud: number
   region: number
-  instanceType: SelectedInstance
-  setInstanceType: (type: SelectedInstance | {}) => void
+  instanceType: SelectedInstance | undefined
+  setInstanceType: (type: SelectedInstance | undefined) => void
 }
 
 export function InstanceSelectorBase({ instanceType, setInstanceType, ...params }: Props) {
@@ -34,7 +34,7 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
 
   function onAdvanceChange(value: boolean) {
     setAdvancedMode(value)
-    setInstanceType({}) // Reset instance type when advance mode changes
+    setInstanceType(undefined) // Reset instance type when advance mode changes
   }
 
   return (

@@ -9,8 +9,8 @@ import { get } from 'core/request'
 export interface Instance {
   id: number
   type: string
-  cpu: string
-  memory: string
+  cpu: number
+  memory: number
   price: number
 }
 

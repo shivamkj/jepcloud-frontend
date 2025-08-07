@@ -10,10 +10,10 @@ import { InstanceTypeCard } from './instance-selector/instance-type-card'
 import { Instance } from './instance-selector/query'
 
 const selectedInstance: Instance = {
-  id: 'shared-1',
+  id: 102,
   type: 'Shared XS',
-  cpu: '1 vCPU',
-  memory: '1 GB',
+  cpu: 1,
+  memory: 1,
   price: 0.0025
 }
 

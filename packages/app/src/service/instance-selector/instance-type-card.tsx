@@ -28,9 +28,9 @@ export function InstanceTypeCard({ instance, isSelected }: InstanceTypeCardProps
           <h3 className="text-sm font-medium text-gray-900">{instance.type}</h3>
           <div className="mt-1 space-y-0.5 text-xs text-gray-800">
             <div className="flex justify-between gap-2">
-              <span>CPU: {instance.cpu}</span>
+              <span>CPU: {instance.cpu} vCPU</span>
               <span className="text-gray-300">|</span>
-              <span>RAM: {instance.memory}</span>
+              <span>RAM: {instance.memory} GB</span>
             </div>
           </div>
         </div>
