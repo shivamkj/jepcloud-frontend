@@ -10,6 +10,7 @@ import { Switch } from 'ui/inputs/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'ui/interactive/tabs'
 import { Separator } from 'ui/utils/separator'
 import { instanceCategories } from '.'
+import { SelectedInstance } from '../new-service'
 import { AdvancedInstanceSelector } from './advanced-selector'
 import { InstanceTypeCard } from './instance-type-card'
 import { fetchInstanceTypes } from './query'
@@ -17,8 +18,8 @@ import { fetchInstanceTypes } from './query'
 interface Props {
   cloud: number
   region: number
-  instanceType: string
-  setInstanceType: (instanceType: string) => void
+  instanceType: SelectedInstance
+  setInstanceType: (type: SelectedInstance | {}) => void
 }
 
 export function InstanceSelectorBase({ instanceType, setInstanceType, ...params }: Props) {
@@ -31,14 +32,9 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
     queryFn: () => fetchInstanceTypes(params.cloud, params.region, selectedCategory)
   })
 
-  function handleCategoryChange(category: string) {
-    setSelectedCategory(category)
-    setInstanceType('') // Reset instance type when category changes
-  }
-
   function onAdvanceChange(value: boolean) {
     setAdvancedMode(value)
-    setInstanceType('') // Reset instance type when advance mode changes
+    setInstanceType({}) // Reset instance type when advance mode changes
   }
 
   return (
@@ -60,7 +56,7 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
       <div className="p-6">
         {!advancedMode ? (
           <div className="space-y-4">
-            <Tabs defaultValue={selectedCategory} onValueChange={handleCategoryChange}>
+            <Tabs defaultValue={selectedCategory} onValueChange={setSelectedCategory}>
               <TabsList className="mb-4 grid grid-cols-4">
                 {instanceCategories.map((category) => (
                   <TabsTrigger key={category.id} value={category.id}>
@@ -90,8 +86,8 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
                             type="button"
                             key={instance.id}
                             className="relative disabled:opacity-50"
-                            onClick={() => setInstanceType(instance.id)}>
-                            <InstanceTypeCard instance={instance} isSelected={instanceType === instance.id} />
+                            onClick={() => setInstanceType({ id: instance.id, name: instance.type })}>
+                            <InstanceTypeCard instance={instance} isSelected={instanceType?.id == instance.id} />
                           </button>
                         ))}
                       </div>

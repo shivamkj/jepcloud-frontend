@@ -6,12 +6,13 @@ import { Search } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
+import { SelectedInstance } from '../new-service'
 import { fetchAdvancedInstanceTypes } from './query'
 
 interface Props {
   cloud: number
-  value?: string
-  onChange: (value: string) => void
+  value?: SelectedInstance
+  onChange: (value: SelectedInstance) => void
 }
 
 export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
@@ -69,14 +70,18 @@ export function AdvancedInstanceSelector({ cloud, value, onChange }: Props) {
                   instanceTypes.map((instance) => (
                     <tr
                       key={instance.id}
-                      className={value === instance.id ? 'bg-gray-10 text-xs' : 'text-xs'}
-                      onClick={() => onChange(instance.id)}>
+                      className={value?.id == instance.id ? 'bg-gray-10 text-xs' : 'text-xs'}
+                      onClick={() => onChange({ id: instance.id, name: instance.type })}>
                       <td className="font-semibold">{instance.type}</td>
                       <td>{instance.cpu}</td>
                       <td>{instance.memory}</td>
                       <td>${instance.price.toFixed(2)}/hr</td>
                       <td className="text-center">
-                        <input type="radio" checked={value === instance.id} onChange={() => onChange(instance.id)} />
+                        <input
+                          type="radio"
+                          checked={value?.id == instance.id}
+                          onChange={() => onChange({ id: instance.id, name: instance.type })}
+                        />
                       </td>
                     </tr>
                   ))

@@ -14,10 +14,17 @@ import { Label } from 'ui/inputs/label'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { InstanceSelectorBase } from './instance-selector/selector'
 
+const selectedInstance = s.object({
+  id: s.number(),
+  name: s.string()
+})
+
+export type SelectedInstance = InferType<typeof selectedInstance>
+
 const appDetail = s.object({
   id: s.string(),
   name: s.string(),
-  instance: s.string(),
+  instance: selectedInstance,
   ...envInput.shape
 })
 

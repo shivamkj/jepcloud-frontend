@@ -7,7 +7,7 @@ import { get } from 'core/request'
 // Mock data for instance types
 
 export interface Instance {
-  id: string
+  id: number
   type: string
   cpu: string
   memory: string
