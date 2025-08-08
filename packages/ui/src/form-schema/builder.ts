@@ -111,12 +111,6 @@ export function number() {
 // Boolean Builder
 export class BooleanBuilder extends BaseSchemaBuilder<boolean> implements BooleanSchema {
   readonly type = 'boolean' as const
-  default?: boolean
-
-  withDefault(value: boolean) {
-    this.default = value
-    return this
-  }
 }
 
 export function boolean() {
@@ -127,16 +121,10 @@ export function boolean() {
 export class ArrayBuilder<T extends SchemaType> extends BaseSchemaBuilder<InferType<T>[]> implements ArraySchema<T> {
   readonly type = 'array' as const
   readonly itemType: T
-  default?: any[]
 
   constructor(itemType: T) {
     super()
     this.itemType = itemType
-  }
-
-  withDefault(items: InferType<T>[]) {
-    this.default = items
-    return this
   }
 }
 
