@@ -24,7 +24,7 @@ export async function searchInstances(
   region: number,
   searchQuery: string | undefined
 ): Promise<Instance[] | null> {
-  if (searchQuery == undefined || searchQuery == '' || searchQuery.length > 2) {
+  if (searchQuery == undefined || searchQuery == '' || searchQuery.length < 2) {
     return []
   }
   return get<Instance[] | null>(`${apiUrl}/cloud/s-instances/${cloud}/${region}/${searchQuery}`)
