@@ -19,7 +19,11 @@ export async function fetchInstanceTypes(cloud: number, region: number, category
   return get<Instance[]>(`${apiUrl}/cloud/instances/${cloud}/${region}/${category}`)
 }
 
-export async function searchInstances(cloud: number, region: number, searchQuery: string): Promise<Instance[] | null> {
+export async function searchInstances(
+  cloud: number,
+  region: number,
+  searchQuery: string | undefined
+): Promise<Instance[] | null> {
   if (searchQuery == undefined || searchQuery == '' || searchQuery.length > 2) {
     return []
   }
