@@ -5,7 +5,7 @@ import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
-import { deletes } from 'core/request'
+import { deletes, get } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
@@ -15,8 +15,7 @@ import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
-import { allEnvironmentKey, fetchEnvironments } from './utils/query'
-import { EnvListing } from './utils/schema'
+import { allEnvironmentKey, EnvListing } from './utils/schema'
 
 async function deleteEnv(envId: number) {
   await deletes(`${apiUrl}/env/${envId}`)
@@ -25,7 +24,7 @@ async function deleteEnv(envId: number) {
 }
 
 export function ListEnvironmentsPage() {
-  const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: fetchEnvironments })
+  const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: () => get<EnvListing[]>(`${apiUrl}/env`) })
 
   return (
     <div className="container mx-auto px-4 py-8">

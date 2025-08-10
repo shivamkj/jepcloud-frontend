@@ -22,10 +22,9 @@ interface Props {
   registry?: RegistryDetails
   isNew?: boolean
   onSubmit: (data: RegistryDetails) => Promise<void>
-  onCancel?: () => void
 }
 
-export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Props) {
+export function RegistryForm({ registry, isNew = false, onSubmit }: Props) {
   const [isEditing, setIsEditing] = useState(isNew)
   const readOnly = !isEditing && !isNew
 
@@ -47,7 +46,6 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
     if (isNew) navigate(routes.registryList)
     else setIsEditing(false)
     formHook.reset()
-    onCancel?.()
   }
 
   return (
@@ -60,22 +58,22 @@ export function RegistryForm({ registry, isNew = false, onSubmit, onCancel }: Pr
         <CardContent className="space-y-6">
           <Input label="Registry Name" readOnly={readOnly} {...register('name')} />
 
-          <Select<RegistryDetails> name="type" label="Registry Type" readOnly={readOnly} options={registryTypes} />
+          <Select<RegistryDetails> name="provider" label="Registry Type" readOnly={readOnly} options={registryTypes} />
 
           <Input label="Registry URL" readOnly={readOnly} {...register('url')} />
 
           <div className="flex items-center gap-2">
             <Label htmlFor="isPrivate">Private Registry</Label>
-            <Switch readOnly={readOnly} {...register('isPrivate')} />
+            <Switch readOnly={readOnly} {...register('private')} />
           </div>
 
           <DependentField<RegistryDetails>
-            fieldNames={['userName', 'token']}
-            watch={[['isPrivate'], (isPrivate) => isPrivate == true]}
+            fieldNames={['tokenId', 'secret']}
+            watch={[['private'], (isPrivate) => isPrivate == true]}
             render={() => (
               <>
-                <Input label="Username" readOnly={readOnly} {...register('userName')} />
-                <SecretInput label="Password / Access Token" readOnly={readOnly} {...register('token')} />
+                <Input label="Username" readOnly={readOnly} {...register('tokenId')} />
+                <SecretInput label="Password / Access Token" readOnly={readOnly} {...register('secret')} />
               </>
             )}
           />

@@ -23,7 +23,6 @@ interface Props {
   environment?: EnvDetail
   isNew?: boolean
   onSubmit: (data: EnvDetail) => Promise<void>
-  onCancel?: () => void
 }
 
 export function EnvironmentForm({ isNew = false, ...props }: Props) {
@@ -49,7 +48,6 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
     if (isNew) navigate(routes.environmentList)
     else setIsEditing(false)
     formHook.reset()
-    props.onCancel?.()
   }
 
   return (

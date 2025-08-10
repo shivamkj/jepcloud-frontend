@@ -1,38 +1,29 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryClient, RenderQueryPage, useMutation, useQuery } from 'core/react-query'
+import { apiUrl } from 'app/shared/helpers'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { get, put } from 'core/request'
 import { useParams } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
-import { fetchRegistry, registryKey, updateRegistry } from './utils/query'
-import { RegistryDetails } from './utils/schema'
+import { allRegistryKey, RegistryDetails, registryKey } from './utils/schema'
 
 export function ViewRegistryPage() {
-  const { id } = useParams<{ id: string }>()
+  const params = useParams<{ id: string }>()
+  const id = parseInt(params.id)
 
-  const queryResult = useQuery({ queryKey: registryKey(id), queryFn: () => fetchRegistry(id), enabled: !!id })
+  const queryResult = useQuery({ queryKey: registryKey(id), queryFn: () => get<RegistryDetails>(`${apiUrl}/cr/${id}`) })
 
-  const updateMutation = useMutation({
-    mutationFn: (data: RegistryDetails) => updateRegistry(id, data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: registryKey(id) })
-  })
-
-  async function handleSubmit(data: RegistryDetails) {
-    await updateMutation.mutateAsync(data)
+  async function onUpdate(data: RegistryDetails) {
+    await put<undefined>(`${apiUrl}/cr`, { id, ...data })
+    await queryClient.invalidateQueries({ queryKey: allRegistryKey })
   }
 
   return (
     <RenderQueryPage<RegistryDetails | undefined>
       result={queryResult}
       render={(registry) => {
-        return (
-          <RegistryForm
-            registry={registry}
-            onSubmit={handleSubmit}
-            // Reset any pending changes
-            onCancel={() => updateMutation.reset()}
-          />
-        )
+        return <RegistryForm registry={registry} onSubmit={onUpdate} />
       }}
     />
   )

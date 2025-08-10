@@ -1,23 +1,20 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { queryClient, useMutation } from 'core/react-query'
+import { queryClient } from 'core/react-query'
+import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
-import { allRegistryKey, createRegistry } from './utils/query'
-import { RegistryDetails } from './utils/schema'
+import { allRegistryKey, RegistryDetails } from './utils/schema'
 
 export function CreateRegistryPage() {
-  const mutation = useMutation({
-    mutationFn: (data: RegistryDetails) => createRegistry(data),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: allRegistryKey })
-      navigate(routes.registryList)
-    }
-  })
+  async function onCreateRegistry(data: RegistryDetails) {
+    await post<number>(`${apiUrl}/cr`, data)
+    await queryClient.invalidateQueries({ queryKey: allRegistryKey })
+    navigate(routes.registryList)
+  }
 
-  return (
-    <RegistryForm isNew={true} onSubmit={mutation.mutateAsync as unknown as (data: RegistryDetails) => Promise<void>} />
-  )
+  return <RegistryForm isNew={true} onSubmit={onCreateRegistry} />
 }

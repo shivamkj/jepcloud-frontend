@@ -1,20 +1,30 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage, useQuery } from 'core/react-query'
+import { confirmDelete } from 'core/components/confirm-delete'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { deletes, get } from 'core/request'
 import { navigate } from 'core/routing'
+import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
-import { allRegistryKey, fetchRegistries } from './utils/query'
-import { RegistryListing } from './utils/schema'
+import { allRegistryKey, RegistryListing, registryProviders } from './utils/schema'
+
+async function deleteRegistry(id: number) {
+  await deletes(`${apiUrl}/cr/${id}`)
+  toast.success('Container Registry Deleted')
+  await queryClient.refetchQueries({ queryKey: allRegistryKey })
+}
 
 export default function ListRegistriesPage() {
-  const queryResult = useQuery({ queryKey: allRegistryKey, queryFn: fetchRegistries })
+  const queryResult = useQuery({ queryKey: allRegistryKey, queryFn: () => get<RegistryListing[]>(`${apiUrl}/cr`) })
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -46,15 +56,21 @@ export default function ListRegistriesPage() {
                     <tr key={registry.id}>
                       <td className="font-medium">{registry.name}</td>
                       <td>
-                        <Badge>{registry.isPrivate ? 'Private' : 'Public'}</Badge>
+                        <Badge>{registry.private ? 'Private' : 'Public'}</Badge>
                       </td>
-                      <td>{registry.type}</td>
+                      <td>{registryProviders[registry.provider]}</td>
                       <td className="text-right">
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => navigate(routes.toRegistryDetail(registry.id))}>
                           View Details <RrAngleSmallRight className="ml-2 size-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => confirmDelete(() => deleteRegistry(registry.id), 'Container Registry', '')}>
+                          <RrTrash className="size-4" />
                         </Button>
                       </td>
                     </tr>

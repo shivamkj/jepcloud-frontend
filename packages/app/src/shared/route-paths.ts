@@ -52,7 +52,7 @@ export const routes = {
   registryList: '/:pid/registries',
   registryCreate: '/:pid/registry/new',
   registryView: '/:pid/registry/:id',
-  toRegistryDetail: (id: string) => `/:pid/registry/${id}`,
+  toRegistryDetail: (id: number) => `/:pid/registry/${id}`,
   // Projects
   createProject: `/project/new/create`,
   configureCluster: `/project/new/configure`,

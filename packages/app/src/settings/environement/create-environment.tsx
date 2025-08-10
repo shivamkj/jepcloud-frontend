@@ -1,15 +1,16 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
+import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { EnvironmentForm } from './utils/environment-form'
-import { allEnvironmentKey, createEnvironment } from './utils/query'
-import { EnvDetail } from './utils/schema'
+import { allEnvironmentKey, EnvDetail } from './utils/schema'
 
 async function onCreateFormSubmit(data: EnvDetail) {
-  await createEnvironment(data)
+  await post<number>(`${apiUrl}/env`, data)
   await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
   navigate(routes.environmentList)
 }
