@@ -12,6 +12,7 @@ import { SubDomainData } from '../new-sub-domain'
 import { DomainDetails, DomainProvider } from './types'
 
 export const allDomainKey = ['domain']
+export const domainSelectKey = ['domain', 'select']
 
 export function domainKey(id: string) {
   return ['domain', id]
@@ -35,7 +36,7 @@ export async function createDomain(domain: DomainData) {
 
 export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
   await post(`${apiUrl}/domain/sub`, { id: parseInt(domainId), ...subdomain })
-  await queryClient.invalidateQueries({ queryKey: domainDetailsKey(domainId as any as string) })
+  await queryClient.invalidateQueries({ queryKey: allDomainKey })
   toast.success('Sub Domain added successfully', { id: 'd583' })
   navigate(routes.toDomainDetails(domainId as any as string))
 }

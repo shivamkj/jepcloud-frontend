@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { getProjectApi, projectKey } from 'app/projects/components/query'
-import { allDomainKey, selectSubdomains } from 'app/settings/domains/utils/query'
+import { domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
@@ -61,7 +61,7 @@ export default function NewLoadBalancer() {
                 label="Select Subdomain"
                 name="domain"
                 queryFn={selectSubdomains}
-                queryKey={allDomainKey}
+                queryKey={domainSelectKey}
               />
 
               <SubmitButton>Create Load Balancer</SubmitButton>
