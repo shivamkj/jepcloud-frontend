@@ -2,22 +2,18 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { queryClient, useMutation } from 'core/react-query'
+import { queryClient } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { EnvironmentForm } from './utils/environment-form'
 import { allEnvironmentKey, createEnvironment } from './utils/query'
 import { EnvDetail } from './utils/schema'
 
-export function CreateEnvironmentPage() {
-  const mutation = useMutation({
-    mutationFn: (data: EnvDetail) => createEnvironment(data),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
-      navigate(routes.environmentList)
-    }
-  })
+async function onCreateFormSubmit(data: EnvDetail) {
+  await createEnvironment(data)
+  await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
+  navigate(routes.environmentList)
+}
 
-  return (
-    <EnvironmentForm isNew={true} onSubmit={mutation.mutateAsync as unknown as (data: EnvDetail) => Promise<void>} />
-  )
+export function CreateEnvironmentPage() {
+  return <EnvironmentForm isNew={true} onSubmit={onCreateFormSubmit} />
 }

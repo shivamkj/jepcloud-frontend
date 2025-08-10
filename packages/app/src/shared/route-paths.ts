@@ -47,7 +47,7 @@ export const routes = {
   environmentList: '/:pid/environments',
   environmentCreate: '/:pid/environment/new',
   environmentView: '/:pid/environment/:id',
-  toEnvironmentDetail: (id: string) => `/:pid/environment/${id}`,
+  toEnvironmentDetail: (id: number) => `/:pid/environment/${id}`,
   // Registries
   registryList: '/:pid/registries',
   registryCreate: '/:pid/registry/new',

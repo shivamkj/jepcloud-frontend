@@ -1,18 +1,28 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { format } from 'core/lib'
-import { RenderQueryPage, useQuery } from 'core/react-query'
+import { confirmDelete } from 'core/components/confirm-delete'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { deletes } from 'core/request'
 import { navigate } from 'core/routing'
+import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
 import { allEnvironmentKey, fetchEnvironments } from './utils/query'
 import { EnvListing } from './utils/schema'
+
+async function deleteEnv(envId: number) {
+  await deletes(`${apiUrl}/env/${envId}`)
+  toast.success('Environment Deleted')
+  await queryClient.refetchQueries({ queryKey: allEnvironmentKey })
+}
 
 export function ListEnvironmentsPage() {
   const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: fetchEnvironments })
@@ -38,7 +48,6 @@ export function ListEnvironmentsPage() {
                   <tr>
                     <th>Name</th>
                     <th>Type</th>
-                    <th>Last Updated</th>
                     <th style={{ textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
@@ -47,12 +56,17 @@ export function ListEnvironmentsPage() {
                     <tr key={env.id}>
                       <td className="font-medium">{env.name}</td>
                       <td>
-                        <Badge>{env.isProd ? 'Prod' : 'Dev'}</Badge>
+                        <Badge>{env.prod ? 'Prod' : 'Internal'}</Badge>
                       </td>
-                      <td>{format(env.updatedAt, 'MMM dd, yyyy HH:mm')}</td>
-                      <td className="text-right">
+                      <td className="space-x-2 text-right">
                         <Button variant="ghost" size="sm" onClick={() => navigate(routes.toEnvironmentDetail(env.id))}>
                           View Details <RrAngleSmallRight className="ml-2 size-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => confirmDelete(() => deleteEnv(env.id), 'Environment', '')}>
+                          <RrTrash className="size-4" />
                         </Button>
                       </td>
                     </tr>

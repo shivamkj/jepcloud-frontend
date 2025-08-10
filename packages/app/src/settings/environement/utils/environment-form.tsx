@@ -31,14 +31,14 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
 
   const formCtx = useForm<EnvDetail>(envDetail, { defaultValues: props.environment })
   const { register, ...formHook } = formCtx.hooks
-  const isProd = formHook.watch('isProd')
+  const isProd = formHook.watch('prod')
   const readOnly = !isEditing && !isNew
 
   async function handleSubmit(data: EnvDetail) {
     await props.onSubmit(data)
     if (isNew) {
       navigate(routes.environmentList)
-      toast.success('Environment added successfully')
+      toast.success('Environment created successfully')
     } else {
       setIsEditing(false)
       toast.success('Environment updated successfully')
@@ -78,7 +78,7 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
             />
 
             <Label className="col-span-1 flex justify-center rounded-md p-3">
-              <Checkbox {...register('isProd')} disabled={readOnly} />
+              <Checkbox {...register('prod')} disabled={readOnly} />
               <p className="mx-2 flex items-center font-medium">Is Production</p>
               <InputError name={'isProd'} />
             </Label>

@@ -6,15 +6,14 @@ import { InferType, s } from 'core/form'
 
 export const envDetail = s.object({
   name: s.string(),
-  isProd: s.boolean().optional(),
+  prod: s.boolean().optional(),
   ...envInput.shape
 })
 
 export type EnvDetail = InferType<typeof envDetail>
 
 export interface EnvListing {
-  id: string
+  id: number
   name: string
-  isProd?: boolean
-  updatedAt: string
+  prod?: boolean
 }
