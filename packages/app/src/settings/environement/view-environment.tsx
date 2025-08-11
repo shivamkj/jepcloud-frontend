@@ -15,7 +15,7 @@ export function ViewEnvironmentPage() {
   const queryResult = useQuery({ queryKey: environmentKey(id), queryFn: () => get<EnvListing>(`${apiUrl}/env/${id}`) })
 
   async function onUpdateFormSubmit(data: EnvDetail) {
-    await put(`${apiUrl}/env`, { id, ...data })
+    await put(`${apiUrl}/env/${id}`, data)
     await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
   }
 

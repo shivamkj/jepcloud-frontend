@@ -20,7 +20,7 @@ import { allRegistryKey, RegistryListing, registryProviders } from './utils/sche
 async function deleteRegistry(id: number) {
   await deletes(`${apiUrl}/cr/${id}`)
   toast.success('Container Registry Deleted')
-  await queryClient.refetchQueries({ queryKey: allRegistryKey })
+  await queryClient.invalidateQueries({ queryKey: allRegistryKey })
 }
 
 export default function ListRegistriesPage() {

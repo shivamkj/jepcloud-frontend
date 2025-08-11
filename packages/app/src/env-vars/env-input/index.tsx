@@ -22,19 +22,19 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
   const [showSecrets, setShowSecrets] = useState(false)
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
 
-  const variables = useWatch({ control: formHook.control, name: 'variables' }) ?? []
+  const variables = useWatch({ control: formHook.control, name: 'vars' }) ?? []
 
   function handleDeleteVariable(index: number) {
     const newVariables = [...variables]
     newVariables.splice(index, 1)
-    formHook.setValue('variables', newVariables)
+    formHook.setValue('vars', newVariables)
   }
 
   function handleSaveEdit(updatedVariable: EnvVariable) {
     if (editingIndex == null) return
     const newVariables = [...variables]
     newVariables[editingIndex] = updatedVariable
-    formHook.setValue('variables', newVariables)
+    formHook.setValue('vars', newVariables)
     setEditingIndex(null)
   }
 
@@ -42,7 +42,7 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3>Variables</h3>
-        {!isEditing && !isNew && variables.some((v) => v.isSecret) && (
+        {!isEditing && !isNew && variables.some((v) => v.secret) && (
           <Button type="button" variant="ghost" size="sm" onClick={() => setShowSecrets(!showSecrets)}>
             {showSecrets ? <EyeOff className="mr-2 size-4" /> : <Eye className="mr-2 size-4" />}
             {showSecrets ? 'Hide Secrets' : 'Show Secrets'}
@@ -76,10 +76,10 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
                   <>
                     <td className="font-medium">{variable.key}</td>
                     <td className="font-mono text-sm">
-                      {variable.isSecret && !showSecrets ? '*******************' : variable.value}
+                      {variable.secret && !showSecrets ? '*******************' : variable.value}
                     </td>
                     <td>
-                      {variable.isSecret ? (
+                      {variable.secret ? (
                         <Badge variant="secondary">Secret</Badge>
                       ) : (
                         <Badge variant="outline">Normal</Badge>

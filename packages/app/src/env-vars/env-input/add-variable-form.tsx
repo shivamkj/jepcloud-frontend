@@ -23,7 +23,7 @@ export function AddVariableForm({ formHook }: Props) {
 
   function onAddVariable(envValues: EnvVariable[]) {
     const filtered = envValues.filter((v) => v.key.trim() && v.value.trim())
-    const currentVariables = formHook.getValues('variables') ?? []
+    const currentVariables = formHook.getValues('vars') ?? []
 
     // Create a map of existing variables for quick lookup
     const variableMap = new Map(currentVariables.map((v) => [v.key, v]))
@@ -31,11 +31,11 @@ export function AddVariableForm({ formHook }: Props) {
     filtered.forEach((variable) => variableMap.set(variable.key, variable))
 
     // Convert map back to array
-    formHook.setValue('variables', Array.from(variableMap.values()))
+    formHook.setValue('vars', Array.from(variableMap.values()))
   }
 
   function handleAdd() {
-    onAddVariable([{ key, value, isSecret }])
+    onAddVariable([{ key, value, secret: isSecret }])
     setKey('')
     setValue('')
     setIsSecret(false)
@@ -44,7 +44,7 @@ export function AddVariableForm({ formHook }: Props) {
   async function handleImport() {
     const { parseEnvFile } = await import('external-lib/env')
     const variables = parseEnvFile(bulkEnvText)
-    const envValues = Object.entries(variables).map(([key, value]) => ({ key, value, isSecret: false }))
+    const envValues = Object.entries(variables).map(([key, value]) => ({ key, value, secret: false }))
     onAddVariable(envValues)
 
     setBulkEnvText('')

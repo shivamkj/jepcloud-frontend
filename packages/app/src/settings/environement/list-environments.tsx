@@ -20,7 +20,7 @@ import { allEnvironmentKey, EnvListing } from './utils/schema'
 async function deleteEnv(envId: number) {
   await deletes(`${apiUrl}/env/${envId}`)
   toast.success('Environment Deleted')
-  await queryClient.refetchQueries({ queryKey: allEnvironmentKey })
+  await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
 }
 
 export function ListEnvironmentsPage() {

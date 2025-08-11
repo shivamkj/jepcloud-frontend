@@ -35,14 +35,14 @@ export function EditEnvVariable({ variable, showSecrets, onSave, onCancel }: Pro
           value={editingVariable.value || ''}
           onChange={(e) => updateEditingVariable('value', e.target.value)}
           className="w-full font-mono text-sm"
-          type={editingVariable.isSecret && !showSecrets ? 'password' : 'text'}
+          type={editingVariable.secret && !showSecrets ? 'password' : 'text'}
         />
       </td>
       <td>
         <div className="flex items-center">
           <Checkbox
-            checked={editingVariable.isSecret || false}
-            onChange={(e) => updateEditingVariable('isSecret', e.currentTarget.checked)}
+            checked={editingVariable.secret || false}
+            onChange={(e) => updateEditingVariable('secret', e.currentTarget.checked)}
           />
           <span className="ml-2">Secret</span>
         </div>
