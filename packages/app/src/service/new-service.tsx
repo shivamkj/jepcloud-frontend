@@ -2,11 +2,16 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
-import { envInput, EnvInput } from 'app/env-vars/env-input/schema'
+import { EnvInput } from 'app/env-vars/env-input/schema'
 import { getProjectApi, projectKey } from 'app/projects/components/query'
-import { Form, getFormContext, InferType, s, useForm } from 'core/form'
-import { RenderQueryPage, useQuery } from 'core/react-query'
+import { selectEnvKey } from 'app/settings/environement/utils/schema'
+import { apiUrl } from 'app/shared/helpers'
+import { AsyncSelect } from 'core/components/async-select'
+import { Form, getFormContext, useForm } from 'core/form'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { post } from 'core/request'
 import { getProjectId } from 'core/routing/custom-utils'
+import { toast } from 'core/toast-manager'
 import { Button } from 'ui/basic/button'
 import { SectionCard } from 'ui/basic/card'
 import { useController, UseFormReturn } from 'ui/form'
@@ -14,51 +19,24 @@ import { DependentField } from 'ui/inputs/dependent-field'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
-import { Select } from 'ui/inputs/select'
+import { Select, SelectOption } from 'ui/inputs/select'
 import { InstanceSelectorBase } from './instance-selector/selector'
-
-const selectedInstance = s.object({
-  id: s.number(),
-  name: s.string()
-})
-
-export type SelectedInstance = InferType<typeof selectedInstance>
-
-const serviceDetail = s.object({
-  name: s.string(),
-  env: s.string(),
-  instance: selectedInstance,
-  source: s.enum([1, 2]),
-  // git repo details
-  lang: s.string(),
-  branch: s.string(),
-  rootDir: s.string().optional(),
-  // container repo details
-  repo: s.number(),
-  image: s.string(),
-  // other details
-  visible: s.enum([1, 2]),
-  outLink: s.enum([1, 2]),
-  health: s.string(),
-  command: s.object({
-    build: s.string(),
-    start: s.string()
-  }),
-  ...envInput.shape
-})
-
-type Service = InferType<typeof serviceDetail>
+import { getEnvOptions, langOptions, Service, serviceDetail } from './utils/create-service'
 
 export default function NewBackendPage() {
   const projectId = getProjectId()
-  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { visible: 1, health: '/' } })
+  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { visible: 1, healthPath: '/' } })
   const {
     register,
     formState: { isSubmitSuccessful, isSubmitting }
   } = formCtx.hooks
 
-  function handleSubmit(data: Service) {
-    console.log('submitted', data)
+  async function handleSubmit(data: Service) {
+    const envs = queryClient.getQueryData<SelectOption[]>(selectEnvKey)
+    const envName = envs!.find((e) => e.value == data.env)?.label
+    if (envName == null) throw new Error('env data not found')
+    await post<number>(`${apiUrl}/service`, { ...data, envName, instance: data.instance.name })
+    toast.success('Service created successfully')
   }
 
   return (
@@ -66,13 +44,13 @@ export default function NewBackendPage() {
       <SectionCard title="Basic Details">
         <TwoColumn>
           <Input label="Name" {...register('name')} />
-          <Input label="Environment" {...register('env')} />
+          <AsyncSelect<Service> label="Select Environment" name="env" queryFn={getEnvOptions} queryKey={selectEnvKey} />
         </TwoColumn>
       </SectionCard>
 
       <InstanceSelector projectId={projectId} />
 
-      <SectionCard title="Service Details" bodyClass="space-y-4">
+      <SectionCard title="Service Details" bodyClass="space-y-6">
         <div>
           <Label className="mb-1.5 block">Source:</Label>
           <RadioGroup className="flex flex-row gap-2">
@@ -86,10 +64,10 @@ export default function NewBackendPage() {
           fieldNames={['lang', 'branch', 'rootDir']}
           render={() => (
             <>
-              <Input label="Language" {...register('lang')} />
+              <Select<Service> name="lang" options={langOptions} />
               <TwoColumn>
-                <Input label="Branch Name" {...register('branch')} />
-                <Input label="Root Directory" {...register('rootDir')} />
+                <Input label="Branch Name" placeholder="main" {...register('branch')} />
+                <Input label="Root Directory" placeholder="/" {...register('rootDir')} />
               </TwoColumn>
             </>
           )}
@@ -107,8 +85,8 @@ export default function NewBackendPage() {
         />
 
         <TwoColumn>
-          <Input label="Build Command" {...register('command.build')} />
-          <Input label="Run Command" {...register('command.start')} />
+          <Input label="Build Command" placeholder="npm run build" {...register('buildCommand')} />
+          <Input label="Run Command" placeholder="npm run start" {...register('startCommand')} />
         </TwoColumn>
 
         <EnvVariableInput
@@ -128,7 +106,7 @@ export default function NewBackendPage() {
           />
           <Select<Service>
             label="Expose Via:"
-            name="outLink"
+            name="proxy"
             options={[
               { label: 'Load Balancer', value: 1 },
               { label: 'Same host nginx', value: 2 }
@@ -137,7 +115,7 @@ export default function NewBackendPage() {
         </TwoColumn>
 
         <TwoColumn>
-          <Input label="Health Check Path" {...register('health')} />
+          <Input label="Health Check Path" {...register('healthPath')} />
         </TwoColumn>
       </SectionCard>
 

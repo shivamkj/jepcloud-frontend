@@ -6,7 +6,7 @@ import { Search } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
-import { SelectedInstance } from '../new-service'
+import { SelectedInstance } from '../utils/create-service'
 import { searchInstances } from './query'
 
 interface Props {

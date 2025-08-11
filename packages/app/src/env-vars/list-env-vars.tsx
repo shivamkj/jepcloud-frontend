@@ -16,10 +16,7 @@ import { fetchEnvVariableGroups } from './utils/query'
 export default function EnvGroupList() {
   const [searchQuery, setSearchQuery] = useState('')
 
-  const result = useQuery({
-    queryKey: ['envVariableGroups'],
-    queryFn: fetchEnvVariableGroups
-  })
+  const result = useQuery({ queryKey: ['envVariableGroups'], queryFn: fetchEnvVariableGroups })
 
   return (
     <>
@@ -56,7 +53,7 @@ export default function EnvGroupList() {
       <RenderQueryPage
         result={result}
         render={(envGroups) => (
-          <div className="foreground overflow-hidden rounded-lg shadow p-4">
+          <div className="foreground overflow-hidden rounded-lg p-4 shadow">
             <Table>
               <thead>
                 <tr>

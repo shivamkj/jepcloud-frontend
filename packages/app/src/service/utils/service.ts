@@ -8,6 +8,13 @@ import { wait } from 'core/utils'
 export type ServiceCategory = 'backend' | 'cron'
 export type ServiceStatus = 'running' | 'stopped' | 'deploying' | 'error'
 
+export const serviceLanguage = {
+  Javascript: 1,
+  Python: 2,
+  Ruby: 3,
+  GoLang: 3
+}
+
 export interface Service {
   id: string
   name: string

@@ -58,9 +58,5 @@ export function getDomainDetails(id: string) {
 
 export async function selectSubdomains() {
   const subDomains = await get<{ id: string; name: string }[]>(`${apiUrl}/domain/select`)
-  const options = []
-  for (const domain of subDomains) {
-    options.push({ label: domain.name, value: domain.id })
-  }
-  return options
+  return subDomains.map((d) => ({ label: d.name, value: d.id }))
 }
