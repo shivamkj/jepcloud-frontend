@@ -56,14 +56,13 @@ export default function EnvGroupList() {
       <RenderQueryPage
         result={result}
         render={(envGroups) => (
-          <div className="foreground overflow-hidden rounded-lg shadow">
+          <div className="foreground overflow-hidden rounded-lg shadow p-4">
             <Table>
               <thead>
                 <tr>
                   <th className="w-72">Name</th>
                   <th>Environments</th>
                   <th>Variables</th>
-                  <th>Last Updated</th>
                   <th style={{ textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
@@ -81,7 +80,6 @@ export default function EnvGroupList() {
                       </div>
                     </td>
                     <td>{group.variablesCount}</td>
-                    <td>{new Date(group.updatedAt).toLocaleDateString()}</td>
                     <td className="space-x-1 text-right">
                       <Button size="sm" variant="outline" onClick={() => navigate(routes.envGroupView)}>
                         View

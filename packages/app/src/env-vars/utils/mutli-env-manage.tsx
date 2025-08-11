@@ -306,7 +306,8 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                 )}
               </Button>
             )}
-            {currentMode !== 'view' && (
+
+            {(currentMode === 'edit' || currentMode === 'add') && (
               <Button
                 type="button"
                 onClick={handleSubmit(onSubmit)}
@@ -564,19 +565,6 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
               title="Validation Errors"
               description="Please fix all validation errors before saving changes."
             />
-          )}
-
-          {(currentMode === 'edit' || currentMode === 'add') && (
-            <div className="mt-6 flex justify-end">
-              <Button
-                type="button"
-                onClick={handleSubmit(onSubmit)}
-                disabled={saveVariablesMutation.isPending || Object.keys(validationErrors).length > 0}
-                className="bg-green-600 hover:bg-green-700">
-                <Save className="mr-2 size-4" />
-                Save All Changes
-              </Button>
-            </div>
           )}
         </form>
       </CardContent>
