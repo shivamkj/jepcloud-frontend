@@ -28,6 +28,7 @@ export const serviceDetail = s.object({
   // other details
   visible: s.enum([1, 2]),
   proxy: s.enum([proxyType.loadBalancer, proxyType.host]),
+  lb: s.number(),
   domain: s.string(),
   subDomain: s.string().optional(),
   path: s.string().optional(),

@@ -2,8 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { platforms } from 'app/shared/data/providers'
-import { CloudRegion, getRegions } from 'app/shared/data/regions'
+import { CloudRegion } from 'app/shared/data/regions'
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { post } from 'core/request'
@@ -74,7 +75,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
       label="Region:"
       wrapClass="w-1/2"
       deps={[cloud]}
-      queryOptions={{ queryKey: ['cloud', 'region', cloud], queryFn: getRegions }}
+      queryOptions={queryKeys.regions.select(cloud)}
       optionsMapper={(r) => r.map((r) => ({ label: r.name, value: r.id }))}
     />
   )

@@ -3,8 +3,9 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
-import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
-import { selectEnvKey } from 'app/settings/environement/utils/schema'
+import { LbList } from 'app/lb/utils/types'
+import { DomainList } from 'app/settings/domains/utils/query'
+import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
@@ -24,7 +25,7 @@ import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { Select, SelectOption } from 'ui/inputs/select'
 import { InstanceSelectorBase } from './instance-selector/selector'
 import { Service, serviceDetail } from './utils/create-service'
-import { EnvOptions, getEnvOptions, langOptions, proxyOptions } from './utils/options'
+import { EnvOptions, langOptions, proxyOptions } from './utils/options'
 import { proxyType } from './utils/service'
 
 export default function NewBackendPage() {
@@ -36,7 +37,7 @@ export default function NewBackendPage() {
   } = formCtx.hooks
 
   async function handleSubmit(data: Service) {
-    const envs = queryClient.getQueryData<SelectOption[]>(selectEnvKey)
+    const envs = queryClient.getQueryData<SelectOption[]>(queryKeys.env.select.queryKey)
     const envName = envs!.find((e) => e.value == data.env)?.label
     if (envName == null) throw new Error('env data not found')
     await post<number>(`${apiUrl}/service`, { ...data, envName, instance: data.instance.name })
@@ -51,7 +52,7 @@ export default function NewBackendPage() {
           <AsyncSelect<Service, EnvOptions[]>
             label="Select Environment"
             name="env"
-            queryOptions={{ queryKey: selectEnvKey, queryFn: getEnvOptions }}
+            queryOptions={queryKeys.env.select}
             optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.name }))}
           />
         </TwoColumn>
@@ -86,7 +87,12 @@ export default function NewBackendPage() {
           fieldNames={['repo', 'image']}
           render={() => (
             <ThreeColumn>
-              <Input label="Container Repository" {...register('repo')} />
+              <AsyncSelect<Service, RegistryListing[]>
+                label="Select Container Registry"
+                name="repo"
+                queryOptions={queryKeys.registry.list}
+                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+              />
               <Input label="Image Name" {...register('image')} />
               <Input label="Image Tag" {...register('tag')} />
             </ThreeColumn>
@@ -125,13 +131,25 @@ export default function NewBackendPage() {
         <TwoColumn>
           <Select<Service> label="Expose Via:" name="proxy" options={proxyOptions} />
           <DependentField<Service>
+            watch={[['proxy'], (proxy) => proxy == proxyType.loadBalancer]}
+            fieldNames={['lb']}
+            render={() => (
+              <AsyncSelect<Service, LbList[]>
+                label="Select LoadBalancer"
+                name="lb"
+                queryOptions={queryKeys.lb.list}
+                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+              />
+            )}
+          />
+          <DependentField<Service>
             watch={[['proxy'], (proxy) => proxy == proxyType.host]}
-            fieldNames={['repo', 'image']}
+            fieldNames={['domain']}
             render={() => (
               <AsyncSelect<Service, DomainList[]>
                 label="Select domain"
                 name="domain"
-                queryOptions={{ queryKey: domainSelectKey, queryFn: selectSubdomains }}
+                queryOptions={queryKeys.domain.select}
                 optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
               />
             )}

@@ -11,8 +11,7 @@ import { toast } from 'core/toast-manager'
 import { UserPlus } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { SubmitHandler, useForm } from 'ui/form'
-import { getUsers } from '../users/utils/query'
-import { addUserToTeam, getTeams, TeamListing, User } from './utils/query'
+import { addUserToTeam, TeamListing, User } from './utils/query'
 
 export const addUserForm = s.object({
   team: s.string(),
@@ -46,7 +45,7 @@ export default function AddUserToTeam() {
           <AsyncSelect<AddUserForm, TeamListing[]>
             label="Select Team"
             name="team"
-            queryOptions={{ queryKey: ['teamsSelect'], queryFn: getTeams }}
+            queryOptions={queryKeys.teams.list}
             optionsMapper={(t) => t.map((e) => ({ label: e.name, value: e.id }))}
           />
 
@@ -54,7 +53,7 @@ export default function AddUserToTeam() {
             label="Select User"
             name="user"
             showSearch
-            queryOptions={{ queryKey: ['usersSelect'], queryFn: getUsers }}
+            queryOptions={queryKeys.users.list}
             optionsMapper={(u) => u.map((e) => ({ label: e.name, value: e.id }))}
           />
 

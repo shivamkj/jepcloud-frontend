@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
+import { DomainList } from 'app/settings/domains/utils/query'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
@@ -60,7 +60,7 @@ export default function NewLoadBalancer() {
               <AsyncSelect<LbData, DomainList[]>
                 label="Select Domain"
                 name="domain"
-                queryOptions={{ queryKey: domainSelectKey, queryFn: selectSubdomains }}
+                queryOptions={queryKeys.domain.select}
                 optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
               />
 

@@ -4,8 +4,6 @@
 import { envInput } from 'app/env-vars/env-input/schema'
 import { InferType, s } from 'core/form'
 
-export const selectEnvKey = ['environment', 'select']
-
 export const envDetail = s.object({
   name: s.string(),
   prod: s.boolean().optional(),

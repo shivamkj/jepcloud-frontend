@@ -5,18 +5,12 @@ import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
-import { get, post } from 'core/request'
+import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
 import { SubDomainData } from '../new-sub-domain'
 import { DomainProvider } from './types'
-
-export const domainSelectKey = ['domain', 'select']
-
-export function domainKey(id: string) {
-  return ['domain', id]
-}
 
 export async function createDomain(domain: DomainData) {
   await post(`${apiUrl}/domain`, {
@@ -51,8 +45,4 @@ function getCred(domain: DomainData) {
 export interface DomainList {
   id: string
   name: string
-}
-
-export async function selectSubdomains() {
-  return await get<DomainList[]>(`${apiUrl}/domain/select`)
 }
