@@ -4,6 +4,7 @@
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
 import { getProjectApi, projectKey } from 'app/projects/components/query'
+import { domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { selectEnvKey } from 'app/settings/environement/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
 import { AsyncSelect } from 'core/components/async-select'
@@ -16,12 +17,15 @@ import { Button } from 'ui/basic/button'
 import { SectionCard } from 'ui/basic/card'
 import { useController, UseFormReturn } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
+import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { Select, SelectOption } from 'ui/inputs/select'
 import { InstanceSelectorBase } from './instance-selector/selector'
-import { getEnvOptions, langOptions, Service, serviceDetail } from './utils/create-service'
+import { Service, serviceDetail } from './utils/create-service'
+import { getEnvOptions, langOptions, proxyOptions } from './utils/options'
+import { proxyType } from './utils/service'
 
 export default function NewBackendPage() {
   const projectId = getProjectId()
@@ -53,6 +57,7 @@ export default function NewBackendPage() {
       <SectionCard title="Service Details" bodyClass="space-y-6">
         <div>
           <Label className="mb-1.5 block">Source:</Label>
+          <InputError<Service> name="source" />
           <RadioGroup className="flex flex-row gap-2">
             <RadioCheckBox value="1" className="w-1/2" label="Git Repo" {...register('source')} />
             <RadioCheckBox value="2" className="w-1/2" label="Container Image" {...register('source')} />
@@ -63,13 +68,11 @@ export default function NewBackendPage() {
           watch={[['source'], (source) => source == 1]}
           fieldNames={['lang', 'branch', 'rootDir']}
           render={() => (
-            <>
-              <Select<Service> name="lang" options={langOptions} />
-              <TwoColumn>
-                <Input label="Branch Name" placeholder="main" {...register('branch')} />
-                <Input label="Root Directory" placeholder="/" {...register('rootDir')} />
-              </TwoColumn>
-            </>
+            <ThreeColumn>
+              <Select<Service> label="Language" name="lang" options={langOptions} />
+              <Input label="Branch Name" placeholder="main" {...register('branch')} />
+              <Input label="Root Directory" placeholder="/" {...register('rootDir')} />
+            </ThreeColumn>
           )}
         />
 
@@ -77,10 +80,11 @@ export default function NewBackendPage() {
           watch={[['source'], (source) => source == 2]}
           fieldNames={['repo', 'image']}
           render={() => (
-            <TwoColumn>
+            <ThreeColumn>
               <Input label="Container Repository" {...register('repo')} />
-              <Input label="Image Name and tag" {...register('image')} />
-            </TwoColumn>
+              <Input label="Image Name" {...register('image')} />
+              <Input label="Image Tag" {...register('tag')} />
+            </ThreeColumn>
           )}
         />
 
@@ -95,7 +99,9 @@ export default function NewBackendPage() {
           isNew={true}
         />
 
-        <TwoColumn>
+        <h4>Networking Details</h4>
+
+        <ThreeColumn>
           <Select<Service>
             label="Visibility:"
             name="visible"
@@ -104,18 +110,32 @@ export default function NewBackendPage() {
               { label: 'Private', value: 2 }
             ]}
           />
-          <Select<Service>
-            label="Expose Via:"
-            name="proxy"
-            options={[
-              { label: 'Load Balancer', value: 1 },
-              { label: 'Same host nginx', value: 2 }
-            ]}
+          <Input
+            label="Port Number"
+            {...register('port', { validate: (num: number) => !isNaN(num) && num >= 1 && num <= 65535 })}
+          />
+          <Input label="Health Check Path" {...register('healthPath')} />
+        </ThreeColumn>
+
+        <TwoColumn>
+          <Select<Service> label="Expose Via:" name="proxy" options={proxyOptions} />
+          <DependentField<Service>
+            watch={[['proxy'], (proxy) => proxy == proxyType.host]}
+            fieldNames={['repo', 'image']}
+            render={() => (
+              <AsyncSelect<Service>
+                label="Select domain"
+                name="domain"
+                queryFn={selectSubdomains}
+                queryKey={domainSelectKey}
+              />
+            )}
           />
         </TwoColumn>
 
         <TwoColumn>
-          <Input label="Health Check Path" {...register('healthPath')} />
+          <Input label="Subdomain Name" {...register('subDomain')} />
+          <Input label="Url Path" {...register('path')} />
         </TwoColumn>
       </SectionCard>
 
@@ -136,6 +156,10 @@ function TwoColumn({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-2 gap-4">{children}</div>
 }
 
+function ThreeColumn({ children }: { children: React.ReactNode }) {
+  return <div className="grid grid-cols-3 gap-4">{children}</div>
+}
+
 function InstanceSelector({ projectId }: { projectId: number }) {
   const ctx = getFormContext<Service>()
   const project = useQuery({ queryKey: projectKey(projectId), queryFn: () => getProjectApi() })
@@ -154,6 +178,7 @@ function InstanceSelector({ projectId }: { projectId: number }) {
       render={(project) => {
         return (
           <SectionCard title="Instance Size">
+            <InputError<Service> name="instance" />
             <InstanceSelectorBase
               cloud={project.cloud}
               region={project.region}

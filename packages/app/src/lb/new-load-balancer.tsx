@@ -58,7 +58,7 @@ export default function NewLoadBalancer() {
               <Input label="Load Balancer Name" {...register('name')} />
 
               <AsyncSelect<LbData>
-                label="Select Subdomain"
+                label="Select Domain"
                 name="domain"
                 queryFn={selectSubdomains}
                 queryKey={domainSelectKey}
