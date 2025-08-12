@@ -1,13 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { useQuery } from 'core/react-query'
 import { Search } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
 import { SelectedInstance } from '../utils/create-service'
-import { searchInstances } from './query'
 
 interface Props {
   cloud: number
@@ -19,10 +19,9 @@ interface Props {
 export function AdvancedInstanceSelector({ value, onChange, ...params }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
 
-  const { data: instanceTypes, isLoading } = useQuery({
-    queryKey: ['advancedInstanceTypes', params.cloud, searchQuery],
-    queryFn: () => searchInstances(params.cloud, params.region, searchQuery)
-  })
+  const { data: instanceTypes, isLoading } = useQuery(
+    queryKeys.instances.listAdv(params.cloud, params.region, searchQuery)
+  )
 
   return (
     <div className="space-y-4">

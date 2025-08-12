@@ -1,10 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
-import { get } from 'core/request'
 import { navigate } from 'core/routing'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
@@ -12,11 +11,10 @@ import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
-import { allDomainKey } from './utils/query'
 import { DomainListing } from './utils/types'
 
 export default function DomainsList() {
-  const queryResult = useQuery({ queryKey: allDomainKey, queryFn: (_) => get<DomainListing[]>(`${apiUrl}/domain`) })
+  const queryResult = useQuery(queryKeys.domain.list)
 
   return (
     <div className="container mx-auto px-4 py-8">

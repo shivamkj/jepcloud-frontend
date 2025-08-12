@@ -1,8 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage } from 'core/react-query'
+import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate, useParams } from 'core/routing'
 import { Globe, Search } from 'icons/lucide-react'
 import { useState } from 'react'
@@ -10,15 +11,13 @@ import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
 import { getProvider } from './domains-list'
-import { getDomainDetails } from './utils/query'
 import { SubdomainCard } from './utils/subdomain-card'
 
 export default function DomainDetails() {
   const { id } = useParams<{ id: string }>()
   // const subdomains = mockDomain.subdomains
 
-  const queryResult = getDomainDetails(id)
-
+  const queryResult = useQuery(queryKeys.domain.details(id))
   const [searchTerm, setSearchTerm] = useState('')
   const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)
 

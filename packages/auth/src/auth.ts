@@ -38,10 +38,8 @@ export const useAuth = create<AuthState>(() => {
   }
 })
 
-export const userQueryKey = ['user']
-
-export const userQueryArgs: UseQueryOptions<UserDetails> = {
-  queryKey: userQueryKey,
+export const userQuery: UseQueryOptions<UserDetails> = {
+  queryKey: ['user'],
   queryFn: () => get<UserDetails>(`${authUrl}/auth/user`)
 }
 
@@ -57,7 +55,7 @@ export function isLoggedIn() {
 
 export function login(accessToken: string) {
   saveToken(0, accessToken) // By default projectId would be 0, meaning no project
-  queryClient.removeQueries({ queryKey: userQueryKey })
+  queryClient.removeQueries({ queryKey: userQuery.queryKey })
 }
 
 export function saveToken(projectId: number, token: string) {
@@ -80,6 +78,6 @@ async function logoutApi() {
 
 export function postLogout() {
   localStorage.removeItem(loginKey)
-  queryClient.removeQueries({ queryKey: userQueryKey })
+  queryClient.removeQueries({ queryKey: userQuery.queryKey })
   useAuth.setState({ loggedIn: false })
 }

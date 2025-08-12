@@ -3,7 +3,7 @@
 
 import { useQuery } from 'core/react-query'
 import { useState } from 'react'
-import { logout, userQueryArgs } from './auth'
+import { logout, userQuery } from './auth'
 
 export type LogoutFunc = () => {
   logOut: () => Promise<void>
@@ -37,7 +37,7 @@ interface UserInfo {
 
 export function useUserInfo(): UserInfo {
   const { data } = useQuery({
-    ...userQueryArgs,
+    ...userQuery,
     throwOnError: true
   })
 

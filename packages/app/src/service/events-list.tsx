@@ -2,16 +2,13 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { EventCard } from 'app/events/utils/event-card'
-import { fetchEvents } from 'app/events/utils/query'
+import { queryKeys } from 'app/shared/query-keys'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { RefreshCw } from 'icons/lucide-react'
 import { Button } from 'ui/basic/button'
 
 export default function EventsPage() {
-  const result = useQuery({
-    queryKey: ['events'],
-    queryFn: fetchEvents
-  })
+  const result = useQuery(queryKeys.events.list)
 
   return (
     <RenderQueryPage

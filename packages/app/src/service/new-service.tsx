@@ -3,10 +3,10 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
-import { getProjectApi, projectKey } from 'app/projects/components/query'
 import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { selectEnvKey } from 'app/settings/environement/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, getFormContext, useForm } from 'core/form'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
@@ -167,7 +167,7 @@ function ThreeColumn({ children }: { children: React.ReactNode }) {
 
 function InstanceSelector({ projectId }: { projectId: number }) {
   const ctx = getFormContext<Service>()
-  const project = useQuery({ queryKey: projectKey(projectId), queryFn: () => getProjectApi() })
+  const project = useQuery(queryKeys.project.detail(projectId))
 
   const {
     field: { onChange, value }

@@ -4,8 +4,6 @@
 import { wait } from 'core/utils'
 import { mockTeams, mockUsers } from './mock-data'
 
-export const allTeamsKey = ['teams']
-
 // src/types/index.ts
 export interface User {
   id: string

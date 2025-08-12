@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
@@ -8,14 +9,14 @@ import { Clock, PlusCircle, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
-import { fetchServices, ServiceCategory } from './utils/service'
+import { ServiceCategory } from './utils/service'
 import { ServiceCard } from './utils/service-card'
 
 export default function ServiceListing() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'all'>('all')
 
-  const queryResult = useQuery({ queryKey: ['services', activeCategory, searchQuery], queryFn: fetchServices })
+  const queryResult = useQuery(queryKeys.services.list(activeCategory, searchQuery))
 
   const categoryFilters: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
     { id: 'all', name: 'All Services', icon: <Server className="size-5" /> },

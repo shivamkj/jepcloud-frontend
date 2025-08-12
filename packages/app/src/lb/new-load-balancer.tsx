@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getProjectApi, projectKey } from 'app/projects/components/query'
 import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
@@ -25,7 +25,7 @@ export type LbData = InferType<typeof lbData>
 
 export default function NewLoadBalancer() {
   const projectId = getProjectId()
-  const queryResult = useQuery({ queryKey: projectKey(projectId), queryFn: () => getProjectApi() })
+  const queryResult = useQuery(queryKeys.project.detail(projectId))
   const formCtx = useForm<LbData>(lbData)
   const { register } = formCtx.hooks
 

@@ -3,6 +3,7 @@
 
 import { Header } from 'app/shared/header'
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { useLogout } from 'auth/hooks'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
@@ -14,13 +15,13 @@ import { useEffect, useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { AlertDanger } from 'ui/notify/alert'
-import { allProjectsKey, getProjectApi, projectKey } from './components/query'
+import { allProjectsKey } from './components/query'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
   if (projectId == null) return <Navigate to="/" replace />
 
-  const queryResult = useQuery({ queryKey: projectKey(projectId), queryFn: () => getProjectApi(), staleTime: 0 })
+  const queryResult = useQuery({ ...queryKeys.project.detail(projectId), staleTime: 0 })
   const status = queryResult.data?.status
 
   const [error] = useState<ErrorMessage | undefined>(undefined)

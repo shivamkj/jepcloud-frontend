@@ -1,17 +1,14 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { RefreshCw } from 'icons/lucide-react'
 import { Button } from 'ui/basic/button'
 import { EventCard } from './utils/event-card'
-import { fetchEvents } from './utils/query'
 
 export default function EventsPage() {
-  const result = useQuery({
-    queryKey: ['events'],
-    queryFn: fetchEvents
-  })
+  const result = useQuery(queryKeys.events.list)
 
   return (
     <RenderQueryPage

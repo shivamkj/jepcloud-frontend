@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
 import { queryClient, useMutation } from 'core/react-query'
@@ -11,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { SubmitHandler } from 'ui/form'
 import { Input } from 'ui/inputs/input'
 import { Textarea } from 'ui/inputs/text-area'
-import { allTeamsKey, createTeam } from './utils/query'
+import { createTeam } from './utils/query'
 
 export const teamDetails = s.object({
   name: s.string(),
@@ -27,7 +28,7 @@ export default function TeamForm() {
   const createTeamMutation = useMutation({
     mutationFn: createTeam,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: allTeamsKey })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.teams.list.queryKey })
       toast.success('Team has been created successfully', { id: 'tc428' })
       navigate(routes.teamsList)
     }

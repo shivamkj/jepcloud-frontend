@@ -2,10 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
-import { deletes, get } from 'core/request'
+import { deletes } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
@@ -15,16 +16,16 @@ import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
-import { allEnvironmentKey, EnvListing } from './utils/schema'
+import { EnvListing } from './utils/schema'
 
 async function deleteEnv(envId: number) {
   await deletes(`${apiUrl}/env/${envId}`)
   toast.success('Environment Deleted')
-  await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
+  await queryClient.invalidateQueries({ queryKey: queryKeys.env.list.queryKey })
 }
 
 export function ListEnvironmentsPage() {
-  const queryResult = useQuery({ queryKey: allEnvironmentKey, queryFn: () => get<EnvListing[]>(`${apiUrl}/env`) })
+  const queryResult = useQuery(queryKeys.env.list)
 
   return (
     <div className="container mx-auto px-4 py-8">

@@ -5,14 +5,14 @@ import { useQuery } from 'core/react-query'
 import { Navigate, useLocation } from 'core/routing'
 import { RouteObject } from 'core/routing/route-utils'
 import { SpinnerScreen } from 'ui/notify/spinner'
-import { useAuth, userQueryArgs } from './auth'
+import { useAuth, userQuery } from './auth'
 import { routes } from './utils/routes'
 
 export function protectedRoute(route: RouteObject): React.ReactNode | undefined {
   const loggedIn = useAuth((s) => s.loggedIn)
   const { pathname } = useLocation()
   const { isLoading } = useQuery({
-    ...userQueryArgs,
+    ...userQuery,
     enabled: loggedIn,
     throwOnError: true
   })

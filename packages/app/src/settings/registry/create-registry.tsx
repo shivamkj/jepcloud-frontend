@@ -2,17 +2,18 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
-import { allRegistryKey, RegistryDetails } from './utils/schema'
+import { RegistryDetails } from './utils/schema'
 
 export function CreateRegistryPage() {
   async function onCreateRegistry(data: RegistryDetails) {
     await post<number>(`${apiUrl}/cr`, data)
-    await queryClient.invalidateQueries({ queryKey: allRegistryKey })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.registry.list.queryKey })
     navigate(routes.registryList)
   }
 

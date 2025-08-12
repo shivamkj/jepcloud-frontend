@@ -2,21 +2,22 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
-import { get, put } from 'core/request'
+import { put } from 'core/request'
 import { useParams } from 'core/routing'
 import { EnvironmentForm } from './utils/environment-form'
-import { allEnvironmentKey, EnvDetail, environmentKey, EnvListing } from './utils/schema'
+import { EnvDetail, EnvListing } from './utils/schema'
 
 export function ViewEnvironmentPage() {
   const params = useParams<{ id: string }>()
   const id = parseInt(params.id)
 
-  const queryResult = useQuery({ queryKey: environmentKey(id), queryFn: () => get<EnvListing>(`${apiUrl}/env/${id}`) })
+  const queryResult = useQuery(queryKeys.env.details(id))
 
   async function onUpdateFormSubmit(data: EnvDetail) {
     await put(`${apiUrl}/env/${id}`, data)
-    await queryClient.invalidateQueries({ queryKey: allEnvironmentKey })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.env.details(id).queryKey })
   }
 
   return (

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { useQuery } from 'core/react-query'
 import { Settings } from 'icons/lucide-react'
 import { useState } from 'react'
@@ -13,7 +14,6 @@ import { instanceCategories } from '.'
 import { SelectedInstance } from '../utils/create-service'
 import { AdvancedInstanceSelector } from './advanced-selector'
 import { InstanceTypeCard } from './instance-type-card'
-import { fetchInstanceTypes } from './query'
 
 interface Props {
   cloud: number
@@ -27,10 +27,9 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
   const [advancedMode, setAdvancedMode] = useState(false)
 
   // Fetch instance types based on the selected category
-  const { data: instanceTypes, isLoading } = useQuery({
-    queryKey: ['instanceTypes', selectedCategory],
-    queryFn: () => fetchInstanceTypes(params.cloud, params.region, selectedCategory)
-  })
+  const { data: instanceTypes, isLoading } = useQuery(
+    queryKeys.instances.list(selectedCategory, params.cloud, params.region)
+  )
 
   function onAdvanceChange(value: boolean) {
     setAdvancedMode(value)

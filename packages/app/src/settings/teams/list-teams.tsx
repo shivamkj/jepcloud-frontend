@@ -1,19 +1,16 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { UserPlus, Users } from 'icons/lucide-react'
 import { Button } from 'ui/basic/button'
-import { allTeamsKey, getTeams } from './utils/query'
 import { TeamCard } from './utils/team-card'
 
 export default function Team() {
-  const queryResult = useQuery({
-    queryKey: allTeamsKey,
-    queryFn: getTeams
-  })
+  const queryResult = useQuery(queryKeys.teams.list)
 
   return (
     <div className="py-8">

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { Form, InferType, s, SubmitButton } from 'core/form'
@@ -11,7 +12,7 @@ import { UserPlus } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { SubmitHandler, useForm } from 'ui/form'
 import { getUsers } from '../users/utils/query'
-import { addUserToTeam, allTeamsKey, getTeams, TeamListing, User } from './utils/query'
+import { addUserToTeam, getTeams, TeamListing, User } from './utils/query'
 
 export const addUserForm = s.object({
   team: s.string(),
@@ -26,7 +27,7 @@ export default function AddUserToTeam() {
   const mutation = useMutation({
     mutationFn: (data: AddUserForm) => addUserToTeam(data.team, data.user),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: allTeamsKey })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.teams.list.queryKey })
       toast.success('User has been added to the team')
       navigate(routes.teamsList)
     }

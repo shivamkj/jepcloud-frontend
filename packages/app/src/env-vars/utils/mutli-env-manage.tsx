@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { queryKeys } from 'app/shared/query-keys'
 import { useFieldArray } from 'core/form'
 import { useMutation, useQuery } from 'core/react-query'
 import { toast } from 'core/toast-manager'
@@ -31,7 +32,7 @@ interface EnvironmentVariablesProps {
   mode: 'view' | 'edit' | 'add'
 }
 
-async function fetchEnvironmentVariables(_: string) {
+export async function fetchEnvironmentVariables(_: string) {
   await wait(500)
 
   // Mock API call
@@ -62,8 +63,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
   const [validationErrors, setValidationErrors] = useState<Record<string, string[] | undefined>>({})
 
   const { data: variables = [], isLoading } = useQuery({
-    queryKey: ['env-variables', projectId],
-    queryFn: () => fetchEnvironmentVariables(projectId),
+    ...queryKeys.envVars.list(projectId),
     enabled: currentMode !== 'add'
   })
 

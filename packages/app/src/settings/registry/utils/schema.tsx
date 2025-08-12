@@ -14,12 +14,6 @@ export const registryDetails = s.object({
 
 export type RegistryDetails = InferType<typeof registryDetails>
 
-export const allRegistryKey = ['registry']
-
-export function registryKey(id: number) {
-  return ['registry', id]
-}
-
 export interface RegistryListing {
   id: number
   name: string

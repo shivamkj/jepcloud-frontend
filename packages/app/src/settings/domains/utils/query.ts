@@ -2,24 +2,20 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { queryClient, useQuery } from 'core/react-query'
+import { queryClient } from 'core/react-query'
 import { get, post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
 import { SubDomainData } from '../new-sub-domain'
-import { DomainDetails, DomainProvider } from './types'
+import { DomainProvider } from './types'
 
-export const allDomainKey = ['domain']
 export const domainSelectKey = ['domain', 'select']
 
 export function domainKey(id: string) {
   return ['domain', id]
-}
-
-export function domainDetailsKey(id: string) {
-  return ['domain', 'cert', id]
 }
 
 export async function createDomain(domain: DomainData) {
@@ -29,14 +25,14 @@ export async function createDomain(domain: DomainData) {
     email: domain.email,
     cred: getCred(domain)
   })
-  await queryClient.invalidateQueries({ queryKey: allDomainKey })
+  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
   toast.success('Domain added successfully', { id: 'd583' })
   navigate(routes.domains)
 }
 
 export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
   await post(`${apiUrl}/domain/sub`, { id: parseInt(domainId), ...subdomain })
-  await queryClient.invalidateQueries({ queryKey: allDomainKey })
+  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
   toast.success('Sub Domain added successfully', { id: 'd583' })
   navigate(routes.toDomainDetails(domainId as any as string))
 }
@@ -50,10 +46,6 @@ function getCred(domain: DomainData) {
     default:
       throw new Error('invalid domain provider')
   }
-}
-
-export function getDomainDetails(id: string) {
-  return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<DomainDetails>(`${apiUrl}/domain/${id}`) })
 }
 
 export interface DomainList {

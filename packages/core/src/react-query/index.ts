@@ -39,7 +39,14 @@ if (import.meta.env.DEV) {
 
 export const queryClient = new QueryClient(queryClientConfig)
 export { QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query'
-export type { QueryFunction, QueryFunctionContext, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query'
 export { updateListItem } from './cache'
 export { RenderQueryPage } from './render'
 export { ReactQueryDevtools }
+
+export type {
+  QueryFunction,
+  QueryFunctionContext,
+  QueryKey,
+  UseMutationOptions,
+  UseQueryOptions
+} from '@tanstack/react-query'
