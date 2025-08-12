@@ -75,7 +75,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
       label="Region:"
       wrapClass="w-1/2"
       deps={[cloud]}
-      queryOptions={queryKeys.regions.select(cloud)}
+      queryOptions={queryKeys.regions.list(cloud)}
       optionsMapper={(r) => r.map((r) => ({ label: r.name, value: r.id }))}
     />
   )

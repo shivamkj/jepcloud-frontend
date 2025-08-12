@@ -7,7 +7,6 @@ import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/types'
 import { ProjectDetails } from 'app/projects/components/query'
 import { fetchInstanceTypes, searchInstances } from 'app/service/instance-selector/query'
-import { EnvOptions } from 'app/service/utils/options'
 import { fetchServices } from 'app/service/utils/service'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
@@ -24,7 +23,6 @@ import { apiUrl } from './helpers'
 export const queryKeys = {
   env: {
     list: { queryKey: ['environment'], queryFn: () => get<EnvListing[]>(`${apiUrl}/env`) },
-    select: { queryKey: ['environment', 'select'], queryObjects: get<EnvOptions[]>(`${apiUrl}/s-env`) },
     details: (id: number) => ({ queryKey: ['environment', id], queryFn: () => get<EnvListing>(`${apiUrl}/env/${id}`) })
   },
   envVars: {
@@ -80,7 +78,7 @@ export const queryKeys = {
     })
   },
   regions: {
-    select: (cloud: number) => ({ queryKey: ['cloud', 'region', cloud], queryFn: getRegions })
+    list: (cloud: number) => ({ queryKey: ['cloud', 'region', cloud], queryFn: getRegions })
   },
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }

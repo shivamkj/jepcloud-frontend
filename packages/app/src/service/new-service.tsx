@@ -5,6 +5,7 @@ import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
 import { LbList } from 'app/lb/utils/types'
 import { DomainList } from 'app/settings/domains/utils/query'
+import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
@@ -25,7 +26,7 @@ import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { Select, SelectOption } from 'ui/inputs/select'
 import { InstanceSelectorBase } from './instance-selector/selector'
 import { Service, serviceDetail } from './utils/create-service'
-import { EnvOptions, langOptions, proxyOptions } from './utils/options'
+import { langOptions, proxyOptions } from './utils/options'
 import { proxyType } from './utils/service'
 
 export default function NewBackendPage() {
@@ -37,7 +38,7 @@ export default function NewBackendPage() {
   } = formCtx.hooks
 
   async function handleSubmit(data: Service) {
-    const envs = queryClient.getQueryData<SelectOption[]>(queryKeys.env.select.queryKey)
+    const envs = queryClient.getQueryData<SelectOption[]>(queryKeys.env.list.queryKey)
     const envName = envs!.find((e) => e.value == data.env)?.label
     if (envName == null) throw new Error('env data not found')
     await post<number>(`${apiUrl}/service`, { ...data, envName, instance: data.instance.name })
@@ -49,10 +50,10 @@ export default function NewBackendPage() {
       <SectionCard title="Basic Details">
         <TwoColumn>
           <Input label="Name" {...register('name')} />
-          <AsyncSelect<Service, EnvOptions[]>
+          <AsyncSelect<Service, EnvListing[]>
             label="Select Environment"
             name="env"
-            queryOptions={queryKeys.env.select}
+            queryOptions={queryKeys.env.list}
             optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.name }))}
           />
         </TwoColumn>

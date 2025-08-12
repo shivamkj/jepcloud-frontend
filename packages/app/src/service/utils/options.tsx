@@ -4,11 +4,6 @@
 import { SelectOption } from 'ui/inputs/select'
 import { proxyType, serviceLanguage } from './service'
 
-export interface EnvOptions {
-  id: string
-  name: string
-}
-
 export const langOptions = [
   {
     label: 'Javascript/NodeJs',
