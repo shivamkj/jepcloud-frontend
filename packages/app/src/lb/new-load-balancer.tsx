@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { getProjectApi, projectKey } from 'app/projects/components/query'
-import { domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
+import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
@@ -57,11 +57,11 @@ export default function NewLoadBalancer() {
             <Form handleSubmit={handleSubmit} ctx={formCtx} className="space-y-4">
               <Input label="Load Balancer Name" {...register('name')} />
 
-              <AsyncSelect<LbData>
+              <AsyncSelect<LbData, DomainList[]>
                 label="Select Domain"
                 name="domain"
-                queryFn={selectSubdomains}
-                queryKey={domainSelectKey}
+                queryOptions={{ queryKey: domainSelectKey, queryFn: selectSubdomains }}
+                optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
               />
 
               <SubmitButton>Create Load Balancer</SubmitButton>

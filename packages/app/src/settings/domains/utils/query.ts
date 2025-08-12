@@ -56,7 +56,11 @@ export function getDomainDetails(id: string) {
   return useQuery({ queryKey: domainDetailsKey(id), queryFn: (_) => get<DomainDetails>(`${apiUrl}/domain/${id}`) })
 }
 
+export interface DomainList {
+  id: string
+  name: string
+}
+
 export async function selectSubdomains() {
-  const subDomains = await get<{ id: string; name: string }[]>(`${apiUrl}/domain/select`)
-  return subDomains.map((d) => ({ label: d.name, value: d.id }))
+  return await get<DomainList[]>(`${apiUrl}/domain/select`)
 }

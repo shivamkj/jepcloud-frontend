@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { QueryFunction, QueryKey, useQuery, UseQueryResult } from '@tanstack/react-query'
+import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query'
 import { describeError } from 'core/utils'
 import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
@@ -23,9 +23,9 @@ export interface SelectOption {
   label: string
 }
 
-interface BaseAsyncSelectProps {
-  queryKey: QueryKey
-  queryFn: QueryFunction<SelectOption[]>
+interface BaseAsyncSelectProps<T> {
+  queryOptions: UseQueryOptions<T>
+  optionsMapper: (a: T) => SelectOption[]
   renderOptions?: RenderOption
   showSearch?: boolean
   label?: string
@@ -36,12 +36,12 @@ interface BaseAsyncSelectProps {
   maxHeight?: string
 }
 
-interface AsyncSelectProps<T> extends BaseAsyncSelectProps {
+interface AsyncSelectProps<T, V> extends BaseAsyncSelectProps<V> {
   name: Path<T>
   deps?: React.DependencyList
 }
 
-export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>>) {
+export function AsyncSelect<T, V>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>, V>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled }
@@ -64,7 +64,7 @@ export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<D
   }, deps)
 
   return (
-    <AsyncSelectBase
+    <AsyncSelectBase<V>
       {...props}
       selected={value}
       onSelect={onChange}
@@ -75,29 +75,31 @@ export function AsyncSelect<T>({ name, deps = [], ...props }: AsyncSelectProps<D
   )
 }
 
-export function AsyncSelectRaw(props: BaseAsyncSelectProps) {
+export function AsyncSelectRaw<T>(props: BaseAsyncSelectProps<T>) {
   const [selected, setSelected] = useState<SelectedValue | undefined>(undefined)
 
   return <AsyncSelectBase selected={selected} onSelect={setSelected} {...props} />
 }
 
-interface AsyncSelectBaseProps extends BaseAsyncSelectProps {
+interface AsyncSelectBaseProps<T> extends BaseAsyncSelectProps<T> {
   selected: SelectedValue | undefined
   onSelect: (v: SelectedValue) => void
   inputRef?: React.ForwardedRef<HTMLInputElement>
   inputErrors?: React.ReactElement
 }
 
-function AsyncSelectBase(props: AsyncSelectBaseProps) {
+function AsyncSelectBase<T>({ queryOptions, ...props }: AsyncSelectBaseProps<T>) {
   // opened only tracks if select options have ever been opened, not currently opened
   const [opened, setOpened] = useState(false)
   const [searchTerm, setSearchTerm] = props.showSearch ? useState('') : [undefined, undefined]
 
-  const queryResult = useQuery<SelectOption[]>({
+  const queryResult = useQuery<T>({
+    ...queryOptions,
     enabled: opened,
-    queryKey: searchTerm == null ? props.queryKey : [...props.queryKey, searchTerm],
-    queryFn: props.queryFn
+    queryKey: searchTerm == null ? queryOptions.queryKey : [...queryOptions.queryKey, searchTerm]
   })
+
+  const options = queryResult.data != null ? props.optionsMapper(queryResult.data) : null
 
   return (
     <div className={props.wrapClass}>
@@ -127,10 +129,7 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
               {props.selected == null ? (
                 (props.placeholder ?? 'Select Please')
               ) : (
-                <SelectOptionComponent
-                  option={queryResult.data!.find((e) => e.value == props.selected)!}
-                  renderSelected
-                />
+                <SelectOptionComponent option={options!.find((e) => e.value == props.selected)!} renderSelected />
               )}
             </span>
           </div>
@@ -143,6 +142,7 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
             onChange={props.onSelect}
             queryResult={queryResult}
             searchTerm={searchTerm}
+            options={options}
             setSearchTerm={setSearchTerm}
           />
         </PopoverContent>
@@ -152,18 +152,19 @@ function AsyncSelectBase(props: AsyncSelectBaseProps) {
   )
 }
 
-interface RenderSelection {
+interface RenderSelection<T> {
   showSearch?: boolean
   renderOptions: RenderOption
   onChange: (s: SelectedValue) => void
-  queryResult: UseQueryResult<SelectOption[]>
+  queryResult: UseQueryResult<T>
+  options: SelectOption[] | null
   setSearchTerm: React.Dispatch<React.SetStateAction<string>> | undefined
   searchTerm: string | undefined
 }
 
-function RenderSelection(props: RenderSelection) {
+function RenderSelection<T>(props: RenderSelection<T>) {
   const { setOpen } = getContext(PopoverContext)
-  const { isLoading, isError, error, data } = props.queryResult
+  const { isLoading, isError, error } = props.queryResult
 
   function onSelect(option: SelectOption) {
     setOpen(false)
@@ -192,7 +193,7 @@ function RenderSelection(props: RenderSelection) {
       ) : isError ? (
         renderError(error)
       ) : (
-        props.renderOptions(data!, onSelect)
+        props.renderOptions(props.options!, onSelect)
       )}
     </div>
   )

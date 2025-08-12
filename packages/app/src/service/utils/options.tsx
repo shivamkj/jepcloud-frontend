@@ -6,9 +6,13 @@ import { get } from 'core/request'
 import { SelectOption } from 'ui/inputs/select'
 import { proxyType, serviceLanguage } from './service'
 
-export async function getEnvOptions() {
-  const subDomains = await get<{ id: string; name: string }[]>(`${apiUrl}/s-env`)
-  return subDomains.map((d) => ({ label: d.name, value: d.id }))
+export interface EnvOptions {
+  id: string
+  name: string
+}
+
+export function getEnvOptions() {
+  return get<EnvOptions[]>(`${apiUrl}/s-env`)
 }
 
 export const langOptions = [

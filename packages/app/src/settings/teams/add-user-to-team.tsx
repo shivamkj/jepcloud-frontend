@@ -11,7 +11,7 @@ import { UserPlus } from 'icons/lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { SubmitHandler, useForm } from 'ui/form'
 import { getUsers } from '../users/utils/query'
-import { addUserToTeam, allTeamsKey, getTeams } from './utils/query'
+import { addUserToTeam, allTeamsKey, getTeams, TeamListing, User } from './utils/query'
 
 export const addUserForm = s.object({
   team: s.string(),
@@ -19,16 +19,6 @@ export const addUserForm = s.object({
 })
 
 type AddUserForm = InferType<typeof addUserForm>
-
-async function getTeamsOptions() {
-  const teams = await getTeams()
-  return teams.map((t) => ({ label: t.name, value: t.id }))
-}
-
-async function getUsersOptions() {
-  const users = await getUsers()
-  return users.map((t) => ({ label: t.name, value: t.id }))
-}
 
 export default function AddUserToTeam() {
   const formCtx = useForm<AddUserForm>(addUserForm)
@@ -52,19 +42,19 @@ export default function AddUserToTeam() {
       </CardHeader>
       <CardContent>
         <Form handleSubmit={mutation.mutate as SubmitHandler<AddUserForm>} ctx={formCtx} className="space-y-4">
-          <AsyncSelect<AddUserForm>
+          <AsyncSelect<AddUserForm, TeamListing[]>
             label="Select Team"
             name="team"
-            queryFn={getTeamsOptions}
-            queryKey={['teamsSelect']}
+            queryOptions={{ queryKey: ['teamsSelect'], queryFn: getTeams }}
+            optionsMapper={(t) => t.map((e) => ({ label: e.name, value: e.id }))}
           />
 
-          <AsyncSelect<AddUserForm>
+          <AsyncSelect<AddUserForm, User[]>
             label="Select User"
             name="user"
             showSearch
-            queryFn={getUsersOptions}
-            queryKey={['usersSelect']}
+            queryOptions={{ queryKey: ['usersSelect'], queryFn: getUsers }}
+            optionsMapper={(u) => u.map((e) => ({ label: e.name, value: e.id }))}
           />
 
           <SubmitButton>Add User to Team</SubmitButton>

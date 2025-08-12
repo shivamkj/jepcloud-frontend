@@ -4,7 +4,7 @@
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
 import { getProjectApi, projectKey } from 'app/projects/components/query'
-import { domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
+import { DomainList, domainSelectKey, selectSubdomains } from 'app/settings/domains/utils/query'
 import { selectEnvKey } from 'app/settings/environement/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
 import { AsyncSelect } from 'core/components/async-select'
@@ -24,7 +24,7 @@ import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
 import { Select, SelectOption } from 'ui/inputs/select'
 import { InstanceSelectorBase } from './instance-selector/selector'
 import { Service, serviceDetail } from './utils/create-service'
-import { getEnvOptions, langOptions, proxyOptions } from './utils/options'
+import { EnvOptions, getEnvOptions, langOptions, proxyOptions } from './utils/options'
 import { proxyType } from './utils/service'
 
 export default function NewBackendPage() {
@@ -48,7 +48,12 @@ export default function NewBackendPage() {
       <SectionCard title="Basic Details">
         <TwoColumn>
           <Input label="Name" {...register('name')} />
-          <AsyncSelect<Service> label="Select Environment" name="env" queryFn={getEnvOptions} queryKey={selectEnvKey} />
+          <AsyncSelect<Service, EnvOptions[]>
+            label="Select Environment"
+            name="env"
+            queryOptions={{ queryKey: selectEnvKey, queryFn: getEnvOptions }}
+            optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.name }))}
+          />
         </TwoColumn>
       </SectionCard>
 
@@ -123,11 +128,11 @@ export default function NewBackendPage() {
             watch={[['proxy'], (proxy) => proxy == proxyType.host]}
             fieldNames={['repo', 'image']}
             render={() => (
-              <AsyncSelect<Service>
+              <AsyncSelect<Service, DomainList[]>
                 label="Select domain"
                 name="domain"
-                queryFn={selectSubdomains}
-                queryKey={domainSelectKey}
+                queryOptions={{ queryKey: domainSelectKey, queryFn: selectSubdomains }}
+                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
               />
             )}
           />
