@@ -18,7 +18,9 @@ interface TextInputProps {
   placeholder?: string
   disabled?: boolean
   readOnly?: boolean
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onChange?: React.ChangeEventHandler<HTMLInputElement> | undefined
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement> | undefined
+  onBlur?: React.FocusEventHandler<HTMLInputElement> | undefined
 }
 
 export const Input = forwardRef(__Input)
