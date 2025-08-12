@@ -49,6 +49,7 @@ function __Input(
         id={id}
         {...props}
       />
+      {/* @ts-expect-error */}
       <InputError name={name} />
     </div>
   )

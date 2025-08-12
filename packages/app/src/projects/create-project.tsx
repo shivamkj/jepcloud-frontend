@@ -69,7 +69,7 @@ export default function CreateProject() {
               <RrUser className="size-4" /> Personal
             </RadioBtn>
           </RadioGroup>
-          <InputError name="category" />
+          <InputError<ProjectDetail> name="category" />
         </div>
 
         <DependentField<ProjectDetail>
@@ -94,7 +94,7 @@ export default function CreateProject() {
             <Checkbox {...register('terms')} />
             <TermsAndConditions />
           </div>
-          <InputError name="terms" />
+          <InputError<ProjectDetail> name="terms" />
         </div>
 
         <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Next" />

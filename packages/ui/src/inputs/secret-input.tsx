@@ -65,6 +65,7 @@ export function __SecretInput(
           {showSecret ? <RrEyeCrossed className="size-4 text-gray-500" /> : <RrEye className="size-4 text-gray-500" />}
         </Button>
       </div>
+      {/* @ts-expect-error */}
       <InputError name={name} />
     </div>
   )

@@ -33,6 +33,7 @@ export function __Textarea(
         )}
         {...props}
       />
+      {/* @ts-expect-error */}
       <InputError name={name} />
     </div>
   )

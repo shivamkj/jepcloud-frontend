@@ -2,19 +2,21 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { RrExclamation } from 'icons/rr/fi-rr-exclamation'
-import { FieldError, FieldErrorsImpl, Merge } from 'react-hook-form'
+import { FieldError, FieldErrorsImpl, Merge, Path } from 'react-hook-form'
+import { DisallowNever } from 'ui/utils'
 import { FormContextData, getFormContext, getNestedSchema } from '../form'
 
-interface Props {
-  name: string | undefined
+interface Props<T> {
+  name: Path<T> | undefined
 }
 
-export function InputError({ name = '' }: Props) {
+export function InputError<T>({ name }: Props<DisallowNever<T>>) {
+  if (name == null) return
   const context = getFormContext() as FormContextData<any> | undefined
   if (context == null) return null
 
   const allErrors = context.hooks.formState.errors
-  const error = name.includes('.') ? getNestedValue(allErrors, name) : allErrors[name]
+  const error = (name as string).includes('.') ? getNestedValue(allErrors, name) : (allErrors[name] as FieldError)
   if (error == null) return null
 
   const errorMessage =

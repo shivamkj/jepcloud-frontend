@@ -78,7 +78,7 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
             <Label className="col-span-1 flex justify-center rounded-md p-3">
               <Checkbox {...register('prod')} disabled={readOnly} />
               <p className="mx-2 flex items-center font-medium">Is Production</p>
-              <InputError name={'isProd'} />
+              <InputError<EnvDetail> name={'prod'} />
             </Label>
           </div>
 
