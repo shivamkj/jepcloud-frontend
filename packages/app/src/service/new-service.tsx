@@ -129,38 +129,46 @@ export default function NewBackendPage() {
           <Input label="Health Check Path" {...register('healthPath')} />
         </ThreeColumn>
 
-        <TwoColumn>
-          <Select<Service> label="Expose Via:" name="proxy" options={proxyOptions} />
-          <DependentField<Service>
-            watch={[['proxy'], (proxy) => proxy == proxyType.loadBalancer]}
-            fieldNames={['lb']}
-            render={() => (
-              <AsyncSelect<Service, LbList[]>
-                label="Select LoadBalancer"
-                name="lb"
-                queryOptions={queryKeys.lb.list}
-                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
-              />
-            )}
-          />
-          <DependentField<Service>
-            watch={[['proxy'], (proxy) => proxy == proxyType.host]}
-            fieldNames={['domain']}
-            render={() => (
-              <AsyncSelect<Service, DomainList[]>
-                label="Select domain"
-                name="domain"
-                queryOptions={queryKeys.domain.select}
-                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
-              />
-            )}
-          />
-        </TwoColumn>
+        <DependentField<Service>
+          watch={[['visible'], (visible) => visible == 1]}
+          fieldNames={['proxy', 'subDomain', 'path']}
+          render={() => (
+            <>
+              <TwoColumn>
+                <Select<Service> label="Expose Via:" name="proxy" options={proxyOptions} />
+                <DependentField<Service>
+                  watch={[['proxy'], (proxy) => proxy == proxyType.loadBalancer]}
+                  fieldNames={['lb']}
+                  render={() => (
+                    <AsyncSelect<Service, LbList[]>
+                      label="Select LoadBalancer"
+                      name="lb"
+                      queryOptions={queryKeys.lb.list}
+                      optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+                    />
+                  )}
+                />
+                <DependentField<Service>
+                  watch={[['proxy'], (proxy) => proxy == proxyType.host]}
+                  fieldNames={['domain']}
+                  render={() => (
+                    <AsyncSelect<Service, DomainList[]>
+                      label="Select domain"
+                      name="domain"
+                      queryOptions={queryKeys.domain.select}
+                      optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+                    />
+                  )}
+                />
+              </TwoColumn>
 
-        <TwoColumn>
-          <Input label="Subdomain Name" {...register('subDomain')} />
-          <Input label="Url Path" {...register('path')} />
-        </TwoColumn>
+              <TwoColumn>
+                <Input label="Subdomain Name" {...register('subDomain')} />
+                <Input label="Url Path" {...register('path')} />
+              </TwoColumn>
+            </>
+          )}
+        />
       </SectionCard>
 
       <div className="text-right">
