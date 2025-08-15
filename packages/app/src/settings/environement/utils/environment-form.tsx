@@ -64,8 +64,8 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
         </CardTitle>
       </CardHeader>
 
-      <Form handleSubmit={handleSubmit} ctx={formCtx}>
-        <CardContent className="space-y-6">
+      <CardContent className="space-y-6">
+        <Form handleSubmit={handleSubmit} ctx={formCtx}>
           <div className="grid grid-cols-4 items-end gap-4">
             <Input
               id="env-name"
@@ -88,27 +88,27 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
             isEditing={isEditing}
             isNew={isNew}
           />
-        </CardContent>
 
-        <CardFooter className="justify-end border-t pt-6">
-          {!isNew && !isEditing && (
-            <Button type="button" onClick={() => setIsEditing(true)} variant="outline">
-              <RrPencil className="mr-2 size-4" />
-              Edit Environment
-            </Button>
-          )}
+          <CardFooter className="justify-end border-t pt-6">
+            {!isNew && !isEditing && (
+              <Button type="button" onClick={() => setIsEditing(true)} variant="outline">
+                <RrPencil className="mr-2 size-4" />
+                Edit Environment
+              </Button>
+            )}
 
-          {(isNew || isEditing) && (
-            <div className="flex w-full justify-end gap-2">
-              <Button type="button" onClick={handleCancel} variant="outline" title="Cancel" />
-              <SubmitButton>
-                <Save className="mr-2 size-4" />
-                {isNew ? 'Create' : 'Save'}
-              </SubmitButton>
-            </div>
-          )}
-        </CardFooter>
-      </Form>
+            {(isNew || isEditing) && (
+              <div className="flex w-full justify-end gap-2">
+                <Button type="button" onClick={handleCancel} variant="outline" title="Cancel" />
+                <SubmitButton>
+                  <Save className="mr-2 size-4" />
+                  {isNew ? 'Create' : 'Save'}
+                </SubmitButton>
+              </div>
+            )}
+          </CardFooter>
+        </Form>
+      </CardContent>
     </Card>
   )
 }
