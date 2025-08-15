@@ -23,9 +23,11 @@ const projectDetail = s.object({
   cloud: s.number(),
   region: s.string(),
   key: s.string().optional(),
-  cloudDetails: s.object({
-    aws: awsDetails.optional()
-  }),
+  cloudDetails: s
+    .object({
+      aws: awsDetails.optional()
+    })
+    .optional(),
   ...cloudCredentials.shape
 })
 

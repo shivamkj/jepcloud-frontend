@@ -65,7 +65,7 @@ export function ListEnvironmentsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => confirmDelete(() => deleteEnv(env.id), 'Environment', '')}>
+                          onClick={() => confirmDelete(() => deleteEnv(env.id), 'Environment')}>
                           <RrTrash className="size-4" />
                         </Button>
                       </td>

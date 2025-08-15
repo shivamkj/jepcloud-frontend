@@ -40,7 +40,7 @@ export const routes = {
   domains: '/:pid/settings/domains',
   newDomain: '/:pid/settings/domains/new',
   domainDetails: '/:pid/settings/domains/:id',
-  toDomainDetails: (id: string) => `/:pid/settings/domains/${id}`,
+  toDomainDetails: (id: number) => `/:pid/settings/domains/${id}`,
   newSubDomain: '/:pid/settings/domains/:id/new',
   toNewSubDomain: (id: string) => `/:pid/settings/domains/${id}/new`,
   // Environments

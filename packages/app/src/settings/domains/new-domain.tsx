@@ -21,7 +21,7 @@ const cloudflareCred = s.object({
   apiToken: s.string()
 })
 
-export const domainData = s.object({
+const domainData = s.object({
   name: s.string(),
   provider: s.number(),
   email: s.string(),

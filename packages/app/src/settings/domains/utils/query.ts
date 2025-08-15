@@ -5,7 +5,7 @@ import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
-import { post } from 'core/request'
+import { deletes, post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
@@ -13,22 +13,35 @@ import { SubDomainData } from '../new-sub-domain'
 import { DomainProvider } from './types'
 
 export async function createDomain(domain: DomainData) {
+  const credJson = JSON.stringify(getCred(domain))
   await post(`${apiUrl}/domain`, {
     name: domain.name,
     provider: domain.provider,
     email: domain.email,
-    cred: getCred(domain)
+    cred: Array.from(new TextEncoder().encode(credJson))
   })
   await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
   toast.success('Domain added successfully', { id: 'd583' })
   navigate(routes.domains)
 }
 
+export async function deleteDomain(id: number) {
+  await deletes(`${apiUrl}/domain/sub/${id}`)
+  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  toast.success('Domain deleted successfully', { id: id.toString() })
+}
+
 export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
   await post(`${apiUrl}/domain/sub`, { id: parseInt(domainId), ...subdomain })
   await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
   toast.success('Sub Domain added successfully', { id: 'd583' })
-  navigate(routes.toDomainDetails(domainId as any as string))
+  navigate(routes.toDomainDetails(domainId as any as number))
+}
+
+export async function deleteSubDomain(id: number) {
+  await deletes(`${apiUrl}/domain/${id}`)
+  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  toast.success('Domain deleted successfully', { id: id.toString() })
 }
 
 function getCred(domain: DomainData) {
@@ -45,4 +58,15 @@ function getCred(domain: DomainData) {
 export interface DomainList {
   id: string
   name: string
+}
+
+export function getProvider(provider: number): string {
+  switch (provider) {
+    case 1:
+      return 'Cloudflare'
+    case 2:
+      return 'AWS Route 53'
+    default:
+      throw new Error('invalid domain name provider')
+  }
 }

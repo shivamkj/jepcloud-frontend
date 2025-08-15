@@ -3,14 +3,17 @@
 
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
+import { confirmDelete } from 'core/components/confirm-delete'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
+import { deleteDomain, getProvider } from './utils/query'
 import { DomainListing } from './utils/types'
 
 export default function DomainsList() {
@@ -48,6 +51,12 @@ export default function DomainsList() {
                         <Badge>{getProvider(domain.provider)}</Badge>
                       </td>
                       <td className="text-right">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => confirmDelete(() => deleteDomain(domain.id), 'Domain')}>
+                          <RrTrash className="size-4" />
+                        </Button>
                         <Button variant="ghost" size="sm" onClick={() => navigate(routes.toDomainDetails(domain.id))}>
                           View Details <RrAngleSmallRight className="ml-2 size-4" />
                         </Button>
@@ -62,15 +71,4 @@ export default function DomainsList() {
       />
     </div>
   )
-}
-
-export function getProvider(provider: number): string {
-  switch (provider) {
-    case 1:
-      return 'Cloudflare'
-    case 2:
-      return 'AWS Route 53'
-    default:
-      throw new Error('invalid domain name provider')
-  }
 }

@@ -1,15 +1,18 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { confirmDelete } from 'core/components/confirm-delete'
 import { formatDistanceToNow } from 'core/lib'
 import { Calendar, Clock, RefreshCw, Shield } from 'icons/lucide-react'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { Button } from 'ui/basic/button'
+import { deleteDomain } from './query'
 import { Subdomain } from './types'
 
 interface Props {
   subdomain: Subdomain
-  expandedSubdomain: string | undefined
-  toggleExpand: (id: string) => void
+  expandedSubdomain: number | undefined
+  toggleExpand: (id: number) => void
 }
 
 export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Props) {
@@ -17,7 +20,15 @@ export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Pr
     <div key={subdomain.id} className="overflow-hidden rounded-lg border">
       <div className="flex cursor-pointer items-center justify-between p-4" onClick={() => toggleExpand(subdomain.id)}>
         <h3 className="font-medium">{subdomain.name}</h3>
-        <div className="text-sm text-gray-800">View Details</div>
+        <div className="space-x-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => confirmDelete(() => deleteDomain(subdomain.id), 'SubDomain')}>
+            <RrTrash className="size-4" />
+          </Button>
+          <span className="text-sm text-gray-800"> View Details</span>
+        </div>
       </div>
 
       {expandedSubdomain === subdomain.id && (

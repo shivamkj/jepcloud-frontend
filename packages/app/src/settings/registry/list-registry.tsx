@@ -70,7 +70,7 @@ export default function ListRegistriesPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => confirmDelete(() => deleteRegistry(registry.id), 'Container Registry', '')}>
+                          onClick={() => confirmDelete(() => deleteRegistry(registry.id), 'Container Registry')}>
                           <RrTrash className="size-4" />
                         </Button>
                       </td>

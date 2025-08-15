@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { Input } from 'ui/inputs/input'
-import { getProvider } from './domains-list'
+import { getProvider } from './utils/query'
 import { SubdomainCard } from './utils/subdomain-card'
 
 export default function DomainDetails() {
@@ -19,13 +19,13 @@ export default function DomainDetails() {
 
   const queryResult = useQuery(queryKeys.domain.details(id))
   const [searchTerm, setSearchTerm] = useState('')
-  const [expandedSubdomain, setExpandedSubdomain] = useState<string | undefined>(undefined)
+  const [expandedSubdomain, setExpandedSubdomain] = useState<number | undefined>(undefined)
 
   // const filteredSubdomains = subdomains.filter((subdomain) =>
   //   subdomain.name.toLowerCase().includes(searchTerm.toLowerCase())
   // )
 
-  function toggleExpand(id: string) {
+  function toggleExpand(id: number) {
     setExpandedSubdomain(expandedSubdomain === id ? undefined : id)
   }
 

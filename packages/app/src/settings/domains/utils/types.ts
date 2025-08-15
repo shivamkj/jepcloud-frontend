@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 export interface DomainListing {
-  id: string
+  id: number
   name: string
   provider: number
   updatedAt: string
@@ -17,7 +17,7 @@ export interface DomainDetails {
 }
 
 export interface Subdomain {
-  id: string
+  id: number
   name: string
   // SSL details
   issuer: number

@@ -18,7 +18,6 @@ type DeleteFunc = () => Promise<void>
 type VerifyOtpFunc = (otp: string) => Promise<boolean>
 
 interface DeleteOptions {
-  resourceName: string
   resourceType: string
   deleteResource: DeleteFunc
   requireOtp?: boolean
@@ -72,13 +71,8 @@ export const useDeleteConfirm = create<DeleteConfirmStore>((set, get) => ({
   }
 }))
 
-export function confirmDelete(
-  deleteResource: DeleteFunc,
-  resourceName: string,
-  resourceType: string,
-  requireOtp?: boolean
-) {
-  useDeleteConfirm.getState().confirmDelete({ deleteResource, resourceName, resourceType, requireOtp })
+export function confirmDelete(deleteResource: DeleteFunc, resourceType: string, requireOtp?: boolean) {
+  useDeleteConfirm.getState().confirmDelete({ deleteResource, resourceType, requireOtp })
 }
 
 export function ConfirmDeleteDialog() {
@@ -97,7 +91,7 @@ function ConfirmDialogContent() {
   const error = useDeleteConfirm((s) => s.error)
 
   const { deleteOptions, closeDialog } = useDeleteConfirm.getState()
-  const { resourceName, resourceType, requireOtp } = deleteOptions!
+  const { resourceType, requireOtp } = deleteOptions!
 
   const [inputCompleted, setInputCompleted] = useState(false)
   const [otpCompleted, setOtpCompleted] = useState(!requireOtp)
@@ -117,7 +111,7 @@ function ConfirmDialogContent() {
         </div>
 
         <div className="pt-2 text-sm text-gray-800">
-          This action is irreversible. The {resourceType} <span className="font-semibold">{resourceName}</span> will be
+          This action is irreversible. The {resourceType} <span className="font-semibold">{resourceType}</span> will be
           permanently deleted.
         </div>
       </div>
@@ -125,15 +119,15 @@ function ConfirmDialogContent() {
       <div className="space-y-4 py-2">
         <div className="rounded-md border p-3 text-sm">
           <p>
-            To confirm, please type <span className="font-semibold">{resourceName}</span> below.
+            To confirm, please type <span className="font-semibold">{resourceType}</span> below.
           </p>
         </div>
 
         <Input
           id="resource-name"
           label={resourceType + ' name'}
-          onChange={(e) => setInputCompleted(e.target.value == resourceName)}
-          placeholder={`Type ${resourceName} to confirm`}
+          onChange={(e) => setInputCompleted(e.target.value == resourceType)}
+          placeholder={`Type ${resourceType} to confirm`}
           className="w-full"
         />
 

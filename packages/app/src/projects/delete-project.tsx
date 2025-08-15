@@ -34,7 +34,7 @@ export default function DeleteProject() {
   }
 
   function deletePopup() {
-    confirmDelete(deleteProject, queryResult.data!.name, 'Project')
+    confirmDelete(deleteProject, 'Project')
   }
 
   useEffect(() => {
