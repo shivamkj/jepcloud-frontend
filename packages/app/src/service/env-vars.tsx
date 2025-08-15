@@ -3,7 +3,8 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput, envInput } from 'app/env-vars/env-input/schema'
-import { Form, InferType, s, SubmitButton, useForm, UseFormReturn } from 'core/form'
+import { InferType, s, useForm, UseFormReturn } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { Save } from 'icons/lucide-react'
 import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { useState } from 'react'

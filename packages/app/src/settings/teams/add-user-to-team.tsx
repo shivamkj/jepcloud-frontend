@@ -4,7 +4,8 @@
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
-import { Form, InferType, s, SubmitButton } from 'core/form'
+import { InferType, s } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -13,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { SubmitHandler, useForm } from 'ui/form'
 import { addUserToTeam, TeamListing, User } from './utils/query'
 
-export const addUserForm = s.object({
+const addUserForm = s.object({
   team: s.string(),
   user: s.string()
 })

@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
+import { InferType, s, useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -13,7 +14,7 @@ import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { createUser } from './utils/query'
 
-export const userDetails = s.object({
+const userDetails = s.object({
   name: s.string(),
   email: s.string(),
   role: s.string()

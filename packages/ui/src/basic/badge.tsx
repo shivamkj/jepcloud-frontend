@@ -27,8 +27,6 @@ export interface BadgeProps extends VariantProps<typeof badgeVariants> {
   children: React.ReactNode
 }
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+export function Badge({ className, variant, ...props }: BadgeProps) {
   return <div className={badgeVariants({ variant, className })} {...props} />
 }
-
-export { Badge, badgeVariants }

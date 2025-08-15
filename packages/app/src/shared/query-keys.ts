@@ -1,8 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { fetchEnvironmentVariables } from 'app/env-vars/utils/mutli-env-manage'
-import { fetchEnvVariableGroups } from 'app/env-vars/utils/query'
+import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/types'
 import { ProjectDetails } from 'app/projects/components/query'

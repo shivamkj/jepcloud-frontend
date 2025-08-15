@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { Form, SubmitButton, useForm } from 'core/form'
+import { useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Save } from 'icons/lucide-react'

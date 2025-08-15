@@ -1,12 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { useEffect } from 'react'
 import { create, StoreApi, UseBoundStore } from 'zustand'
 import { getProjectId } from './custom-utils'
-import { findRoute, RouteObject } from './route-utils'
+import { findRoute } from './render-route'
+import { RouteObject } from './route-utils'
 
-export { Link, Navigate } from './components'
 export { useQueryParam, useQueryParams } from './query-param'
 
 interface RouterState {
@@ -23,7 +22,7 @@ interface RouterStore extends RouterState {
   setLocation: (state: RouterState) => void
 }
 
-let useRouterStore: UseBoundStore<StoreApi<RouterStore>> | undefined
+export let useRouterStore: UseBoundStore<StoreApi<RouterStore>> | undefined
 
 export function initRouter(allRoutes: RouteObject[]) {
   if (import.meta.env.DEV) {
@@ -104,24 +103,6 @@ function updateRouter(state: any) {
     currentRoute: route,
     params
   })
-}
-
-export type RenderRoute = (route: RouteObject) => React.ReactNode
-
-interface RouterProps {
-  renderRoute: RenderRoute
-}
-
-export function Router({ renderRoute }: RouterProps) {
-  // TODO: remove in future after Oct 2025, if no issue observed in navigation
-  // const currentPath = useRouterStore((s) => s.currentPath)
-  const currentRoute = useRouterStore!((s) => s.currentRoute)
-
-  useEffect(() => {
-    document.title = currentRoute.title
-  }, [currentRoute.path])
-
-  return renderRoute(currentRoute)
 }
 
 export function useLocation<T = any>() {

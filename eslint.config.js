@@ -5,6 +5,7 @@ import cspellPlugin from '@cspell/eslint-plugin'
 import pluginJs from '@eslint/js'
 import checkFile from 'eslint-plugin-check-file'
 import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
 import tailwind from 'eslint-plugin-tailwindcss'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -22,6 +23,7 @@ export default tseslint.config(
   tseslint.configs.recommendedTypeChecked,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
+  reactRefresh.configs.recommended,
   ...tailwind.configs['flat/recommended'],
   {
     languageOptions: {

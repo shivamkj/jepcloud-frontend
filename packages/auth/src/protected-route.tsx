@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { useQuery } from 'core/react-query'
-import { Navigate, useLocation } from 'core/routing'
+import { useLocation } from 'core/routing'
+import { Navigate } from 'core/routing/components'
 import { RouteObject } from 'core/routing/route-utils'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { useAuth, userQuery } from './auth'

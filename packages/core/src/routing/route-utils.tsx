@@ -2,45 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { match } from 'path-to-regexp'
-import { lazy, Suspense } from 'react'
-import { SpinnerScreen } from 'ui/notify/spinner'
-
-export interface RouteMatch {
-  route: RouteObject
-  params: Record<string, string>
-}
-
-export function findRoute(routes: RouteObject[], currentPath: string): RouteMatch {
-  // First, try exact match for performance
-  const exactRoute = routes.find((route) => route.path == currentPath)
-  if (exactRoute) return { route: exactRoute, params: {} }
-
-  // Then, try path parameter matching with precompiled matchers
-  for (const route of routes) {
-    if (route.matcher) {
-      const result = route.matcher(currentPath)
-      if (result) {
-        return { route, params: result.params as Record<string, string> }
-      }
-    }
-  }
-
-  // Fallback to catch-all route
-  const notFoundRoute = routes.find((route) => route.path === '*')
-  if (notFoundRoute != null) return { route: notFoundRoute, params: {} }
-
-  if (import.meta.env.DEV) {
-    throw new Error("No route found in findRoute, please ensure '*' route is set as catch all 404")
-  }
-  throw new Error('Routing Error: route not found')
-}
-
-export function lazyDelayed(importPath: () => Promise<{ default: React.ComponentType<any> }>) {
-  return lazy(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 3000))
-    return await importPath()
-  })
-}
+import { useEffect } from 'react'
+import { useRouterStore } from '.'
+import { RenderRoute } from './render-route'
 
 export interface RouteObject {
   title: string
@@ -73,21 +37,18 @@ export function Route(
   return { path, lazy, element, wrapper, title, isPublic, matcher }
 }
 
-export function routeToReactElement(route: RouteObject): React.ReactElement {
-  let Element: React.ReactElement
+interface RouterProps {
+  renderRoute: RenderRoute
+}
 
-  if (typeof route.lazy == 'function') {
-    const SuspenseElement = lazy(route.lazy)
-    Element = (
-      <Suspense fallback={<SpinnerScreen />}>
-        <SuspenseElement />
-      </Suspense>
-    )
-  } else if (route.element != null) {
-    Element = route.element
-  } else {
-    throw new Error('Invalid Route: Missing either element or suspense')
-  }
+export function Router({ renderRoute }: RouterProps) {
+  // TODO: remove in future after Oct 2025, if no issue observed in navigation
+  // const currentPath = useRouterStore((s) => s.currentPath)
+  const currentRoute = useRouterStore!((s) => s.currentRoute)
 
-  return Element
+  useEffect(() => {
+    document.title = currentRoute.title
+  }, [currentRoute.path])
+
+  return renderRoute(currentRoute)
 }

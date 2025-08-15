@@ -13,7 +13,7 @@ interface TextareaProps extends React.ComponentProps<'textarea'> {
 
 export const Textarea = forwardRef(__Textarea)
 
-export function __Textarea(
+function __Textarea(
   { className, name, label, wrapClass, ...props }: TextareaProps,
   ref: React.ForwardedRef<HTMLTextAreaElement>
 ) {

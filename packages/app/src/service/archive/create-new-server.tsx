@@ -47,19 +47,19 @@ function getRegions() {
   return allRegions
 }
 
-export const allDatacenters = [
+const allDatacenters = [
   { value: 1, label: 'Datacenter 1 - SF01' },
   { value: 2, label: 'Datacenter 2 - SF02' },
   { value: 3, label: 'Datacenter 3 - SF03' }
 ]
 
-export const allServers = [
+const allServers = [
   { value: 1, label: 'Regular' },
   { value: 2, label: 'Premium Intel' },
   { value: 3, label: 'Premium AMD' }
 ]
 
-export const allOs = [
+const allOs = [
   { value: 1, label: 'Ubuntu 22.04 LTS' },
   { value: 2, label: 'Ubuntu 24.04 LTS' }
 ]

@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { protectedRoute } from 'auth/protected-route'
-import { RouteObject, routeToReactElement } from 'core/routing/route-utils'
+import { routeToReactElement } from 'core/routing/render-route'
+import { RouteObject } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 
 export function renderRoute(route: RouteObject): React.ReactNode {

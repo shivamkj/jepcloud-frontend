@@ -10,7 +10,8 @@ import { size } from 'ui/floating-ui'
 import { getFormContext, Path, useController } from 'ui/form'
 import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
-import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from 'ui/interactive/popover'
+import { Popover, PopoverContent, PopoverTrigger } from 'ui/interactive/popover'
+import { PopoverContext } from 'ui/interactive/popover-context'
 import { AlertDanger } from 'ui/notify/alert'
 import { Spinner } from 'ui/notify/spinner'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
@@ -209,7 +210,7 @@ function renderError(error: Error) {
 
 type RenderOption = (options: SelectOption[], onChange: (e: SelectOption) => void) => React.ReactNode
 
-export function defaultOptionRender(options: SelectOption[], onChange: (e: SelectOption) => void) {
+function defaultOptionRender(options: SelectOption[], onChange: (e: SelectOption) => void) {
   return options.map((opt, index) => <SelectOptionComponent key={index} onSelect={onChange} option={opt} />)
 }
 

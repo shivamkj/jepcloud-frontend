@@ -23,6 +23,29 @@ interface EnvVariableValue {
   environments: string[] // Array of environment IDs this value applies to
 }
 
+export async function fetchEnvironmentVariables(_: string) {
+  await wait(500)
+
+  // Mock API call
+  return [
+    {
+      varId: '1',
+      key: 'DATABASE_URL',
+      values: [
+        { value: 'postgres://prod-db', environments: ['prod'] },
+        { value: 'postgres://staging-dev-db', environments: ['staging', 'dev'] }
+      ],
+      isSecret: true
+    },
+    {
+      varId: '2',
+      key: 'API_KEY',
+      values: [{ value: 'shared-api-key', environments: ['prod', 'staging', 'dev'] }],
+      isSecret: true
+    }
+  ] as EnvVariable[]
+}
+
 // Mock API function - replace with actual API call
 export async function fetchEnvVariableGroups(): Promise<EnvVariableGroup[]> {
   await wait(500)

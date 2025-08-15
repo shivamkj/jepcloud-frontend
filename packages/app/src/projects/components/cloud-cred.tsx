@@ -2,21 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Cloud } from 'app/shared/data/providers'
-import { Form, InferType, s, SubmitButton } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { FormContextData, UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'
-
-const awsCred = s.object({
-  accessKey: s.string(),
-  secretKey: s.string()
-})
-
-export const cloudCredentials = s.object({
-  aws: awsCred.optional()
-})
-
-export type CloudCredentials = InferType<typeof cloudCredentials>
+import { CloudCredentials } from './utils'
 
 interface Props {
   formCtx: FormContextData<CloudCredentials>

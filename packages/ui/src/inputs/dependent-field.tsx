@@ -5,7 +5,6 @@ import { useEffect, useRef } from 'react'
 import { Path, useWatch } from 'react-hook-form'
 import { DisallowNever } from 'ui/utils'
 import { getFormContext } from '../form'
-export { useForm } from 'react-hook-form'
 
 interface DFieldProps<T, K = Path<T>> {
   fieldNames: K[]

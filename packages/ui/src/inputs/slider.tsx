@@ -21,7 +21,7 @@ interface SliderProps {
 
 export const Slider = forwardRef(__Slider)
 
-export function __Slider(
+function __Slider(
   {
     min = 0,
     max = 100,

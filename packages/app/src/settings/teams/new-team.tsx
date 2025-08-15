@@ -3,7 +3,8 @@
 
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { Form, InferType, s, SubmitButton, useForm } from 'core/form'
+import { InferType, s, useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
 import { queryClient, useMutation } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -14,7 +15,7 @@ import { Input } from 'ui/inputs/input'
 import { Textarea } from 'ui/inputs/text-area'
 import { createTeam } from './utils/query'
 
-export const teamDetails = s.object({
+const teamDetails = s.object({
   name: s.string(),
   description: s.string()
 })

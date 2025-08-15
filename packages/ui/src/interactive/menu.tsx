@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { clsx, clsxJoin, getContext } from 'ui/utils'
-import { Popover, PopoverContent, PopoverContext, PopoverTrigger } from './popover'
+import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { PopoverContext } from './popover-context'
 
 export const MenuTrigger = PopoverTrigger
 

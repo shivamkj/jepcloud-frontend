@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { serviceWrapper } from 'app/service'
+import { ServiceWrapper } from 'app/service'
 import ServicesList from 'app/service/list-services'
 import { settingsWrapper, settingsWrapperMd } from 'app/settings'
 import { CreateEnvironmentPage } from 'app/settings/environement/create-environment'
@@ -16,6 +16,7 @@ import { homeSidebarMenus } from './menu'
 import { routes } from './route-paths'
 
 const homeWrapper = <ApplicationLayout menuList={homeSidebarMenus} />
+const serviceWrapper = <ServiceWrapper />
 
 export const routeObjects: RouteObject[] = [
   ...authRouteObjects,

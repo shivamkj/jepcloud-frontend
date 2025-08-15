@@ -10,7 +10,7 @@ interface CollapsibleContextType {
   contentRef: React.MutableRefObject<HTMLDivElement | null>
 }
 
-export const CollapsibleContext = createContext<CollapsibleContextType | null>(null)
+const CollapsibleContext = createContext<CollapsibleContextType | null>(null)
 
 interface CollapsibleProps {
   children: React.ReactNode

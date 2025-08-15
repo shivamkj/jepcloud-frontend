@@ -6,7 +6,7 @@ import { useRhfForm } from '../form'
 
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 
-export const enum CaptchaProvider {
+const enum CaptchaProvider {
   turnstile,
   reCaptcha,
   hCaptcha
@@ -27,7 +27,7 @@ interface Props {
   className?: string
 }
 
-export const captchaFormKey = 'captcha'
+const captchaFormKey = 'captcha'
 
 const divId = 'captcha-div'
 

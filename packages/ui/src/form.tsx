@@ -4,7 +4,6 @@
 import { createContext, useContext } from 'react'
 import type { FieldValues, Path, RegisterOptions, UseFormProps, UseFormRegister, UseFormReturn } from 'react-hook-form'
 import { useForm as rhfUseForm } from 'react-hook-form'
-import { Button, ButtonProps } from './basic/button'
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
 export { useController, useFieldArray, useForm as useRhfForm, useWatch } from 'react-hook-form'
@@ -53,14 +52,4 @@ export function getNestedSchema(key: string, objSchema: ObjectSchema<any>): Sche
   // == New Implementation ==
   const lastKey = key.substring(key.lastIndexOf('.') + 1)
   return objSchema.shape[lastKey] as SchemaType
-}
-
-export function SubmitButton({ ...props }: ButtonProps) {
-  const {
-    hooks: {
-      formState: { isSubmitSuccessful, isSubmitting }
-    }
-  } = getFormContext()
-
-  return <Button {...props} type="submit" loading={isSubmitting} disabled={isSubmitSuccessful} />
 }

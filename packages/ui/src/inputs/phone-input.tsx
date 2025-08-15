@@ -13,7 +13,7 @@ interface Props {
   wrapClass?: string
 }
 
-export const maxPhoneDigits = 15
+const maxPhoneDigits = 15
 
 export function PhoneInput({ disabled, phoneRef, countryCodeRef, countryCodes, wrapClass }: Props) {
   function onInputChange(e: React.ChangeEvent<HTMLInputElement>) {

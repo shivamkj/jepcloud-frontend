@@ -1,12 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Link } from 'core/routing'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrMenuDots } from 'icons/rr/fi-rr-menu-dots'
-import { ButtonProps, buttonVariants } from 'ui/basic/button'
+import { ButtonProps } from 'ui/basic/button'
+import { buttonVariants } from 'ui/basic/button-style'
 import { clsx } from 'ui/utils'
+import { Link } from './components'
 
 export function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   return (

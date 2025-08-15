@@ -24,7 +24,7 @@ interface SecretInputProps {
 
 export const SecretInput = forwardRef(__SecretInput)
 
-export function __SecretInput(
+function __SecretInput(
   { className, label, description, wrapClass, name, ...props }: SecretInputProps,
   ref: React.ForwardedRef<HTMLInputElement>
 ) {

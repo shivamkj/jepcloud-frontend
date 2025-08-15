@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { queryKeys } from 'app/shared/query-keys'
-import { Form, InferType, s, useForm } from 'core/form'
+import { InferType, s, useForm } from 'core/form'
+import { Form } from 'core/form/components'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { useParams } from 'core/routing'
 import { Earth } from 'icons/lucide-react'

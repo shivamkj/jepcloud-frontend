@@ -3,13 +3,14 @@
 
 import { ApplicationLayout } from 'app/shared/application-layout'
 import { routes } from 'app/shared/route-paths'
-import { Navigate, useParams } from 'core/routing'
+import { useParams } from 'core/routing'
+import { Navigate } from 'core/routing/components'
 import { RrRestock } from 'icons/rr/fi-rr-restock'
 import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
 import { RrWorld } from 'icons/rr/fi-rr-world'
 import { ReactNode } from 'react'
 
-function ServiceWrapper({ children }: { children?: ReactNode }) {
+export function ServiceWrapper({ children }: { children?: ReactNode }) {
   const { id } = useParams<{ id: string | undefined }>()
   if (id == null) return <Navigate to={routes.servicesList} />
 
@@ -27,5 +28,3 @@ function ServiceWrapper({ children }: { children?: ReactNode }) {
     </ApplicationLayout>
   )
 }
-
-export const serviceWrapper = <ServiceWrapper />

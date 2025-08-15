@@ -32,29 +32,6 @@ interface EnvironmentVariablesProps {
   mode: 'view' | 'edit' | 'add'
 }
 
-export async function fetchEnvironmentVariables(_: string) {
-  await wait(500)
-
-  // Mock API call
-  return [
-    {
-      varId: '1',
-      key: 'DATABASE_URL',
-      values: [
-        { value: 'postgres://prod-db', environments: ['prod'] },
-        { value: 'postgres://staging-dev-db', environments: ['staging', 'dev'] }
-      ],
-      isSecret: true
-    },
-    {
-      varId: '2',
-      key: 'API_KEY',
-      values: [{ value: 'shared-api-key', environments: ['prod', 'staging', 'dev'] }],
-      isSecret: true
-    }
-  ] as EnvVariable[]
-}
-
 export function EnvironmentVariablesManager({ environments, projectId, mode = 'view' }: EnvironmentVariablesProps) {
   const [currentMode, setCurrentMode] = useState(mode)
   const [showSecrets, setShowSecrets] = useState(false)

@@ -1,7 +1,19 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { InferType, s } from 'core/form'
 import { ConfigureCluster } from '../configure-project'
+
+const awsCred = s.object({
+  accessKey: s.string(),
+  secretKey: s.string()
+})
+
+export const cloudCredentials = s.object({
+  aws: awsCred.optional()
+})
+
+export type CloudCredentials = InferType<typeof cloudCredentials>
 
 export interface Project {
   id: number
