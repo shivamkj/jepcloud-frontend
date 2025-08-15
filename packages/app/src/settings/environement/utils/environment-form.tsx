@@ -66,7 +66,7 @@ export function EnvironmentForm({ isNew = false, ...props }: Props) {
 
       <CardContent className="space-y-6">
         <Form handleSubmit={handleSubmit} ctx={formCtx}>
-          <div className="grid grid-cols-4 items-end gap-4">
+          <div className="mb-4 grid grid-cols-4 items-end gap-4">
             <Input
               id="env-name"
               label="Environment Name"

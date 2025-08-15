@@ -49,7 +49,7 @@ function ConfirmDialogContent() {
         </div>
 
         <div className="pt-2 text-sm text-gray-800">
-          This action is irreversible. The {resourceType} <span className="font-semibold">{resourceType}</span> will be
+          This action is irreversible. The <span className="font-semibold">{resourceType}</span> will be
           permanently deleted.
         </div>
       </div>
@@ -63,7 +63,6 @@ function ConfirmDialogContent() {
 
         <Input
           id="resource-name"
-          label={resourceType + ' name'}
           onChange={(e) => setInputCompleted(e.target.value == resourceType)}
           placeholder={`Type ${resourceType} to confirm`}
           className="w-full"
