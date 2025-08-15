@@ -10,7 +10,7 @@ import { clsxJoin } from 'ui/utils'
 export interface Menu {
   id: string
   name: string
-  icon?: React.ReactElement
+  icon?: React.ReactElement<SVGElement>
 }
 
 export interface NestedMenu extends Menu {
@@ -19,7 +19,7 @@ export interface NestedMenu extends Menu {
 
 interface SidebarMenuProps {
   name: string
-  icon?: React.ReactElement
+  icon?: React.ReactElement<SVGElement>
   isSelected?: boolean
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void
   hasNested?: boolean
@@ -50,7 +50,7 @@ export function SidebarMenu({ name, icon, className, onClick, isSelected, hasNes
 
 interface NestedSidebarMenuProps {
   name: string
-  icon?: React.ReactElement
+  icon?: React.ReactElement<SVGElement>
   defaultExpanded?: boolean
   children?: Iterable<React.ReactElement>
 }

@@ -18,7 +18,7 @@ const maxPhoneDigits = 15
 export function PhoneInput({ disabled, phoneRef, countryCodeRef, countryCodes, wrapClass }: Props) {
   function onInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     const value = e.target.value.replace(/\D/g, '').slice(0, maxPhoneDigits) // Allow only digits upto n length
-    phoneRef.current!.value = value
+    phoneRef.current.value = value
   }
 
   return (

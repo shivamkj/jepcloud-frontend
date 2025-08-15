@@ -12,7 +12,7 @@ export interface RouteObject {
   matcher: ReturnType<typeof match> | undefined
   isPublic?: boolean
   element?: React.ReactElement
-  wrapper: React.ReactElement | null
+  wrapper: React.ReactElement<HTMLDivElement> | null
   lazy?: SuspenseElement
 }
 
@@ -26,7 +26,7 @@ export function Route(
   path: string,
   component: React.ReactElement | SuspenseElement,
   title: string,
-  wrapper: React.ReactElement | null = null,
+  wrapper: React.ReactElement<HTMLDivElement> | null = null,
   { isPublic }: RouteBuilderOptions = {}
 ): RouteObject {
   let element: React.ReactElement | undefined = undefined

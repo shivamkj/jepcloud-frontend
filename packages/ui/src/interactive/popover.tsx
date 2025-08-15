@@ -41,6 +41,7 @@ export function PopoverTrigger({ children, asChild, ...props }: PopoverTriggerPr
       context.getReferenceProps({
         ref: context.refs.setReference,
         ...props,
+        // @ts-expect-error
         ...(children as React.ReactElement).props,
         'data-state': context.open ? 'open' : 'closed'
       })

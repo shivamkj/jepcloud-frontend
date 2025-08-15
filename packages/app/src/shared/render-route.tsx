@@ -11,5 +11,6 @@ export function renderRoute(route: RouteObject): React.ReactNode {
   if (authBlocker != null) return authBlocker
 
   const element = routeToReactElement(route)
+  // @ts-expect-error
   return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
 }

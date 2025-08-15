@@ -18,7 +18,7 @@ buildLibrary src/env.ts
 cd ../..
 
 # Get mode - dev, prod from args and convert to lower case
-MODE=$(echo "$2" | tr '[:upper:]' '[:lower:]')
-NODE_ENV=production npx vite build --mode "$MODE" -- "$1"
+MODE=$(echo "$1" | tr '[:upper:]' '[:lower:]')
+NODE_ENV=production npx vite build --mode "$MODE"
 
 node --experimental-transform-types scripts/post-build.ts

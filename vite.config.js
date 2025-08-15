@@ -16,7 +16,7 @@ export const isProduction = process.env.NODE_ENV === 'production'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 // Set entry point for index.html, from arguments passed
-process.env.PUBLIC_ENTRY_POINT = `packages/${process.argv[process.argv.length - 1]}`
+process.env.PUBLIC_ENTRY_POINT = `packages/app/src/index.tsx`
 
 const packageAlias = []
 const allPackages = readdirSync(`${__dirname}/packages`)

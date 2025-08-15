@@ -104,6 +104,7 @@ export function TooltipTrigger({ children, asChild = false, ...props }: TooltipT
       context.getReferenceProps({
         ref: context.refs.setReference,
         ...props,
+        // @ts-expect-error
         ...(children as React.ReactElement).props,
         'data-state': context.open ? 'open' : 'closed'
       })

@@ -4,8 +4,6 @@
 // Fluent Schema Builder for TypeScript
 // Supports Zod-like chaining and leverages existing SchemaType & InferType for type inference
 
-/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
-
 import type {
   ArraySchema,
   BooleanSchema,

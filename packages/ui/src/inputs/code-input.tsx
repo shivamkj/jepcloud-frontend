@@ -17,7 +17,7 @@ const codeInputVariants = cva('flex items-center justify-center rounded border',
 })
 
 interface CodeInputProps {
-  inputRef: React.RefObject<HTMLInputElement>
+  inputRef: React.RefObject<HTMLInputElement | null>
   disabled?: boolean
   onComplete?: (otp: string) => void
   length?: 6 | 4

@@ -7,7 +7,7 @@ import { clsx, getContext } from 'ui/utils'
 interface CollapsibleContextType {
   isOpen: boolean
   onClick: React.MouseEventHandler<HTMLDivElement>
-  contentRef: React.MutableRefObject<HTMLDivElement | null>
+  contentRef: React.RefObject<HTMLDivElement | null>
 }
 
 const CollapsibleContext = createContext<CollapsibleContextType | null>(null)

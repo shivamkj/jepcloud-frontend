@@ -22,7 +22,7 @@ export function DependentField<T>({ fieldNames, watch, render }: DFieldProps<Dis
   } = getFormContext()
   const watchedValue = useWatch({ control, name: watch[0] as string[] })
   const shouldShow = watch[1](...watchedValue)
-  const unregistered = useRef<boolean>()
+  const unregistered = useRef<boolean>(false)
 
   useEffect(() => {
     if (!shouldShow && !unregistered.current) {
