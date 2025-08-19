@@ -57,7 +57,7 @@ export class HttpClient {
         headers,
         signal: controller.signal,
         body: typeof config.body == 'object' ? JSON.stringify(config.body) : config.body,
-        credentials: 'include'
+        credentials: config.credentials ?? 'include'
       })
 
       clearTimeout(timeoutId)
@@ -136,6 +136,7 @@ export interface BaseRequestConfig {
   timeout?: number
   query?: Record<string, string>
   method?: string
+  credentials?: RequestCredentials
 }
 
 export interface RequestConfig<T = any> extends BaseRequestConfig {
