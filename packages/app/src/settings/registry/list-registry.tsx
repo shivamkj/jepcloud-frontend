@@ -16,7 +16,7 @@ import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
-import { RegistryListing, registryProviders } from './utils/schema'
+import { RegistryListing, registryNames } from './utils/schema'
 
 async function deleteRegistry(id: number) {
   await deletes(`${apiUrl}/cr/${id}`)
@@ -59,7 +59,7 @@ export default function ListRegistriesPage() {
                       <td>
                         <Badge>{registry.private ? 'Private' : 'Public'}</Badge>
                       </td>
-                      <td>{registryProviders[registry.provider]}</td>
+                      <td>{registryNames[registry.provider]}</td>
                       <td className="text-right">
                         <Button
                           variant="ghost"

@@ -22,23 +22,28 @@ export interface RegistryListing {
 }
 
 export const registryProviders = {
-  1: 'Docker Hub',
-  2: 'Github Container Registry',
-  3: 'AWS ECR (Elastic Container Registry)',
-  4: 'Azure Container Registry',
-  5: 'Harbor',
-  6: 'Custom'
+  docker: 1,
+  ghcr: 2,
+  ecr: 3,
+  acr: 4,
+  harbor: 5,
+  custom: 6
+}
+
+export const registryNames = {
+  [registryProviders.docker]: 'Docker Hub',
+  [registryProviders.ghcr]: 'Github Container Registry',
+  [registryProviders.ecr]: 'AWS ECR (Elastic Container Registry)',
+  [registryProviders.acr]: 'Azure Container Registry',
+  [registryProviders.harbor]: 'Harbor',
+  [registryProviders.custom]: 'Custom'
 } as Record<number, string>
 
-export const registryTypes = [
-  { value: 1, label: registryProviders[1], url: 'https://index.docker.io/v1/' },
-  { value: 2, label: registryProviders[2], url: 'https://gcr.io' },
-  {
-    value: 3,
-    label: registryProviders[3],
-    url: 'https://{account-id}.dkr.ecr.{region}.amazonaws.com'
-  },
-  { value: 4, label: registryProviders[4], url: 'https://{registry-name}.azurecr.io' },
-  { value: 5, label: registryProviders[5], url: 'https://{harbor-host}/v2' },
-  { value: 6, label: registryProviders[6], url: '' }
+export const registryOptions = [
+  { value: registryProviders.docker, label: registryNames[1] },
+  { value: registryProviders.ghcr, label: registryNames[2] },
+  { value: registryProviders.ecr, label: registryNames[3] },
+  { value: registryProviders.acr, label: registryNames[4] },
+  { value: registryProviders.harbor, label: registryNames[5] },
+  { value: registryProviders.custom, label: registryNames[6] }
 ]
