@@ -5,7 +5,7 @@ import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query
 import { describeError } from 'core/utils'
 import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { size } from 'ui/floating-ui'
 import { getFormContext, Path, useController } from 'ui/form'
 import { InputError } from 'ui/inputs/error'
@@ -35,6 +35,7 @@ interface BaseAsyncSelectProps<T> {
   triggerClass?: string
   wrapClass?: string
   maxHeight?: string
+  renderNoOption?: () => React.ReactNode
 }
 
 interface AsyncSelectProps<T, V> extends BaseAsyncSelectProps<V> {
@@ -141,6 +142,7 @@ function AsyncSelectBase<T>({ queryOptions, ...props }: AsyncSelectBaseProps<T>)
             showSearch={props.showSearch}
             renderOptions={props.renderOptions ?? defaultOptionRender}
             onChange={props.onSelect}
+            renderNoOption={props.renderNoOption}
             queryResult={queryResult}
             searchTerm={searchTerm}
             options={options}
@@ -161,6 +163,7 @@ interface RenderSelection<T> {
   options: SelectOption[] | null
   setSearchTerm: React.Dispatch<React.SetStateAction<string>> | undefined
   searchTerm: string | undefined
+  renderNoOption?: () => React.ReactNode
 }
 
 function RenderSelection<T>(props: RenderSelection<T>) {
@@ -193,6 +196,12 @@ function RenderSelection<T>(props: RenderSelection<T>) {
         </div>
       ) : isError ? (
         renderError(error)
+      ) : props.options == null ? (
+        props.renderNoOption != null ? (
+          props.renderNoOption()!
+        ) : (
+          <div className="p-2 py-4">No Options Found</div>
+        )
       ) : (
         props.renderOptions(props.options!, onSelect)
       )}

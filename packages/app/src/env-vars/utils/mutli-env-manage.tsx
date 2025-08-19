@@ -7,7 +7,7 @@ import { useMutation, useQuery } from 'core/react-query'
 import { toast } from 'core/toast-manager'
 import { wait } from 'core/utils'
 import { AlertCircle, Check, Edit, Eye, EyeOff, Plus, Save, Search, Trash2, X } from 'icons/lucide-react'
-import React, { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
@@ -351,7 +351,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                     const availableEnvs = getAvailableEnvironmentsForValue(envVars[actualIndex])
 
                     return (
-                      <React.Fragment key={`var-group-${variable.id}`}>
+                      <Fragment key={`var-group-${variable.id}`}>
                         <tr
                           key={`var-header-${variable.id}`}
                           className={`bg-gray-50 ${hasErrors ? 'border-l-4 border-red-500' : ''}`}>
@@ -528,7 +528,7 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
                             </td>
                           </tr>
                         )}
-                      </React.Fragment>
+                      </Fragment>
                     )
                   })}
                 </tbody>

@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import React, { forwardRef } from 'react'
+import { forwardRef } from 'react'
 
 type SwitchSize = 'md' | 'lg'
 type SwitchColor = 'primary' | 'success' | 'danger' | 'warning' | 'info'

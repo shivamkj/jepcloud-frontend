@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Plus, X } from 'icons/lucide-react'
-import React, { KeyboardEvent, useCallback, useRef, useState } from 'react'
+import { KeyboardEvent, useCallback, useRef, useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { clsx, clsxJoin } from 'ui/utils'
 
