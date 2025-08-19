@@ -5,7 +5,7 @@ import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query
 import { describeError } from 'core/utils'
 import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { size } from 'ui/floating-ui'
 import { getFormContext, Path, useController } from 'ui/form'
 import { InputError } from 'ui/inputs/error'
@@ -200,10 +200,10 @@ function RenderSelection<T>(props: RenderSelection<T>) {
         props.renderNoOption != null ? (
           props.renderNoOption()!
         ) : (
-          <div className="p-2 py-4">No Options Found</div>
+          <div className="p-2 py-4 text-sm">No Options Found</div>
         )
       ) : (
-        props.renderOptions(props.options!, onSelect)
+        props.renderOptions(props.options, onSelect)
       )}
     </div>
   )

@@ -2,32 +2,60 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Plus, X } from 'icons/lucide-react'
-import { KeyboardEvent, useCallback, useRef, useState } from 'react'
+import { KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { Path, useController } from 'react-hook-form'
 import { Button } from 'ui/basic/button'
-import { clsx, clsxJoin } from 'ui/utils'
+import { getFormContext } from 'ui/form'
+import { clsxJoin, DisallowNever } from 'ui/utils'
+import { Label } from './label'
 
-interface TagInputProps extends UseTagInputProps {
+const separators = [',', ';']
+
+interface TagInputProps<T> extends UseTagInputProps {
   placeholder?: string
   label?: string
   error?: string
-  className?: string
   disabled?: boolean
   addOnBlur?: boolean
-  separators?: string[]
+  name: Path<T>
 }
 
-export function TagInput({
+export function TagInput<T>({
   placeholder = 'Enter value and press Enter',
   label,
   error,
-  className,
   disabled = false,
   addOnBlur = true,
-  separators = [',', ';'],
-  ...hookProps
-}: TagInputProps) {
+  ...props
+}: TagInputProps<DisallowNever<T>>) {
+  const ctx = getFormContext()
   const inputRef = useRef<HTMLInputElement>(null)
-  const { tags, inputValue, setInputValue, addTag, removeTag } = useTagInput(hookProps)
+
+  // React Hook Form controller
+  const controller = useController({
+    control: ctx.hooks.control,
+    name: props.name,
+    defaultValue: (props.initialTags ?? []) as any
+  })
+
+  const { tags, inputValue, setInputValue, addTag, removeTag } = useTagInput({
+    ...props,
+    initialTags: controller.field.value || props.initialTags,
+    onTagsChange: (newTags) => {
+      controller.field.onChange(newTags)
+      props.onTagsChange?.(newTags)
+    }
+  })
+
+  // Sync external value changes with internal state
+  useEffect(() => {
+    if (controller.field.value && Array.isArray(controller.field.value)) {
+      // This will be handled by useTagInput's initialTags dependency
+    }
+  }, [controller.field.value])
+
+  const displayError = error ?? controller.fieldState.error?.message
+  const isDisabled = disabled || controller.fieldState.isValidating
 
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter' || e.key === 'Tab') {
@@ -54,6 +82,7 @@ export function TagInput({
     if (addOnBlur && inputValue.trim() && addTag(inputValue)) {
       setInputValue('')
     }
+    controller.field.onBlur()
   }
 
   function handleAddClick() {
@@ -64,65 +93,66 @@ export function TagInput({
   }
 
   return (
-    <div className={clsx('space-y-2', className)}>
-      {label && <label className="text-sm font-medium text-gray-700">{label}</label>}
+    <div>
+      {label && (
+        <div className="flex justify-between">
+          <Label className="mb-1.5 block" htmlFor={props.name as string}>
+            {label}
+          </Label>
+          {props.maxTags && (
+            <p className="text-xs text-gray-500">
+              {tags.length}/{props.maxTags} tags
+            </p>
+          )}
+        </div>
+      )}
 
       <div
+        style={{ minHeight: '2.38rem' }}
         className={clsxJoin(
-          'border-input bg-background min-h-[42px] w-full rounded-md border p-2 text-sm focus-within:ring-2',
-          error && 'border-red-500 focus-within:ring-red-500',
-          disabled && 'cursor-not-allowed opacity-50'
+          'border-input bg-background flex w-full flex-wrap gap-1 rounded-md border px-3 py-2 text-sm focus-within:outline focus-within:outline-2 focus-within:-outline-offset-1',
+          displayError ? 'border-red-500 focus-within:outline-red-500' : 'focus-within:outline-primary-600',
+          isDisabled && 'cursor-not-allowed opacity-50'
         )}>
         <div className="flex flex-wrap gap-1.5">
           {tags.map((tag, index) => (
-            <Tag key={`${tag}-${index}`} onRemove={() => removeTag(tag)} variant={error ? 'error' : 'default'}>
+            <Tag key={`${tag}-${index}`} onRemove={() => removeTag(tag)} variant={displayError ? 'error' : 'default'}>
               {tag}
             </Tag>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <input
-            ref={inputRef}
-            value={inputValue}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            onBlur={handleBlur}
-            placeholder={tags.length === 0 ? placeholder : 'Add another...'}
-            disabled={disabled}
-            className="w-full bg-inherit px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
-          />
+        <input
+          ref={inputRef}
+          value={inputValue}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
+          placeholder={tags.length === 0 ? placeholder : undefined}
+          disabled={isDisabled}
+          className="w-12 grow bg-inherit text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
+        />
 
-          {inputValue && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleAddClick}
-              disabled={disabled}
-              className="size-6 shrink-0 p-0">
-              <Plus className="size-3" />
-            </Button>
-          )}
-        </div>
+        {inputValue && (
+          <button
+            type="button"
+            onClick={handleAddClick}
+            disabled={isDisabled}
+            className="shrink-0 rounded-sm px-2 hover:bg-gray-200">
+            <Plus className="size-3 text-gray-950" />
+          </button>
+        )}
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {hookProps.maxTags && (
-        <p className="text-xs text-gray-500">
-          {tags.length}/{hookProps.maxTags} tags
-        </p>
-      )}
+      {displayError && <p className="text-sm text-red-600">{displayError}</p>}
     </div>
   )
 }
 
 interface TagProps {
   children: React.ReactNode
-  onRemove?: () => void
+  onRemove: () => void
   variant?: 'default' | 'success' | 'warning' | 'error'
-  className?: string
 }
 
 const tagVariants = {
@@ -132,19 +162,14 @@ const tagVariants = {
   error: 'bg-red-100 text-red-800 border-red-200'
 }
 
-function Tag({ children, onRemove, variant = 'default', className }: TagProps) {
+function Tag({ children, onRemove, variant = 'default' }: TagProps) {
   return (
     <span
-      className={clsx(
-        `inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${tagVariants[variant]}`,
-        className
-      )}>
+      className={`inline-flex items-center gap-1 rounded-md border px-2 text-xs font-medium transition-colors ${tagVariants[variant]}`}>
       <span className="max-w-[120px] truncate">{children}</span>
-      {onRemove && (
-        <Button variant="ghost" size="icon" className="size-4 rounded-full p-0 hover:bg-black/10" onClick={onRemove}>
-          <X className="size-3" />
-        </Button>
-      )}
+      <Button variant="ghost" size="icon" className="size-4 rounded-full p-0 hover:bg-black/10" onClick={onRemove}>
+        <X className="size-3" />
+      </Button>
     </span>
   )
 }
@@ -159,6 +184,13 @@ interface UseTagInputProps {
 function useTagInput({ initialTags = [], onTagsChange, validator, maxTags }: UseTagInputProps = {}) {
   const [tags, setTags] = useState<string[]>(initialTags)
   const [inputValue, setInputValue] = useState('')
+
+  // Update tags when initialTags changes (for React Hook Form integration)
+  useEffect(() => {
+    if (Array.isArray(initialTags) && JSON.stringify(initialTags) !== JSON.stringify(tags)) {
+      setTags(initialTags)
+    }
+  }, [initialTags])
 
   const addTag = useCallback(
     (tag: string) => {

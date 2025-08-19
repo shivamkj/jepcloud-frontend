@@ -12,3 +12,8 @@ export function getSecureRandom(length: number) {
     .substring(0, length)
     .replace(/\+|\/|=/g, '')
 }
+
+export function portValidator(port: string) {
+  const num = parseInt(port, 10)
+  return !isNaN(num) && num >= 1 && num <= 65535
+}
