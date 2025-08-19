@@ -6,14 +6,14 @@ import { routes as authRoutes } from 'auth/utils/routes'
 export const routes = {
   ...authRoutes, // auth route
   listProjects: '/',
-  servicesList: '/:pid/services',
-  toServicesList: (id: number) => `/${id}/services`,
-  // Homepage routes
+  // Project Home routes
   createServers: '/:pid/servers/new',
   envGroupList: '/:pid/env',
   envGroupView: '/:pid/env/view',
   eventsList: '/:pid/events',
   // Services
+  servicesList: '/:pid/services',
+  toServicesList: (id: number) => `/${id}/services`,
   newService: '/:pid/service/new',
   serviceDetails: '/:pid/service/:id',
   toServiceDetails: (id: string) => `/:pid/service/${id}`,

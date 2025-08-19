@@ -7,7 +7,15 @@ import { useForm as rhfUseForm } from 'react-hook-form'
 import type { ObjectSchema, SchemaType } from './form-schema/types'
 
 export { useController, useFieldArray, useForm as useRhfForm, useWatch } from 'react-hook-form'
-export type { FieldValues, Path, SubmitHandler, UseFormRegister, UseFormReturn, UseFormWatch } from 'react-hook-form'
+export type {
+  FieldValues,
+  Path,
+  RegisterOptions,
+  SubmitHandler,
+  UseFormRegister,
+  UseFormReturn,
+  UseFormWatch
+} from 'react-hook-form'
 
 export interface FormContextData<T extends FieldValues> {
   hooks: UseFormReturn<T>

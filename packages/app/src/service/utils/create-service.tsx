@@ -12,9 +12,20 @@ const selectedInstance = s.object({
 
 export type SelectedInstance = InferType<typeof selectedInstance>
 
+const networkDetails = s.object({
+  visible: s.enum([1, 2]),
+  proxy: s.enum([proxyType.loadBalancer, proxyType.host]),
+  loadBalancer: s.number(),
+  domain: s.string(),
+  subDomain: s.string().optional(),
+  path: s.string().optional(),
+  port: s.number(),
+  healthPath: s.string()
+})
+
 export const serviceDetail = s.object({
   name: s.string(),
-  env: s.string(),
+  env: s.number(),
   instance: selectedInstance,
   source: s.enum([1, 2]),
   // git repo details
@@ -26,16 +37,9 @@ export const serviceDetail = s.object({
   image: s.string(),
   tag: s.string(),
   // other details
-  visible: s.enum([1, 2]),
-  proxy: s.enum([proxyType.loadBalancer, proxyType.host]),
-  lb: s.number(),
-  domain: s.string(),
-  subDomain: s.string().optional(),
-  path: s.string().optional(),
-  port: s.number().minVal(1).maxVal(65535).asNumber(),
-  healthPath: s.string(),
   buildCommand: s.string(),
   startCommand: s.string(),
+  network: s.array(networkDetails),
   ...envInput.shape
 })
 

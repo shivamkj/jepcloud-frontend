@@ -10,6 +10,7 @@ import { withRetry } from '../retry'
 interface FormProps<T extends FieldValues> {
   children: React.ReactNode
   className?: string
+  hideError?: boolean
   handleSubmit: SubmitHandler<T>
   ctx: FormContextData<T>
 }
@@ -29,9 +30,11 @@ export function Form<T extends FieldValues>({ ctx, children, className, handleSu
 
   return (
     <FormContext.Provider value={ctx}>
-      {rootError && <AlertDanger title={rootError.message!} description={rootError.type as string} className="mb-4" />}
+      {!props.hideError && rootError && (
+        <AlertDanger title={rootError.message!} description={rootError.type as string} className="mb-4" />
+      )}
 
-      <form {...props} onSubmit={ctx.hooks.handleSubmit(submitHandler)}>
+      <form onSubmit={ctx.hooks.handleSubmit(submitHandler)}>
         <fieldset disabled={formState.isSubmitting || formState.isSubmitSuccessful} className={className}>
           {children}
         </fieldset>

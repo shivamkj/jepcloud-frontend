@@ -3,17 +3,17 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
-import { LbList } from 'app/lb/utils/types'
-import { DomainList } from 'app/settings/domains/utils/query'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
+import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
 import { Form } from 'core/form/components'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { post } from 'core/request'
+import { navigate } from 'core/routing'
 import { getProjectId } from 'core/routing/custom-utils'
 import { toast } from 'core/toast-manager'
 import { Button } from 'ui/basic/button'
@@ -24,30 +24,36 @@ import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { Label } from 'ui/inputs/label'
 import { RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
-import { Select, SelectOption } from 'ui/inputs/select'
+import { Select } from 'ui/inputs/select'
+import { AlertDanger } from 'ui/notify/alert'
 import { InstanceSelectorBase } from './instance-selector/selector'
 import { Service, serviceDetail } from './utils/create-service'
-import { langOptions, proxyOptions } from './utils/options'
-import { proxyType } from './utils/service'
+import { NetworkingDetails, ThreeColumn, TwoColumn } from './utils/network-details'
+import { langOptions } from './utils/options'
 
 export default function NewBackendPage() {
   const projectId = getProjectId()
-  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { visible: 1, healthPath: '/' } })
+  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { network: [{ visible: 1, healthPath: '/' }] } })
   const {
     register,
     formState: { isSubmitSuccessful, isSubmitting }
   } = formCtx.hooks
+  const rootError = formCtx.hooks.formState.errors.root
 
   async function handleSubmit(data: Service) {
-    const envs = queryClient.getQueryData<SelectOption[]>(queryKeys.env.list.queryKey)
-    const envName = envs!.find((e) => e.value == data.env)?.label
-    if (envName == null) throw new Error('env data not found')
-    await post<number>(`${apiUrl}/service`, { ...data, envName, instance: data.instance.name })
+    const reqBody = {
+      ...data,
+      source: parseInt(data.source as any as string),
+      envName: getEnvName(data.env),
+      instance: data.instance.name
+    }
+    await post<number>(`${apiUrl}/app`, reqBody)
     toast.success('Service created successfully')
+    navigate(routes.servicesList)
   }
 
   return (
-    <Form ctx={formCtx} handleSubmit={handleSubmit}>
+    <Form ctx={formCtx} handleSubmit={handleSubmit} hideError>
       <SectionCard title="Basic Details">
         <TwoColumn>
           <Input label="Name" {...register('name')} />
@@ -67,8 +73,8 @@ export default function NewBackendPage() {
           <Label className="mb-1.5 block">Source:</Label>
           <InputError<Service> name="source" />
           <RadioGroup className="flex flex-row gap-2">
-            <RadioCheckBox value="1" className="w-1/2" label="Git Repo" {...register('source')} />
-            <RadioCheckBox value="2" className="w-1/2" label="Container Image" {...register('source')} />
+            <RadioCheckBox value={1} className="w-1/2" label="Git Repo" {...register('source')} />
+            <RadioCheckBox value={2} className="w-1/2" label="Container Image" {...register('source')} />
           </RadioGroup>
         </div>
 
@@ -86,25 +92,39 @@ export default function NewBackendPage() {
 
         <DependentField<Service>
           watch={[['source'], (source) => source == 2]}
-          fieldNames={['repo', 'image']}
+          fieldNames={['repo', 'image', 'buildCommand', 'startCommand']}
           render={() => (
-            <ThreeColumn>
-              <AsyncSelect<Service, RegistryListing[]>
-                label="Select Container Registry"
-                name="repo"
-                queryOptions={queryKeys.registry.list}
-                optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+            <>
+              <ThreeColumn>
+                <AsyncSelect<Service, RegistryListing[]>
+                  label="Select Container Registry"
+                  name="repo"
+                  queryOptions={queryKeys.registry.list}
+                  optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
+                />
+                <Input label="Image Name" {...register('image')} />
+                <Input label="Image Tag" {...register('tag')} />
+              </ThreeColumn>
+
+              <Input
+                label="Run Command"
+                placeholder="npm run start"
+                {...register('startCommand', { required: false })}
               />
-              <Input label="Image Name" {...register('image')} />
-              <Input label="Image Tag" {...register('tag')} />
-            </ThreeColumn>
+            </>
           )}
         />
 
-        <TwoColumn>
-          <Input label="Build Command" placeholder="npm run build" {...register('buildCommand')} />
-          <Input label="Run Command" placeholder="npm run start" {...register('startCommand')} />
-        </TwoColumn>
+        <DependentField<Service>
+          watch={[['source'], (source) => source == 1]}
+          fieldNames={['buildCommand']}
+          render={() => (
+            <TwoColumn>
+              <Input label="Build Command" placeholder="npm run build" {...register('buildCommand')} />
+              <Input label="Run Command" placeholder="npm run start" {...register('startCommand')} />
+            </TwoColumn>
+          )}
+        />
 
         <EnvVariableInput
           formHook={formCtx.hooks as unknown as UseFormReturn<EnvInput>}
@@ -113,66 +133,14 @@ export default function NewBackendPage() {
         />
 
         <h4>Networking Details</h4>
-
-        <ThreeColumn>
-          <Select<Service>
-            label="Visibility:"
-            name="visible"
-            options={[
-              { label: 'Public', value: 1 },
-              { label: 'Private', value: 2 }
-            ]}
-          />
-          <Input
-            label="Port Number"
-            {...register('port', { validate: (num: number) => !isNaN(num) && num >= 1 && num <= 65535 })}
-          />
-          <Input label="Health Check Path" {...register('healthPath')} />
-        </ThreeColumn>
-
-        <DependentField<Service>
-          watch={[['visible'], (visible) => visible == 1]}
-          fieldNames={['proxy', 'subDomain', 'path']}
-          render={() => (
-            <>
-              <TwoColumn>
-                <Select<Service> label="Expose Via:" name="proxy" options={proxyOptions} />
-                <DependentField<Service>
-                  watch={[['proxy'], (proxy) => proxy == proxyType.loadBalancer]}
-                  fieldNames={['lb']}
-                  render={() => (
-                    <AsyncSelect<Service, LbList[]>
-                      label="Select LoadBalancer"
-                      name="lb"
-                      queryOptions={queryKeys.lb.list}
-                      optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
-                    />
-                  )}
-                />
-                <DependentField<Service>
-                  watch={[['proxy'], (proxy) => proxy == proxyType.host]}
-                  fieldNames={['domain']}
-                  render={() => (
-                    <AsyncSelect<Service, DomainList[]>
-                      label="Select domain"
-                      name="domain"
-                      queryOptions={queryKeys.domain.select}
-                      optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
-                    />
-                  )}
-                />
-              </TwoColumn>
-
-              <TwoColumn>
-                <Input label="Subdomain Name" {...register('subDomain')} />
-                <Input label="Url Path" {...register('path')} />
-              </TwoColumn>
-            </>
-          )}
-        />
+        <NetworkingDetails index={0} register={register} />
       </SectionCard>
 
-      <div className="text-right">
+      <div className="space-x-4 text-right">
+        {rootError && (
+          <AlertDanger title={rootError.message!} description={rootError.type as string} className="mb-4" />
+        )}
+
         <Button
           size="lg"
           type="submit"
@@ -183,14 +151,6 @@ export default function NewBackendPage() {
       </div>
     </Form>
   )
-}
-
-function TwoColumn({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-2 gap-4">{children}</div>
-}
-
-function ThreeColumn({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-3 gap-4">{children}</div>
 }
 
 function InstanceSelector({ projectId }: { projectId: number }) {
@@ -223,4 +183,11 @@ function InstanceSelector({ projectId }: { projectId: number }) {
       }}
     />
   )
+}
+
+function getEnvName(env: number): string {
+  const envs = queryClient.getQueryData<EnvListing[]>(queryKeys.env.list.queryKey)
+  const envName = envs!.find((e) => e.id == env)?.name
+  if (envName == null) throw new Error('env data not found')
+  return envName
 }

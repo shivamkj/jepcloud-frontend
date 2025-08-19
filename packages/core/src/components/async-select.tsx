@@ -7,7 +7,7 @@ import { Search } from 'icons/lucide-react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
 import { useEffect, useRef, useState } from 'react'
 import { size } from 'ui/floating-ui'
-import { getFormContext, Path, useController } from 'ui/form'
+import { getFormContext, Path, RegisterOptions, useController } from 'ui/form'
 import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
 import { Popover, PopoverContent, PopoverTrigger } from 'ui/interactive/popover'
@@ -41,16 +41,17 @@ interface BaseAsyncSelectProps<T> {
 interface AsyncSelectProps<T, V> extends BaseAsyncSelectProps<V> {
   name: Path<T>
   deps?: React.DependencyList
+  rules?: RegisterOptions
 }
 
-export function AsyncSelect<T, V>({ name, deps = [], ...props }: AsyncSelectProps<DisallowNever<T>, V>) {
+export function AsyncSelect<T, V>({ name, deps = [], rules, ...props }: AsyncSelectProps<DisallowNever<T>, V>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled }
   } = useController({
     name: name,
     control: ctx.hooks.control,
-    rules: ctx.schema.shape[name],
+    rules: ctx.schema.shape[name] ?? rules,
     disabled: props.disabled
   })
   const firstRender = useRef<boolean>(true)

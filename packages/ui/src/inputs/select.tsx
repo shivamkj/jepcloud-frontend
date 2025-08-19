@@ -4,7 +4,7 @@
 import { size } from '@floating-ui/react'
 import { RrCaretDown } from 'icons/rr/fi-rr-caret-down'
 import { useEffect, useRef, useState } from 'react'
-import { Path, useController } from 'react-hook-form'
+import { Path, RegisterOptions, useController } from 'react-hook-form'
 import { Popover, PopoverContent, PopoverTrigger } from 'ui/interactive/popover'
 import { PopoverContext } from 'ui/interactive/popover-context'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
@@ -35,16 +35,17 @@ export interface FormSelectProps<T> extends BaseSelectProps {
   name: Path<T>
   options: SelectOption[]
   deps?: React.DependencyList
+  rules?: RegisterOptions
 }
 
-export function Select<T>({ name, options, deps = [], ...props }: FormSelectProps<DisallowNever<T>>) {
+export function Select<T>({ name, options, deps = [], rules, ...props }: FormSelectProps<DisallowNever<T>>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled }
   } = useController({
     name: name,
     control: ctx.hooks.control,
-    rules: ctx.schema.shape[name],
+    rules: ctx.schema.shape[name] ?? rules,
     disabled: props.disabled
   })
   const firstRender = useRef<boolean>(true)
