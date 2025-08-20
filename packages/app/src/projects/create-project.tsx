@@ -7,7 +7,6 @@ import { routes } from 'app/shared/route-paths'
 import { TermsAndConditions } from 'auth/components/terms-and-conditions'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
-import { updateListItem } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -19,9 +18,7 @@ import { InputError } from 'ui/inputs/error'
 import { Input } from 'ui/inputs/input'
 import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
 import { Select } from 'ui/inputs/select'
-import { projectKey } from './components/query'
 import { ProjectShell } from './components/shell'
-import { Project } from './components/utils'
 
 const enum Category {
   business,
@@ -34,7 +31,6 @@ const projectDetail = s.object({
   category: s.enum([Category.business, Category.personal]).requiredMsg('Please select your category'),
   businessName: s.string(),
   countryCode: s.string(),
-  city: s.string(),
   terms: s.boolean().requiredMsg('Please accept terms & conditions')
 })
 
@@ -47,11 +43,6 @@ export default function CreateProject() {
   async function handleSubmit(data: ProjectDetail) {
     const id = await post<number>(`${apiUrl}/project`, data)
     toast.success('Project Created Successfully')
-
-    // Add item to cache list and navigate to next page
-    const status = 1
-    const newProject = { id, description: data.description, name: data.name, status }
-    await updateListItem<Project>(projectKey(id), (_) => newProject)
     navigate(routes.configureCluster, { replace: true, state: id })
   }
 
@@ -79,16 +70,13 @@ export default function CreateProject() {
           render={() => <Input label="Company Name" placeholder="Techie Pvt Ltd" {...register('businessName')} />}
         />
 
-        <div className="grid grid-cols-2 gap-2">
-          <Select<ProjectDetail>
-            label="Country"
-            placeholder="Select your Country"
-            options={countriesOptions}
-            maxHeight="400px"
-            name="countryCode"
-          />
-          <Input label="City" placeholder="New Delhi" {...register('city')} />
-        </div>
+        <Select<ProjectDetail>
+          label="Country"
+          placeholder="Select your Country"
+          options={countriesOptions}
+          maxHeight="400px"
+          name="countryCode"
+        />
 
         <div className="space-y-4">
           <div className="flex items-center gap-x-2">
