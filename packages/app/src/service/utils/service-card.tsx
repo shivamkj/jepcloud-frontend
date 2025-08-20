@@ -3,12 +3,11 @@
 
 import { routes } from 'app/shared/route-paths'
 import { navigate } from 'core/routing'
-import { Clock, Server } from 'icons/lucide-react'
 import { Card } from 'ui/basic/card'
-import { Service, ServiceCategory, ServiceStatus } from './service'
+import { ServiceListView } from './query'
 
 interface Props {
-  service: Service
+  service: ServiceListView
 }
 
 export function ServiceCard({ service }: Props) {
@@ -18,52 +17,17 @@ export function ServiceCard({ service }: Props) {
       onClick={(_) => navigate(routes.toServiceDetails(service.id))}>
       <div className="mb-2 flex flex-row items-center justify-between gap-1.5">
         <div className="flex items-center">
-          <div className="mr-2 rounded-md bg-primary-700 p-2">{getCategoryIcon(service.category)}</div>
+          <div className="mr-2 rounded-md bg-primary-700 p-2">{service.icon}</div>
           <div>
             <h3 className="line-clamp-2 text-lg font-medium">{service.name}</h3>
-            <p className="text-sm text-gray-500">{getCategoryLabel(service.category)}</p>
+            <p className="text-sm text-gray-500">{service.label}</p>
           </div>
         </div>
         <div className="flex items-center">
-          <div className={`size-2 rounded-full ${getStatusColor(service.status)} mr-2`}></div>
-          <span className="text-sm capitalize">{service.status}</span>
+          <div className={`size-2 rounded-full ${service.statusColor} mr-2`}></div>
+          <span className="text-sm capitalize">{service.statusName}</span>
         </div>
       </div>
-
-      <p className="mb-2 line-clamp-2 text-sm text-gray-500">{service.description}</p>
     </Card>
   )
-}
-
-function getCategoryIcon(category: ServiceCategory) {
-  switch (category) {
-    case 'cron':
-      return <Clock className="size-5 text-gray-10" />
-    default:
-      return <Server className="size-5 text-gray-10" />
-  }
-}
-
-function getCategoryLabel(category: ServiceCategory) {
-  switch (category) {
-    case 'backend':
-      return 'Backend Service'
-    case 'cron':
-      return 'Background Job'
-    default:
-      return 'Service'
-  }
-}
-
-function getStatusColor(status: ServiceStatus) {
-  switch (status) {
-    case 'running':
-      return 'bg-green-500'
-    case 'stopped':
-      return 'bg-red-500'
-    case 'deploying':
-      return 'bg-yellow-500'
-    default:
-      return 'bg-gray-500'
-  }
 }

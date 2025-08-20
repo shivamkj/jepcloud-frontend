@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { registryProviders } from 'app/shared/enums'
 import { routes } from 'app/shared/route-paths'
 import { useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
@@ -18,7 +19,7 @@ import { Label } from 'ui/inputs/label'
 import { SecretInput } from 'ui/inputs/secret-input'
 import { Select } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
-import { RegistryDetails, registryDetails, registryProviders, registryOptions } from './schema'
+import { RegistryDetails, registryDetails, registryOptions } from './schema'
 
 interface Props {
   registry?: RegistryDetails
@@ -60,7 +61,12 @@ export function RegistryForm({ registry, isNew = false, onSubmit }: Props) {
         <Form handleSubmit={handleSubmit} ctx={formCtx} className="space-y-6">
           <Input label="Registry Name" readOnly={readOnly} {...register('name')} />
 
-          <Select<RegistryDetails> name="provider" label="Registry Type" readOnly={readOnly} options={registryOptions} />
+          <Select<RegistryDetails>
+            name="provider"
+            label="Registry Type"
+            readOnly={readOnly}
+            options={registryOptions}
+          />
 
           <Input label="Registry URL" readOnly={readOnly} {...register('url')} />
           <AutoFillRegistryUrl formHook={formCtx.hooks} />

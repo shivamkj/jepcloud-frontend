@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { serviceType } from 'app/shared/enums'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -9,20 +10,21 @@ import { Clock, PlusCircle, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
-import { ServiceCategory } from './utils/service'
 import { ServiceCard } from './utils/service-card'
+
+const categoryFilters: { id: number; name: string; icon: React.ReactNode }[] = [
+  { id: serviceType.allServices, name: 'All Services', icon: <Server className="size-5" /> },
+  { id: serviceType.application, name: 'Backend Application', icon: <Server className="size-5" /> },
+  { id: serviceType.staticSite, name: 'Static Site', icon: <Clock className="size-5" /> },
+  { id: serviceType.postgresSQL, name: 'PostgresSQL DB', icon: <Clock className="size-5" /> },
+  { id: serviceType.inMemory, name: 'InMemory DB', icon: <Clock className="size-5" /> }
+]
 
 export default function ServiceListing() {
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'all'>('all')
+  const [activeCategory, setActiveCategory] = useState<number>(serviceType.allServices)
 
   const queryResult = useQuery(queryKeys.services.list(activeCategory, searchQuery))
-
-  const categoryFilters: { id: ServiceCategory | 'all'; name: string; icon: React.ReactNode }[] = [
-    { id: 'all', name: 'All Services', icon: <Server className="size-5" /> },
-    { id: 'backend', name: 'Backend Services', icon: <Server className="size-5" /> },
-    { id: 'cron', name: 'Background Jobs', icon: <Clock className="size-5" /> }
-  ]
 
   return (
     <>

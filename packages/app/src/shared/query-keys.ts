@@ -3,10 +3,10 @@
 
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
-import { LbList } from 'app/lb/utils/types'
+import { LbList } from 'app/lb/utils/query'
 import { ProjectDetails } from 'app/projects/components/query'
 import { fetchInstanceTypes, searchInstances } from 'app/service/instance-selector/query'
-import { fetchServices } from 'app/service/utils/service'
+import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { EnvListing } from 'app/settings/environement/utils/schema'
@@ -46,8 +46,8 @@ export const queryKeys = {
     })
   },
   services: {
-    list: (category: string, searchQuery: string) => ({
-      queryKey: ['services', category, searchQuery],
+    list: (type: number, searchQuery: string) => ({
+      queryKey: ['services', type, searchQuery],
       queryFn: fetchServices
     })
   },

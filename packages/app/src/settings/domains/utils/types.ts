@@ -24,8 +24,3 @@ export interface Subdomain {
   issued: number
   expires: number
 }
-
-export const DomainProvider = {
-  CLOUDFLARE: 1,
-  ROUTE_53: 2
-}

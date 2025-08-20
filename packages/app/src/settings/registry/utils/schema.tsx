@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { registryProviders } from 'app/shared/enums'
 import { InferType, s } from 'core/form'
 
 export const registryDetails = s.object({
@@ -19,15 +20,6 @@ export interface RegistryListing {
   name: string
   provider: number
   private: boolean
-}
-
-export const registryProviders = {
-  docker: 1,
-  ghcr: 2,
-  ecr: 3,
-  acr: 4,
-  harbor: 5,
-  custom: 6
 }
 
 export const registryNames = {

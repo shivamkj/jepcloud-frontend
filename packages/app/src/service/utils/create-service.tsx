@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { envInput } from 'app/env-vars/env-input/schema'
+import { proxyType } from 'app/shared/enums'
 import { InferType, s } from 'core/form'
-import { proxyType } from './service'
 
 const selectedInstance = s.object({
   id: s.number(),

@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { domainProvider } from 'app/shared/enums'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
 import { Earth } from 'icons/lucide-react'
@@ -9,7 +10,6 @@ import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { DNSCredInput } from './utils/dns-cred-input'
 import { createDomain } from './utils/query'
-import { DomainProvider } from './utils/types'
 
 const route53Cred = s.object({
   zoneId: s.string(),
@@ -33,8 +33,8 @@ const domainData = s.object({
 export type DomainData = InferType<typeof domainData>
 
 const dnsProvidersOptions = [
-  { label: 'Cloudflare', value: DomainProvider.CLOUDFLARE },
-  { label: 'Route 53', value: DomainProvider.ROUTE_53 }
+  { label: 'Cloudflare', value: domainProvider.cloudflare },
+  { label: 'Route 53', value: domainProvider.route53 }
 ]
 
 export default function NewDomainForm() {

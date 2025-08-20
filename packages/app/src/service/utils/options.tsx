@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { proxyType, serviceLanguage } from 'app/shared/enums'
 import { SelectOption } from 'ui/inputs/select'
-import { proxyType, serviceLanguage } from './service'
 
 export const langOptions = [
   {

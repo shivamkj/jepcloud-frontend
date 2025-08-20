@@ -1,5 +1,9 @@
-import { LbList } from 'app/lb/utils/types'
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+import { LbList } from 'app/lb/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
+import { proxyType } from 'app/shared/enums'
 import { queryKeys } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { UseFormRegister } from 'ui/form'
@@ -8,7 +12,6 @@ import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { Service } from './create-service'
 import { proxyOptions } from './options'
-import { proxyType } from './service'
 
 // base react-form-rule, making field required
 const req = { required: true }

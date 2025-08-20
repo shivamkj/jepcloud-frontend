@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { domainProvider } from 'app/shared/enums'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
@@ -10,7 +11,6 @@ import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
 import { SubDomainData } from '../new-sub-domain'
-import { DomainProvider } from './types'
 
 export async function createDomain(domain: DomainData) {
   const credJson = JSON.stringify(getCred(domain))
@@ -46,9 +46,9 @@ export async function deleteSubDomain(id: number) {
 
 function getCred(domain: DomainData) {
   switch (domain.provider) {
-    case DomainProvider.CLOUDFLARE:
+    case domainProvider.cloudflare:
       return domain.cloudflare
-    case DomainProvider.ROUTE_53:
+    case domainProvider.route53:
       return domain.route53
     default:
       throw new Error('invalid domain provider')
