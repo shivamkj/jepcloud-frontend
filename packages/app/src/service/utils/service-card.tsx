@@ -4,7 +4,6 @@
 import { routes } from 'app/shared/route-paths'
 import { navigate } from 'core/routing'
 import { Clock, Server } from 'icons/lucide-react'
-import { Badge } from 'ui/basic/badge'
 import { Card } from 'ui/basic/card'
 import { Service, ServiceCategory, ServiceStatus } from './service'
 
@@ -32,13 +31,6 @@ export function ServiceCard({ service }: Props) {
       </div>
 
       <p className="mb-2 line-clamp-2 text-sm text-gray-500">{service.description}</p>
-      <div className="flex flex-wrap gap-2">
-        {service.tags.map((tag) => (
-          <Badge key={tag} variant="secondary" className="text-xs">
-            {tag}
-          </Badge>
-        ))}
-      </div>
     </Card>
   )
 }
