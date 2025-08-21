@@ -5,16 +5,15 @@ import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
-import { apiUrl } from 'app/shared/helpers'
+import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
 import { Form } from 'core/form/components'
-import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
-import { getProjectId } from 'core/routing/custom-utils'
 import { toast } from 'core/toast-manager'
 import { Button } from 'ui/basic/button'
 import { SectionCard } from 'ui/basic/card'
@@ -32,7 +31,6 @@ import { NetworkingDetails, ThreeColumn, TwoColumn } from './utils/network-detai
 import { langOptions } from './utils/options'
 
 export default function NewBackendPage() {
-  const projectId = getProjectId()
   const formCtx = useForm<Service>(serviceDetail, { defaultValues: { network: [{ visible: 1, healthPath: '/' }] } })
   const {
     register,
@@ -45,7 +43,8 @@ export default function NewBackendPage() {
       ...data,
       source: parseInt(data.source as any as string),
       envName: getEnvName(data.env),
-      instance: data.instance.name
+      instance: data.instance.name,
+      cloud: getProjectDetails().cloud
     }
     await post<number>(`${apiUrl}/app`, reqBody)
     toast.success('Service created successfully')
@@ -66,7 +65,7 @@ export default function NewBackendPage() {
         </TwoColumn>
       </SectionCard>
 
-      <InstanceSelector projectId={projectId} />
+      <InstanceSelector />
 
       <SectionCard title="Service Details" bodyClass="space-y-6">
         <div>
@@ -153,9 +152,9 @@ export default function NewBackendPage() {
   )
 }
 
-function InstanceSelector({ projectId }: { projectId: number }) {
+function InstanceSelector() {
   const ctx = getFormContext<Service>()
-  const project = useQuery(queryKeys.project.detail(projectId))
+  const project = getProjectDetails()
 
   const {
     field: { onChange, value }
@@ -166,22 +165,15 @@ function InstanceSelector({ projectId }: { projectId: number }) {
   })
 
   return (
-    <RenderQueryPage
-      result={project}
-      render={(project) => {
-        return (
-          <SectionCard title="Instance Size">
-            <InputError<Service> name="instance" />
-            <InstanceSelectorBase
-              cloud={project.cloud}
-              region={project.region}
-              instanceType={value}
-              setInstanceType={onChange}
-            />
-          </SectionCard>
-        )
-      }}
-    />
+    <SectionCard title="Instance Size">
+      <InputError<Service> name="instance" />
+      <InstanceSelectorBase
+        cloud={project.cloud}
+        region={project.region}
+        instanceType={value}
+        setInstanceType={onChange}
+      />
+    </SectionCard>
   )
 }
 
