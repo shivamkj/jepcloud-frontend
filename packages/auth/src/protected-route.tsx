@@ -9,6 +9,7 @@ import { SpinnerScreen } from 'ui/notify/spinner'
 import { useAuth, userQuery } from './auth'
 import { authRoutes } from './utils/routes'
 
+// This is just a sample, not used directly in main project
 export function protectedRoute(route: RouteObject): React.ReactNode | undefined {
   const loggedIn = useAuth((s) => s.loggedIn)
   const { pathname } = useLocation()

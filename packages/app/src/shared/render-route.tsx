@@ -1,21 +1,42 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { protectedRoute } from 'auth/protected-route'
+import { useAuth, userQuery } from 'auth/auth'
+import { authRoutes } from 'auth/utils/routes'
 import { RenderQueryPage, useQuery } from 'core/react-query'
+import { useLocation } from 'core/routing'
+import { Navigate } from 'core/routing/components'
 import { getProjectId } from 'core/routing/custom-utils'
 import { routeToReactElement } from 'core/routing/render-route'
 import { RouteObject } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
+import { SpinnerScreen } from 'ui/notify/spinner'
 import { queryKeys } from './query-keys'
 
 export function renderRoute(route: RouteObject): React.ReactNode {
+  const loggedIn = useAuth((s) => s.loggedIn)
+  const { pathname } = useLocation()
+  const { isLoading } = useQuery({
+    ...userQuery,
+    enabled: loggedIn,
+    throwOnError: true
+  })
+
   // Get Project Details
   const projectRoute = route.path.startsWith('/:pid')
-  const projectDetails = useQuery({ ...queryKeys.project.detail(getProjectId()), enabled: projectRoute })
+  const projectDetails = useQuery({ ...queryKeys.project.detail(getProjectId()), enabled: !isLoading && projectRoute })
 
-  const authBlocker = protectedRoute(route)
-  if (authBlocker != null) return authBlocker
+  if (isLoading) return <SpinnerScreen />
+
+  // If not logged in and trying to access any private page, then redirect to login route
+  if (!loggedIn && !route.isPublic) {
+    return <Navigate to={authRoutes.login} replace />
+  }
+
+  // If already authenticated, and opens auth pages, then redirect to home page
+  if (loggedIn && pathname.startsWith('/auth')) {
+    return <Navigate to="/" replace />
+  }
 
   return (
     <RenderQueryPage
