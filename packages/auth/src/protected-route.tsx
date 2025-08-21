@@ -7,7 +7,7 @@ import { Navigate } from 'core/routing/components'
 import { RouteObject } from 'core/routing/route-utils'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { useAuth, userQuery } from './auth'
-import { routes } from './utils/routes'
+import { authRoutes } from './utils/routes'
 
 export function protectedRoute(route: RouteObject): React.ReactNode | undefined {
   const loggedIn = useAuth((s) => s.loggedIn)
@@ -22,7 +22,7 @@ export function protectedRoute(route: RouteObject): React.ReactNode | undefined 
 
   // If not logged in and trying to access any private page, then redirect to login route
   if (!loggedIn && !route.isPublic) {
-    return <Navigate to={routes.login} replace />
+    return <Navigate to={authRoutes.login} replace />
   }
 
   // If already authenticated, and opens auth pages, then redirect to home page

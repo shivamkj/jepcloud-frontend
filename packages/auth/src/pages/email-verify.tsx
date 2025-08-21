@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authUrl } from 'auth/utils/helpers'
-import { routes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
@@ -19,7 +19,7 @@ import { sendEmailOtp, SendOtpResponse } from '../components/utils'
 
 export default function VerifyEmail() {
   const { state } = useLocation<SendOtpResponse>()
-  if (state == null) return <Navigate to={routes.login} replace />
+  if (state == null) return <Navigate to={authRoutes.login} replace />
 
   const otpRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | undefined>(undefined)
@@ -30,7 +30,7 @@ export default function VerifyEmail() {
       return await post<{ first: boolean; userId: number }>(`${authUrl}/email/verify`, body)
     },
     onSuccess: (res) => {
-      const route = res.first ? routes.setup2FA : routes.enter2FA
+      const route = res.first ? authRoutes.setup2FA : authRoutes.enter2FA
       navigate(route, { replace: true, state: res.userId })
     },
     onError: (error) => setError(describeError(error).message)

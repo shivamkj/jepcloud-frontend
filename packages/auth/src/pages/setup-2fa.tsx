@@ -3,7 +3,7 @@
 
 import { login } from 'auth/auth'
 import { authUrl } from 'auth/utils/helpers'
-import { routes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { get, post } from 'core/request'
@@ -32,7 +32,7 @@ interface TotpDetails {
 
 export default function Setup2Fa() {
   const { state: userId } = useLocation<number>()
-  if (userId == null) return <Navigate to={routes.login} replace />
+  if (userId == null) return <Navigate to={authRoutes.login} replace />
 
   const [isVerifying, setIsVerifying] = useState(false)
   const [error, setError] = useState<string>()

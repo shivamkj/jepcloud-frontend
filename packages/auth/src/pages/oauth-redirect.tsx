@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 import { navigate, useQueryParams } from 'core/routing'
 import { ErrorMessage } from 'core/utils'
 import { useEffect } from 'react'
@@ -14,11 +14,11 @@ export default function OAuthRedirect() {
     const userIdInt = parseInt(userId!)
 
     if (isNew) {
-      navigate(routes.setup2FA, { state: userIdInt })
+      navigate(authRoutes.setup2FA, { state: userIdInt })
     } else if (success) {
-      navigate(routes.enter2FA, { state: userIdInt })
+      navigate(authRoutes.enter2FA, { state: userIdInt })
     } else {
-      navigate(routes.login, { state: error ? getError(error) : unExpectedError(104) })
+      navigate(authRoutes.login, { state: error ? getError(error) : unExpectedError(104) })
     }
   }, [])
 

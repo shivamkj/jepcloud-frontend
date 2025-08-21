@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { routes as authRoutes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 
 export const routes = {
   ...authRoutes, // auth route

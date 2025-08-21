@@ -9,7 +9,7 @@ import Setup2FA from 'auth/pages/setup-2fa'
 import { Route, RouteObject } from 'core/routing/route-utils'
 import { ErrorPage } from 'ui/notify/status-page'
 
-export const routes = {
+export const authRoutes = {
   login: `/auth`,
   emailVerify: `/auth/email-verify`,
   oAuthRedirect: `/auth/oauth-redirect`,
@@ -22,12 +22,12 @@ export const routes = {
 }
 
 export const routeObjects: RouteObject[] = [
-  Route(routes.login, <Login />, 'Login', null, { isPublic: true }),
-  Route(routes.oAuthRedirect, <OAuthRedirect />, 'OAuth', null, { isPublic: true }),
-  Route(routes.emailVerify, <EmailVerify />, 'Enter 2FA', null, { isPublic: true }),
-  Route(routes.setup2FA, <Setup2FA />, 'Setup 2FA', null, { isPublic: true }),
-  Route(routes.enter2FA, <EnterTOTP />, 'Enter TOTP', null, { isPublic: true }),
-  Route(routes.error, <ErrorPage />, 'Error', null, { isPublic: true })
+  Route(authRoutes.login, <Login />, 'Login', null, { isPublic: true }),
+  Route(authRoutes.oAuthRedirect, <OAuthRedirect />, 'OAuth', null, { isPublic: true }),
+  Route(authRoutes.emailVerify, <EmailVerify />, 'Enter 2FA', null, { isPublic: true }),
+  Route(authRoutes.setup2FA, <Setup2FA />, 'Setup 2FA', null, { isPublic: true }),
+  Route(authRoutes.enter2FA, <EnterTOTP />, 'Enter TOTP', null, { isPublic: true }),
+  Route(authRoutes.error, <ErrorPage />, 'Error', null, { isPublic: true })
 ]
 
 if (import.meta.env.DEV) {

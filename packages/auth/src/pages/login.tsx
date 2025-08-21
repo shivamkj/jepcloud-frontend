@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authUrl } from 'auth/utils/helpers'
-import { routes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 import { useMutation, useQuery } from 'core/react-query'
 import { navigate, useLocation } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -31,7 +31,7 @@ export default function Login() {
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendEmailOtp,
-    onSuccess: (res) => navigate(routes.emailVerify, { state: res })
+    onSuccess: (res) => navigate(authRoutes.emailVerify, { state: res })
   })
 
   function emailLogin() {

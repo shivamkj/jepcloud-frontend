@@ -3,7 +3,7 @@
 
 import { login } from 'auth/auth'
 import { authUrl } from 'auth/utils/helpers'
-import { routes } from 'auth/utils/routes'
+import { authRoutes } from 'auth/utils/routes'
 import { DarkModeToggleFloating } from 'core/components/dark-mode'
 import { useMutation } from 'core/react-query'
 import { post } from 'core/request'
@@ -19,7 +19,7 @@ import { AlertDanger } from 'ui/notify/alert'
 
 export default function Enter2FA() {
   const { state: userId } = useLocation<number>()
-  if (userId == null) return <Navigate to={routes.login} replace />
+  if (userId == null) return <Navigate to={authRoutes.login} replace />
 
   const otpRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | undefined>(undefined)
