@@ -43,6 +43,7 @@ export const queryKeys = {
     detail: (id: number) => ({ queryKey: ['project', id.toString()], queryFn: getProject })
   },
   services: {
+    all: { queryKey: ['services'] },
     list: (type: number, searchQuery: string) => ({
       queryKey: ['services', type, searchQuery],
       queryFn: fetchServices

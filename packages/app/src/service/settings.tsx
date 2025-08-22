@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { confirmDelete } from 'core/components/confirm-delete'
+import { useParams } from 'core/routing'
 import { Pencil } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
@@ -8,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { Switch } from 'ui/inputs/switch'
 import { InstanceTypeCard } from './instance-selector/instance-type-card'
 import { Instance } from './instance-selector/query'
+import { deleteApplication } from './utils/query'
 
 const selectedInstance: Instance = {
   id: 102,
@@ -22,6 +25,7 @@ export default function Settings() {
     <div className="space-y-4">
       <EditInstanceSize />
       <EditAutoScaling />
+      <Delete />
     </div>
   )
 }
@@ -65,6 +69,18 @@ export function EditAutoScaling() {
       <CardHeader title="Auto Scaling" />
       <CardContent>
         <Switch />
+      </CardContent>
+    </Card>
+  )
+}
+
+export function Delete() {
+  const { id } = useParams<{ id: string }>()
+  return (
+    <Card>
+      <CardHeader title="Danger" />
+      <CardContent>
+        <Button onClick={() => confirmDelete(() => deleteApplication(id), 'Application')}>Delete Application</Button>
       </CardContent>
     </Card>
   )

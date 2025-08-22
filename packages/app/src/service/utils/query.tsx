@@ -2,10 +2,12 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { serviceStatus, serviceType } from 'app/shared/enums'
-import { apiUrl } from 'app/shared/helpers'
-import { QueryFunctionContext } from 'core/react-query'
-import { get } from 'core/request'
-import { wait } from 'core/utils'
+import { apiUrl, getProjectDetails } from 'app/shared/helpers'
+import { queryKeys } from 'app/shared/query-keys'
+import { routes } from 'app/shared/route-paths'
+import { queryClient, QueryFunctionContext } from 'core/react-query'
+import { deletes, get } from 'core/request'
+import { navigate } from 'core/routing'
 import { Clock, Server } from 'icons/lucide-react'
 
 export interface ServiceListing {
@@ -23,7 +25,6 @@ export interface ServiceListView extends ServiceListing {
 }
 
 export async function fetchServices(_: QueryFunctionContext): Promise<ServiceListView[]> {
-  await wait(500)
   // const activeCategory = ctx.queryKey[1] as number
   // const searchQuery = ctx.queryKey[2] as string
   const services = await get<ServiceListing[] | null>(`${apiUrl}/services`)
@@ -33,6 +34,13 @@ export async function fetchServices(_: QueryFunctionContext): Promise<ServiceLis
     const { color, name } = getStatusColor(s.status)
     return { ...s, label, icon, statusColor: color, statusName: name }
   })
+}
+
+export async function deleteApplication(appId: string) {
+  const projectData = getProjectDetails()
+  await deletes(`${apiUrl}/app/${appId}?cloud=${projectData.cloud}`)
+  await queryClient.invalidateQueries({ queryKey: queryKeys.services.all.queryKey })
+  navigate(routes.servicesList)
 }
 
 function getServiceInfo(type: number) {

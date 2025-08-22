@@ -25,7 +25,6 @@ export interface Project {
 export function clusterRequest(params: ConfigureCluster): any {
   return {
     region: params.region,
-    key: params.key,
     cred: getCloudCred(params.cloud, params),
     ...getCloudParam(params.cloud, params)
   }
