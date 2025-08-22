@@ -87,7 +87,7 @@ export class HttpClient {
       }
 
       // Process request interceptor errors
-      if (this.onError != null) return Promise.reject((await this.onError(error)) ?? error)
+      if (this.onError != null) await this.onError(error)
       return Promise.reject(error)
     }
   }

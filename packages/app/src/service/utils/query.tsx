@@ -26,7 +26,7 @@ export async function fetchServices(_: QueryFunctionContext): Promise<ServiceLis
   await wait(500)
   // const activeCategory = ctx.queryKey[1] as number
   // const searchQuery = ctx.queryKey[2] as string
-  const services = await get<ServiceListing[]>(`${apiUrl}/services`)
+  const services = await get<ServiceListing[] | null>(`${apiUrl}/services`)
   if (services == null) return []
   return services.map((s) => {
     const { icon, label } = getServiceInfo(s.type)

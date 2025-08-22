@@ -3,7 +3,7 @@
 
 import { useAuth, userQuery } from 'auth/auth'
 import { authRoutes } from 'auth/utils/routes'
-import { RenderQueryPage, useQuery } from 'core/react-query'
+import { useQuery } from 'core/react-query'
 import { useLocation } from 'core/routing'
 import { Navigate } from 'core/routing/components'
 import { getProjectId } from 'core/routing/custom-utils'
@@ -11,6 +11,7 @@ import { routeToReactElement } from 'core/routing/render-route'
 import { RouteObject } from 'core/routing/route-utils'
 import { cloneElement } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
+import { ErrorPage } from 'ui/notify/status-page'
 import { queryKeys } from './query-keys'
 
 export function renderRoute(route: RouteObject): React.ReactNode {
@@ -26,7 +27,7 @@ export function renderRoute(route: RouteObject): React.ReactNode {
   const projectRoute = route.path.startsWith('/:pid')
   const projectDetails = useQuery({ ...queryKeys.project.detail(getProjectId()), enabled: !isLoading && projectRoute })
 
-  if (isLoading) return <SpinnerScreen />
+  if (isLoading || projectDetails.isFetching) return <SpinnerScreen />
 
   // If not logged in and trying to access any private page, then redirect to login route
   if (!loggedIn && !route.isPublic) {
@@ -38,14 +39,9 @@ export function renderRoute(route: RouteObject): React.ReactNode {
     return <Navigate to="/" replace />
   }
 
-  return (
-    <RenderQueryPage
-      result={projectDetails}
-      render={(_) => {
-        const element = routeToReactElement(route)
-        // @ts-expect-error
-        return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
-      }}
-    />
-  )
+  if (projectDetails.isError) return <ErrorPage message="Error occurred while fetching Project" />
+
+  const element = routeToReactElement(route)
+  // @ts-expect-error
+  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
 }

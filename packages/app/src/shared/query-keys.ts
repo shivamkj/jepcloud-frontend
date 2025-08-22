@@ -4,7 +4,7 @@
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/query'
-import { ProjectDetails } from 'app/projects/components/query'
+import { getProject } from 'app/projects/components/query'
 import { fetchInstanceTypes, searchInstances } from 'app/service/instance-selector/query'
 import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
@@ -40,10 +40,7 @@ export const queryKeys = {
     list: { queryKey: ['events'] as const, queryFn: fetchEvents }
   },
   project: {
-    detail: (id: number) => ({
-      queryKey: ['project', id.toString()],
-      queryFn: () => get<ProjectDetails>(`${apiUrl}/project/one`)
-    })
+    detail: (id: number) => ({ queryKey: ['project', id.toString()], queryFn: getProject })
   },
   services: {
     list: (type: number, searchQuery: string) => ({

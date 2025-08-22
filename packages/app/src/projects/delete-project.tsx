@@ -52,11 +52,11 @@ export default function DeleteProject() {
 
           <RenderQueryPage
             result={queryResult}
-            render={({ status }) => (
+            render={(project) => (
               <>
                 <div>TODO DELETE</div>
 
-                {status < 3 && (
+                {(project?.status ?? 0) < 3 && (
                   <Button variant="destructive" onClick={deletePopup} className="my-4">
                     {error == null ? 'Delete Resource' : 'Try again'}
                   </Button>
