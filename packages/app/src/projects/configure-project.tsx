@@ -13,7 +13,6 @@ import { useLocation } from 'core/routing'
 import { Navigate } from 'core/routing/components'
 import { toast } from 'core/toast-manager'
 import { UseFormReturn, useWatch } from 'ui/form'
-import { Input } from 'ui/inputs/input'
 import { Select } from 'ui/inputs/select'
 import { CloudCredInput } from './components/cloud-cred'
 import { ProjectShell } from './components/shell'
@@ -24,7 +23,6 @@ const awsDetails = s.object({})
 const projectDetail = s.object({
   cloud: s.number(),
   region: s.string(),
-  key: s.string().optional(),
   cloudDetails: s
     .object({
       aws: awsDetails.optional()
@@ -40,7 +38,6 @@ export default function ConfigureCluster() {
   if (projectId == null) return <Navigate to="/" replace />
 
   const formCtx = useForm<ConfigureCluster>(projectDetail)
-  const { register } = formCtx.hooks
 
   async function handleSubmit(data: ConfigureCluster) {
     await post(`${apiUrl}/project/${projectId}/create`, clusterRequest(data), {
@@ -55,10 +52,6 @@ export default function ConfigureCluster() {
         <div className="flex gap-4">
           <Select<ConfigureCluster> name="cloud" label="Cloud Platform" options={platforms} wrapClass="w-1/2" />
           <SelectRegion form={formCtx.hooks} />
-        </div>
-
-        <div className="flex gap-4">
-          <Input placeholder="SSH Key Name" wrapClass="w-1/2" {...register('key')} />
         </div>
 
         <EnterCredentials form={formCtx.hooks} />
