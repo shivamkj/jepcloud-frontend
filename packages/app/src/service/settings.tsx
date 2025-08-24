@@ -78,9 +78,14 @@ export function Delete() {
   const { id } = useParams<{ id: string }>()
   return (
     <Card>
-      <CardHeader title="Danger" />
+      <CardHeader title="Danger Zone" />
       <CardContent>
-        <Button onClick={() => confirmDelete(() => deleteApplication(id), 'Application')}>Delete Application</Button>
+        <p className="mb-3 text-gray-900">This is permanent. Once you delete your project, it can't be recovered</p>
+        <Button
+          className="bg-red-600 hover:bg-red-700"
+          onClick={() => confirmDelete(() => deleteApplication(id), 'Application')}>
+          Delete Application
+        </Button>
       </CardContent>
     </Card>
   )
