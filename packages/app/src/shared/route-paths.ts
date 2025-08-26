@@ -30,6 +30,7 @@ export const routes = {
   newLoadBalancer: `/:pid/lb/new`,
   // settings
   billing: '/:pid/settings/billing',
+  gitAccounts: '/:pid/git',
   // Users & Teams
   usersList: '/:pid/settings/user',
   newUser: '/:pid/settings/user/new',

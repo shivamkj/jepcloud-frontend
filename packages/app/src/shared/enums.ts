@@ -41,3 +41,11 @@ export const serviceStatus = {
   stopped: 3,
   down: 4
 }
+
+export const gitProviders = {
+  github: 1,
+  gitlab: 2,
+  bitbucket: 3,
+  azure: 4,
+  gitea: 5
+}

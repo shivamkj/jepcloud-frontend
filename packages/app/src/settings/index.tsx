@@ -3,6 +3,7 @@
 
 import { ApplicationLayout } from 'app/shared/application-layout'
 import { routes } from 'app/shared/route-paths'
+import { RrCodeBranch } from 'icons/rr/fi-rr-code-branch'
 import { RrFileInvoice } from 'icons/rr/fi-rr-file-invoice'
 import { RrList } from 'icons/rr/fi-rr-list'
 import { RrRestock } from 'icons/rr/fi-rr-restock'
@@ -16,7 +17,8 @@ export const settingsMenu = [
   { name: 'Team', icon: <RrTeamCheck />, id: routes.teamsList },
   { name: 'Domains', icon: <RrWorld />, id: routes.domains },
   { name: 'Environments', icon: <RrRestock />, id: routes.environmentList },
-  { name: 'Container Registry', icon: <RrList />, id: routes.registryList }
+  { name: 'Container Registry', icon: <RrList />, id: routes.registryList },
+  { name: 'Git Accounts', icon: <RrCodeBranch />, id: routes.gitAccounts }
 ]
 
 export const settingsWrapper = <ApplicationLayout menuList={settingsMenu} backLink={routes.servicesList} />

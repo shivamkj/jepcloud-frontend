@@ -10,6 +10,7 @@ export const ignoreWords = [
   // Nouns
   'stytch',
   'Shadcn',
+  'Gitea',
   'Ente',
   'Rica',
   'JepCloud',

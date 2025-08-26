@@ -37,12 +37,14 @@ export const routeObjects: RouteObject[] = [
   // Events
   Route(routes.eventsList, () => import('app/events/list-events'), 'Events', homeWrapper),
   // Settings
+  Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
+  Route(routes.gitAccounts, () => import('app/settings/git-accounts'), 'Git Accounts', settingsWrapper),
+  // Users
   Route(routes.usersList, () => import('app/settings/users/list-users'), 'Users', settingsWrapper),
   Route(routes.newUser, () => import('app/settings/users/new-user'), 'New User', settingsWrapper),
   Route(routes.teamsList, () => import('app/settings/teams/list-teams'), 'Teams', settingsWrapper),
   Route(routes.newTeam, () => import('app/settings/teams/new-team'), 'New Team', settingsWrapper),
   Route(routes.addUserToTeam, () => import('app/settings/teams/add-user-to-team'), 'Add User', settingsWrapper),
-  Route(routes.billing, () => import('app/settings/billing'), 'Billing', settingsWrapper),
   // Domains
   Route(routes.domains, () => import('app/settings/domains/domains-list'), 'Domains', settingsWrapper),
   Route(routes.newDomain, () => import('app/settings/domains/new-domain'), 'New Domain', settingsWrapper),
