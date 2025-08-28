@@ -1,17 +1,28 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { addSyncListener, removeSyncListener } from 'core/broadcast-channel'
 import { Zap } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
+import { useEffect } from 'react'
 import { Badge } from 'ui/basic/badge'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
 import { GitProviderCard } from './utils/git-provider-card'
 import { gitOptions } from './utils/schema'
+import { oAuthSyncEvent } from 'app/shared/helpers'
 
 export default function ListRegistriesPage() {
   const gitAccounts = Array(6).fill(null)
+
+  useEffect(() => {
+    function OAuthCallback() {
+      console.log('OAuth Flow completed')
+    }
+    addSyncListener(oAuthSyncEvent, OAuthCallback)
+    return () => removeSyncListener(oAuthSyncEvent, OAuthCallback)
+  }, [])
 
   return (
     <div className="container mx-auto px-4 py-8">

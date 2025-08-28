@@ -6,7 +6,9 @@ import { queryClient } from 'core/react-query'
 import { getProjectId } from 'core/routing/custom-utils'
 import { queryKeys } from './query-keys'
 
+// Constants
 export const apiUrl = import.meta.env.PUBLIC_API_URL as string
+export const oAuthSyncEvent = 'oAuth'
 
 export function getSecureRandom(length: number) {
   const array = new Uint8Array(length)

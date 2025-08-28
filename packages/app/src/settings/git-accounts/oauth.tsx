@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/shared/helpers'
+import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
+import { addSyncEvent } from 'core/broadcast-channel'
 import { useParams } from 'core/routing'
 import { useEffect, useState } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
@@ -21,7 +22,7 @@ export default function GitOAuthPage() {
       // Handle OAuth callback from from backend
       const urlParams = new URLSearchParams(window.location.search)
       if (urlParams.get('success') == '1') {
-        new BroadcastChannel('my-channel').postMessage({ type: 'hello', data: 'world' })
+        addSyncEvent(oAuthSyncEvent)
         window.close()
       } else {
         setError(`Error code: ${urlParams.get('error') ?? '399'}`)

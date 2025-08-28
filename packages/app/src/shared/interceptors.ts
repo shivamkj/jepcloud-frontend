@@ -2,23 +2,19 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { errorInterceptor, requestInterceptor } from 'auth/interceptor'
-import { httpClient, HttpResponse, RequestConfig } from 'core/request'
+import { HttpResponse, RequestConfig } from 'core/request'
 
-async function onRequest(request: RequestConfig) {
+export async function onRequest(request: RequestConfig) {
   await requestInterceptor(request)
   return request
 }
 
-function onResponse(response: HttpResponse) {
+export function onResponse(response: HttpResponse) {
   return response
 }
 
-async function onError(error: any) {
+export async function onError(error: any) {
   const authResolved = await errorInterceptor(error)
   if (authResolved) return
   console.error('onError', error)
-}
-
-export function addHttpInterceptors() {
-  httpClient.addInterceptors({ onRequest, onResponse, onError })
 }

@@ -71,20 +71,14 @@ const emailRegex =
   /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
 export function validEmail(email: string) {
-  if (!email || typeof email !== 'string') {
-    return false
-  }
+  if (!email || typeof email !== 'string') return false
 
   // Check length constraints
-  if (email.length > 254) {
-    return false
-  }
+  if (email.length > 254) return false
 
   // Check if local part exceeds 64 characters
   const localPart = email.split('@')[0]
-  if (localPart && localPart.length > 64) {
-    return false
-  }
+  if (localPart && localPart.length > 64) return false
 
   return emailRegex.test(email)
 }

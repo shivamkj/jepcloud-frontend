@@ -4,16 +4,17 @@
 import { ConfirmDeleteDialog } from 'core/components/confirm-delete-component'
 import { init } from 'core/init'
 import { queryClient, QueryClientProvider, ReactQueryDevtools } from 'core/react-query'
+import { addInterceptors } from 'core/request'
 import { initRouter } from 'core/routing'
 import { Router } from 'core/routing/route-utils'
 import { ToastManager } from 'core/toast-manager-component'
 import { SmallScreenWarning } from 'ui/notify/small-screen-warning'
 import 'ui/styles.css'
-import { addHttpInterceptors } from './shared/interceptors'
+import { onError, onRequest, onResponse } from './shared/interceptors'
 import { renderRoute } from './shared/render-route'
 import { routeObjects } from './shared/routes'
 
-addHttpInterceptors()
+addInterceptors({ onRequest, onResponse, onError })
 initRouter(routeObjects)
 
 export function App() {
