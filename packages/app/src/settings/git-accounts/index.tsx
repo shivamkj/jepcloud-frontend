@@ -25,12 +25,7 @@ export default function ListRegistriesPage() {
 
       <div className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {gitOptions.map((provider) => (
-          <GitProviderCard
-            key={provider.id}
-            icon={provider.icon}
-            name={provider.name}
-            onConnect={() => console.log('')}
-          />
+          <GitProviderCard key={provider.id} {...provider} />
         ))}
       </div>
 

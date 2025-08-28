@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { toast } from './toast-manager'
+
 export type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>
 
 export interface ErrorMessage {
@@ -27,6 +29,11 @@ export function parseError(error: any): ErrorMessage {
   } catch {
     return { message: `${error}` }
   }
+}
+
+export function handleError(error: unknown) {
+  const msg = describeError(error)
+  toast.error(msg.message, { description: msg.description })
 }
 
 export function describeError(error: unknown): ErrorMessage {

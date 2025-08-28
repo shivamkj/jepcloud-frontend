@@ -9,17 +9,16 @@ import { Navigate } from 'core/routing/components'
 import { getProjectId } from 'core/routing/custom-utils'
 import { routeToReactElement } from 'core/routing/render-route'
 import { RouteObject } from 'core/routing/route-utils'
-import { cloneElement } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { ErrorPage } from 'ui/notify/status-page'
 import { queryKeys } from './query-keys'
 
-export function renderRoute(route: RouteObject): React.ReactNode {
+export function renderRoute(route: RouteObject): React.ReactElement {
   const loggedIn = useAuth((s) => s.loggedIn)
   const { pathname } = useLocation()
   const { isLoading } = useQuery({
     ...userQuery,
-    enabled: loggedIn,
+    enabled: loggedIn && !route.isPublic,
     throwOnError: true
   })
 
@@ -41,7 +40,5 @@ export function renderRoute(route: RouteObject): React.ReactNode {
 
   if (projectDetails.isError) return <ErrorPage message="Error occurred while fetching Project" />
 
-  const element = routeToReactElement(route)
-  // @ts-expect-error
-  return route.wrapper != null ? cloneElement(route.wrapper, { children: element }) : element
+  return routeToReactElement(route)
 }

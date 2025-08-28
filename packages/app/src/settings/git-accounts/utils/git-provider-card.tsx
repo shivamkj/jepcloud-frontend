@@ -1,14 +1,15 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { routes } from 'app/shared/route-paths'
 import { Plus } from 'icons/lucide-react'
-import { Button } from 'ui/basic/button'
+import { buttonVariants } from 'ui/basic/button-style'
 import { Card } from 'ui/basic/card'
 
 interface GitProviderCardProps {
+  id: number
   name: string
   icon: React.ReactElement
-  onConnect: () => void
 }
 
 export function GitProviderCard(props: GitProviderCardProps) {
@@ -20,10 +21,13 @@ export function GitProviderCard(props: GitProviderCardProps) {
           <h3 className="font-semibold">{props.name}</h3>
         </div>
 
-        <Button size="sm" variant="outline" onClick={() => props.onConnect()} className="flex items-center space-x-2">
+        <a
+          href={routes.toGitOauthRedirect(props.id)}
+          target="_blank"
+          className={buttonVariants({ size: 'sm', variant: 'outline', className: 'flex items-center space-x-2' })}>
           <Plus className="size-4" />
           <span>Connect</span>
-        </Button>
+        </a>
       </div>
     </Card>
   )

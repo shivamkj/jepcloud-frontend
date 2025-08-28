@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { lazy, Suspense } from 'react'
+import { cloneElement, lazy, Suspense } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { RouteObject } from './route-utils'
 
@@ -23,7 +23,8 @@ export function routeToReactElement(route: RouteObject): React.ReactElement {
     throw new Error('Invalid Route: Missing either element or suspense')
   }
 
-  return Element
+  // @ts-expect-error
+  return route.wrapper != null ? cloneElement(route.wrapper, { children: Element }) : Element
 }
 
 export interface RouteMatch {
