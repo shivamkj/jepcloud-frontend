@@ -35,6 +35,7 @@ export const routes = {
   gitOauthRedirect: '/git/redirect/:gitProvider',
   toGitOauthRedirect: (id: number) => `/git/redirect/${id}`,
   gitOauthCallback: '/git/callback',
+  githubAppInstall: '/git/install',
   // Users & Teams
   usersList: '/:pid/settings/user',
   newUser: '/:pid/settings/user/new',

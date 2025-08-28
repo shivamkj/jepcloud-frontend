@@ -42,6 +42,7 @@ export const routeObjects: RouteObject[] = [
   Route(routes.gitAccounts, () => import('app/settings/git-accounts'), 'Git Accounts', settingsWrapper),
   Route(routes.gitOauthRedirect, () => import('app/settings/git-accounts/oauth'), 'OAuth', null, { isPublic: true }),
   Route(routes.gitOauthCallback, () => import('app/settings/git-accounts/oauth'), 'OAuth', null, { isPublic: true }),
+  Route(routes.githubAppInstall, () => import('app/settings/git-accounts/oauth'), 'OAuth', null, { isPublic: true }),
   // Users
   Route(routes.usersList, () => import('app/settings/users/list-users'), 'Users', settingsWrapper),
   Route(routes.newUser, () => import('app/settings/users/new-user'), 'New User', settingsWrapper),

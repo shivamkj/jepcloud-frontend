@@ -24,6 +24,7 @@ export function GitProviderCard(props: GitProviderCardProps) {
         <a
           href={routes.toGitOauthRedirect(props.id)}
           target="_blank"
+          rel="noopener noreferrer"
           className={buttonVariants({ size: 'sm', variant: 'outline', className: 'flex items-center space-x-2' })}>
           <Plus className="size-4" />
           <span>Connect</span>
