@@ -2,7 +2,6 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { create, StoreApi, UseBoundStore } from 'zustand'
-import { getProjectId } from './custom-utils'
 import { findRoute } from './render-route'
 import { RouteObject } from './route-utils'
 
@@ -14,7 +13,7 @@ interface RouterState {
   hash: string
   state: any
   currentRoute: RouteObject
-  params: Record<string, string>
+  params: Record<string, any>
 }
 
 interface RouterStore extends RouterState {
@@ -93,7 +92,17 @@ function triggerUpdateRouter(state: any) {
 function updateRouter(state: any) {
   const { setLocation, allRoutes } = useRouterStore!.getState()
   const currentPath = window.location.pathname
-  const { params, route } = findRoute(allRoutes, currentPath)
+  let { params, route } = findRoute(allRoutes, currentPath)
+
+  if (params.pid != null) {
+    const pid = parseInt(params.pid, 10)
+    if (isNaN(pid)) {
+      // Change route to 404 if project Id is not a proper number
+      route = allRoutes.find((r) => r.path == '*')!
+      params = {}
+    }
+    params = { ...params, pid }
+  }
 
   setLocation({
     currentPath: currentPath,
@@ -120,4 +129,9 @@ export function useParams<T>(): T {
   const { params } = useRouterStore!.getState()
 
   return params as T
+}
+
+export function getProjectId() {
+  const { params } = useRouterStore!.getState()
+  return params.pid as number
 }

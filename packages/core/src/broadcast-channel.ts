@@ -13,7 +13,7 @@ interface EventMessage<T = any> {
 
 const CHANNEL_NAME = 'tab-sync'
 const channel: BroadcastChannel = new BroadcastChannel(CHANNEL_NAME)
-const listeners: Map<string, Set<EventCallback>> = new Map()
+const listeners = new Map<string, Set<EventCallback>>()
 
 channel.onmessage = handleMessage
 

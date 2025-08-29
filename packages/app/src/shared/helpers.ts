@@ -2,8 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ProjectDetails } from 'app/projects/components/query'
+import { UserDetails } from 'auth/auth'
 import { queryClient } from 'core/react-query'
-import { getProjectId } from 'core/routing/custom-utils'
+import { getProjectId } from 'core/routing'
 import { queryKeys } from './query-keys'
 
 // Constants
@@ -20,9 +21,15 @@ export function getSecureRandom(length: number) {
     .replace(/\+|\/|=/g, '')
 }
 
-// Project details would be always available if we are inside any project page
-// It is fetched before rendering the page
+// *** Below 2 functions is fetched before rendering the page
+
+// Available, if we are inside any project specific page
 export function getProjectDetails() {
   const projectId = getProjectId()
   return queryClient.getQueryData<ProjectDetails>(queryKeys.project.detail(projectId).queryKey)!
+}
+
+// Available, when we are logged in
+export function getUserDetails() {
+  return queryClient.getQueryData<UserDetails>(queryKeys.users.self.queryKey)!
 }

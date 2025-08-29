@@ -29,7 +29,7 @@ export function routeToReactElement(route: RouteObject): React.ReactElement {
 
 export interface RouteMatch {
   route: RouteObject
-  params: Record<string, string>
+  params: Record<string, any>
 }
 
 export function findRoute(routes: RouteObject[], currentPath: string): RouteMatch {

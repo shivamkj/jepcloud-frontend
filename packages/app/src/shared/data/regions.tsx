@@ -12,5 +12,5 @@ export interface CloudRegion {
 }
 
 export async function getRegions({ queryKey }: { queryKey: QueryKey }) {
-  return await get<CloudRegion[]>(`${apiUrl}/cloud/${queryKey[2] as number}/region`)
+  return await get<CloudRegion[]>(`${apiUrl}/cloud/region/${queryKey[2] as number}`)
 }

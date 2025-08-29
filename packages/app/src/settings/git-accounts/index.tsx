@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { oAuthSyncEvent } from 'app/shared/helpers'
 import { addSyncListener, removeSyncListener } from 'core/broadcast-channel'
 import { Zap } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
@@ -11,7 +12,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'ui/ba
 import { Table } from 'ui/basic/table'
 import { GitProviderCard } from './utils/git-provider-card'
 import { gitOptions } from './utils/schema'
-import { oAuthSyncEvent } from 'app/shared/helpers'
 
 export default function ListRegistriesPage() {
   const gitAccounts = Array(6).fill(null)
