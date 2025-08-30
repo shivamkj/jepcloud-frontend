@@ -13,7 +13,7 @@ import { EnvDetail } from './utils/schema'
 async function onCreateFormSubmit(data: EnvDetail) {
   const pid = getProjectId()
   await post<number>(`${apiUrl}/p/${pid}/env`, data)
-  await queryClient.invalidateQueries({ queryKey: envList(pid) })
+  await queryClient.invalidateQueries({ queryKey: envList() })
   navigate(routes.environmentList)
 }
 

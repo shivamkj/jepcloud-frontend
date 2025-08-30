@@ -14,11 +14,11 @@ export function ViewEnvironmentPage() {
   const params = useParams<{ id: string; pid: number }>()
   const id = parseInt(params.id)
 
-  const query = useQuery({ queryKey: envDetails(params.pid, id), queryFn: getEnvDetails })
+  const query = useQuery({ queryKey: envDetails(id), queryFn: getEnvDetails })
 
   async function onUpdateFormSubmit(data: EnvDetail) {
     await put(`${apiUrl}/p/${params.pid}/env/${id}`, data)
-    await queryClient.invalidateQueries({ queryKey: envDetails(params.pid, id) })
+    await queryClient.invalidateQueries({ queryKey: envDetails(id) })
   }
 
   return (

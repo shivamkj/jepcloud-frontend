@@ -15,15 +15,16 @@ import { getUsers } from 'app/settings/users/utils/query'
 import { UserDetails } from 'auth/auth'
 import { authUrl } from 'auth/utils/helpers'
 import { get } from 'core/request'
+import { getProjectId } from 'core/routing'
 import { getRegions } from './data/regions'
 import { apiUrl } from './helpers'
 
 // ******* Envrionments *******
-export function envList(pid: number) {
-  return [pid, 'environment']
+export function envList() {
+  return [getProjectId(), 'environment']
 }
-export function envDetails(pid: number, id: number) {
-  return [pid, 'environment', id]
+export function envDetails(id: number) {
+  return [getProjectId(), 'environment', id]
 }
 
 export const queryKeys = {

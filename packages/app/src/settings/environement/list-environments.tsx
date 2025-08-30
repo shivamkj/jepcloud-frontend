@@ -22,12 +22,12 @@ import { EnvListing } from './utils/schema'
 async function deleteEnv(pid: number, envId: number) {
   await deletes(`${apiUrl}/p/${pid}/env/${envId}`)
   toast.success('Environment Deleted')
-  await queryClient.invalidateQueries({ queryKey: envList(pid) })
+  await queryClient.invalidateQueries({ queryKey: envList() })
 }
 
 export function ListEnvironmentsPage() {
   const pid = getProjectId()
-  const query = useQuery({ queryKey: envList(pid), queryFn: getEnvList })
+  const query = useQuery({ queryKey: envList(), queryFn: getEnvList })
 
   return (
     <div className="container mx-auto px-4 py-8">
