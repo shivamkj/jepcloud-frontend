@@ -6,8 +6,8 @@ import { EnvInput } from 'app/env-vars/env-input/schema'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { getEnvList } from 'app/shared/query-func'
-import { envList, queryKeys } from 'app/shared/query-keys'
+import { getEnvList, getRegistryList } from 'app/shared/query-func'
+import { envList, queryKeys, registryList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
@@ -100,7 +100,7 @@ export default function NewBackendPage() {
                 <AsyncSelect<Service, RegistryListing[]>
                   label="Select Container Registry"
                   name="repo"
-                  queryOptions={queryKeys.registry.list}
+                  queryOptions={{ queryKey: registryList(), queryFn: getRegistryList }}
                   optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
                 />
                 <Input label="Image Name" {...register('image')} />

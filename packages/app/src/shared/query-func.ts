@@ -6,6 +6,7 @@
 import { Project, ProjectDetails } from 'app/projects/components/utils'
 import { Instance } from 'app/service/instance-selector'
 import { EnvListing } from 'app/settings/environement/utils/schema'
+import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { mockUsers } from 'app/settings/teams/utils/mock-data'
 import { User } from 'app/settings/teams/utils/query'
 import { QueryFunctionContext } from 'core/react-query'
@@ -34,7 +35,7 @@ export async function getUsersList(_: QueryFunctionContext): Promise<User[]> {
 export function getAllProjects(_: QueryFunctionContext) {
   return get<Project[]>(`${apiUrl}/m/project`)
 }
-export async function getProject() {
+export async function getProject(_: QueryFunctionContext) {
   try {
     // don't return get() response directly, as catch block won't be called and error handling will not work
     const response = await get<ProjectDetails>(`${apiUrl}/project/one`)
@@ -61,4 +62,12 @@ export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Pr
     return []
   }
   return get<Instance[] | null>(`${apiUrl}/p/cloud/s-instances/${queryKey[0]}/${queryKey[1]}/${searchQuery}`)
+}
+
+// ******* Container Registry *******
+export function getRegistryList(_: QueryFunctionContext) {
+  return get<RegistryListing[]>(`${apiUrl}/p/cr`)
+}
+export function getRegistry({ queryKey }: QueryFunctionContext) {
+  return get<RegistryDetails>(`${apiUrl}/p/cr/${queryKey[0]}`)
 }

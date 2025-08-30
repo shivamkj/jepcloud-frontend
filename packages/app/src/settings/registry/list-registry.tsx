@@ -2,7 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getRegistryList } from 'app/shared/query-func'
+import { registryList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
@@ -19,13 +20,13 @@ import { Table } from 'ui/basic/table'
 import { RegistryListing, registryNames } from './utils/schema'
 
 async function deleteRegistry(id: number) {
-  await deletes(`${apiUrl}/cr/${id}`)
+  await deletes(`${apiUrl}/p/cr/${id}`)
   toast.success('Container Registry Deleted')
-  await queryClient.invalidateQueries({ queryKey: queryKeys.registry.list.queryKey })
+  await queryClient.invalidateQueries({ queryKey: registryList() })
 }
 
 export default function ListRegistriesPage() {
-  const queryResult = useQuery(queryKeys.registry.list)
+  const queryResult = useQuery({ queryKey: registryList(), queryFn: getRegistryList })
 
   return (
     <div className="container mx-auto px-4 py-8">

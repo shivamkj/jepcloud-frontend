@@ -7,7 +7,6 @@ import { LbList } from 'app/lb/utils/query'
 import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
-import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { getTeams } from 'app/settings/teams/utils/query'
 import { get } from 'core/request'
 import { getProjectId } from 'core/routing'
@@ -15,16 +14,16 @@ import { apiUrl } from './helpers'
 
 // ******* Environments *******
 export function envList() {
-  return [getProjectId(), 'environment']
+  return ['environment', 'list', getProjectId()]
 }
 export function envDetails(id: number) {
-  return [getProjectId(), 'environment', id]
+  return ['environment', id]
 }
 
 // ******* Users *******
 export const selfUser = ['user']
 export function usersList() {
-  return [getProjectId(), 'users']
+  return ['users', 'list', getProjectId()]
 }
 
 // ******* Projects *******
@@ -44,6 +43,14 @@ export function instanceList(cloud: number, region: number, category: string) {
 }
 export function instanceListAdv(cloud: number, region: number, searchQuery: string) {
   return ['advancedInstanceTypes', cloud, region, searchQuery]
+}
+
+// ******* Container Registry *******
+export function registryList() {
+  return ['registry', 'list', getProjectId()]
+}
+export function registry(id: number) {
+  return ['registry', id]
 }
 
 export const queryKeys = {
@@ -80,10 +87,7 @@ export const queryKeys = {
       queryFn: () => get<DomainDetails>(`${apiUrl}/domain/${id}`)
     })
   },
-  registry: {
-    list: { queryKey: ['registry'], queryFn: () => get<RegistryListing[]>(`${apiUrl}/cr`) },
-    details: (id: number) => ({ queryKey: ['registry', id], queryFn: () => get<RegistryDetails>(`${apiUrl}/cr/${id}`) })
-  },
+
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }
   }
