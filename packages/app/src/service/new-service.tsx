@@ -49,7 +49,7 @@ export default function NewBackendPage() {
     }
     await post<number>(`${apiUrl}/p/${getProjectId()}/app`, reqBody)
     toast.success('Service created successfully')
-    await queryClient.invalidateQueries({ queryKey: services })
+    await queryClient.invalidateQueries({ queryKey: services() })
     navigate(routes.servicesList)
   }
 

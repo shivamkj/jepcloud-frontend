@@ -3,7 +3,6 @@
 
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
-import { LbList } from 'app/lb/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { getTeams } from 'app/settings/teams/utils/query'
@@ -53,9 +52,16 @@ export function registry(id: number) {
 }
 
 // ******* Services *******
-export const services = ['services']
+export function services() {
+  return ['services', getProjectId()]
+}
 export function servicesList(type: number, searchQuery: string) {
   return ['services', getProjectId(), type, searchQuery]
+}
+
+// ******* Load Balancer *******
+export function LBList() {
+  return ['lb', getProjectId()]
 }
 
 export const queryKeys = {
@@ -64,9 +70,6 @@ export const queryKeys = {
       queryKey: ['env-variables', projectId],
       queryFn: () => fetchEnvironmentVariables(projectId)
     })
-  },
-  lb: {
-    list: { queryKey: ['lb'], queryFn: () => get<LbList[]>(`${apiUrl}/lb`) }
   },
   envVarGroups: {
     list: { queryKey: ['envVariableGroups'] as const, queryFn: fetchEnvVariableGroups }

@@ -3,6 +3,7 @@
 
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 
+import { LbList } from 'app/lb/utils/query'
 import { Project, ProjectDetails } from 'app/projects/components/utils'
 import { Instance } from 'app/service/instance-selector'
 import { EnvListing } from 'app/settings/environement/utils/schema'
@@ -11,7 +12,7 @@ import { mockUsers } from 'app/settings/teams/utils/mock-data'
 import { User } from 'app/settings/teams/utils/query'
 import { QueryFunctionContext } from 'core/react-query'
 import { get } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { InternalError, wait } from 'core/utils'
 import { CloudRegion } from './data/providers'
 import { apiUrl } from './helpers'
@@ -70,4 +71,9 @@ export function getRegistryList(_: QueryFunctionContext) {
 }
 export function getRegistry({ queryKey }: QueryFunctionContext) {
   return get<RegistryDetails>(`${apiUrl}/p/cr/${queryKey[0]}`)
+}
+
+// ******* Load Balancer *******
+export function getLBList(_: QueryFunctionContext) {
+  return get<LbList[]>(`${apiUrl}/p/${getProjectId()}/lb`)
 }

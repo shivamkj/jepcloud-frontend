@@ -39,7 +39,7 @@ export async function getServicesList(_: QueryFunctionContext): Promise<ServiceL
 export async function deleteApplication(appId: string) {
   const projectData = getProjectDetails()
   await deletes(`${apiUrl}/p/${getProjectId()}/app/${appId}?cloud=${projectData.cloud}`)
-  await queryClient.invalidateQueries({ queryKey: services })
+  await queryClient.invalidateQueries({ queryKey: services() })
   navigate(routes.servicesList)
 }
 
