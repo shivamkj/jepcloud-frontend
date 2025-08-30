@@ -8,7 +8,7 @@ import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { deletes } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
@@ -20,7 +20,7 @@ import { Table } from 'ui/basic/table'
 import { RegistryListing, registryNames } from './utils/schema'
 
 async function deleteRegistry(id: number) {
-  await deletes(`${apiUrl}/p/cr/${id}`)
+  await deletes(`${apiUrl}/p/${getProjectId()}/cr/${id}`)
   toast.success('Container Registry Deleted')
   await queryClient.invalidateQueries({ queryKey: registryList() })
 }

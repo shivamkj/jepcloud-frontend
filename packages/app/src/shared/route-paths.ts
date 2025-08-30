@@ -32,10 +32,10 @@ export const routes = {
   billing: '/:pid/settings/billing',
   // Git Accounts
   gitAccounts: '/:pid/git',
-  gitOauthRedirect: '/git/redirect/:gitProvider',
-  toGitOauthRedirect: (id: number) => `/git/redirect/${id}`,
-  gitOauthCallback: '/git/callback',
-  githubAppInstall: '/git/install',
+  gitOauthRedirect: '/:pid/git/redirect/:gitProvider',
+  toGitOauthRedirect: (id: number) => `/:pid/git/redirect/${id}`,
+  gitOauthCallback: '/:pid/git/callback',
+  githubAppInstall: '/:pid/git/install',
   // Users & Teams
   usersList: '/:pid/settings/user',
   newUser: '/:pid/settings/user/new',

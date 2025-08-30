@@ -6,13 +6,13 @@ import { registryList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
 import { RegistryDetails } from './utils/schema'
 
 export function CreateRegistryPage() {
   async function onCreateRegistry(data: RegistryDetails) {
-    await post<number>(`${apiUrl}/p/cr`, data)
+    await post<number>(`${apiUrl}/p/${getProjectId()}/cr`, data)
     await queryClient.invalidateQueries({ queryKey: registryList() })
     navigate(routes.registryList)
   }

@@ -21,11 +21,11 @@ import { apiUrl } from './helpers'
 import { routes } from './route-paths'
 
 // ******* Environments *******
-export function getEnvList({ queryKey }: QueryFunctionContext) {
-  return get<EnvListing[]>(`${apiUrl}/p/${queryKey[0]}/env`)
+export function getEnvList(_: QueryFunctionContext) {
+  return get<EnvListing[]>(`${apiUrl}/p/${getProjectId()}/env`)
 }
 export function getEnvDetails({ queryKey }: QueryFunctionContext) {
-  return get<EnvListing>(`${apiUrl}/p/${queryKey[0]}/env/${queryKey[1]}`)
+  return get<EnvListing>(`${apiUrl}/p/${getProjectId()}/env/${queryKey[1]}`)
 }
 
 // ******* Users *******
@@ -41,7 +41,7 @@ export function getAllProjects(_: QueryFunctionContext) {
 export async function getProject(_: QueryFunctionContext) {
   try {
     // don't return get() response directly, as catch block won't be called and error handling will not work
-    const response = await get<ProjectDetails>(`${apiUrl}/project/one`)
+    const response = await get<ProjectDetails>(`${apiUrl}/p/${getProjectId()}/project/one`)
     return response
   } catch (error) {
     // If project is not found, navigate user to all projects list page
@@ -57,22 +57,23 @@ export async function getRegions({ queryKey }: QueryFunctionContext) {
 
 // ******* Cloud Instances *******
 export async function getInstanceList({ queryKey }: QueryFunctionContext): Promise<Instance[]> {
-  return get<Instance[]>(`${apiUrl}/p/cloud/instances/${queryKey[0]}/${queryKey[1]}/${queryKey[2]}`)
+  return get<Instance[]>(`${apiUrl}/p/${getProjectId()}/cloud/instances/${queryKey[0]}/${queryKey[1]}/${queryKey[2]}`)
 }
 export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Promise<Instance[] | null> {
   const searchQuery = queryKey[2] as string | undefined
   if (searchQuery == undefined || searchQuery == '' || searchQuery.length < 2) {
     return []
   }
-  return get<Instance[] | null>(`${apiUrl}/p/cloud/s-instances/${queryKey[0]}/${queryKey[1]}/${searchQuery}`)
+  const url = `${apiUrl}/p/${getProjectId()}/cloud/s-instances/${queryKey[0]}/${queryKey[1]}/${searchQuery}`
+  return get<Instance[] | null>(url)
 }
 
 // ******* Container Registry *******
 export function getRegistryList(_: QueryFunctionContext) {
-  return get<RegistryListing[]>(`${apiUrl}/p/cr`)
+  return get<RegistryListing[]>(`${apiUrl}/p/${getProjectId()}/cr`)
 }
 export function getRegistry({ queryKey }: QueryFunctionContext) {
-  return get<RegistryDetails>(`${apiUrl}/p/cr/${queryKey[0]}`)
+  return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[0]}`)
 }
 
 // ******* Load Balancer *******

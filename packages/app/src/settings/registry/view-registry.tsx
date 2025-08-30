@@ -6,7 +6,7 @@ import { getRegistry } from 'app/shared/query-func'
 import { registry } from 'app/shared/query-keys'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { put } from 'core/request'
-import { useParams } from 'core/routing'
+import { getProjectId, useParams } from 'core/routing'
 import { RegistryForm } from './utils/manage-registry'
 import { RegistryDetails } from './utils/schema'
 
@@ -17,7 +17,7 @@ export function ViewRegistryPage() {
   const queryResult = useQuery({ queryKey: registry(id), queryFn: getRegistry })
 
   async function onUpdate(data: RegistryDetails) {
-    await put<undefined>(`${apiUrl}/p/cr`, { id, ...data })
+    await put<undefined>(`${apiUrl}/p/${getProjectId()}/cr`, { id, ...data })
     await queryClient.invalidateQueries({ queryKey: registry(id) })
   }
 
