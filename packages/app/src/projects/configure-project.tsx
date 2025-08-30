@@ -41,7 +41,7 @@ export default function ConfigureCluster() {
   const formCtx = useForm<ConfigureCluster>(projectDetail)
 
   async function handleSubmit(data: ConfigureCluster) {
-    await post(`${apiUrl}/project/create/${projectId}`, clusterRequest(data), {
+    await post(`${apiUrl}/m/project/create/${projectId}`, clusterRequest(data), {
       query: { cloud: data.cloud.toString() }
     })
     toast.success('Details Submitted Successfully')

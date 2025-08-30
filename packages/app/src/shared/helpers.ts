@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ProjectDetails } from 'app/projects/components/query'
+import { ProjectDetails } from 'app/projects/components/utils'
 import { UserDetails } from 'auth/auth'
 import { queryClient } from 'core/react-query'
 import { getProjectId } from 'core/routing'
-import { queryKeys, selfUser } from './query-keys'
+import { project, selfUser } from './query-keys'
 
 // Constants
 export const apiUrl = import.meta.env.PUBLIC_API_URL as string
@@ -26,10 +26,10 @@ export function getSecureRandom(length: number) {
 // Available, if we are inside any project specific page
 export function getProjectDetails() {
   const projectId = getProjectId()
-  return queryClient.getQueryData<ProjectDetails>(queryKeys.project.detail(projectId).queryKey)!
+  return queryClient.getQueryData<ProjectDetails>(project(projectId))!
 }
 
 // Available, when we are logged in
 export function getUserDetails() {
-  return queryClient.getQueryData<UserDetails>(selfUser())!
+  return queryClient.getQueryData<UserDetails>(selfUser)!
 }

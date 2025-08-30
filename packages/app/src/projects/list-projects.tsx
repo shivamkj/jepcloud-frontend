@@ -2,11 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Header } from 'app/shared/header'
-import { apiUrl } from 'app/shared/helpers'
+import { getAllProjects } from 'app/shared/query-func'
+import { allProjects } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { useLogout } from 'auth/hooks'
 import { RenderQueryPage, useQuery } from 'core/react-query'
-import { get } from 'core/request'
 import { navigate } from 'core/routing'
 import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
@@ -16,14 +16,10 @@ import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { StatusPage } from 'ui/notify/status-page'
-import { allProjectsKey } from './components/query'
 import { type Project } from './components/utils'
 
 function ProjectsList() {
-  const queryResult = useQuery<Project[]>({
-    queryKey: allProjectsKey,
-    queryFn: () => get<Project[]>(`${apiUrl}/project`)
-  })
+  const query = useQuery<Project[]>({ queryKey: allProjects, queryFn: getAllProjects })
 
   return (
     <>
@@ -38,7 +34,7 @@ function ProjectsList() {
         </div>
 
         <RenderQueryPage
-          result={queryResult}
+          result={query}
           emptyComponent={() => (
             <StatusPage
               message="No Projects Found"

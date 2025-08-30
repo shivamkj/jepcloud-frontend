@@ -4,6 +4,13 @@
 import { InferType, s } from 'core/form'
 import { ConfigureCluster } from '../configure-project'
 
+export interface ProjectDetails {
+  name: string
+  cloud: number
+  region: number
+  status: number
+}
+
 const awsCred = s.object({
   accessKey: s.string(),
   secretKey: s.string()

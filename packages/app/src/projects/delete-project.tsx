@@ -3,7 +3,8 @@
 
 import { Header } from 'app/shared/header'
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getProject } from 'app/shared/query-func'
+import { allProjects, project } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { useLogout } from 'auth/hooks'
 import { confirmDelete } from 'core/components/confirm-delete'
@@ -17,22 +18,21 @@ import { useEffect, useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card } from 'ui/basic/card'
 import { AlertDanger } from 'ui/notify/alert'
-import { allProjectsKey } from './components/query'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
   if (projectId == null) return <Navigate to={routes.listProjects} replace />
 
-  const queryResult = useQuery({ ...queryKeys.project.detail(projectId), staleTime: 0 })
-  const status = queryResult.data?.status
+  const query = useQuery({ queryKey: project(projectId), queryFn: getProject, staleTime: 0 })
+  const status = query.data?.status
 
   const [error] = useState<ErrorMessage | undefined>(undefined)
 
   async function deleteProject() {
-    await deletes(`${apiUrl}/project/${projectId}`)
+    await deletes(`${apiUrl}/m/project/${projectId}`)
     toast.success('Project Deleted')
     navigate('/', { replace: true })
-    queryClient.removeQueries({ queryKey: allProjectsKey })
+    queryClient.removeQueries({ queryKey: allProjects })
   }
 
   function deletePopup() {
@@ -52,7 +52,7 @@ export default function DeleteProject() {
           <h4 className="text-xl">Delete Project</h4>
 
           <RenderQueryPage
-            result={queryResult}
+            result={query}
             render={(project) => (
               <>
                 <div>TODO DELETE</div>

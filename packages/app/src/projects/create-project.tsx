@@ -41,7 +41,7 @@ export default function CreateProject() {
   const { register } = formCtx.hooks
 
   async function handleSubmit(data: ProjectDetail) {
-    const id = await post<number>(`${apiUrl}/project`, data)
+    const id = await post<number>(`${apiUrl}/m/project`, data)
     toast.success('Project Created Successfully')
     navigate(routes.configureCluster, { replace: true, state: id })
   }

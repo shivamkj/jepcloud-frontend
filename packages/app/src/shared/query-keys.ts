@@ -4,7 +4,6 @@
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/query'
-import { getProject } from 'app/projects/components/query'
 import { fetchInstanceTypes, searchInstances } from 'app/service/instance-selector/query'
 import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
@@ -25,11 +24,15 @@ export function envDetails(id: number) {
 }
 
 // ******* Users *******
-export function selfUser() {
-  return ['user']
-}
+export const selfUser = ['user']
 export function usersList() {
   return [getProjectId(), 'users']
+}
+
+// ******* Projects *******
+export const allProjects = ['project']
+export function project(id: number) {
+  return ['project', id.toString()]
 }
 
 export const queryKeys = {
@@ -47,9 +50,6 @@ export const queryKeys = {
   },
   events: {
     list: { queryKey: ['events'] as const, queryFn: fetchEvents }
-  },
-  project: {
-    detail: (id: number) => ({ queryKey: ['project', id.toString()], queryFn: getProject })
   },
   services: {
     all: { queryKey: ['services'] },

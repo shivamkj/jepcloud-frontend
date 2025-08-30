@@ -2,13 +2,12 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { DomainList } from 'app/settings/domains/utils/query'
-import { apiUrl } from 'app/shared/helpers'
+import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
-import { RenderQueryPage, useQuery } from 'core/react-query'
 import { post } from 'core/request'
 import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -25,7 +24,7 @@ export type LbData = InferType<typeof lbData>
 
 export default function NewLoadBalancer() {
   const projectId = getProjectId()
-  const queryResult = useQuery(queryKeys.project.detail(projectId))
+  const project = getProjectDetails()
   const formCtx = useForm<LbData>(lbData)
   const { register } = formCtx.hooks
 
@@ -34,7 +33,7 @@ export default function NewLoadBalancer() {
       name: data.name,
       domain: data.domain,
       projectId,
-      cloud: queryResult.data!.cloud
+      cloud: project.cloud
     })
     navigate(routes.loadBalancers, { replace: true })
     toast.success('Load Balancer creation started', {
@@ -43,32 +42,27 @@ export default function NewLoadBalancer() {
   }
 
   return (
-    <RenderQueryPage
-      result={queryResult}
-      render={(_) => (
-        <Card className="mx-auto w-full max-w-md">
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <RrDatabase className="mr-2 size-5" />
-              Create New Load Balancer
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Form handleSubmit={handleSubmit} ctx={formCtx} className="space-y-4">
-              <Input label="Load Balancer Name" {...register('name')} />
+    <Card className="mx-auto w-full max-w-md">
+      <CardHeader>
+        <CardTitle className="flex items-center">
+          <RrDatabase className="mr-2 size-5" />
+          Create New Load Balancer
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Form handleSubmit={handleSubmit} ctx={formCtx} className="space-y-4">
+          <Input label="Load Balancer Name" {...register('name')} />
 
-              <AsyncSelect<LbData, DomainList[]>
-                label="Select Domain"
-                name="domain"
-                queryOptions={queryKeys.domain.select}
-                optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
-              />
+          <AsyncSelect<LbData, DomainList[]>
+            label="Select Domain"
+            name="domain"
+            queryOptions={queryKeys.domain.select}
+            optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
+          />
 
-              <SubmitButton>Create Load Balancer</SubmitButton>
-            </Form>
-          </CardContent>
-        </Card>
-      )}
-    />
+          <SubmitButton>Create Load Balancer</SubmitButton>
+        </Form>
+      </CardContent>
+    </Card>
   )
 }

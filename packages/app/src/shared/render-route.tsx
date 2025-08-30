@@ -10,7 +10,8 @@ import { routeToReactElement } from 'core/routing/render-route'
 import { RouteObject } from 'core/routing/route-utils'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { ErrorPage } from 'ui/notify/status-page'
-import { queryKeys } from './query-keys'
+import { getProject } from './query-func'
+import { project } from './query-keys'
 import { routes } from './route-paths'
 
 export function renderRoute(route: RouteObject): React.ReactElement {
@@ -24,7 +25,11 @@ export function renderRoute(route: RouteObject): React.ReactElement {
 
   // Get Project Details
   const projectRoute = route.path.startsWith('/:pid')
-  const projectDetails = useQuery({ ...queryKeys.project.detail(getProjectId()), enabled: !isLoading && projectRoute })
+  const projectDetails = useQuery({
+    queryKey: project(getProjectId()),
+    queryFn: getProject,
+    enabled: !isLoading && projectRoute
+  })
 
   if (isLoading || projectDetails.isFetching) return <SpinnerScreen />
 
