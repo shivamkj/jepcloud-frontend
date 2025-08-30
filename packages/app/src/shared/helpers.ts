@@ -5,7 +5,7 @@ import { ProjectDetails } from 'app/projects/components/query'
 import { UserDetails } from 'auth/auth'
 import { queryClient } from 'core/react-query'
 import { getProjectId } from 'core/routing'
-import { queryKeys } from './query-keys'
+import { queryKeys, selfUser } from './query-keys'
 
 // Constants
 export const apiUrl = import.meta.env.PUBLIC_API_URL as string
@@ -31,5 +31,5 @@ export function getProjectDetails() {
 
 // Available, when we are logged in
 export function getUserDetails() {
-  return queryClient.getQueryData<UserDetails>(queryKeys.users.self.queryKey)!
+  return queryClient.getQueryData<UserDetails>(selfUser())!
 }

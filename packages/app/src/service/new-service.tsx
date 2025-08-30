@@ -6,7 +6,8 @@ import { EnvInput } from 'app/env-vars/env-input/schema'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getEnvList } from 'app/shared/query-func'
+import { envList, queryKeys } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
@@ -60,7 +61,7 @@ export default function NewBackendPage() {
           <AsyncSelect<Service, EnvListing[]>
             label="Select Environment"
             name="env"
-            queryOptions={queryKeys.env.list}
+            queryOptions={{ queryKey: envList(), queryFn: getEnvList }}
             optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.name }))}
           />
         </TwoColumn>
@@ -179,7 +180,7 @@ function InstanceSelector() {
 }
 
 function getEnvName(env: number): string {
-  const envs = queryClient.getQueryData<EnvListing[]>(queryKeys.env.list.queryKey)
+  const envs = queryClient.getQueryData<EnvListing[]>(envList())
   const envName = envs!.find((e) => e.id == env)?.name
   if (envName == null) throw new Error('env data not found')
   return envName

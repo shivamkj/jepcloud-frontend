@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getUsersList } from 'app/shared/query-func'
+import { queryKeys, usersList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s } from 'core/form'
@@ -54,7 +55,7 @@ export default function AddUserToTeam() {
             label="Select User"
             name="user"
             showSearch
-            queryOptions={queryKeys.users.list}
+            queryOptions={{ queryKey: usersList(), queryFn: getUsersList }}
             optionsMapper={(u) => u.map((e) => ({ label: e.name, value: e.id }))}
           />
 

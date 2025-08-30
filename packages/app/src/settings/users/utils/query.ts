@@ -19,11 +19,6 @@ export interface Team {
   members: User[]
 }
 
-export async function getUsers(): Promise<User[]> {
-  await wait(500)
-  return [...mockUsers]
-}
-
 export async function createUser(userData: Omit<User, 'id'>): Promise<User> {
   await wait(500)
 

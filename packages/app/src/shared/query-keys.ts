@@ -11,20 +11,25 @@ import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { getTeams } from 'app/settings/teams/utils/query'
-import { getUsers } from 'app/settings/users/utils/query'
-import { UserDetails } from 'auth/auth'
-import { authUrl } from 'auth/utils/helpers'
 import { get } from 'core/request'
 import { getProjectId } from 'core/routing'
 import { getRegions } from './data/regions'
 import { apiUrl } from './helpers'
 
-// ******* Envrionments *******
+// ******* Environments *******
 export function envList() {
   return [getProjectId(), 'environment']
 }
 export function envDetails(id: number) {
   return [getProjectId(), 'environment', id]
+}
+
+// ******* Users *******
+export function selfUser() {
+  return ['user']
+}
+export function usersList() {
+  return [getProjectId(), 'users']
 }
 
 export const queryKeys = {
@@ -83,9 +88,5 @@ export const queryKeys = {
   },
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }
-  },
-  users: {
-    list: { queryKey: ['users'], queryFn: getUsers },
-    self: { queryKey: ['user'], queryFn: () => get<UserDetails>(`${authUrl}/auth/user`) }
   }
 } as const
