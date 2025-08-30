@@ -7,7 +7,7 @@ import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { getEnvList, getRegistryList } from 'app/shared/query-func'
-import { envList, queryKeys, registryList } from 'app/shared/query-keys'
+import { envList, registryList, services } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
@@ -49,7 +49,7 @@ export default function NewBackendPage() {
     }
     await post<number>(`${apiUrl}/app`, reqBody)
     toast.success('Service created successfully')
-    await queryClient.invalidateQueries({ queryKey: queryKeys.services.all.queryKey })
+    await queryClient.invalidateQueries({ queryKey: services })
     navigate(routes.servicesList)
   }
 

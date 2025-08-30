@@ -4,7 +4,6 @@
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/query'
-import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { getTeams } from 'app/settings/teams/utils/query'
@@ -53,6 +52,12 @@ export function registry(id: number) {
   return ['registry', id]
 }
 
+// ******* Services *******
+export const services = ['services']
+export function servicesList(type: number, searchQuery: string) {
+  return ['services', getProjectId(), type, searchQuery]
+}
+
 export const queryKeys = {
   envVars: {
     list: (projectId: string) => ({
@@ -68,13 +73,6 @@ export const queryKeys = {
   },
   events: {
     list: { queryKey: ['events'] as const, queryFn: fetchEvents }
-  },
-  services: {
-    all: { queryKey: ['services'] },
-    list: (type: number, searchQuery: string) => ({
-      queryKey: ['services', type, searchQuery],
-      queryFn: fetchServices
-    })
   },
   domain: {
     list: { queryKey: ['domain'], queryFn: () => get<DomainListing[]>(`${apiUrl}/domain`) },

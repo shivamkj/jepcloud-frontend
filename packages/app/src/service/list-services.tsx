@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { serviceType } from 'app/shared/enums'
-import { queryKeys } from 'app/shared/query-keys'
+import { servicesList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
@@ -10,6 +10,7 @@ import { Clock, PlusCircle, Search, Server } from 'icons/lucide-react'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Input } from 'ui/inputs/input'
+import { getServicesList } from './utils/query'
 import { ServiceCard } from './utils/service-card'
 
 const categoryFilters: { id: number; name: string; icon: React.ReactNode }[] = [
@@ -24,7 +25,7 @@ export default function ServiceListing() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState<number>(serviceType.allServices)
 
-  const queryResult = useQuery(queryKeys.services.list(activeCategory, searchQuery))
+  const queryResult = useQuery({ queryKey: servicesList(activeCategory, searchQuery), queryFn: getServicesList })
 
   return (
     <>

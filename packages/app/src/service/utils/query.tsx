@@ -3,7 +3,7 @@
 
 import { serviceStatus, serviceType } from 'app/shared/enums'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { services } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient, QueryFunctionContext } from 'core/react-query'
 import { deletes, get } from 'core/request'
@@ -24,10 +24,10 @@ export interface ServiceListView extends ServiceListing {
   statusName: string
 }
 
-export async function fetchServices(_: QueryFunctionContext): Promise<ServiceListView[]> {
+export async function getServicesList(_: QueryFunctionContext): Promise<ServiceListView[]> {
   // const activeCategory = ctx.queryKey[1] as number
   // const searchQuery = ctx.queryKey[2] as string
-  const services = await get<ServiceListing[] | null>(`${apiUrl}/services`)
+  const services = await get<ServiceListing[] | null>(`${apiUrl}/p/services`)
   if (services == null) return []
   return services.map((s) => {
     const { icon, label } = getServiceInfo(s.type)
@@ -39,7 +39,7 @@ export async function fetchServices(_: QueryFunctionContext): Promise<ServiceLis
 export async function deleteApplication(appId: string) {
   const projectData = getProjectDetails()
   await deletes(`${apiUrl}/app/${appId}?cloud=${projectData.cloud}`)
-  await queryClient.invalidateQueries({ queryKey: queryKeys.services.all.queryKey })
+  await queryClient.invalidateQueries({ queryKey: services })
   navigate(routes.servicesList)
 }
 
