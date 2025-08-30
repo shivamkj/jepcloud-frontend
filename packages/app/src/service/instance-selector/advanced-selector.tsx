@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getInstanceListAdv } from 'app/shared/query-func'
+import { instanceListAdv } from 'app/shared/query-keys'
 import { useQuery } from 'core/react-query'
 import { Search } from 'icons/lucide-react'
 import { useState } from 'react'
@@ -19,9 +20,10 @@ interface Props {
 export function AdvancedInstanceSelector({ value, onChange, ...params }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
 
-  const { data: instanceTypes, isLoading } = useQuery(
-    queryKeys.instances.listAdv(params.cloud, params.region, searchQuery)
-  )
+  const { data: instanceTypes, isLoading } = useQuery({
+    queryKey: instanceListAdv(params.cloud, params.region, searchQuery),
+    queryFn: getInstanceListAdv
+  })
 
   return (
     <div className="space-y-4">

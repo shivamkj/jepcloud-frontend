@@ -4,6 +4,7 @@
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 
 import { Project, ProjectDetails } from 'app/projects/components/utils'
+import { Instance } from 'app/service/instance-selector'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { mockUsers } from 'app/settings/teams/utils/mock-data'
 import { User } from 'app/settings/teams/utils/query'
@@ -11,6 +12,7 @@ import { QueryFunctionContext } from 'core/react-query'
 import { get } from 'core/request'
 import { navigate } from 'core/routing'
 import { InternalError, wait } from 'core/utils'
+import { CloudRegion } from './data/providers'
 import { apiUrl } from './helpers'
 import { routes } from './route-paths'
 
@@ -32,7 +34,6 @@ export async function getUsersList(_: QueryFunctionContext): Promise<User[]> {
 export function getAllProjects(_: QueryFunctionContext) {
   return get<Project[]>(`${apiUrl}/m/project`)
 }
-
 export async function getProject() {
   try {
     // don't return get() response directly, as catch block won't be called and error handling will not work
@@ -43,4 +44,21 @@ export async function getProject() {
     if (error instanceof InternalError && error.status == 404) return navigate(routes.listProjects)
     throw error
   }
+}
+
+// ******* Regions *******
+export async function getRegions({ queryKey }: QueryFunctionContext) {
+  return await get<CloudRegion[]>(`${apiUrl}/cloud/region/${queryKey[2] as number}`)
+}
+
+// ******* Cloud Instances *******
+export async function getInstanceList({ queryKey }: QueryFunctionContext): Promise<Instance[]> {
+  return get<Instance[]>(`${apiUrl}/p/cloud/instances/${queryKey[0]}/${queryKey[1]}/${queryKey[2]}`)
+}
+export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Promise<Instance[] | null> {
+  const searchQuery = queryKey[2] as string | undefined
+  if (searchQuery == undefined || searchQuery == '' || searchQuery.length < 2) {
+    return []
+  }
+  return get<Instance[] | null>(`${apiUrl}/p/cloud/s-instances/${queryKey[0]}/${queryKey[1]}/${searchQuery}`)
 }

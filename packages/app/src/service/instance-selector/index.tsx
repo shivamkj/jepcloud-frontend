@@ -3,6 +3,14 @@
 
 import { Cloud, Cpu, Server } from 'icons/lucide-react'
 
+export interface Instance {
+  id: number
+  type: string
+  cpu: number
+  memory: number
+  price: number
+}
+
 export const instanceCategories = [
   {
     id: '1',

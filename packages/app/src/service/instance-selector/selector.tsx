@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getInstanceList } from 'app/shared/query-func'
+import { instanceList } from 'app/shared/query-keys'
 import { useQuery } from 'core/react-query'
 import { Settings } from 'icons/lucide-react'
 import { useState } from 'react'
@@ -27,9 +28,10 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
   const [advancedMode, setAdvancedMode] = useState(false)
 
   // Fetch instance types based on the selected category
-  const { data: instanceTypes, isLoading } = useQuery(
-    queryKeys.instances.list(selectedCategory, params.cloud, params.region)
-  )
+  const { data: instanceTypes, isLoading } = useQuery({
+    queryKey: instanceList(params.cloud, params.region, selectedCategory),
+    queryFn: getInstanceList
+  })
 
   function onAdvanceChange(value: boolean) {
     setAdvancedMode(value)

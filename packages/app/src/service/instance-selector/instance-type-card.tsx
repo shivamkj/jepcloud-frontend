@@ -3,7 +3,7 @@
 
 import { Check } from 'icons/lucide-react'
 import { clsx } from 'ui/utils'
-import { Instance } from './query'
+import { Instance } from '.'
 
 interface InstanceTypeCardProps {
   instance: Instance

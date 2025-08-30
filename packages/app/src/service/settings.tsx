@@ -8,8 +8,8 @@ import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
 import { Switch } from 'ui/inputs/switch'
+import { Instance } from './instance-selector'
 import { InstanceTypeCard } from './instance-selector/instance-type-card'
-import { Instance } from './instance-selector/query'
 import { deleteApplication } from './utils/query'
 
 const selectedInstance: Instance = {

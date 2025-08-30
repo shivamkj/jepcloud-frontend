@@ -4,7 +4,6 @@
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/query'
-import { fetchInstanceTypes, searchInstances } from 'app/service/instance-selector/query'
 import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
@@ -12,7 +11,6 @@ import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/sc
 import { getTeams } from 'app/settings/teams/utils/query'
 import { get } from 'core/request'
 import { getProjectId } from 'core/routing'
-import { getRegions } from './data/regions'
 import { apiUrl } from './helpers'
 
 // ******* Environments *******
@@ -33,6 +31,19 @@ export function usersList() {
 export const allProjects = ['project']
 export function project(id: number) {
   return ['project', id.toString()]
+}
+
+// ******* Cloud Regions *******
+export function regions(cloud: number) {
+  return ['cloud', 'region', cloud]
+}
+
+// ******* Cloud Instances *******
+export function instanceList(cloud: number, region: number, category: string) {
+  return ['instanceTypes', cloud, region, category]
+}
+export function instanceListAdv(cloud: number, region: number, searchQuery: string) {
+  return ['advancedInstanceTypes', cloud, region, searchQuery]
 }
 
 export const queryKeys = {
@@ -72,19 +83,6 @@ export const queryKeys = {
   registry: {
     list: { queryKey: ['registry'], queryFn: () => get<RegistryListing[]>(`${apiUrl}/cr`) },
     details: (id: number) => ({ queryKey: ['registry', id], queryFn: () => get<RegistryDetails>(`${apiUrl}/cr/${id}`) })
-  },
-  instances: {
-    list: (category: string, cloud: number, region: number) => ({
-      queryKey: ['instanceTypes', category],
-      queryFn: () => fetchInstanceTypes(cloud, region, category)
-    }),
-    listAdv: (cloud: number, region: number, searchQuery: string) => ({
-      queryKey: ['advancedInstanceTypes', cloud, searchQuery],
-      queryFn: () => searchInstances(cloud, region, searchQuery)
-    })
-  },
-  regions: {
-    list: (cloud: number) => ({ queryKey: ['cloud', 'region', cloud], queryFn: getRegions })
   },
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }

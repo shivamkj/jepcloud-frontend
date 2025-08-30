@@ -12,6 +12,12 @@ export const enum Cloud {
   do = 4
 }
 
+export interface CloudRegion {
+  id: string
+  name: string
+  country?: string
+}
+
 export const platforms = [
   {
     label: 'AWS',

@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { platforms } from 'app/shared/data/providers'
-import { CloudRegion } from 'app/shared/data/regions'
+import { CloudRegion, platforms } from 'app/shared/data/providers'
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getRegions } from 'app/shared/query-func'
+import { regions } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
@@ -73,7 +73,7 @@ function SelectRegion({ form }: { form: UseFormReturn<ConfigureCluster> }) {
       label="Region:"
       wrapClass="w-1/2"
       deps={[cloud]}
-      queryOptions={queryKeys.regions.list(cloud)}
+      queryOptions={{ queryKey: regions(cloud), queryFn: getRegions }}
       optionsMapper={(r) => r.map((r) => ({ label: r.name, value: r.id }))}
     />
   )
