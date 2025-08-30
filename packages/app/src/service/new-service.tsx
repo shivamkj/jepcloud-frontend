@@ -14,7 +14,7 @@ import { getFormContext, useForm } from 'core/form'
 import { Form } from 'core/form/components'
 import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { Button } from 'ui/basic/button'
 import { SectionCard } from 'ui/basic/card'
@@ -47,7 +47,7 @@ export default function NewBackendPage() {
       instance: data.instance.name,
       cloud: getProjectDetails().cloud
     }
-    await post<number>(`${apiUrl}/app`, reqBody)
+    await post<number>(`${apiUrl}/p/${getProjectId()}/app`, reqBody)
     toast.success('Service created successfully')
     await queryClient.invalidateQueries({ queryKey: services })
     navigate(routes.servicesList)

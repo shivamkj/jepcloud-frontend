@@ -85,7 +85,6 @@ export const queryKeys = {
       queryFn: () => get<DomainDetails>(`${apiUrl}/domain/${id}`)
     })
   },
-
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }
   }

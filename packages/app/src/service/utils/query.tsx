@@ -7,7 +7,7 @@ import { services } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient, QueryFunctionContext } from 'core/react-query'
 import { deletes, get } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { Clock, Server } from 'icons/lucide-react'
 
 export interface ServiceListing {
@@ -38,7 +38,7 @@ export async function getServicesList(_: QueryFunctionContext): Promise<ServiceL
 
 export async function deleteApplication(appId: string) {
   const projectData = getProjectDetails()
-  await deletes(`${apiUrl}/app/${appId}?cloud=${projectData.cloud}`)
+  await deletes(`${apiUrl}/p/${getProjectId()}/app/${appId}?cloud=${projectData.cloud}`)
   await queryClient.invalidateQueries({ queryKey: services })
   navigate(routes.servicesList)
 }
