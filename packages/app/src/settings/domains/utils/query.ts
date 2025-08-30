@@ -3,44 +3,44 @@
 
 import { domainProvider } from 'app/shared/enums'
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { domainsList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
 import { deletes, post } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { DomainData } from '../new-domain'
 import { SubDomainData } from '../new-sub-domain'
 
 export async function createDomain(domain: DomainData) {
   const credJson = JSON.stringify(getCred(domain))
-  await post(`${apiUrl}/domain`, {
+  await post(`${apiUrl}/p/${getProjectId()}/domain`, {
     name: domain.name,
     provider: domain.provider,
     email: domain.email,
     cred: Array.from(new TextEncoder().encode(credJson))
   })
-  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Domain added successfully', { id: 'd583' })
   navigate(routes.domains)
 }
 
 export async function deleteDomain(id: number) {
-  await deletes(`${apiUrl}/domain/sub/${id}`)
-  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  await deletes(`${apiUrl}/p/${getProjectId()}/domain/sub/${id}`)
+  await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Domain deleted successfully', { id: id.toString() })
 }
 
 export async function createSubDomain(domainId: string, subdomain: SubDomainData) {
-  await post(`${apiUrl}/domain/sub`, { id: parseInt(domainId), ...subdomain })
-  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  await post(`${apiUrl}/p/${getProjectId()}/domain/sub`, { id: parseInt(domainId), ...subdomain })
+  await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Sub Domain added successfully', { id: 'd583' })
   navigate(routes.toDomainDetails(domainId as any as number))
 }
 
 export async function deleteSubDomain(id: number) {
-  await deletes(`${apiUrl}/domain/${id}`)
-  await queryClient.invalidateQueries({ queryKey: queryKeys.domain.list.queryKey })
+  await deletes(`${apiUrl}/p/${getProjectId()}/domain/${id}`)
+  await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Domain deleted successfully', { id: id.toString() })
 }
 

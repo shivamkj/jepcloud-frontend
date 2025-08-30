@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getDomainDetails } from 'app/shared/query-func'
+import { domainDetails } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate, useParams } from 'core/routing'
@@ -17,7 +18,7 @@ export default function DomainDetails() {
   const { id } = useParams<{ id: string }>()
   // const subdomains = mockDomain.subdomains
 
-  const queryResult = useQuery(queryKeys.domain.details(id))
+  const queryResult = useQuery({ queryKey: domainDetails(id), queryFn: getDomainDetails })
   const [searchTerm, setSearchTerm] = useState('')
   const [expandedSubdomain, setExpandedSubdomain] = useState<number | undefined>(undefined)
 

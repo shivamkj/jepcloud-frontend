@@ -3,12 +3,8 @@
 
 import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
 import { fetchEvents } from 'app/events/utils/query'
-import { DomainList } from 'app/settings/domains/utils/query'
-import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { getTeams } from 'app/settings/teams/utils/query'
-import { get } from 'core/request'
 import { getProjectId } from 'core/routing'
-import { apiUrl } from './helpers'
 
 // ******* Environments *******
 export function envList() {
@@ -64,6 +60,17 @@ export function LBList() {
   return ['lb', getProjectId()]
 }
 
+// ******* Domains *******
+export function domainsList() {
+  return ['domain', getProjectId()]
+}
+export function domainDetails(id: string) {
+  return ['domain', getProjectId(), 'details', id]
+}
+export function selectDomain() {
+  return ['domain', getProjectId(), 'select', getProjectId()]
+}
+
 export const queryKeys = {
   envVars: {
     list: (projectId: string) => ({
@@ -76,17 +83,6 @@ export const queryKeys = {
   },
   events: {
     list: { queryKey: ['events'] as const, queryFn: fetchEvents }
-  },
-  domain: {
-    list: { queryKey: ['domain'], queryFn: () => get<DomainListing[]>(`${apiUrl}/domain`) },
-    select: {
-      queryKey: ['domain', 'select'],
-      queryFn: () => get<DomainList[]>(`${apiUrl}/domain/select`)
-    },
-    details: (id: string) => ({
-      queryKey: ['domain', 'cert', id],
-      queryFn: () => get<DomainDetails>(`${apiUrl}/domain/${id}`)
-    })
   },
   teams: {
     list: { queryKey: ['teams'], queryFn: getTeams }

@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getDomainDetails } from 'app/shared/query-func'
+import { domainDetails } from 'app/shared/query-keys'
 import { InferType, s, useForm } from 'core/form'
 import { Form } from 'core/form/components'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -26,7 +27,7 @@ export type SubDomainData = InferType<typeof subDomainData>
 export default function NewSubDomainForm() {
   const { id } = useParams<{ id: string }>()
 
-  const queryResult = useQuery(queryKeys.domain.details(id))
+  const queryResult = useQuery({ queryKey: domainDetails(id), queryFn: getDomainDetails })
   const [isLoading, setLoading] = useState(false)
   const formCtx = useForm<SubDomainData>(subDomainData)
   const { register, formState } = formCtx.hooks

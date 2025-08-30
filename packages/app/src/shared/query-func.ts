@@ -6,6 +6,8 @@
 import { LbList } from 'app/lb/utils/query'
 import { Project, ProjectDetails } from 'app/projects/components/utils'
 import { Instance } from 'app/service/instance-selector'
+import { DomainList } from 'app/settings/domains/utils/query'
+import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { mockUsers } from 'app/settings/teams/utils/mock-data'
@@ -76,4 +78,15 @@ export function getRegistry({ queryKey }: QueryFunctionContext) {
 // ******* Load Balancer *******
 export function getLBList(_: QueryFunctionContext) {
   return get<LbList[]>(`${apiUrl}/p/${getProjectId()}/lb`)
+}
+
+// ******* Domains *******
+export function getDomainsList(_: QueryFunctionContext) {
+  return get<DomainListing[]>(`${apiUrl}/p/${getProjectId()}/domain`)
+}
+export function getDomainDetails({ queryKey }: QueryFunctionContext) {
+  return get<DomainDetails>(`${apiUrl}/p/${getProjectId()}/domain/${queryKey[3]}`)
+}
+export function getSelectDomain(_: QueryFunctionContext) {
+  return get<DomainList[]>(`${apiUrl}p/${getProjectId()}/domain/select`)
 }

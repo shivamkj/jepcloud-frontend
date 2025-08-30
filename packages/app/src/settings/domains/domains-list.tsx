@@ -1,7 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { getDomainsList } from 'app/shared/query-func'
+import { domainsList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { RenderQueryPage, useQuery } from 'core/react-query'
@@ -17,7 +18,7 @@ import { deleteDomain, getProvider } from './utils/query'
 import { DomainListing } from './utils/types'
 
 export default function DomainsList() {
-  const queryResult = useQuery(queryKeys.domain.list)
+  const queryResult = useQuery({ queryKey: domainsList(), queryFn: getDomainsList })
 
   return (
     <div className="container mx-auto px-4 py-8">

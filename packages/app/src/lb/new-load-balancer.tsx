@@ -3,7 +3,8 @@
 
 import { DomainList } from 'app/settings/domains/utils/query'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getSelectDomain } from 'app/shared/query-func'
+import { selectDomain } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
@@ -56,7 +57,7 @@ export default function NewLoadBalancer() {
           <AsyncSelect<LbData, DomainList[]>
             label="Select Domain"
             name="domain"
-            queryOptions={queryKeys.domain.select}
+            queryOptions={{ queryKey: selectDomain(), queryFn: getSelectDomain }}
             optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
           />
 

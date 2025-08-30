@@ -4,8 +4,8 @@
 import { LbList } from 'app/lb/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { proxyType } from 'app/shared/enums'
-import { getLBList } from 'app/shared/query-func'
-import { LBList, queryKeys } from 'app/shared/query-keys'
+import { getLBList, getSelectDomain } from 'app/shared/query-func'
+import { LBList, selectDomain } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
@@ -76,7 +76,7 @@ export function NetworkingDetails({ index, register }: { index: number; register
                   <AsyncSelect<Service, DomainList[]>
                     label="Select domain"
                     name={`network.${index}.domain`}
-                    queryOptions={queryKeys.domain.select}
+                    queryOptions={{ queryKey: selectDomain(), queryFn: getSelectDomain }}
                     optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
                   />
                 )}
