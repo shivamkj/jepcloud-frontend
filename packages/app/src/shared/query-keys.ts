@@ -9,7 +9,6 @@ import { fetchInstanceTypes, searchInstances } from 'app/service/instance-select
 import { fetchServices } from 'app/service/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
-import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { getTeams } from 'app/settings/teams/utils/query'
 import { getUsers } from 'app/settings/users/utils/query'
@@ -19,11 +18,15 @@ import { get } from 'core/request'
 import { getRegions } from './data/regions'
 import { apiUrl } from './helpers'
 
+// ******* Envrionments *******
+export function envList(pid: number) {
+  return [pid, 'environment']
+}
+export function envDetails(pid: number, id: number) {
+  return [pid, 'environment', id]
+}
+
 export const queryKeys = {
-  env: {
-    list: { queryKey: ['environment'], queryFn: () => get<EnvListing[]>(`${apiUrl}/env`) },
-    details: (id: number) => ({ queryKey: ['environment', id], queryFn: () => get<EnvListing>(`${apiUrl}/env/${id}`) })
-  },
   envVars: {
     list: (projectId: string) => ({
       queryKey: ['env-variables', projectId],

@@ -2,17 +2,18 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { envList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { EnvironmentForm } from './utils/environment-form'
 import { EnvDetail } from './utils/schema'
 
 async function onCreateFormSubmit(data: EnvDetail) {
-  await post<number>(`${apiUrl}/env`, data)
-  await queryClient.invalidateQueries({ queryKey: queryKeys.env.list.queryKey })
+  const pid = getProjectId()
+  await post<number>(`${apiUrl}/p/${pid}/env`, data)
+  await queryClient.invalidateQueries({ queryKey: envList(pid) })
   navigate(routes.environmentList)
 }
 

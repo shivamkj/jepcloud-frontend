@@ -2,12 +2,13 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { apiUrl } from 'app/shared/helpers'
-import { queryKeys } from 'app/shared/query-keys'
+import { getEnvList } from 'app/shared/query-func'
+import { envList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { deletes } from 'core/request'
-import { navigate } from 'core/routing'
+import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
 import { RrAngleSmallRight } from 'icons/rr/fi-rr-angle-small-right'
 import { RrPlus } from 'icons/rr/fi-rr-plus'
@@ -18,14 +19,15 @@ import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
 import { EnvListing } from './utils/schema'
 
-async function deleteEnv(envId: number) {
-  await deletes(`${apiUrl}/env/${envId}`)
+async function deleteEnv(pid: number, envId: number) {
+  await deletes(`${apiUrl}/p/${pid}/env/${envId}`)
   toast.success('Environment Deleted')
-  await queryClient.invalidateQueries({ queryKey: queryKeys.env.list.queryKey })
+  await queryClient.invalidateQueries({ queryKey: envList(pid) })
 }
 
 export function ListEnvironmentsPage() {
-  const queryResult = useQuery(queryKeys.env.list)
+  const pid = getProjectId()
+  const query = useQuery({ queryKey: envList(pid), queryFn: getEnvList })
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -38,7 +40,7 @@ export function ListEnvironmentsPage() {
       </div>
 
       <RenderQueryPage<EnvListing[]>
-        result={queryResult}
+        result={query}
         render={(environments) => (
           <Card>
             <CardHeader title="Your Environments" />
@@ -65,7 +67,7 @@ export function ListEnvironmentsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => confirmDelete(() => deleteEnv(env.id), 'Environment')}>
+                          onClick={() => confirmDelete(() => deleteEnv(pid, env.id), 'Environment')}>
                           <RrTrash className="size-4" />
                         </Button>
                       </td>
