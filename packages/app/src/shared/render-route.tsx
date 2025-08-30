@@ -11,6 +11,7 @@ import { RouteObject } from 'core/routing/route-utils'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { ErrorPage } from 'ui/notify/status-page'
 import { queryKeys } from './query-keys'
+import { routes } from './route-paths'
 
 export function renderRoute(route: RouteObject): React.ReactElement {
   const loggedIn = useAuth((s) => s.loggedIn)
@@ -34,7 +35,7 @@ export function renderRoute(route: RouteObject): React.ReactElement {
 
   // If already authenticated, and opens auth pages, then redirect to home page
   if (loggedIn && pathname.startsWith('/auth')) {
-    return <Navigate to="/" replace />
+    return <Navigate to={routes.listProjects} replace />
   }
 
   if (projectDetails.isError) return <ErrorPage message="Error occurred while fetching Project" />

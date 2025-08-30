@@ -27,7 +27,7 @@ export default function AuthEmailSent() {
     }
   }, [countdown])
 
-  // if (state == null) return <Navigate to="/" />
+  // if (state == null) return <Navigate to={routes.listProjects} />
 
   // const { email, signupData } = state
   // const signup = signupData != null

@@ -133,5 +133,5 @@ export function useParams<T>(): T {
 
 export function getProjectId() {
   const { params } = useRouterStore!.getState()
-  return params.pid as number
+  return (params.pid as number | undefined) ?? 0
 }

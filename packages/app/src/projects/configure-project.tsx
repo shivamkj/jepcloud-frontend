@@ -5,6 +5,7 @@ import { platforms } from 'app/shared/data/providers'
 import { CloudRegion } from 'app/shared/data/regions'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
+import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
@@ -35,7 +36,7 @@ export type ConfigureCluster = InferType<typeof projectDetail>
 
 export default function ConfigureCluster() {
   const { state: projectId }: { state: number | undefined } = useLocation()
-  if (projectId == null) return <Navigate to="/" replace />
+  if (projectId == null) return <Navigate to={routes.listProjects} replace />
 
   const formCtx = useForm<ConfigureCluster>(projectDetail)
 

@@ -4,6 +4,7 @@
 import { Header } from 'app/shared/header'
 import { apiUrl } from 'app/shared/helpers'
 import { queryKeys } from 'app/shared/query-keys'
+import { routes } from 'app/shared/route-paths'
 import { useLogout } from 'auth/hooks'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
@@ -20,7 +21,7 @@ import { allProjectsKey } from './components/query'
 
 export default function DeleteProject() {
   const { state: projectId }: { state: number | undefined } = useLocation()
-  if (projectId == null) return <Navigate to="/" replace />
+  if (projectId == null) return <Navigate to={routes.listProjects} replace />
 
   const queryResult = useQuery({ ...queryKeys.project.detail(projectId), staleTime: 0 })
   const status = queryResult.data?.status
