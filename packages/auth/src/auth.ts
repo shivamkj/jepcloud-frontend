@@ -5,6 +5,7 @@ import { create } from 'core/lib'
 import { queryClient, UseMutationOptions, UseQueryOptions } from 'core/react-query'
 import { deletes, get } from 'core/request'
 import { withRetry } from 'core/retry'
+import { getProjectId } from 'core/routing'
 import { authUrl } from './utils/helpers'
 
 export interface UserDetails {
@@ -31,7 +32,10 @@ export const useAuth = create<AuthState>(() => {
 
 export const userQuery: UseQueryOptions<UserDetails> = {
   queryKey: ['user'],
-  queryFn: () => get<UserDetails>(`${authUrl}/m/auth/user`)
+  queryFn: () => {
+    const projectId = getProjectId()
+    return get<UserDetails>(`${authUrl}/${projectId == 0 ? 'm' : `p/${projectId}`}/auth/user`)
+  }
 }
 
 export const logoutMutationArgs: UseMutationOptions = {
@@ -56,7 +60,7 @@ export function login() {
 // API not related to any project have project ID as 0
 export function saveTokenExpiry(projectId: number) {
   const current = new Date()
-  current.setMinutes(current.getMinutes() + 57)
+  current.setMinutes(current.getMinutes() + 58) // 58 - 2 minutes less than expiry of 60 minutes
   localStorage.setItem(projectId.toString(), current.getTime().toString())
 }
 
