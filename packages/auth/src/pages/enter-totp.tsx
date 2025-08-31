@@ -51,7 +51,7 @@ export default function Enter2FA() {
                 <Label className="my-4 inline-block" htmlFor="2fa-code">
                   TOTP Code
                 </Label>
-                <CodeInput inputRef={otpRef} />
+                <CodeInput inputRef={otpRef} initialFocus />
               </div>
               {error && <AlertDanger title={error} />}
             </div>

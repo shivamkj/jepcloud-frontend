@@ -108,7 +108,7 @@ export default function Setup2Fa() {
                     Enter the 6-digit code from your authenticator app to verify the setup.
                   </p>
                   {error && <AlertDanger title={error} className="mb-2" />}
-                  <CodeInput size="base" inputRef={totpRef} disabled={isVerifying} />
+                  <CodeInput size="base" inputRef={totpRef} disabled={isVerifying} initialFocus />
                 </div>
               </div>
               <div className="flex items-center p-6 pt-0">

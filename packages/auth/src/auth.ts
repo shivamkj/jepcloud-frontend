@@ -15,14 +15,8 @@ export interface UserDetails {
   onboarding: number | undefined
 }
 
-interface TokenState {
-  token: string
-  expiryTime: number
-}
-
 interface AuthState {
   loggedIn: boolean
-  tokenDetails: Map<number, TokenState>
 }
 
 // Actual time would be 1 hour, 5 minute buffer to avoid invalid token
@@ -32,15 +26,12 @@ const loginKey = '_z-a'
 
 export const useAuth = create<AuthState>(() => {
   const loggedIn = localStorage.getItem(loginKey) == '1'
-  return {
-    loggedIn: loggedIn,
-    tokenDetails: new Map()
-  }
+  return { loggedIn: loggedIn }
 })
 
 export const userQuery: UseQueryOptions<UserDetails> = {
   queryKey: ['user'],
-  queryFn: () => get<UserDetails>(`${authUrl}/auth/user`)
+  queryFn: () => get<UserDetails>(`${authUrl}/m/auth/user`)
 }
 
 export const logoutMutationArgs: UseMutationOptions = {
@@ -53,18 +44,27 @@ export function isLoggedIn() {
   return useAuth.getState().loggedIn
 }
 
-export function login(accessToken: string) {
-  saveToken(0, accessToken) // By default projectId would be 0, meaning no project
+export function login() {
+  const currentState = useAuth.getState()
+  if (!currentState.loggedIn) localStorage.setItem(loginKey, '1')
   queryClient.removeQueries({ queryKey: userQuery.queryKey })
+  useAuth.setState({ loggedIn: true })
+  saveTokenExpiry(0)
 }
 
-export function saveToken(projectId: number, token: string) {
-  const sessionEndTime = Date.now() + sessionTime
-  const currentState = useAuth.getState()
-  const updatedTokens = new Map(currentState.tokenDetails)
-  if (!currentState.loggedIn) localStorage.setItem(loginKey, '1')
-  updatedTokens.set(projectId, { expiryTime: sessionEndTime, token })
-  useAuth.setState({ tokenDetails: updatedTokens, loggedIn: true })
+// Save expiry time for access token which has project IDs,
+// API not related to any project have project ID as 0
+export function saveTokenExpiry(projectId: number) {
+  const current = new Date()
+  current.setMinutes(current.getMinutes() + 57)
+  localStorage.setItem(projectId.toString(), current.getTime().toString())
+}
+
+export function hasToken(projectId: number): boolean {
+  const stored = localStorage.getItem(projectId.toString())
+  if (stored == null) return false
+  const expiryTime = parseInt(stored)
+  return expiryTime > Date.now()
 }
 
 export async function logout() {

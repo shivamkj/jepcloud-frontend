@@ -31,14 +31,14 @@ export function addInterceptors(params: AddInterceptorsParams): void {
 }
 
 export async function request<T>(requestConfig: RequestConfig): Promise<HttpResponse<T>> {
-  let config = requestConfig
+  let req = requestConfig
 
   // Apply request interceptors
-  if (onRequest != null) config = await onRequest(config)
+  if (onRequest != null) req = await onRequest(req)
 
   // Extract config values
-  const { query, method: finalMethod, url: finalUrl } = config
-  const headers: HttpHeader = config.headers ?? ({} as HttpHeader)
+  const { query, method: finalMethod, url: finalUrl } = req
+  const headers: HttpHeader = req.headers ?? ({} as HttpHeader)
 
   // Build URL with query parameters
   const queryParams = query != null ? `?${new URLSearchParams(query).toString()}` : null
@@ -46,17 +46,19 @@ export async function request<T>(requestConfig: RequestConfig): Promise<HttpResp
 
   // Create AbortController for timeout
   const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), config.timeout ?? defaultTimeout)
+  const timeoutId = setTimeout(() => controller.abort(), req.timeout ?? defaultTimeout)
 
   headers['Content-Type'] ??= 'application/json'
+
+  let resp: HttpResponse<T> | undefined
 
   try {
     const response = await fetch(fullURL, {
       method: finalMethod,
       headers,
       signal: controller.signal,
-      body: typeof config.body == 'object' ? JSON.stringify(config.body) : config.body,
-      credentials: config.credentials ?? 'include'
+      body: typeof req.body == 'object' ? JSON.stringify(req.body) : req.body,
+      credentials: req.credentials ?? 'include'
     })
 
     clearTimeout(timeoutId)
@@ -66,7 +68,7 @@ export async function request<T>(requestConfig: RequestConfig): Promise<HttpResp
       throw new InternalError(data as string, response.status)
     }
 
-    let result: HttpResponse<T> = {
+    resp = {
       data,
       status: response.status,
       statusText: response.statusText,
@@ -74,15 +76,15 @@ export async function request<T>(requestConfig: RequestConfig): Promise<HttpResp
     }
 
     // Apply response interceptors
-    if (onResponse != null) result = await onResponse(result)
+    if (onResponse != null) resp = await onResponse(resp)
 
-    return result
+    return resp
   } catch (originalError: any) {
     let error = originalError
 
     clearTimeout(timeoutId)
     if (error.name === 'AbortError') {
-      error = new InternalError(`Request timeout after ${(config.timeout ?? defaultTimeout) / 1000}sec`, 408)
+      error = new InternalError(`Request timeout after ${(req.timeout ?? defaultTimeout) / 1000}sec`, 408)
     }
 
     // Process request interceptor errors

@@ -4,7 +4,7 @@
 import { put, type RequestConfig } from 'core/request'
 import { getProjectId } from 'core/routing'
 import { InternalError } from 'core/utils'
-import { logout, saveToken, useAuth } from './auth'
+import { hasToken, logout, saveTokenExpiry, useAuth } from './auth'
 import { authUrl } from './utils/helpers'
 
 export async function errorInterceptor(err: any): Promise<boolean> {
@@ -25,21 +25,15 @@ export async function requestInterceptor(request: RequestConfig): Promise<Reques
   }
 
   const projectId = getProjectId()
-  const tokenDetail = authState.tokenDetails.get(projectId)
-  if (tokenDetail?.expiryTime == null || tokenDetail.expiryTime < Date.now()) {
-    const token = await refreshSession(projectId)
-    request.headers = { ...request.headers, Authorization: token }
-  } else {
-    request.headers = { ...request.headers, Authorization: tokenDetail.token }
-  }
+  const validToken = hasToken(projectId)
+  if (!validToken) await refreshSession(projectId)
 
   return request
 }
 
 async function refreshSession(projectId: number) {
-  const accessToken = await put<string>(`${authUrl}/secure/refresh`, undefined, {
+  await put(`${authUrl}/secure/refresh`, undefined, {
     query: { pId: projectId.toString() }
   })
-  saveToken(projectId, accessToken)
-  return accessToken
+  saveTokenExpiry(projectId)
 }
