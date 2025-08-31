@@ -2,6 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authRoutes } from 'auth/utils/routes'
+import { getProjectId } from 'core/routing'
 
 export const routes = {
   ...authRoutes, // auth route
@@ -33,7 +34,7 @@ export const routes = {
   // Git Accounts
   gitAccounts: '/:pid/git',
   gitOauthRedirect: '/:pid/git/redirect/:gitProvider',
-  toGitOauthRedirect: (id: number) => `/:pid/git/redirect/${id}`,
+  toGitOauthRedirect: (id: number) => `/${getProjectId()}/git/redirect/${id}`,
   gitOauthCallback: '/:pid/git/callback',
   githubAppInstall: '/:pid/git/install',
   // Users & Teams

@@ -13,14 +13,14 @@ export default function GitOAuthPage() {
   const params = useParams<{ gitProvider?: string }>()
   const { pathname } = useLocation()
   const gitProvider = params.gitProvider == null ? 0 : parseInt(params.gitProvider)
-  const isRedirect = pathname.startsWith('/git/redirect')
+  const isRedirect = pathname.endsWith(`/git/redirect/${gitProvider}`)
   const isGitAppInstall = pathname.startsWith(routes.githubAppInstall)
   const [error, setError] = useState<string | undefined>(undefined)
 
   useEffect(() => {
     if (isRedirect) {
       // Redirect to backend for OAuth
-      window.location.href = `${apiUrl}/p/${getProjectId()}git/oauth/${gitProvider}`
+      window.location.href = `${apiUrl}/p/${getProjectId()}/git/oauth/${gitProvider}`
     } else if (isGitAppInstall) {
       window.location.href = `${apiUrl}/p/${getProjectId()}/git/install`
     } else {
