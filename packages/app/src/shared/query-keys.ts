@@ -1,23 +1,29 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { fetchEnvironmentVariables, fetchEnvVariableGroups } from 'app/env-vars/utils/query'
-import { fetchEvents } from 'app/events/utils/query'
-import { getTeams } from 'app/settings/teams/utils/query'
 import { getProjectId } from 'core/routing'
 
-// ******* Environments *******
+// ******* Environments & Env Vars Group,  *******
 export function envList() {
   return ['environment', 'list', getProjectId()]
 }
 export function envDetails(id: number) {
   return ['environment', id]
 }
+export function envVarGroupList() {
+  return ['env-var-g', getProjectId()]
+}
+export function envVarGroup(id: number) {
+  return ['env-var-g', getProjectId(), id]
+}
 
-// ******* Users *******
+// ******* Users & Teams *******
 export const selfUser = ['user']
 export function usersList() {
   return ['users', 'list', getProjectId()]
+}
+export function teamList() {
+  return ['teams', getProjectId()]
 }
 
 // ******* Projects *******
@@ -71,20 +77,7 @@ export function selectDomain() {
   return ['domain', getProjectId(), 'select', getProjectId()]
 }
 
-export const queryKeys = {
-  envVars: {
-    list: (projectId: string) => ({
-      queryKey: ['env-variables', projectId],
-      queryFn: () => fetchEnvironmentVariables(projectId)
-    })
-  },
-  envVarGroups: {
-    list: { queryKey: ['envVariableGroups'] as const, queryFn: fetchEnvVariableGroups }
-  },
-  events: {
-    list: { queryKey: ['events'] as const, queryFn: fetchEvents }
-  },
-  teams: {
-    list: { queryKey: ['teams'], queryFn: getTeams }
-  }
-} as const
+// ******* Events *******
+export function eventsList() {
+  return [getProjectId(), 'events']
+}

@@ -3,22 +3,22 @@
 
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 
+import { mockEvents } from 'app/events/utils/query'
 import { LbList } from 'app/lb/utils/query'
-import { Project, ProjectDetails } from 'app/projects/components/utils'
+import { Project } from 'app/projects/components/utils'
 import { Instance } from 'app/service/instance-selector'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
-import { mockUsers } from 'app/settings/teams/utils/mock-data'
-import { User } from 'app/settings/teams/utils/query'
+import { mockTeams, mockUsers } from 'app/settings/teams/utils/mock-data'
+import { TeamListing, User } from 'app/settings/teams/utils/query'
 import { QueryFunctionContext } from 'core/react-query'
 import { get } from 'core/request'
-import { getProjectId, navigate } from 'core/routing'
-import { InternalError, wait } from 'core/utils'
+import { getProjectId } from 'core/routing'
+import { wait } from 'core/utils'
 import { CloudRegion } from './data/providers'
 import { apiUrl } from './helpers'
-import { routes } from './route-paths'
 
 // ******* Environments *******
 export function getEnvList(_: QueryFunctionContext) {
@@ -28,27 +28,21 @@ export function getEnvDetails({ queryKey }: QueryFunctionContext) {
   return get<EnvListing>(`${apiUrl}/p/${getProjectId()}/env/${queryKey[1]}`)
 }
 
-// ******* Users *******
+// ******* Users & Teams *******
 export async function getUsersList(_: QueryFunctionContext): Promise<User[]> {
   await wait(500)
   return [...mockUsers]
+}
+export async function getTeamList(_: QueryFunctionContext): Promise<TeamListing[]> {
+  await wait(500)
+  return mockTeams.map((r) => ({ ...r, membersCount: r.members.length }))
 }
 
 // ******* Projects *******
 export function getAllProjects(_: QueryFunctionContext) {
   return get<Project[]>(`${apiUrl}/m/project`)
 }
-export async function getProject(_: QueryFunctionContext) {
-  try {
-    // don't return get() response directly, as catch block won't be called and error handling will not work
-    const response = await get<ProjectDetails>(`${apiUrl}/p/${getProjectId()}/project/one`)
-    return response
-  } catch (error) {
-    // If project is not found, navigate user to all projects list page
-    if (error instanceof InternalError && error.status == 404) return navigate(routes.listProjects)
-    throw error
-  }
-}
+export { getProject } from '../projects/components/utils'
 
 // ******* Regions *******
 export async function getRegions({ queryKey }: QueryFunctionContext) {
@@ -73,8 +67,11 @@ export function getRegistryList(_: QueryFunctionContext) {
   return get<RegistryListing[]>(`${apiUrl}/p/${getProjectId()}/cr`)
 }
 export function getRegistry({ queryKey }: QueryFunctionContext) {
-  return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[0]}`)
+  return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[1]}`)
 }
+
+// ******* Services *******
+export { getServicesList } from '../service/utils/query'
 
 // ******* Load Balancer *******
 export function getLBList(_: QueryFunctionContext) {
@@ -90,4 +87,10 @@ export function getDomainDetails({ queryKey }: QueryFunctionContext) {
 }
 export function getSelectDomain(_: QueryFunctionContext) {
   return get<DomainList[]>(`${apiUrl}p/${getProjectId()}/domain/select`)
+}
+
+// ******* Events *******
+export async function getEventsList(_: QueryFunctionContext) {
+  await wait(500)
+  return mockEvents
 }

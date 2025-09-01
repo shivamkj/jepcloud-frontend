@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { envVarGroup } from 'app/shared/query-keys'
 import { useFieldArray } from 'core/form'
 import { useMutation, useQuery } from 'core/react-query'
 import { toast } from 'core/toast-manager'
@@ -19,7 +19,7 @@ import { Label } from 'ui/inputs/label'
 import { SelectRaw } from 'ui/inputs/select'
 import { Switch } from 'ui/inputs/switch'
 import { AlertDanger } from 'ui/notify/alert'
-import { EnvVariable } from './query'
+import { EnvVariable, getEnvVarGroup } from './query'
 
 interface Environment {
   name: string
@@ -32,7 +32,7 @@ interface EnvironmentVariablesProps {
   mode: 'view' | 'edit' | 'add'
 }
 
-export function EnvironmentVariablesManager({ environments, projectId, mode = 'view' }: EnvironmentVariablesProps) {
+export function EnvironmentVariablesManager({ environments, mode = 'view' }: EnvironmentVariablesProps) {
   const [currentMode, setCurrentMode] = useState(mode)
   const [showSecrets, setShowSecrets] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
@@ -40,7 +40,8 @@ export function EnvironmentVariablesManager({ environments, projectId, mode = 'v
   const [validationErrors, setValidationErrors] = useState<Record<string, string[] | undefined>>({})
 
   const { data: variables = [], isLoading } = useQuery({
-    ...queryKeys.envVars.list(projectId),
+    queryKey: envVarGroup(0),
+    queryFn: getEnvVarGroup,
     enabled: currentMode !== 'add'
   })
 

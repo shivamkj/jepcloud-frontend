@@ -1,8 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { wait } from 'core/utils'
-
 export type EventStatus = 'success' | 'failed' | 'in_progress' | 'warning'
 export type EventCategory = 'deployment' | 'config' | 'system' | 'security'
 
@@ -17,11 +15,6 @@ export interface EventType {
   environment?: string
   user?: string
   details?: Record<string, any>
-}
-
-export async function fetchEvents() {
-  await wait(500)
-  return mockEvents
 }
 
 export const mockEvents: EventType[] = [

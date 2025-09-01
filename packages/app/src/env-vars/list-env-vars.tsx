@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { envVarGroupList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
@@ -12,11 +12,12 @@ import { Button } from 'ui/basic/button'
 import { Table } from 'ui/basic/table'
 import { Input } from 'ui/inputs/input'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
+import { getEnvVarGroupList } from './utils/query'
 
 export default function EnvGroupList() {
   const [searchQuery, setSearchQuery] = useState('')
 
-  const result = useQuery(queryKeys.envVarGroups.list)
+  const result = useQuery({ queryKey: envVarGroupList(), queryFn: getEnvVarGroupList })
 
   return (
     <>

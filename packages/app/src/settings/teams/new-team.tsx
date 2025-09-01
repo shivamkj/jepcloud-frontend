@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { queryKeys } from 'app/shared/query-keys'
+import { teamList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
@@ -29,7 +29,7 @@ export default function TeamForm() {
   const createTeamMutation = useMutation({
     mutationFn: createTeam,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.teams.list.queryKey })
+      await queryClient.invalidateQueries({ queryKey: teamList() })
       toast.success('Team has been created successfully', { id: 'tc428' })
       navigate(routes.teamsList)
     }

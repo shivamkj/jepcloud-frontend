@@ -1,6 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { QueryFunctionContext } from 'core/react-query'
 import { wait } from 'core/utils'
 
 export interface EnvVariableGroup {
@@ -23,7 +24,7 @@ interface EnvVariableValue {
   environments: string[] // Array of environment IDs this value applies to
 }
 
-export async function fetchEnvironmentVariables(_: string) {
+export async function getEnvVarGroup(_: QueryFunctionContext) {
   await wait(500)
 
   // Mock API call
@@ -47,7 +48,7 @@ export async function fetchEnvironmentVariables(_: string) {
 }
 
 // Mock API function - replace with actual API call
-export async function fetchEnvVariableGroups(): Promise<EnvVariableGroup[]> {
+export async function getEnvVarGroupList(_: QueryFunctionContext): Promise<EnvVariableGroup[]> {
   await wait(500)
 
   return [

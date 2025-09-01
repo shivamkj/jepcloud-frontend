@@ -27,12 +27,6 @@ export interface Team {
   members: User[]
 }
 
-export async function getTeams(): Promise<TeamListing[]> {
-  await wait(500)
-  const list = mockTeams.map((r) => ({ ...r, membersCount: r.members.length }))
-  return [...list]
-}
-
 export async function createTeam(teamData: Omit<Team, 'id' | 'members'>): Promise<Team> {
   await wait(500)
 

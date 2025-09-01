@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getUsersList } from 'app/shared/query-func'
-import { queryKeys, usersList } from 'app/shared/query-keys'
+import { getTeamList, getUsersList } from 'app/shared/query-func'
+import { teamList, usersList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s } from 'core/form'
@@ -28,7 +28,7 @@ export default function AddUserToTeam() {
   const mutation = useMutation({
     mutationFn: (data: AddUserForm) => addUserToTeam(data.team, data.user),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.teams.list.queryKey })
+      await queryClient.invalidateQueries({ queryKey: teamList() })
       toast.success('User has been added to the team')
       navigate(routes.teamsList)
     }
@@ -47,7 +47,7 @@ export default function AddUserToTeam() {
           <AsyncSelect<AddUserForm, TeamListing[]>
             label="Select Team"
             name="team"
-            queryOptions={queryKeys.teams.list}
+            queryOptions={{ queryKey: teamList(), queryFn: getTeamList }}
             optionsMapper={(t) => t.map((e) => ({ label: e.name, value: e.id }))}
           />
 
