@@ -4,7 +4,7 @@
 import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
 import { addSyncEvent } from 'core/broadcast-channel'
-import { getProjectId, useLocation, useParams, useQueryParam } from 'core/routing'
+import { getProjectId, useLocation, useParams, useQueryParams } from 'core/routing'
 import { useEffect, useState } from 'react'
 import { SpinnerScreen } from 'ui/notify/spinner'
 import { ErrorPage } from 'ui/notify/status-page'
@@ -15,15 +15,15 @@ export default function GitOAuthPage() {
   const gitProvider = params.gitProvider == null ? 0 : parseInt(params.gitProvider)
   const isRedirect = pathname.endsWith(`/git/redirect/${gitProvider}`)
   const isGitAppInstall = pathname.startsWith(routes.githubAppInstall)
-  const projectId = useQueryParam('pid')
+  const query = useQueryParams()
   const [error, setError] = useState<string | undefined>(undefined)
 
   useEffect(() => {
     if (isRedirect) {
       // Redirect to backend for OAuth
       window.location.href = `${apiUrl}/p/${getProjectId()}/git/oauth/${gitProvider}`
-    } else if (isGitAppInstall && projectId != null) {
-      window.location.href = `${apiUrl}/p/${projectId}/git/install`
+    } else if (isGitAppInstall && query.pid != null) {
+      window.location.href = `${apiUrl}/p/${query.pid}/git/install?uId=${query.uId ?? ''}`
     } else {
       // Handle OAuth callback from from backend
       const urlParams = new URLSearchParams(useLocation().search)
