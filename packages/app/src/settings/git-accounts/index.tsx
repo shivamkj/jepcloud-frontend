@@ -1,8 +1,14 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { oAuthSyncEvent } from 'app/shared/helpers'
+import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
+import { getGitAccountList } from 'app/shared/query-func'
+import { gitAccountList } from 'app/shared/query-keys'
 import { addSyncListener, removeSyncListener } from 'core/broadcast-channel'
+import { confirmDelete } from 'core/components/confirm-delete'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
+import { deletes } from 'core/request'
+import { getProjectId } from 'core/routing'
 import { Zap } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { useEffect } from 'react'
@@ -11,14 +17,14 @@ import { Button } from 'ui/basic/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'ui/basic/card'
 import { Table } from 'ui/basic/table'
 import { GitProviderCard } from './utils/git-provider-card'
-import { gitOptions } from './utils/schema'
+import { gitOptions, gitProviderNames } from './utils/schema'
 
 export default function ListRegistriesPage() {
-  const gitAccounts = Array(6).fill(null)
+  const query = useQuery({ queryKey: gitAccountList(), queryFn: getGitAccountList })
 
   useEffect(() => {
     function OAuthCallback() {
-      console.log('OAuth Flow completed')
+      queryClient.removeQueries({ queryKey: gitAccountList() })
     }
     addSyncListener(oAuthSyncEvent, OAuthCallback)
     return () => removeSyncListener(oAuthSyncEvent, OAuthCallback)
@@ -40,44 +46,54 @@ export default function ListRegistriesPage() {
         ))}
       </div>
 
-      <Card>
-        <CardHeader title="Git Accounts" />
-        <CardContent>
-          <Table>
-            <thead>
-              <tr>
-                <th>Account</th>
-                <th>Type</th>
-                <th>Provider</th>
-                <th>Status</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {gitAccounts.map((_, index) => (
-                <tr key={index}>
-                  <td className="font-medium">
-                    <div>
-                      <div className="font-medium">ACME Corp</div>
-                      <div className="text-sm">admin@acme.com</div>
-                    </div>
-                  </td>
-                  <td>Personal</td>
-                  <td>Github</td>
-                  <td>
-                    <Badge>active</Badge>
-                  </td>
-                  <td className="text-right">
-                    <Button variant="ghost" size="sm" onClick={() => console.log('TODO: delete')}>
-                      <RrTrash className="size-4" />
-                    </Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </CardContent>
-      </Card>
+      <RenderQueryPage
+        result={query}
+        render={(gitAccounts) => (
+          <Card>
+            <CardHeader title="Git Accounts" />
+            <CardContent>
+              <Table>
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Git Provider</th>
+                    <th>Status</th>
+                    <th style={{ textAlign: 'right' }}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {gitAccounts.map((git, index) => (
+                    <tr key={index}>
+                      <td className="font-medium">{git.accountName}</td>
+                      <td>{gitProviderNames[git.providerId]}</td>
+                      <td>
+                        {git.expired ? (
+                          <Badge variant="destructive">expired</Badge>
+                        ) : (
+                          <Badge variant="success">active</Badge>
+                        )}
+                      </td>
+                      <td className="text-right">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => confirmDelete(async () => deleteGitAccount(git.id), 'Git Account')}>
+                          <RrTrash className="size-4" />
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </CardContent>
+          </Card>
+        )}
+      />
     </div>
   )
+}
+
+async function deleteGitAccount(id: number) {
+  await deletes(`${apiUrl}/p/${getProjectId()}/git/${id}`)
+  await queryClient.invalidateQueries({ queryKey: gitAccountList() })
 }

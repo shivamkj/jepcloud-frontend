@@ -45,12 +45,15 @@ export function instanceListAdv(cloud: number, region: number, searchQuery: stri
   return ['advancedInstanceTypes', cloud, region, searchQuery]
 }
 
-// ******* Container Registry *******
+// ******* External Connections: Container Registry, Git Accounts *******
 export function registryList() {
   return ['registry', 'list', getProjectId()]
 }
 export function registry(id: number) {
   return ['registry', id]
+}
+export function gitAccountList() {
+  return [getProjectId(), 'git']
 }
 
 // ******* Services *******

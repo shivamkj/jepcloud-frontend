@@ -10,6 +10,7 @@ import { Instance } from 'app/service/instance-selector'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { DomainDetails, DomainListing } from 'app/settings/domains/utils/types'
 import { EnvListing } from 'app/settings/environement/utils/schema'
+import { GitAccountsList } from 'app/settings/git-accounts/utils/schema'
 import { RegistryDetails, RegistryListing } from 'app/settings/registry/utils/schema'
 import { mockTeams, mockUsers } from 'app/settings/teams/utils/mock-data'
 import { TeamListing, User } from 'app/settings/teams/utils/query'
@@ -62,12 +63,15 @@ export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Pr
   return get<Instance[] | null>(url)
 }
 
-// ******* Container Registry *******
+// ******* External Connections: Container Registry, Git Accounts *******
 export function getRegistryList(_: QueryFunctionContext) {
   return get<RegistryListing[]>(`${apiUrl}/p/${getProjectId()}/cr`)
 }
 export function getRegistry({ queryKey }: QueryFunctionContext) {
   return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[1]}`)
+}
+export function getGitAccountList() {
+  return get<GitAccountsList[]>(`${apiUrl}/p/${getProjectId()}/git/accounts`)
 }
 
 // ******* Services *******
