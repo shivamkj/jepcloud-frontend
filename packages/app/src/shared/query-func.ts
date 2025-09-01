@@ -52,14 +52,14 @@ export async function getRegions({ queryKey }: QueryFunctionContext) {
 
 // ******* Cloud Instances *******
 export async function getInstanceList({ queryKey }: QueryFunctionContext): Promise<Instance[]> {
-  return get<Instance[]>(`${apiUrl}/p/${getProjectId()}/cloud/instances/${queryKey[0]}/${queryKey[1]}/${queryKey[2]}`)
+  return get<Instance[]>(`${apiUrl}/p/${getProjectId()}/cloud/instances/${queryKey[1]}/${queryKey[2]}/${queryKey[3]}`)
 }
 export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Promise<Instance[] | null> {
-  const searchQuery = queryKey[2] as string | undefined
+  const searchQuery = queryKey[3] as string | undefined
   if (searchQuery == undefined || searchQuery == '' || searchQuery.length < 2) {
     return []
   }
-  const url = `${apiUrl}/p/${getProjectId()}/cloud/s-instances/${queryKey[0]}/${queryKey[1]}/${searchQuery}`
+  const url = `${apiUrl}/p/${getProjectId()}/cloud/s-instances/${queryKey[1]}/${queryKey[2]}/${searchQuery}`
   return get<Instance[] | null>(url)
 }
 
@@ -90,7 +90,7 @@ export function getDomainDetails({ queryKey }: QueryFunctionContext) {
   return get<DomainDetails>(`${apiUrl}/p/${getProjectId()}/domain/${queryKey[3]}`)
 }
 export function getSelectDomain(_: QueryFunctionContext) {
-  return get<DomainList[]>(`${apiUrl}p/${getProjectId()}/domain/select`)
+  return get<DomainList[]>(`${apiUrl}/p/${getProjectId()}/domain/select`)
 }
 
 // ******* Events *******
