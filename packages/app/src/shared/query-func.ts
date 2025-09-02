@@ -70,7 +70,7 @@ export function getRegistryList(_: QueryFunctionContext) {
 export function getRegistry({ queryKey }: QueryFunctionContext) {
   return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[1]}`)
 }
-export function getGitAccountList() {
+export function getGitAccountList(_: QueryFunctionContext) {
   return get<GitAccountsList[]>(`${apiUrl}/p/${getProjectId()}/git/accounts`)
 }
 

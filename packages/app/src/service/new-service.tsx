@@ -4,10 +4,11 @@
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput } from 'app/env-vars/env-input/schema'
 import { EnvListing } from 'app/settings/environement/utils/schema'
+import { GitAccountsList } from 'app/settings/git-accounts/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { getEnvList, getRegistryList } from 'app/shared/query-func'
-import { envList, registryList, services } from 'app/shared/query-keys'
+import { getEnvList, getGitAccountList, getRegistryList } from 'app/shared/query-func'
+import { envList, gitAccountList, registryList, services } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
@@ -71,7 +72,7 @@ export default function NewBackendPage() {
 
       <InstanceSelector />
 
-      <SectionCard title="Service Details" bodyClass="space-y-6">
+      <SectionCard title="App Details" bodyClass="space-y-6">
         <div>
           <Label className="mb-1.5 block">Source:</Label>
           <InputError<Service> name="source" />
@@ -85,11 +86,22 @@ export default function NewBackendPage() {
           watch={[['source'], (source) => source == 1]}
           fieldNames={['lang', 'branch', 'rootDir']}
           render={() => (
-            <ThreeColumn>
-              <Select<Service> label="Language" name="lang" options={langOptions} />
-              <Input label="Branch Name" placeholder="main" {...register('branch')} />
-              <Input label="Root Directory" placeholder="/" {...register('rootDir')} />
-            </ThreeColumn>
+            <>
+              <TwoColumn>
+                <Select<Service> label="Language" name="lang" options={langOptions} />
+                <AsyncSelect<Service, GitAccountsList[]>
+                  label="Select Git Account"
+                  name="gitAccount"
+                  queryOptions={{ queryKey: gitAccountList(), queryFn: getGitAccountList }}
+                  optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.accountName }))}
+                />
+              </TwoColumn>
+
+              <TwoColumn>
+                <Input label="Git Repository Name" placeholder="main" {...register('repoName')} />
+                <Input label="Branch Name" placeholder="main" {...register('branch')} />
+              </TwoColumn>
+            </>
           )}
         />
 
@@ -134,8 +146,9 @@ export default function NewBackendPage() {
           isEditing={false}
           isNew={true}
         />
+      </SectionCard>
 
-        <h4>Networking Details</h4>
+      <SectionCard title="Networking Details">
         <NetworkingDetails index={0} register={register} />
       </SectionCard>
 

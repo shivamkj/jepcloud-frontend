@@ -34,7 +34,9 @@ export const serviceDetail = s.object({
   source: s.enum([1, 2]),
   // git repo details
   lang: s.string(),
+  gitAccount: s.number(),
   branch: s.string(),
+  repoName: s.string(),
   rootDir: s.string().optional(),
   // container repo details
   repo: s.number(),
