@@ -34,6 +34,7 @@ interface BaseAsyncSelectProps<Q, O> {
   wrapClass?: string
   maxHeight?: string
   renderNoOption?: () => React.ReactNode
+  isSelectedValue?: (selected: O | undefined, value: O) => boolean
 }
 
 interface AsyncSelectProps<T, Q, O> extends BaseAsyncSelectProps<Q, O> {
@@ -111,6 +112,11 @@ function AsyncSelectBase<Q, O>({ queryOptions, ...props }: AsyncSelectBaseProps<
 
   const options = queryResult.data != null ? props.optionsMapper(queryResult.data) : undefined
 
+  function getSelectedValue() {
+    if (props.isSelectedValue == null) return options!.find((v) => v.value == props.selected)
+    return options!.find((v) => props.isSelectedValue!(props.selected, v.value))
+  }
+
   return (
     <div className={props.wrapClass}>
       <Popover
@@ -139,7 +145,7 @@ function AsyncSelectBase<Q, O>({ queryOptions, ...props }: AsyncSelectBaseProps<
               {props.selected == null ? (
                 (props.placeholder ?? 'Select Please')
               ) : (
-                <SelectOptionComponent<O> option={options!.find((e) => e.value == props.selected)!} renderSelected />
+                <SelectOptionComponent<O> option={getSelectedValue()!} renderSelected />
               )}
             </span>
           </div>

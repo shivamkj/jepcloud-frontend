@@ -44,6 +44,7 @@ export default function NewBackendPage() {
       ...data,
       source: parseInt(data.source as any as string),
       envName: data.env.name,
+      env: data.env.id,
       instance: data.instance.name,
       cloud: getProjectDetails().cloud
     }
@@ -63,6 +64,7 @@ export default function NewBackendPage() {
             name="env"
             queryOptions={{ queryKey: envList(), queryFn: getEnvList }}
             optionsMapper={(e) => e.map((e) => ({ value: e, label: e.name }))}
+            isSelectedValue={(selected, e) => e?.id == selected?.id}
           />
         </TwoColumn>
       </SectionCard>
