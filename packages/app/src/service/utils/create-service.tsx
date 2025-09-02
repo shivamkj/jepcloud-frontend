@@ -25,7 +25,11 @@ const networkDetails = s.object({
 
 export const serviceDetail = s.object({
   name: s.string(),
-  env: s.number(),
+  env: s.object({
+    id: s.number(),
+    name: s.string(),
+    prod: s.boolean().optional()
+  }),
   instance: selectedInstance,
   source: s.enum([1, 2]),
   // git repo details

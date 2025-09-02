@@ -43,7 +43,7 @@ export default function NewBackendPage() {
     const reqBody = {
       ...data,
       source: parseInt(data.source as any as string),
-      envName: getEnvName(data.env),
+      envName: data.env.name,
       instance: data.instance.name,
       cloud: getProjectDetails().cloud
     }
@@ -58,11 +58,11 @@ export default function NewBackendPage() {
       <SectionCard title="Basic Details">
         <TwoColumn>
           <Input label="Name" {...register('name')} />
-          <AsyncSelect<Service, EnvListing[]>
+          <AsyncSelect<Service, EnvListing[], EnvListing>
             label="Select Environment"
             name="env"
             queryOptions={{ queryKey: envList(), queryFn: getEnvList }}
-            optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.name }))}
+            optionsMapper={(e) => e.map((e) => ({ value: e, label: e.name }))}
           />
         </TwoColumn>
       </SectionCard>
@@ -177,11 +177,4 @@ function InstanceSelector() {
       />
     </SectionCard>
   )
-}
-
-function getEnvName(env: number): string {
-  const envs = queryClient.getQueryData<EnvListing[]>(envList())
-  const envName = envs!.find((e) => e.id == env)?.name
-  if (envName == null) throw new Error('env data not found')
-  return envName
 }

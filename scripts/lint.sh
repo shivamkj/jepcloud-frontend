@@ -25,7 +25,6 @@ node scripts/compile-typescript.js scripts/eslint-plugins/const-to-function.ts
 echo "Checking eslint issues"
 if [[ "$*" == *"--fix"* ]]; then
   eslint . --fix --cache --cache-location ./node_modules/.tmp/.eslintcache
-  format
 else
   eslint . --cache --cache-location ./node_modules/.tmp/.eslintcache
 fi

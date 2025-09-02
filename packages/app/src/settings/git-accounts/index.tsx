@@ -24,7 +24,7 @@ export default function ListRegistriesPage() {
 
   useEffect(() => {
     function OAuthCallback() {
-      queryClient.invalidateQueries({ queryKey: gitAccountList() })
+      void queryClient.invalidateQueries({ queryKey: gitAccountList() })
     }
     addSyncListener(oAuthSyncEvent, OAuthCallback)
     return () => removeSyncListener(oAuthSyncEvent, OAuthCallback)

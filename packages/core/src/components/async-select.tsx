@@ -17,16 +17,14 @@ import { Spinner } from 'ui/notify/spinner'
 import { clsx, DisallowNever, getContext } from 'ui/utils'
 import { Separator } from 'ui/utils/separator'
 
-type SelectedValue = number | string
-
-export interface SelectOption {
-  value: SelectedValue
+export interface SelectOption<T> {
+  value: T
   label: string
 }
 
-interface BaseAsyncSelectProps<T> {
-  queryOptions: UseQueryOptions<T>
-  optionsMapper: (a: T) => SelectOption[]
+interface BaseAsyncSelectProps<Q, O> {
+  queryOptions: UseQueryOptions<Q>
+  optionsMapper: (a: Q) => SelectOption<O>[]
   renderOptions?: RenderOption
   showSearch?: boolean
   label?: string
@@ -38,13 +36,22 @@ interface BaseAsyncSelectProps<T> {
   renderNoOption?: () => React.ReactNode
 }
 
-interface AsyncSelectProps<T, V> extends BaseAsyncSelectProps<V> {
+interface AsyncSelectProps<T, Q, O> extends BaseAsyncSelectProps<Q, O> {
   name: Path<T>
   deps?: React.DependencyList
   rules?: RegisterOptions
 }
 
-export function AsyncSelect<T, V>({ name, deps = [], rules, ...props }: AsyncSelectProps<DisallowNever<T>, V>) {
+// Q - Q is UseQueryOptions<T> generic type
+// O - O is value type for option which can be string or number or any other type,
+//     but if it's any other type, then type must be declared while consuming or using it.
+// T - T is for Form path generic type
+export function AsyncSelect<T, Q, O extends string | number | Record<string, any> = string | number>({
+  name,
+  deps = [],
+  rules,
+  ...props
+}: AsyncSelectProps<DisallowNever<T>, Q, O>) {
   const ctx = getFormContext()
   const {
     field: { onChange, value, ref, disabled }
@@ -67,7 +74,7 @@ export function AsyncSelect<T, V>({ name, deps = [], rules, ...props }: AsyncSel
   }, deps)
 
   return (
-    <AsyncSelectBase<V>
+    <AsyncSelectBase<Q, O>
       {...props}
       selected={value}
       onSelect={onChange}
@@ -78,31 +85,31 @@ export function AsyncSelect<T, V>({ name, deps = [], rules, ...props }: AsyncSel
   )
 }
 
-export function AsyncSelectRaw<T>(props: BaseAsyncSelectProps<T>) {
-  const [selected, setSelected] = useState<SelectedValue | undefined>(undefined)
+export function AsyncSelectRaw<Q, O>(props: BaseAsyncSelectProps<Q, O>) {
+  const [selected, setSelected] = useState<O | undefined>(undefined)
 
   return <AsyncSelectBase selected={selected} onSelect={setSelected} {...props} />
 }
 
-interface AsyncSelectBaseProps<T> extends BaseAsyncSelectProps<T> {
-  selected: SelectedValue | undefined
-  onSelect: (v: SelectedValue) => void
+interface AsyncSelectBaseProps<Q, O> extends BaseAsyncSelectProps<Q, O> {
+  selected: O | undefined
+  onSelect: (v: O) => void
   inputRef?: React.ForwardedRef<HTMLInputElement>
   inputErrors?: React.ReactElement
 }
 
-function AsyncSelectBase<T>({ queryOptions, ...props }: AsyncSelectBaseProps<T>) {
+function AsyncSelectBase<Q, O>({ queryOptions, ...props }: AsyncSelectBaseProps<Q, O>) {
   // opened only tracks if select options have ever been opened, not currently opened
   const [opened, setOpened] = useState(false)
   const [searchTerm, setSearchTerm] = props.showSearch ? useState('') : [undefined, undefined]
 
-  const queryResult = useQuery<T>({
+  const queryResult = useQuery<Q>({
     ...queryOptions,
     enabled: opened,
     queryKey: searchTerm == null ? queryOptions.queryKey : [...queryOptions.queryKey, searchTerm]
   })
 
-  const options = queryResult.data != null ? props.optionsMapper(queryResult.data) : null
+  const options = queryResult.data != null ? props.optionsMapper(queryResult.data) : undefined
 
   return (
     <div className={props.wrapClass}>
@@ -132,7 +139,7 @@ function AsyncSelectBase<T>({ queryOptions, ...props }: AsyncSelectBaseProps<T>)
               {props.selected == null ? (
                 (props.placeholder ?? 'Select Please')
               ) : (
-                <SelectOptionComponent option={options!.find((e) => e.value == props.selected)!} renderSelected />
+                <SelectOptionComponent<O> option={options!.find((e) => e.value == props.selected)!} renderSelected />
               )}
             </span>
           </div>
@@ -156,22 +163,22 @@ function AsyncSelectBase<T>({ queryOptions, ...props }: AsyncSelectBaseProps<T>)
   )
 }
 
-interface RenderSelection<T> {
+interface RenderSelection<Q, O> {
   showSearch?: boolean
   renderOptions: RenderOption
-  onChange: (s: SelectedValue) => void
-  queryResult: UseQueryResult<T>
-  options: SelectOption[] | null
+  onChange: (s: O) => void
+  queryResult: UseQueryResult<Q>
+  options: SelectOption<O>[] | undefined
   setSearchTerm: React.Dispatch<React.SetStateAction<string>> | undefined
   searchTerm: string | undefined
   renderNoOption?: () => React.ReactNode
 }
 
-function RenderSelection<T>(props: RenderSelection<T>) {
+function RenderSelection<Q, O>(props: RenderSelection<Q, O>) {
   const { setOpen } = getContext(PopoverContext)
   const { isLoading, isError, error } = props.queryResult
 
-  function onSelect(option: SelectOption) {
+  function onSelect(option: SelectOption<O>) {
     setOpen(false)
     props.onChange(option.value)
     props.setSearchTerm?.('')
@@ -218,22 +225,22 @@ function renderError(error: Error) {
   )
 }
 
-type RenderOption = (options: SelectOption[], onChange: (e: SelectOption) => void) => React.ReactNode
+type RenderOption = <T>(options: SelectOption<T>[], onChange: (o: SelectOption<T>) => void) => React.ReactNode
 
-function defaultOptionRender(options: SelectOption[], onChange: (e: SelectOption) => void) {
+function defaultOptionRender<T>(options: SelectOption<T>[], onChange: (o: SelectOption<T>) => void) {
   return options.map((opt, index) => <SelectOptionComponent key={index} onSelect={onChange} option={opt} />)
 }
 
-interface SelectOptionProps {
-  option: SelectOption
+interface SelectOptionProps<T> {
+  option: SelectOption<T>
   renderSelected?: boolean
-  onSelect?: (value: SelectOption) => void
+  onSelect?: (value: SelectOption<T>) => void
 }
 
 const selectOptionClass = 'flex cursor-pointer items-center text-sm'
 const selectOptionClassV2 = selectOptionClass + ' p-2 hover:bg-gray-100'
 
-export function SelectOptionComponent({ onSelect, option, renderSelected = false }: SelectOptionProps) {
+export function SelectOptionComponent<T>({ onSelect, option, renderSelected = false }: SelectOptionProps<T>) {
   return (
     <div onClick={() => onSelect?.(option)} className={renderSelected ? selectOptionClass : selectOptionClassV2}>
       <span className="ml-2 line-clamp-1 text-gray-950">{option.label}</span>

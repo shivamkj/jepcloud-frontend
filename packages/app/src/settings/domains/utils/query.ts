@@ -56,7 +56,7 @@ function getCred(domain: DomainData) {
 }
 
 export interface DomainList {
-  id: string
+  id: number
   name: string
 }
 
