@@ -13,6 +13,11 @@ export const proxyType = {
   host: 2
 }
 
+export const appSource = {
+  git: 1,
+  container: 2
+}
+
 export const serviceType = {
   allServices: 0,
   application: 1,

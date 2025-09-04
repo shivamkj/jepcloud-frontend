@@ -6,6 +6,7 @@ import { EnvInput } from 'app/env-vars/env-input/schema'
 import { EnvListing } from 'app/settings/environement/utils/schema'
 import { GitAccountsList } from 'app/settings/git-accounts/utils/schema'
 import { RegistryListing } from 'app/settings/registry/utils/schema'
+import { appSource } from 'app/shared/enums'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { getEnvList, getGitAccountList, getRegistryList } from 'app/shared/query-func'
 import { envList, gitAccountList, registryList, services } from 'app/shared/query-keys'
@@ -65,7 +66,7 @@ export default function NewBackendPage() {
             name="env"
             queryOptions={{ queryKey: envList(), queryFn: getEnvList }}
             optionsMapper={(e) => e.map((e) => ({ value: e, label: e.name }))}
-            isSelectedValue={(selected, e) => e?.id == selected?.id}
+            isSelectedValue={(selected, e) => e.id == selected?.id}
           />
         </TwoColumn>
       </SectionCard>
@@ -77,23 +78,29 @@ export default function NewBackendPage() {
           <Label className="mb-1.5 block">Source:</Label>
           <InputError<Service> name="source" />
           <RadioGroup className="flex flex-row gap-2">
-            <RadioCheckBox value={1} className="w-1/2" label="Git Repo" {...register('source')} />
-            <RadioCheckBox value={2} className="w-1/2" label="Container Image" {...register('source')} />
+            <RadioCheckBox value={appSource.git} className="w-1/2" label="Git Repo" {...register('source')} />
+            <RadioCheckBox
+              value={appSource.container}
+              className="w-1/2"
+              label="Container Image"
+              {...register('source')}
+            />
           </RadioGroup>
         </div>
 
         <DependentField<Service>
-          watch={[['source'], (source) => source == 1]}
+          watch={[['source'], (source) => source == appSource.git]}
           fieldNames={['lang', 'branch', 'rootDir']}
           render={() => (
             <>
               <TwoColumn>
                 <Select<Service> label="Language" name="lang" options={langOptions} />
-                <AsyncSelect<Service, GitAccountsList[]>
-                  label="Select Git Account"
+                <AsyncSelect<Service, GitAccountsList[], GitAccountsList>
+                  label="Git Account"
                   name="gitAccount"
                   queryOptions={{ queryKey: gitAccountList(), queryFn: getGitAccountList }}
-                  optionsMapper={(e) => e.map((e) => ({ value: e.id, label: e.accountName }))}
+                  optionsMapper={(e) => e.map((e) => ({ value: e, label: e.accountName }))}
+                  isSelectedValue={(selected, e) => e.id == selected?.id}
                 />
               </TwoColumn>
 
@@ -106,7 +113,7 @@ export default function NewBackendPage() {
         />
 
         <DependentField<Service>
-          watch={[['source'], (source) => source == 2]}
+          watch={[['source'], (source) => source == appSource.container]}
           fieldNames={['repo', 'image', 'buildCommand', 'startCommand']}
           render={() => (
             <>
@@ -148,7 +155,7 @@ export default function NewBackendPage() {
         />
       </SectionCard>
 
-      <SectionCard title="Networking Details">
+      <SectionCard title="Networking Details" bodyClass="space-y-6">
         <NetworkingDetails index={0} register={register} />
       </SectionCard>
 
