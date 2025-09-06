@@ -115,7 +115,10 @@ function AutoFillRegistryUrl({ formHook }: { formHook: UseFormReturn<RegistryDet
   const provider = useWatch({ control: formHook.control, name: 'provider' })
 
   useEffect(() => {
-    formHook.setValue('url', getRepoUrl(provider))
+    // Update default value of URL, when provider changes
+    if (formHook.getValues('url') == '') {
+      formHook.setValue('url', getRepoUrl(provider))
+    }
   }, [provider, formHook])
 
   return null

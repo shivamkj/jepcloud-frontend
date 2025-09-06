@@ -6,7 +6,7 @@ import { getProjectId } from 'core/routing'
 
 export const routes = {
   ...authRoutes, // auth route
-  listProjects: '/project',
+  listProjects: '/',
   // Project Home routes
   createServers: '/:pid/servers/new',
   envGroupList: '/:pid/env',
