@@ -4,7 +4,8 @@
 import animation from 'tailwindcss-animate'
 import colors from 'tailwindcss/colors'
 import defaultTheme from 'tailwindcss/defaultTheme'
-import { isProduction } from './vite.config'
+
+const isProduction = process.env.NODE_ENV === 'production'
 
 /** @type {import('tailwindcss').Config} */
 const config = {
