@@ -7,12 +7,16 @@ import { setTimeout } from 'timers/promises'
 // Add packages to ignore from auto updates
 const ignoreUpdates = new Set(['tailwindcss-patch', 'tailwindcss'])
 
+// Update to latest package only after below days of release (for dev only)
+const updateAferDays = 5
+
+const versionIgnoreRegex = /-pre|-experimental|-beta|-alpha|-rc/
+
 interface OutdatedPackage {
   current: string
   wanted: string
   latest: string
-  dependent: string
-  type: string
+  dependencyType: 'dependencies' | 'devDependencies'
 }
 
 type PackageName = string
@@ -74,6 +78,19 @@ function getNewerVersions(currentVersion: string, allVersions: VersionInfo[]): V
     .sort((a, b) => compareVersions(a.version, b.version))
 }
 
+interface NpmRegistryResponse {
+  time: {
+    [version: string]: string
+  }
+}
+
+async function getPackageReleaseDate(packageName: string, version: string): Promise<Date | null> {
+  const response = await fetch(`https://registry.npmjs.org/${packageName}`)
+  const data: NpmRegistryResponse = await response.json()
+  const releaseDate = data.time[version]
+  return releaseDate ? new Date(releaseDate) : null
+}
+
 async function findBestVersion(packageName: string, currentVersion: string): Promise<string | null> {
   const allVersions = await getVersionsFromNpmPage(packageName)
 
@@ -100,7 +117,7 @@ async function findBestVersion(packageName: string, currentVersion: string): Pro
   console.log('== versions available: ==')
   for (const versionInfo of newerVersions) {
     // Ignore pre-released/beta/experimental versions
-    if (versionInfo.version.match(/-pre|-experimental|-beta/)) continue
+    if (versionInfo.version.match(versionIgnoreRegex)) continue
 
     console.log({ version: versionInfo.version, downloads: formatNumber(versionInfo.downloads) })
     if (versionInfo.downloads > bestDownloads) {
@@ -142,15 +159,30 @@ async function main() {
     const packageInfo = outdatedData[packageName]
     console.log(`\nAnalyzing ${packageName} ...`)
 
-    const bestVersion = await findBestVersion(packageName, packageInfo.current)
+    if (packageInfo.dependencyType == 'dependencies') {
+      // For main dependencies, update only when any version greater than current has been more adopted (based on downloads)
+      const bestVersion = await findBestVersion(packageName, packageInfo.current)
 
-    if (bestVersion) {
-      packagesToUpdate.push({ name: packageName, version: bestVersion })
-      console.log(`✓ ${packageName}: ${packageInfo.current} -> ${bestVersion}`)
+      if (bestVersion) {
+        packagesToUpdate.push({ name: packageName, version: bestVersion })
+        console.log(`✓ ${packageName}: ${packageInfo.current} -> ${bestVersion}`)
+      } else {
+        console.log(`✗ ${packageName}: staying at ${packageInfo.current} (no better version found)`)
+      }
     } else {
-      console.log(`✗ ${packageName}: staying at ${packageInfo.current} (no better version found)`)
+      // For main dev dependencies, update to latest after some days of release
+      const updateAfterDate = new Date(Date.now() - updateAferDays * 24 * 60 * 60 * 1000)
+      const releaseDate = await getPackageReleaseDate(packageName, packageInfo.latest)
+      if (releaseDate == null) {
+        throw new Error('unable to get release date for package ' + packageName)
+      }
+      if (releaseDate && releaseDate < updateAfterDate) {
+        packagesToUpdate.push({ name: packageName, version: packageInfo.latest })
+        console.log(`✓ ${packageName}: ${packageInfo.current} -> ${packageInfo.latest}`)
+      } else {
+        console.log(`✗ ${packageName}: staying at ${packageInfo.current} (no better version found)`)
+      }
     }
-
     await setTimeout(1000) // Longer delay to be respectful to npm
   }
 
