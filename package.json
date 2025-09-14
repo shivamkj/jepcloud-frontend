@@ -11,6 +11,7 @@
     "icon": "pnpm --filter icons gen-icons",
     "icon-all": "pnpm --filter icons gen-icons custom rr sr",
     "sb": "pnpm --filter ui-docs storybook",
+    "update-pkg": "node --experimental-strip-types scripts/update-packages.ts",
     "sb-build": "pnpm --filter ui-docs build-storybook",
     "postinstall": "bash ./scripts/post_install.sh",
     "clean": "rm -rf node_modules/.vite node_modules/.tmp/ node_modules/.vite-temp/ && mkdir node_modules/.tmp/"
@@ -29,6 +30,7 @@
     "@types/react-dom": "19.1.9",
     "@vitejs/plugin-react": "^5.0.2",
     "autoprefixer": "^10.4.21",
+    "cheerio": "^1.1.2",
     "cssnano": "^7.1.1",
     "esbuild": "^0.25.9",
     "eslint": "^9.35.0",
