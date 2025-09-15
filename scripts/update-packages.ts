@@ -1,4 +1,5 @@
-#!/usr/bin/env node
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import * as cheerio from 'cheerio'
 import { execSync } from 'child_process'
@@ -8,7 +9,7 @@ import { setTimeout } from 'timers/promises'
 const ignoreUpdates = new Set(['tailwindcss-patch', 'tailwindcss'])
 
 // Update to latest package only after below days of release (for dev only)
-const updateAferDays = 5
+const updateAfterDays = 5
 
 const versionIgnoreRegex = /-pre|-experimental|-beta|-alpha|-rc/
 
@@ -37,6 +38,7 @@ async function getVersionsFromNpmPage(packageName: string): Promise<VersionInfo[
   const versions: VersionInfo[] = []
 
   // Look for version rows in the versions tab
+  // eslint-disable-next-line @cspell/spellchecker
   $('[aria-labelledby="version-history"] tbody tr').each((_, element) => {
     const $row = $(element)
     const versionText = $row.find('td:first-child').text().trim()
@@ -53,9 +55,9 @@ async function getVersionsFromNpmPage(packageName: string): Promise<VersionInfo[
 
 function compareVersions(a: string, b: string): number {
   // Ignore pre-released/beta/experimental versions
-  if (a.match(versionIgnoreRegex)) return -1
+  if (versionIgnoreRegex.exec(a)) return -1
 
-  const parseVersion = (part: string) => {
+  function parseVersion(part: string) {
     const num = parseInt(part.replace(/[^\d]/g, ''))
     return isNaN(num) ? 0 : num
   }
@@ -74,9 +76,7 @@ function compareVersions(a: string, b: string): number {
 }
 
 interface NpmRegistryResponse {
-  time: {
-    [version: string]: string
-  }
+  time: Record<string, string>
 }
 
 async function getPackageReleaseDate(packageName: string, version: string): Promise<Date | null> {
@@ -133,18 +133,18 @@ function formatNumber(num: number) {
   return remaining.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree
 }
 
-async function getOutdatedPackages(): Promise<OutdatedData> {
+function getOutdatedPackages(): OutdatedData {
   try {
     const output = execSync('pnpm outdated --recursive --format json', { encoding: 'utf8' })
-    return JSON.parse(output)
+    return JSON.parse(output) as OutdatedData
   } catch (error: any) {
-    if (error.stdout) return JSON.parse(error.stdout)
+    if (error.stdout) return JSON.parse(error.stdout) as OutdatedData
     throw error
   }
 }
 
 async function main() {
-  const outdatedData = await getOutdatedPackages()
+  const outdatedData = getOutdatedPackages()
   const packagesToUpdate: { name: string; version: string }[] = []
 
   for (const packageName in outdatedData) {
@@ -165,12 +165,12 @@ async function main() {
       }
     } else {
       // For main dev dependencies, update to latest after some days of release
-      const updateAfterDate = new Date(Date.now() - updateAferDays * 24 * 60 * 60 * 1000)
+      const updateAfterDate = new Date(Date.now() - updateAfterDays * 24 * 60 * 60 * 1000)
       const releaseDate = await getPackageReleaseDate(packageName, packageInfo.latest)
       if (releaseDate == null) {
         throw new Error('unable to get release date for package ' + packageName)
       }
-      if (releaseDate && releaseDate < updateAfterDate) {
+      if (releaseDate < updateAfterDate) {
         packagesToUpdate.push({ name: packageName, version: packageInfo.latest })
         console.log(`✓ ${packageName}: ${packageInfo.current} -> ${packageInfo.latest}`)
       } else {

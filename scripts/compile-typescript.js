@@ -25,11 +25,6 @@ export function compileTypeScriptPlugin(tsFilePath, outputDir) {
   const fileName = basename(absoluteTsPath, '.ts')
   const outputPath = join(cacheDir, `${fileName}.js`)
 
-  // Create cache directory if it doesn't exist
-  if (!fs.existsSync(cacheDir)) {
-    fs.mkdirSync(cacheDir, { recursive: true })
-  }
-
   // Check if we need to recompile
   let needsCompile = true
 
