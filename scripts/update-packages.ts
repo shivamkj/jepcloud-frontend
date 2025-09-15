@@ -52,14 +52,15 @@ async function getVersionsFromNpmPage(packageName: string): Promise<VersionInfo[
 }
 
 function compareVersions(a: string, b: string): number {
-  const aParts = a.split('.').map((part) => {
+  // Ignore pre-released/beta/experimental versions
+  if (a.match(versionIgnoreRegex)) return -1
+
+  const parseVersion = (part: string) => {
     const num = parseInt(part.replace(/[^\d]/g, ''))
     return isNaN(num) ? 0 : num
-  })
-  const bParts = b.split('.').map((part) => {
-    const num = parseInt(part.replace(/[^\d]/g, ''))
-    return isNaN(num) ? 0 : num
-  })
+  }
+  const aParts = a.split('.').map(parseVersion)
+  const bParts = b.split('.').map(parseVersion)
 
   for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
     const aPart = aParts[i] || 0
@@ -70,12 +71,6 @@ function compareVersions(a: string, b: string): number {
   }
 
   return 0
-}
-
-function getNewerVersions(currentVersion: string, allVersions: VersionInfo[]): VersionInfo[] {
-  return allVersions
-    .filter((versionInfo) => compareVersions(versionInfo.version, currentVersion) > 0)
-    .sort((a, b) => compareVersions(a.version, b.version))
 }
 
 interface NpmRegistryResponse {
@@ -99,7 +94,9 @@ async function findBestVersion(packageName: string, currentVersion: string): Pro
     return null
   }
 
-  const newerVersions = getNewerVersions(currentVersion, allVersions)
+  const newerVersions = allVersions
+    .filter((versionInfo) => compareVersions(versionInfo.version, currentVersion) > 0)
+    .sort((a, b) => compareVersions(a.version, b.version))
 
   if (newerVersions.length === 0) return null
 
@@ -116,9 +113,6 @@ async function findBestVersion(packageName: string, currentVersion: string): Pro
 
   console.log('== versions available: ==')
   for (const versionInfo of newerVersions) {
-    // Ignore pre-released/beta/experimental versions
-    if (versionInfo.version.match(versionIgnoreRegex)) continue
-
     console.log({ version: versionInfo.version, downloads: formatNumber(versionInfo.downloads) })
     if (versionInfo.downloads > bestDownloads) {
       bestVersion = versionInfo.version
