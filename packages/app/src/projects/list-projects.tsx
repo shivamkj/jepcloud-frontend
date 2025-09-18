@@ -107,7 +107,7 @@ function ProjectDetails(project: Project) {
 }
 
 function openProject(project: Project) {
-  if (project.status == 2) return navigate(routes.configureCluster, { state: project.id })
+  if (project.status == 1) return navigate(routes.configureCluster, { state: project.id })
   if (project.status == 3) return navigate(routes.toServicesList(project.id))
   else throw new Error('invalid status')
 }

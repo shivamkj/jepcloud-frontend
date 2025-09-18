@@ -47,7 +47,7 @@ export { getProject } from '../projects/components/utils'
 
 // ******* Regions *******
 export async function getRegions({ queryKey }: QueryFunctionContext) {
-  return await get<CloudRegion[]>(`${apiUrl}/cloud/region/${queryKey[2] as number}`)
+  return await get<CloudRegion[]>(`${apiUrl}/m/cloud/region/${queryKey[2] as number}`)
 }
 
 // ******* Cloud Instances *******
