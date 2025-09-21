@@ -30,7 +30,7 @@ export default function NewLoadBalancer() {
   const { register } = formCtx.hooks
 
   async function handleSubmit(data: LbData) {
-    await post<number>(`${apiUrl}/lb`, {
+    await post<number>(`${apiUrl}/p/${getProjectId()}/lb`, {
       name: data.name,
       domain: data.domain,
       projectId,
