@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { forwardRef, useId } from 'react'
+import { useId } from 'react'
 import { clsx, clsxJoin } from 'ui/utils'
 
 export function RadioGroup({ children, ...props }: React.ComponentProps<'div'>) {
@@ -19,21 +19,13 @@ interface BaseRadioProps {
   className?: string
   showCheckbox?: boolean
   children?: React.ReactNode
+  ref?: React.Ref<HTMLInputElement>
 }
 
-export const Radio = forwardRef(__Radio)
-
-function __Radio(
-  { children, className, showCheckbox = true, ...props }: BaseRadioProps,
-  ref: React.ForwardedRef<HTMLInputElement>
-) {
+export function Radio({ children, className, showCheckbox = true, ...props }: BaseRadioProps) {
   return (
     <label className={className} htmlFor={props.id}>
-      <input
-        ref={ref}
-        type="radio"
-        className="peer sr-only" // Hidden input for native behavior
-        {...props}></input>
+      <input type="radio" className="peer sr-only" {...props}></input>
       {showCheckbox && radioChecked}
       {showCheckbox && radioUnchecked}
       {children}
@@ -41,25 +33,21 @@ function __Radio(
   )
 }
 
-export const RadioBtn = forwardRef(__RadioBtn)
-
 const radioBtnClass = clsxJoin(
   'flex items-center rounded border p-2 text-sm hover:bg-gray-100 cursor-pointer gap-2',
   'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50', // disabled style
   'has-[:checked]:border-2 has-[:checked]:border-primary-600 has-[:checked]:bg-gray-10' // checked style
 )
 
-function __RadioBtn({ className, children, ...props }: BaseRadioProps, ref: React.ForwardedRef<HTMLInputElement>) {
+export function RadioBtn({ className, children, ...props }: BaseRadioProps) {
   const id = useId()
 
   return (
-    <Radio id={id} className={clsx(radioBtnClass, className)} {...props} ref={ref} showCheckbox={false}>
+    <Radio id={id} className={clsx(radioBtnClass, className)} {...props} showCheckbox={false}>
       {children}
     </Radio>
   )
 }
-
-export const RadioCheckBox = forwardRef(__RadioCheckBox)
 
 interface RadioCheckBox extends Omit<BaseRadioProps, 'children'> {
   label: string
@@ -67,11 +55,11 @@ interface RadioCheckBox extends Omit<BaseRadioProps, 'children'> {
 
 const radioCheckBoxClass = clsx(radioBtnClass.replace('has-[:checked]:bg-gray-10', ''), 'gap-2')
 
-function __RadioCheckBox({ className, label, ...props }: RadioCheckBox, ref: React.ForwardedRef<HTMLInputElement>) {
+export function RadioCheckBox({ className, label, ...props }: RadioCheckBox) {
   const id = useId()
 
   return (
-    <Radio id={id} className={clsx(radioCheckBoxClass, className)} {...props} ref={ref}>
+    <Radio id={id} className={clsx(radioCheckBoxClass, className)} {...props}>
       {label}
     </Radio>
   )

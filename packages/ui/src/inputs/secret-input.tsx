@@ -3,7 +3,7 @@
 
 import { RrEye } from 'icons/rr/fi-rr-eye'
 import { RrEyeCrossed } from 'icons/rr/fi-rr-eye-crossed'
-import { forwardRef, useState } from 'react'
+import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { InputError } from 'ui/inputs/error'
 import { Label } from 'ui/inputs/label'
@@ -20,14 +20,10 @@ interface SecretInputProps {
   disabled?: boolean
   readOnly?: boolean
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+  ref?: React.Ref<HTMLInputElement>
 }
 
-export const SecretInput = forwardRef(__SecretInput)
-
-function __SecretInput(
-  { className, label, description, wrapClass, name, ...props }: SecretInputProps,
-  ref: React.ForwardedRef<HTMLInputElement>
-) {
+export function SecretInput({ className, label, description, wrapClass, name, ...props }: SecretInputProps) {
   const [showSecret, setShowSecret] = useState(false)
   const id = props.id ?? name
 
@@ -42,7 +38,6 @@ function __SecretInput(
       <div className="relative">
         <input
           {...props}
-          ref={ref}
           name={name}
           id={id}
           className={clsxJoin(

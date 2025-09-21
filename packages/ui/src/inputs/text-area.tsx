@@ -1,7 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { forwardRef } from 'react'
 import { clsx } from 'ui/utils'
 import { InputError } from './error'
 import { Label } from './label'
@@ -9,14 +8,10 @@ import { Label } from './label'
 interface TextareaProps extends React.ComponentProps<'textarea'> {
   label?: string
   wrapClass?: string
+  ref?: React.Ref<HTMLTextAreaElement>
 }
 
-export const Textarea = forwardRef(__Textarea)
-
-function __Textarea(
-  { className, name, label, wrapClass, ...props }: TextareaProps,
-  ref: React.ForwardedRef<HTMLTextAreaElement>
-) {
+export function Textarea({ className, name, label, wrapClass, ...props }: TextareaProps) {
   return (
     <div className={wrapClass}>
       {label && (
@@ -25,7 +20,6 @@ function __Textarea(
         </Label>
       )}
       <textarea
-        ref={ref}
         name={name}
         className={clsx(
           'outline-focus-input flex min-h-16 w-full rounded-md border bg-transparent px-3 py-2 shadow-sm disabled:cursor-not-allowed disabled:opacity-50',

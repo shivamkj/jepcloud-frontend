@@ -1,7 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { forwardRef } from 'react'
 import { Spinner } from 'ui/notify/spinner'
 import { buttonVariants } from './button-style'
 
@@ -15,17 +14,12 @@ export interface ButtonProps {
   variant?: 'default' | 'destructive' | 'outline' | 'ghost' | 'link'
   size?: 'default' | 'sm' | 'lg' | 'icon'
   loading?: boolean
+  ref?: React.Ref<HTMLButtonElement>
 }
 
-export const Button = forwardRef(__Button)
-
-function __Button(
-  { className, variant, size, loading, title, children, type, ...props }: ButtonProps,
-  ref: React.ForwardedRef<HTMLButtonElement>
-) {
+export function Button({ className, variant, size, loading, title, children, type, ...props }: ButtonProps) {
   return (
     <button
-      ref={ref}
       className={buttonVariants({ variant, size, className })}
       // Important to add default type as button, otherwise non-submit button inside forms would cause bugs
       type={type ?? 'button'}

@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { forwardRef, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { clsx } from 'ui/utils'
 
 interface SliderProps {
@@ -17,26 +17,22 @@ interface SliderProps {
   showTooltip?: boolean
   disabled?: boolean
   className?: string
+  ref?: React.Ref<HTMLInputElement>
 }
 
-export const Slider = forwardRef(__Slider)
-
-function __Slider(
-  {
-    min = 0,
-    max = 100,
-    step = 1,
-    defaultValue = 0,
-    value: controlledValue,
-    onChange,
-    disabled = false,
-    showValue = false,
-    showTooltip = false,
-    className,
-    ...props
-  }: SliderProps,
-  ref: React.ForwardedRef<HTMLInputElement>
-) {
+export function Slider({
+  min = 0,
+  max = 100,
+  step = 1,
+  defaultValue = 0,
+  value: controlledValue,
+  onChange,
+  disabled = false,
+  showValue = false,
+  showTooltip = false,
+  className,
+  ...props
+}: SliderProps) {
   const isControlled = controlledValue !== undefined
   const [internalValue, setInternalValue] = useState(defaultValue)
   const value = isControlled ? controlledValue : internalValue
@@ -71,7 +67,6 @@ function __Slider(
       {/* Keep inside a separate dev for proper tooltip positioning */}
       <div className="relative w-full">
         <input
-          ref={ref}
           type="range"
           min={min}
           max={max}

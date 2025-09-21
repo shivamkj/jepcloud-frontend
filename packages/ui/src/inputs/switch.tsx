@@ -1,8 +1,6 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { forwardRef } from 'react'
-
 type SwitchSize = 'md' | 'lg'
 type SwitchColor = 'primary' | 'success' | 'danger' | 'warning' | 'info'
 
@@ -15,22 +13,21 @@ interface SwitchProps {
   color?: SwitchColor
   readOnly?: boolean
   disabled?: boolean
+  ref?: React.Ref<HTMLInputElement>
 }
 
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
-  ({ size = 'md', color = 'primary', readOnly, disabled, ...props }, ref) => {
-    return (
-      <label className="inline-flex cursor-pointer items-center">
-        {/* eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing */}
-        <input type="checkbox" value="" className="peer sr-only" ref={ref} {...props} disabled={readOnly || disabled} />
-        <div
-          className={`peer relative ${getSize(size)} ${getColor(color)} rounded-full bg-gray-200 after:absolute after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white`}
-          style={{ opacity: disabled ? 0.5 : undefined }}
-        />
-      </label>
-    )
-  }
-)
+export function Switch({ size = 'md', color = 'primary', readOnly, disabled, ...props }: SwitchProps) {
+  return (
+    <label className="inline-flex cursor-pointer items-center">
+      {/* eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing */}
+      <input type="checkbox" value="" className="peer sr-only" {...props} disabled={readOnly || disabled} />
+      <div
+        className={`peer relative ${getSize(size)} ${getColor(color)} rounded-full bg-gray-200 after:absolute after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white`}
+        style={{ opacity: disabled ? 0.5 : undefined }}
+      />
+    </label>
+  )
+}
 
 function getSize(size: SwitchSize) {
   switch (size) {
