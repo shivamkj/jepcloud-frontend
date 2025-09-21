@@ -13,13 +13,13 @@ const selectedInstance = s.object({
 export type SelectedInstance = InferType<typeof selectedInstance>
 
 const networkDetails = s.object({
-  visible: s.enum([1, 2]),
+  isPublic: s.boolean(),
   proxy: s.enum([proxyType.loadBalancer, proxyType.host]),
   loadBalancer: s.number(),
   domain: s.string(),
-  subDomain: s.string().optional(),
-  path: s.string().optional(),
-  port: s.number(),
+  subDomain: s.string(),
+  path: s.string(),
+  containerPort: s.number(),
   healthPath: s.string()
 })
 

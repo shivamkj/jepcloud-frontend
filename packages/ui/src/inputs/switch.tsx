@@ -1,6 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { Label } from './label'
+
 type SwitchSize = 'md' | 'lg'
 type SwitchColor = 'primary' | 'success' | 'danger' | 'warning' | 'info'
 
@@ -14,6 +16,20 @@ interface SwitchProps {
   readOnly?: boolean
   disabled?: boolean
   ref?: React.Ref<HTMLInputElement>
+}
+
+export function SwitchBoxed(props: SwitchProps) {
+  return (
+    <div>
+      <Label className="mb-1.5 block">Visibility</Label>
+      <div
+        className="flex items-center justify-between rounded border px-3"
+        style={{ paddingTop: '0.38rem', paddingBottom: '0.38rem' }}>
+        <p className="text-sm">Is Public</p>
+        <Switch {...props} />
+      </div>
+    </div>
+  )
 }
 
 export function Switch({ size = 'md', color = 'primary', readOnly, disabled, ...props }: SwitchProps) {

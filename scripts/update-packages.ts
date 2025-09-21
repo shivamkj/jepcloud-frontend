@@ -45,7 +45,7 @@ async function main() {
   const outdatedData = getOutdatedPackages()
   const packagesToUpdate: string[] = []
   const updateAfterDate = new Date(Date.now() - updateAfterDays * 24 * 60 * 60 * 1000)
-  console.log(`Will Update package released after ${updateAfterDate}`)
+  console.log(`Will Update package released after ${updateAfterDate.toISOString()}`)
 
   for (const packageName in outdatedData) {
     if (ignoreUpdates.has(packageName)) continue

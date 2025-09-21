@@ -34,7 +34,7 @@ import { NetworkingDetails, ThreeColumn, TwoColumn } from './utils/network-detai
 import { langOptions } from './utils/options'
 
 export default function NewBackendPage() {
-  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { network: [{ visible: 1, healthPath: '/' }] } })
+  const formCtx = useForm<Service>(serviceDetail, { defaultValues: { network: [{ isPublic: true, healthPath: '/' }] } })
   const {
     register,
     formState: { isSubmitSuccessful, isSubmitting }
