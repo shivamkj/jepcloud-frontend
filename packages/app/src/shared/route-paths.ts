@@ -63,6 +63,7 @@ export const routes = {
   // Projects
   createProject: `/project/new/create`,
   configureCluster: `/project/new/configure`,
-  deleteProject: `/project/new/delete`,
+  deleteProject: `/:pid/destroy`,
+  toDeleteProject: (projectId: number) => `/${projectId}/destroy`,
   completeCluster: `/project/new/complete`
 }

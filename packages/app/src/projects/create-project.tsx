@@ -3,10 +3,12 @@
 
 import { countriesOptions } from 'app/shared/data/countries'
 import { apiUrl } from 'app/shared/helpers'
+import { allProjects } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { TermsAndConditions } from 'auth/components/terms-and-conditions'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
+import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
 import { navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -43,6 +45,7 @@ export default function CreateProject() {
   async function handleSubmit(data: ProjectDetail) {
     const id = await post<number>(`${apiUrl}/m/project`, data)
     toast.success('Project Created Successfully')
+    await queryClient.invalidateQueries({ queryKey: allProjects })
     navigate(routes.configureCluster, { replace: true, state: id })
   }
 

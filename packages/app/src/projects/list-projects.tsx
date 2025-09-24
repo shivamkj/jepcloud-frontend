@@ -96,7 +96,7 @@ function ProjectDetails(project: Project) {
             <MenuItem
               label="Delete"
               icon={<RrTrash className="size-4" />}
-              onClick={() => navigate(routes.deleteProject, { state: project.id })}
+              onClick={() => navigate(routes.toDeleteProject(project.id))}
             />
             <MenuItem label="Edit" icon={<RrPencil className="size-4" />} />
           </MenuContent>
