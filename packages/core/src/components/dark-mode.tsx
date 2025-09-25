@@ -29,7 +29,8 @@ const useDarkMode = create<DarkModeState>((set) => {
 function getDarkMode(): boolean {
   const saved = localStorage.getItem(DARK_MODE_KEY)
   if (saved) return saved == 'true'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
+  // by default if any color mode is not selected, it would be dark mode
+  return true
 }
 
 function applyDarkMode(isDarkMode: boolean): void {

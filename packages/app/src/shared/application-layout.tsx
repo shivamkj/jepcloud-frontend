@@ -5,6 +5,7 @@ import logoSvg from '@assets/logo.svg'
 import { useLogout, useUserInfo } from 'auth/hooks'
 import { DarkModeToggle } from 'core/components/dark-mode'
 import { navigate, useLocation } from 'core/routing'
+import { Link } from 'core/routing/components'
 import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
 import { RrAngleSmallUp } from 'icons/rr/fi-rr-angle-small-up'
 import { RrBarsSort } from 'icons/rr/fi-rr-bars-sort'
@@ -20,6 +21,7 @@ import { Dialog, DialogContent, DialogTrigger } from 'ui/interactive/dialog'
 import { DropdownMenu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from 'ui/interactive/menu'
 import { Spinner } from 'ui/notify/spinner'
 import { Menu, NestedMenu, NestedSidebarMenu, SidebarMenu } from 'ui/utils/sidebar-menu'
+import { routes } from './route-paths'
 
 const navIconClass = 'ml-auto size-4 text-gray-950'
 
@@ -96,10 +98,10 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
 function SideBar({ menuList, backLink }: { menuList: Menu[]; backLink?: string }) {
   return (
     <nav className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-3 border-b border-gray-300 p-4">
+      <Link className="flex items-center gap-3 border-b border-gray-300 p-4" to={routes.listProjects}>
         <img src={logoSvg} alt="Logo" className="size-8" />
         <span className="truncate">JepCloud</span>
-      </div>
+      </Link>
 
       {backLink && (
         <div
