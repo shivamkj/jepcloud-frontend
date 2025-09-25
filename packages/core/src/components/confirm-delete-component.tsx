@@ -30,6 +30,7 @@ function ConfirmDialogContent() {
 
   const { deleteOptions, closeDialog } = useDeleteConfirm.getState()
   const { resourceType, requireOtp } = deleteOptions!
+  const deletePrompt = `delete-${resourceType.replaceAll(' ', '-').toLowerCase()}`
 
   const [inputCompleted, setInputCompleted] = useState(false)
   const [otpCompleted, setOtpCompleted] = useState(!requireOtp)
@@ -57,13 +58,13 @@ function ConfirmDialogContent() {
       <div className="space-y-4 py-2">
         <div className="rounded-md border p-3 text-sm">
           <p>
-            To confirm, please type <span className="font-semibold">{resourceType}</span> below.
+            To confirm, please type <span className="font-semibold">{deletePrompt}</span> below.
           </p>
         </div>
 
         <Input
           id="resource-name"
-          onChange={(e) => setInputCompleted(e.target.value == resourceType)}
+          onChange={(e) => setInputCompleted(e.target.value == deletePrompt)}
           placeholder={`Type ${resourceType} to confirm`}
           className="w-full"
         />
