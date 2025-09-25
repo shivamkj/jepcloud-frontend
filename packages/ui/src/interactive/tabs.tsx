@@ -4,17 +4,19 @@
 import { createContext, useState } from 'react'
 import { clsx, clsxJoin, getContext } from 'ui/utils'
 
+export type TabValue = string | number
+
 interface TabsContextData {
-  activeTab: string
-  handleChange: (value: string) => void
+  activeTab: TabValue
+  handleChange: (value: TabValue) => void
 }
 
 const TabsContext = createContext<TabsContextData | null>(null)
 
 interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
-  value?: string
-  onValueChange?: (value: string) => void
-  defaultValue?: string
+  value?: TabValue
+  onValueChange?: React.Dispatch<React.SetStateAction<TabValue>>
+  defaultValue?: TabValue
   children: React.ReactNode
 }
 
@@ -27,9 +29,9 @@ export function Tabs({ children, value, defaultValue, onValueChange, ...props }:
     }
   }
 
-  const [activeTab, setActiveTab] = value && onValueChange ? [value, onValueChange] : useState<string>(defaultValue!)
+  const [activeTab, setActiveTab] = value && onValueChange ? [value, onValueChange] : useState<TabValue>(defaultValue!)
 
-  function handleChange(value: string) {
+  function handleChange(value: TabValue) {
     setActiveTab(value)
     if (onValueChange) onValueChange(value)
   }
@@ -49,17 +51,14 @@ export function TabsList({ children, className }: TabsListProps) {
   return (
     <div
       role="tablist"
-      className={clsx(
-        'inline-flex h-11 items-center justify-center rounded-lg bg-gray-100 p-1 text-gray-500',
-        className
-      )}>
+      className={clsx('inline-flex items-center justify-center rounded-lg bg-gray-100 p-1 text-gray-500', className)}>
       {children}
     </div>
   )
 }
 
 interface TabsTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
-  value: string
+  value: TabValue
   children: React.ReactNode
 }
 
@@ -86,7 +85,7 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
 }
 
 interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  value: string
+  value: TabValue
   children: React.ReactNode
 }
 
