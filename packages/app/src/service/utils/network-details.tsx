@@ -5,7 +5,7 @@ import { LbList } from 'app/lb/utils/query'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { proxyType } from 'app/shared/enums'
 import { getLBList, getSelectDomain } from 'app/shared/query-func'
-import { LBList, selectDomain } from 'app/shared/query-keys'
+import { lbList, selectDomain } from 'app/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
@@ -53,7 +53,7 @@ export function NetworkingDetails({ index, register }: { index: number; register
                     label="Select LoadBalancer"
                     name={`network.${index}.loadBalancer`}
                     rules={{ required: true }}
-                    queryOptions={{ queryKey: LBList(), queryFn: getLBList }}
+                    queryOptions={{ queryKey: lbList(), queryFn: getLBList }}
                     optionsMapper={(e) => e.map((e) => ({ label: e.name, value: e.id }))}
                   />
                 )}

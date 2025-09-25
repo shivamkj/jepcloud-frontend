@@ -65,7 +65,7 @@ export function servicesList(type: number, searchQuery: string) {
 }
 
 // ******* Load Balancer *******
-export function LBList() {
+export function lbList() {
   return ['lb', getProjectId()]
 }
 

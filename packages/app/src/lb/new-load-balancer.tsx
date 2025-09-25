@@ -4,11 +4,12 @@
 import { DomainList } from 'app/settings/domains/utils/query'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { getSelectDomain } from 'app/shared/query-func'
-import { selectDomain } from 'app/shared/query-keys'
+import { lbList, selectDomain } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
+import { queryClient } from 'core/react-query'
 import { post } from 'core/request'
 import { getProjectId, navigate } from 'core/routing'
 import { toast } from 'core/toast-manager'
@@ -36,6 +37,7 @@ export default function NewLoadBalancer() {
       projectId,
       cloud: project.cloud
     })
+    await queryClient.invalidateQueries({ queryKey: lbList() })
     navigate(routes.loadBalancers, { replace: true })
     toast.success('Load Balancer creation started', {
       description: 'It takes 5-10 for load balancer to provision, please wait till that time'
