@@ -42,17 +42,28 @@ export function findRoute(routes: RouteObject[], currentPath: string): RouteMatc
     if (route.matcher) {
       const result = route.matcher(currentPath)
       if (result) {
-        return { route, params: result.params as Record<string, string> }
+        var params = result.params as Record<string, any>
+        // Special parsing for project Id, to convert it from string to number
+        if (params.pid != null) {
+          const pid = parseInt(params.pid, 10)
+          if (isNaN(pid)) {
+            return { route: getNotFoundRoute(routes), params: {} }
+          }
+          params = { ...params, pid }
+        }
+        return { route, params: params }
       }
     }
   }
 
   // Fallback to catch-all route
-  const notFoundRoute = routes.find((route) => route.path === '*')
-  if (notFoundRoute != null) return { route: notFoundRoute, params: {} }
+  return { route: getNotFoundRoute(routes), params: {} }
+}
 
-  if (import.meta.env.DEV) {
-    throw new Error("No route found in findRoute, please ensure '*' route is set as catch all 404")
+function getNotFoundRoute(routes: RouteObject[]): RouteObject {
+  const notFoundRoute = routes.find((route) => route.path === '*')
+  if (notFoundRoute == null) {
+    throw new Error('Routing Error: route not found')
   }
-  throw new Error('Routing Error: route not found')
+  return notFoundRoute
 }

@@ -94,16 +94,6 @@ function updateRouter(state: any) {
   const currentPath = window.location.pathname
   let { params, route } = findRoute(allRoutes, currentPath)
 
-  if (params.pid != null) {
-    const pid = parseInt(params.pid, 10)
-    if (isNaN(pid)) {
-      // Change route to 404 if project Id is not a proper number
-      route = allRoutes.find((r) => r.path == '*')!
-      params = {}
-    }
-    params = { ...params, pid }
-  }
-
   setLocation({
     currentPath: currentPath,
     search: window.location.search,
