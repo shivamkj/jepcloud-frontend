@@ -9,7 +9,7 @@
     "date-fns": "^4.1.0",
     "icons": "workspace:^",
     "lucide-react": "^0.544.0",
-    "react-hook-form": "^7.62.0",
+    "react-hook-form": "^7.63.0",
     "react-router-dom": "^7.9.1",
     "ui": "workspace:^",
     "zod": "^4.1.8",
