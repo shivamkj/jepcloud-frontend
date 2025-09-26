@@ -19,7 +19,7 @@ import { Input } from 'ui/inputs/input'
 
 const lbData = s.object({
   name: s.string(),
-  domain: s.number()
+  subDomain: s.number()
 })
 
 export type LbData = InferType<typeof lbData>
@@ -32,8 +32,7 @@ export default function NewLoadBalancer() {
 
   async function handleSubmit(data: LbData) {
     await post<number>(`${apiUrl}/p/${getProjectId()}/lb`, {
-      name: data.name,
-      domain: data.domain,
+      ...data,
       projectId,
       cloud: project.cloud
     })
@@ -58,7 +57,7 @@ export default function NewLoadBalancer() {
 
           <AsyncSelect<LbData, DomainList[]>
             label="Select Domain"
-            name="domain"
+            name="subDomain"
             queryOptions={{ queryKey: selectDomain(), queryFn: getSelectDomain }}
             optionsMapper={(d) => d.map((d) => ({ value: d.id, label: d.name }))}
           />
