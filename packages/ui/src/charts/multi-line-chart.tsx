@@ -1,3 +1,7 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -11,7 +15,7 @@ import {
 } from 'chart.js'
 import { useRef } from 'react'
 import { Line } from 'react-chartjs-2'
-import { formatTimestamp } from './line-chart'
+import { formatTimestamp } from './utils'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler)
 
@@ -44,7 +48,7 @@ export function MultiLineChart({ series, height = 300, showLegend = true }: Mult
       borderColor: s.color,
       backgroundColor: s.fill ? `${s.color}20` : 'transparent',
       borderWidth: 2,
-      fill: s.fill || false,
+      fill: s.fill ?? false,
       tension: 0.4,
       pointRadius: 0,
       pointHoverRadius: 5,

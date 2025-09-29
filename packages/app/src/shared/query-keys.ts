@@ -68,6 +68,12 @@ export function servicesList(type: number, searchQuery: string) {
 export function lbList() {
   return ['lb', getProjectId()]
 }
+export function lbOne(id: number) {
+  return ['lb', getProjectId(), id]
+}
+export function lbMetrics(id: number, timeRange: string) {
+  return ['lb-metrics', id, timeRange]
+}
 
 // ******* Domains *******
 export function domainsList() {

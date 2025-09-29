@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { LbList } from 'app/lb/utils/query'
+import { LbList } from 'app/lb/utils/types'
 import { DomainList } from 'app/settings/domains/utils/query'
 import { proxyType } from 'app/shared/enums'
 import { getLBList, getSelectDomain } from 'app/shared/query-func'

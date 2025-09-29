@@ -1,3 +1,8 @@
+// Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
+// and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
+
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -11,6 +16,7 @@ import {
 } from 'chart.js'
 import { useRef } from 'react'
 import { Line } from 'react-chartjs-2'
+import { formatTimestamp } from './utils'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler)
 
@@ -123,13 +129,4 @@ export function LineChart({
       <Line ref={chartRef} data={chartData} options={options} />
     </div>
   )
-}
-
-export function formatTimestamp(timestamp: number) {
-  const date = new Date(timestamp)
-  return date.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  })
 }

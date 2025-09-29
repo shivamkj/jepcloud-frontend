@@ -4,7 +4,7 @@
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 
 import { mockEvents } from 'app/events/utils/query'
-import { LbList } from 'app/lb/utils/query'
+import { LbList } from 'app/lb/utils/types'
 import { Project } from 'app/projects/components/utils'
 import { Instance } from 'app/service/instance-selector'
 import { DomainList } from 'app/settings/domains/utils/query'
