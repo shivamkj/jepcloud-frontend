@@ -42,7 +42,7 @@ export function findRoute(routes: RouteObject[], currentPath: string): RouteMatc
     if (route.matcher) {
       const result = route.matcher(currentPath)
       if (result) {
-        var params = result.params as Record<string, any>
+        let params = result.params as Record<string, any>
         // Special parsing for project Id, to convert it from string to number
         if (params.pid != null) {
           const pid = parseInt(params.pid, 10)

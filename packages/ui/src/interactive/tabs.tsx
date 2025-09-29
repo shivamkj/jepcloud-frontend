@@ -5,6 +5,7 @@ import { createContext, useState } from 'react'
 import { clsx, clsxJoin, getContext } from 'ui/utils'
 
 export type TabValue = string | number
+export type ValueChangeCallback = React.Dispatch<React.SetStateAction<TabValue>>
 
 interface TabsContextData {
   activeTab: TabValue
@@ -15,7 +16,7 @@ const TabsContext = createContext<TabsContextData | null>(null)
 
 interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: TabValue
-  onValueChange?: React.Dispatch<React.SetStateAction<TabValue>>
+  onValueChange?: ValueChangeCallback
   defaultValue?: TabValue
   children: React.ReactNode
 }

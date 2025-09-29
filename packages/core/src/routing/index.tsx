@@ -92,7 +92,7 @@ function triggerUpdateRouter(state: any) {
 function updateRouter(state: any) {
   const { setLocation, allRoutes } = useRouterStore!.getState()
   const currentPath = window.location.pathname
-  let { params, route } = findRoute(allRoutes, currentPath)
+  const { params, route } = findRoute(allRoutes, currentPath)
 
   setLocation({
     currentPath: currentPath,

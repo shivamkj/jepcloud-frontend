@@ -15,7 +15,7 @@ import { RrPlus } from 'icons/rr/fi-rr-plus'
 import { useState } from 'react'
 import { Button } from 'ui/basic/button'
 import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
-import { Tabs, TabsContent, TabsList, TabsTrigger, TabValue } from 'ui/interactive/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger, ValueChangeCallback } from 'ui/interactive/tabs'
 
 export default function LoadBalancers() {
   const [selectedLb, setSelectedLb] = useState(0)
@@ -41,9 +41,7 @@ export default function LoadBalancers() {
         result={query}
         render={(loadBalancers) => {
           return (
-            <Tabs
-              defaultValue={selectedLb}
-              onValueChange={setSelectedLb as React.Dispatch<React.SetStateAction<TabValue>>}>
+            <Tabs defaultValue={selectedLb} onValueChange={setSelectedLb as ValueChangeCallback}>
               <TabsList className="mb-4 grid grid-cols-4">
                 {loadBalancers.map((lb, index) => (
                   <TabsTrigger key={index} value={index}>

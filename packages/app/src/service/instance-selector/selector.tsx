@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { CardDescription, CardTitle } from 'ui/basic/card'
 import { Label } from 'ui/inputs/label'
 import { Switch } from 'ui/inputs/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'ui/interactive/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger, ValueChangeCallback } from 'ui/interactive/tabs'
 import { Separator } from 'ui/utils/separator'
 import { instanceCategories } from '.'
 import { SelectedInstance } from '../utils/create-service'
@@ -57,7 +57,7 @@ export function InstanceSelectorBase({ instanceType, setInstanceType, ...params 
       <div className="p-6">
         {!advancedMode ? (
           <div className="space-y-4">
-            <Tabs defaultValue={selectedCategory} onValueChange={setSelectedCategory}>
+            <Tabs defaultValue={selectedCategory} onValueChange={setSelectedCategory as ValueChangeCallback}>
               <TabsList className="mb-4 grid grid-cols-4">
                 {instanceCategories.map((category) => (
                   <TabsTrigger key={category.id} value={category.id}>
