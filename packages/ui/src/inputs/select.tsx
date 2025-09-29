@@ -74,11 +74,13 @@ export function Select<T>({ name, options, deps = [], rules, ...props }: FormSel
   )
 }
 
+export type onChangeCallback = (e: SelectValue) => void
+
 interface SelectRawProps extends BaseSelectProps {
   name?: string
   inputRef?: React.RefObject<HTMLInputElement>
   options: SelectOption[]
-  onChange?: (e: SelectValue) => void
+  onChange?: onChangeCallback
 }
 
 export function SelectRaw({ name, onChange, ...props }: SelectRawProps) {

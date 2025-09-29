@@ -22,7 +22,6 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, T
 
 interface ChartProps {
   data: { timestamp: number; value: number }[]
-  title?: string
   color?: string
   height?: number
   yAxisLabel?: string

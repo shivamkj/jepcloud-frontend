@@ -63,6 +63,12 @@ export function services() {
 export function servicesList(type: number, searchQuery: string) {
   return ['services', getProjectId(), type, searchQuery]
 }
+export function servicesMetrics() {
+  return ['metrics', getProjectId()]
+}
+export function servicesMetricsHistory(timeRange: string) {
+  return ['historical-metrics', getProjectId(), timeRange]
+}
 
 // ******* Load Balancer *******
 export function lbList() {
