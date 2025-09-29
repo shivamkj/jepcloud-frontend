@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { proxyType, serviceLanguage } from 'app/shared/enums'
+import { serviceLanguage } from 'app/shared/enums'
 import { SelectOption } from 'ui/inputs/select'
 
 export const langOptions = [
@@ -22,8 +22,3 @@ export const langOptions = [
     value: serviceLanguage.GoLang
   }
 ] as SelectOption[]
-
-export const proxyOptions = [
-  { label: 'Load Balancer', value: proxyType.loadBalancer },
-  { label: 'Same host nginx', value: proxyType.host }
-]

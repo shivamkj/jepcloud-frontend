@@ -8,11 +8,6 @@ export const serviceLanguage = {
   GoLang: 3
 }
 
-export const proxyType = {
-  loadBalancer: 1,
-  host: 2
-}
-
 export const appSource = {
   git: 1,
   container: 2

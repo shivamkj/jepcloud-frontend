@@ -2,7 +2,6 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { envInput } from 'app/env-vars/env-input/schema'
-import { proxyType } from 'app/shared/enums'
 import { InferType, s } from 'core/form'
 
 const selectedInstance = s.object({
@@ -14,7 +13,6 @@ export type SelectedInstance = InferType<typeof selectedInstance>
 
 const networkDetails = s.object({
   isPublic: s.boolean(),
-  proxy: s.enum([proxyType.loadBalancer, proxyType.host]),
   loadBalancer: s.number(),
   domain: s.string(),
   subDomain: s.string(),
