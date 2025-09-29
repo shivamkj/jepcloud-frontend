@@ -104,6 +104,7 @@ if (isProduction) {
           if (module.includes('react-hook-form')) return 'form'
           if (module.includes('@floating-ui') || module.includes('tabbable')) return 'popover'
           if (module.includes('sentry')) return 'err-obs'
+          if (module.includes('chart.js') || module.includes('chartjs')) return 'charts'
           if (module.startsWith('react') || module.startsWith('scheduler')) return 'react'
 
           return 'vendors' // All other dependencies
