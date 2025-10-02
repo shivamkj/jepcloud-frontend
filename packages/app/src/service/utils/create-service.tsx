@@ -28,7 +28,7 @@ export const serviceDetail = s.object({
     name: s.string(),
     prod: s.boolean().optional()
   }),
-  instance: selectedInstance,
+  instanceType: selectedInstance,
   source: s.enum([1, 2]),
   // git repo details
   lang: s.string(),

@@ -47,7 +47,7 @@ export default function NewBackendPage() {
       source: parseInt(data.source as any as string),
       envName: data.env.name,
       env: data.env.id,
-      instance: data.instance.name,
+      instanceType: data.instanceType.name,
       cloud: getProjectDetails().cloud
     }
     await post<number>(`${apiUrl}/p/${getProjectId()}/app`, reqBody)
@@ -183,14 +183,14 @@ function InstanceSelector() {
   const {
     field: { onChange, value }
   } = useController({
-    name: 'instance',
+    name: 'instanceType',
     control: ctx.hooks.control,
     rules: ctx.schema.shape.instance
   })
 
   return (
     <SectionCard title="Instance Size">
-      <InputError<Service> name="instance" />
+      <InputError<Service> name="instanceType" />
       <InstanceSelectorBase
         cloud={project.cloud}
         region={project.region}
