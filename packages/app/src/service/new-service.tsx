@@ -48,6 +48,8 @@ export default function NewBackendPage() {
       envName: data.env.name,
       env: data.env.id,
       instanceType: data.instanceType.name,
+      image: data.image.trim() + ':' + data.tag.trim(),
+      tag: undefined,
       cloud: getProjectDetails().cloud
     }
     await post<number>(`${apiUrl}/p/${getProjectId()}/app`, reqBody)
