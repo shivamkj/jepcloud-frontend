@@ -16,7 +16,6 @@ function generateMockData(hours: number) {
 }
 
 const mockLbInfo: LBInfo = {
-  id: 134,
   name: 'production-alb',
   arn: 'arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/production-alb/1234567890123456',
   dnsName: 'production-alb-1234567890.us-east-1.elb.amazonaws.com',

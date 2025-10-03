@@ -16,11 +16,12 @@ import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive
 import { LBInfo } from './types'
 
 interface LbHeaderProps {
+  id: number
   data: LBInfo
 }
 
-export function LbHeader({ data }: LbHeaderProps) {
-  async function deleteLb(id: number) {
+export function LbHeader({ data, id }: LbHeaderProps) {
+  async function deleteLb() {
     await deletes(`${apiUrl}/p/${getProjectId()}/lb/${id}`)
     await queryClient.invalidateQueries({ queryKey: lbList() })
     toast.success('Load Balancer deletion has started')
@@ -68,7 +69,7 @@ export function LbHeader({ data }: LbHeaderProps) {
                 label="Delete"
                 className="text-red-600"
                 icon={<Trash2 className="mr-2 size-4" />}
-                onClick={() => confirmDelete(() => deleteLb(data.id), 'Load Balancer')}
+                onClick={() => confirmDelete(() => deleteLb(), 'Load Balancer')}
               />
             </MenuContent>
           </DropdownMenu>

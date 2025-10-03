@@ -23,7 +23,6 @@ export interface LBMetrics {
 }
 
 export interface LBInfo {
-  id: number
   name: string
   arn: string
   dnsName: string

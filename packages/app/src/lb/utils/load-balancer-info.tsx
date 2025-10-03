@@ -37,7 +37,7 @@ export function LoadBalancerInfo({ id }: { id: number }) {
       render={(lbInfo) => {
         return (
           <>
-            <LbHeader data={lbInfo} />
+            <LbHeader id={id} data={lbInfo} />
 
             <div className="flex flex-row items-center justify-between gap-4">
               <h2 className="text-lg font-semibold text-gray-900">Metrics Overview</h2>
