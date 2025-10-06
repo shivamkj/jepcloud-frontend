@@ -1,10 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
+import { LogViewer } from 'app/monitering/log-viewer'
+import { apiUrl } from 'app/shared/helpers'
+import { getProjectId, useParams } from 'core/routing'
+
 export default function Logs() {
-  return (
-    <div className="m-3 flex items-center justify-between">
-      <h1>Logs</h1>
-    </div>
-  )
+  const params = useParams<{ id: string }>()
+  return <LogViewer endpoint={apiUrl + `/p/${getProjectId()}/app/logs/${params.id}`} />
 }
