@@ -3,7 +3,9 @@
 
 import logoSvg from '@assets/logo.svg'
 import { DarkModeToggle } from 'core/components/dark-mode'
+import { Link } from 'core/routing/components'
 import { Button } from 'ui/basic/button'
+import { routes } from './route-paths'
 
 interface Props {
   useLogout: () => { logOut: () => Promise<void>; isPending: boolean }
@@ -13,7 +15,7 @@ export function Header({ useLogout }: Props) {
   const { logOut, isPending } = useLogout()
 
   return (
-    <header className="relative inset-x-0 top-0 shadow-md">
+    <Link to={routes.listProjects} className="relative inset-x-0 top-0 shadow-md">
       <div className="container mx-auto flex items-center p-4">
         <div className="flex items-center gap-x-2">
           <img src={logoSvg} alt="Logo" className="size-10" />
@@ -27,6 +29,6 @@ export function Header({ useLogout }: Props) {
           Sign Out
         </Button>
       </div>
-    </header>
+    </Link>
   )
 }
