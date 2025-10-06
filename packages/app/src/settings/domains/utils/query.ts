@@ -26,7 +26,7 @@ export async function createDomain(domain: DomainData) {
 }
 
 export async function deleteDomain(id: number) {
-  await deletes(`${apiUrl}/p/${getProjectId()}/domain/sub/${id}`)
+  await deletes(`${apiUrl}/p/${getProjectId()}/domain/${id}`)
   await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Domain deleted successfully', { id: id.toString() })
 }
@@ -39,7 +39,7 @@ export async function createSubDomain(domainId: string, subdomain: SubDomainData
 }
 
 export async function deleteSubDomain(id: number) {
-  await deletes(`${apiUrl}/p/${getProjectId()}/domain/${id}`)
+  await deletes(`${apiUrl}/p/${getProjectId()}/domain/sub/${id}`)
   await queryClient.invalidateQueries({ queryKey: domainsList() })
   toast.success('Domain deleted successfully', { id: id.toString() })
 }

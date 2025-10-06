@@ -6,7 +6,7 @@ import { formatDistanceToNow } from 'core/lib'
 import { Calendar, Clock, RefreshCw, Shield } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { Button } from 'ui/basic/button'
-import { deleteDomain } from './query'
+import { deleteSubDomain } from './query'
 import { Subdomain } from './types'
 
 interface Props {
@@ -24,7 +24,7 @@ export function SubdomainCard({ subdomain, expandedSubdomain, toggleExpand }: Pr
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => confirmDelete(() => deleteDomain(subdomain.id), 'SubDomain')}>
+            onClick={() => confirmDelete(() => deleteSubDomain(subdomain.id), 'SubDomain')}>
             <RrTrash className="size-4" />
           </Button>
           <span className="text-sm text-gray-800"> View Details</span>
