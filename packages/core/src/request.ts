@@ -3,7 +3,7 @@
 
 import { InternalError } from './utils'
 
-const defaultTimeout = 30 * 1000 // 30 sec (in ms)
+const defaultTimeout = 60 * 1000 // 60 sec (in ms)
 
 export type RequestInterceptor = (request: RequestConfig) => RequestConfig | Promise<RequestConfig>
 export type ResponseInterceptor = <T>(response: HttpResponse<T>) => HttpResponse<T> | Promise<HttpResponse<T>>
