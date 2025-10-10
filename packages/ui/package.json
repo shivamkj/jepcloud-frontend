@@ -9,6 +9,6 @@
     "clsx": "^2.1.1",
     "icons": "workspace:^",
     "react-chartjs-2": "^5.3.0",
-    "react-hook-form": "^7.63.0"
+    "react-hook-form": "^7.64.0"
   }
 }

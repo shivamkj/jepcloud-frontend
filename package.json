@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@cspell/eslint-plugin": "^9.2.1",
-    "@eslint/js": "^9.36.0",
+    "@eslint/js": "^9.37.0",
     "@sentry/vite-plugin": "^4.3.0",
     "@types/estree": "^1.0.7",
     "@types/node": "^24.5.2",
@@ -32,7 +32,7 @@
     "autoprefixer": "^10.4.21",
     "cssnano": "^7.1.1",
     "esbuild": "^0.25.10",
-    "eslint": "^9.36.0",
+    "eslint": "^9.37.0",
     "eslint-plugin-check-file": "^3.3.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.23",
@@ -54,7 +54,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.44.1",
     "unplugin-tailwindcss-mangle": "^4.0.2",
-    "vite": "^7.1.7"
+    "vite": "^7.1.9"
   },
   "browserslist": {
     "production": [
