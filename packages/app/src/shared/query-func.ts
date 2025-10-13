@@ -16,17 +16,16 @@ import { mockTeams, mockUsers } from 'app/settings/teams/utils/mock-data'
 import { TeamListing, User } from 'app/settings/teams/utils/query'
 import { QueryFunctionContext } from 'core/react-query'
 import { get } from 'core/request'
-import { getProjectId } from 'core/routing'
 import { wait } from 'core/utils'
 import { CloudRegion } from './data/providers'
 import { apiUrl } from './helpers'
 
 // ******* Environments *******
-export function getEnvList(_: QueryFunctionContext) {
-  return get<EnvListing[]>(`${apiUrl}/p/${getProjectId()}/env`)
+export function getEnvList({ queryKey }: QueryFunctionContext) {
+  return get<EnvListing[]>(`${apiUrl}/p/${queryKey[0]}/env`)
 }
 export function getEnvDetails({ queryKey }: QueryFunctionContext) {
-  return get<EnvListing>(`${apiUrl}/p/${getProjectId()}/env/${queryKey[1]}`)
+  return get<EnvListing>(`${apiUrl}/p/${queryKey[0]}/env/${queryKey[2]}`)
 }
 
 // ******* Users & Teams *******
@@ -52,45 +51,45 @@ export async function getRegions({ queryKey }: QueryFunctionContext) {
 
 // ******* Cloud Instances *******
 export async function getInstanceList({ queryKey }: QueryFunctionContext): Promise<Instance[]> {
-  return get<Instance[]>(`${apiUrl}/p/${getProjectId()}/cloud/instances/${queryKey[1]}/${queryKey[2]}/${queryKey[3]}`)
+  return get<Instance[]>(`${apiUrl}/m/cloud/instances/${queryKey[1]}/${queryKey[2]}/${queryKey[3]}`)
 }
 export async function getInstanceListAdv({ queryKey }: QueryFunctionContext): Promise<Instance[] | null> {
   const searchQuery = queryKey[3] as string | undefined
   if (searchQuery == undefined || searchQuery == '' || searchQuery.length < 2) {
     return []
   }
-  const url = `${apiUrl}/p/${getProjectId()}/cloud/s-instances/${queryKey[1]}/${queryKey[2]}/${searchQuery}`
+  const url = `${apiUrl}/m/cloud/s-instances/${queryKey[1]}/${queryKey[2]}/${searchQuery}`
   return get<Instance[] | null>(url)
 }
 
 // ******* External Connections: Container Registry, Git Accounts *******
-export function getRegistryList(_: QueryFunctionContext) {
-  return get<RegistryListing[]>(`${apiUrl}/p/${getProjectId()}/cr`)
+export function getRegistryList({ queryKey }: QueryFunctionContext) {
+  return get<RegistryListing[]>(`${apiUrl}/p/${queryKey[0]}/cr`)
 }
 export function getRegistry({ queryKey }: QueryFunctionContext) {
-  return get<RegistryDetails>(`${apiUrl}/p/${getProjectId()}/cr/${queryKey[1]}`)
+  return get<RegistryDetails>(`${apiUrl}/p/${queryKey[0]}/cr/${queryKey[2]}`)
 }
-export function getGitAccountList(_: QueryFunctionContext) {
-  return get<GitAccountsList[]>(`${apiUrl}/p/${getProjectId()}/git/accounts`)
+export function getGitAccountList({ queryKey }: QueryFunctionContext) {
+  return get<GitAccountsList[]>(`${apiUrl}/p/${queryKey[0]}/git/accounts`)
 }
 
 // ******* Services *******
 export { getServicesList } from '../service/utils/query'
 
 // ******* Load Balancer *******
-export function getLBList(_: QueryFunctionContext) {
-  return get<LbList[]>(`${apiUrl}/p/${getProjectId()}/lb`)
+export function getLBList({ queryKey }: QueryFunctionContext) {
+  return get<LbList[]>(`${apiUrl}/p/${queryKey[0]}/lb`)
 }
 
 // ******* Domains *******
-export function getDomainsList(_: QueryFunctionContext) {
-  return get<DomainListing[]>(`${apiUrl}/p/${getProjectId()}/domain`)
+export function getDomainsList({ queryKey }: QueryFunctionContext) {
+  return get<DomainListing[]>(`${apiUrl}/p/${queryKey[0]}/domain`)
 }
 export function getDomainDetails({ queryKey }: QueryFunctionContext) {
-  return get<DomainDetails>(`${apiUrl}/p/${getProjectId()}/domain/${queryKey[3]}`)
+  return get<DomainDetails>(`${apiUrl}/p/${queryKey[0]}/domain/${queryKey[2]}`)
 }
-export function getSelectDomain(_: QueryFunctionContext) {
-  return get<DomainList[]>(`${apiUrl}/p/${getProjectId()}/domain/select`)
+export function getSelectDomain({ queryKey }: QueryFunctionContext) {
+  return get<DomainList[]>(`${apiUrl}/p/${queryKey[0]}/domain/select`)
 }
 
 // ******* Events *******

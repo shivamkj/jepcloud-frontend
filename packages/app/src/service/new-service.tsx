@@ -9,7 +9,7 @@ import { RegistryListing } from 'app/settings/registry/utils/schema'
 import { appSource } from 'app/shared/enums'
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { getEnvList, getGitAccountList, getRegistryList } from 'app/shared/query-func'
-import { envList, gitAccountList, registryList, services } from 'app/shared/query-keys'
+import { allServices, envList, gitAccountList, registryList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { getFormContext, useForm } from 'core/form'
@@ -54,7 +54,7 @@ export default function NewBackendPage() {
     }
     await post<number>(`${apiUrl}/p/${getProjectId()}/app`, reqBody)
     toast.success('Service created successfully')
-    await queryClient.invalidateQueries({ queryKey: services() })
+    await queryClient.invalidateQueries({ queryKey: allServices() })
     navigate(routes.servicesList)
   }
 

@@ -28,7 +28,7 @@ const mockLbInfo: LBInfo = {
 
 export async function getLbMetrics({ queryKey }: QueryFunctionContext): Promise<LBMetrics> {
   await wait(100)
-  const hours = parseInt(queryKey[1] as string)
+  const hours = parseInt(queryKey[3] as string)
   return {
     requestCountNum: 15420,
     responseTimeNum: 245,

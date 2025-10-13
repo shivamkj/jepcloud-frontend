@@ -6,7 +6,7 @@ import { routes } from 'app/shared/route-paths'
 import { InferType, s } from 'core/form'
 import { QueryFunctionContext } from 'core/react-query'
 import { get } from 'core/request'
-import { getProjectId, navigate } from 'core/routing'
+import { navigate } from 'core/routing'
 import { InternalError } from 'core/utils'
 import { ConfigureCluster } from '../configure-project'
 
@@ -53,10 +53,10 @@ export function getCloudCred(cloud: number, params: ConfigureCluster): any {
   throw new Error('unknown cloud')
 }
 
-export async function getProject(_: QueryFunctionContext) {
+export async function getProject({ queryKey }: QueryFunctionContext) {
   try {
     // don't return get() response directly, as catch block won't be called and error handling will not work
-    const response = await get<ProjectDetails>(`${apiUrl}/p/${getProjectId()}/project/one`)
+    const response = await get<ProjectDetails>(`${apiUrl}/p/${queryKey[1] as string}/project/one`)
     return response
   } catch (error) {
     // If project is not found, navigate user to all projects list page
