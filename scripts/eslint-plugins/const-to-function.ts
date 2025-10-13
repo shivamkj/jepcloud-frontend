@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import type { Rule } from 'eslint'
-import { ArrowFunctionExpression, FunctionExpression } from 'estree'
+import { ArrowFunctionExpression, Comment, FunctionExpression } from 'estree'
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -18,6 +18,7 @@ const rule: Rule.RuleModule = {
     return {
       VariableDeclaration(node) {
         if (node.kind !== 'const') return
+        if (context.sourceCode.getAllComments().some(checkIgnored)) return
 
         for (const declaration of node.declarations) {
           if (
@@ -53,6 +54,10 @@ const rule: Rule.RuleModule = {
       }
     }
   }
+}
+
+function checkIgnored(comment: Comment) {
+  return comment.value.includes('eslint-disable') && comment.value.includes('func-style')
 }
 
 export default {

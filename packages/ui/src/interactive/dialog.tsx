@@ -67,7 +67,9 @@ export function DialogTrigger({ children, asChild = false, ...props }: DialogTri
   )
 }
 
-interface DialogContentProps extends React.ComponentProps<'div'> {
+interface DialogContentProps {
+  children: React.ReactNode
+  className?: string
   center?: boolean
 }
 
