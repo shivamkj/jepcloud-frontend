@@ -24,6 +24,11 @@ export interface ServiceListView extends ServiceListing {
   statusName: string
 }
 
+export interface ServiceDetails {
+  name: string
+  instanceIds: number[]
+}
+
 export async function getServicesList({ queryKey }: QueryFunctionContext): Promise<ServiceListView[]> {
   // const activeCategory = ctx.queryKey[1] as number
   // const searchQuery = ctx.queryKey[2] as string
@@ -34,6 +39,11 @@ export async function getServicesList({ queryKey }: QueryFunctionContext): Promi
     const { color, name } = getStatusColor(s.status)
     return { ...s, label, icon, statusColor: color, statusName: name }
   })
+}
+
+export async function getServiceDetails({ queryKey }: QueryFunctionContext): Promise<ServiceDetails> {
+  const url = `${apiUrl}/p/${queryKey[0] as string}/app/details/${queryKey[2] as string}`
+  return get<ServiceDetails>(url)
 }
 
 export async function deleteApplication(appId: string) {

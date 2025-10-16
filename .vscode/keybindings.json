@@ -1,5 +1,5 @@
 // Note: Keybindings are not project specific, so add below in default shortcut preferences
-// Place your key bindings in this file to override the defaults
+// In Command Palette, search for "keyboard shortcut json" and paste there
 [
   {
     "key": "ctrl+c",

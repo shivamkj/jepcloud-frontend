@@ -2,13 +2,16 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { ApplicationLayout } from 'app/shared/application-layout'
+import { serviceDetails } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
+import { RenderQueryPage, useQuery } from 'core/react-query'
 import { useParams } from 'core/routing'
 import { Navigate } from 'core/routing/components'
 import { RrRestock } from 'icons/rr/fi-rr-restock'
 import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
 import { RrWorld } from 'icons/rr/fi-rr-world'
 import { ReactNode } from 'react'
+import { getServiceDetails } from './utils/query'
 
 export function ServiceWrapper({ children }: { children?: ReactNode }) {
   const { id } = useParams<{ id: string | undefined }>()
@@ -22,9 +25,16 @@ export function ServiceWrapper({ children }: { children?: ReactNode }) {
     { name: 'Settings', icon: <RrTeamCheck />, id: routes.toServiceSettings(id) }
   ]
 
+  const query = useQuery({ queryKey: serviceDetails(id), queryFn: getServiceDetails })
+
   return (
-    <ApplicationLayout menuList={serviceMenu} backLink={routes.servicesList}>
-      {children}
-    </ApplicationLayout>
+    <RenderQueryPage
+      result={query}
+      render={(_) => (
+        <ApplicationLayout menuList={serviceMenu} backLink={routes.servicesList}>
+          {children}
+        </ApplicationLayout>
+      )}
+    />
   )
 }

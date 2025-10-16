@@ -8,10 +8,6 @@
       "type": "process",
       "command": "node",
       "args": ["scripts/transform.ts", "${file}"],
-      "presentation": {
-        "showReuseMessage": false,
-        "echo": false
-      },
       "problemMatcher": []
     }
   ]
