@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite -- 5187 app/src/index.tsx",
+    "dev": "vite -- 5187 packages/app/src/index.tsx",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",
     "lint": "bash ./scripts/lint.sh --fix",
