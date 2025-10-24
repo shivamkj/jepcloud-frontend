@@ -43,7 +43,7 @@ function getOutdatedPackages(): OutdatedData {
 
 async function main() {
   const outdatedData = getOutdatedPackages()
-  const packagesToUpdate: string[] = []
+  const packagesToUpdate: { name: string; version: string }[] = []
   const updateAfterDate = new Date(Date.now() - updateAfterDays * 24 * 60 * 60 * 1000)
   console.log(`Will Update package released after ${updateAfterDate.toISOString()}`)
 
@@ -58,7 +58,7 @@ async function main() {
 
     const releaseDateFormatted = releaseDate!.toISOString().split('T')[0]
     if (releaseDate && releaseDate < updateAfterDate) {
-      packagesToUpdate.push(packageName)
+      packagesToUpdate.push({ name: packageName, version: packageInfo.latest })
       console.log(`${packageName}: ${packageInfo.current} -> ${packageInfo.latest} (released: ${releaseDateFormatted})`)
     } else {
       console.log(
@@ -69,11 +69,12 @@ async function main() {
     await setTimeout(500) // Add delay to be respectful to npm API
   }
 
+  console.log(`\nUpdating ${packagesToUpdate.length} packages...`)
+  console.log(`Ignoring ${Object.keys(outdatedData).length - packagesToUpdate.length - ignoreUpdates.size} packages...`)
   if (packagesToUpdate.length > 0) {
-    console.log(`\nUpdating ${packagesToUpdate.length} packages...`)
-    const updateList = packagesToUpdate.join(' ')
+    const updateList = packagesToUpdate.map((p) => `${p.name}@${p.version}`).join(' ')
     console.log(`Updating packages: ${updateList}`)
-    execSync(`pnpm update --latest --recursive ${updateList}`, { stdio: 'inherit' })
+    execSync(`pnpm update --recursive ${updateList}`, { stdio: 'inherit' })
   } else {
     console.log('No packages to update')
   }
