@@ -5,7 +5,7 @@ import { getDomainDetails } from 'app/shared/query-func'
 import { domainDetails } from 'app/shared/query-keys'
 import { InferType, s, useForm } from 'core/form'
 import { Form } from 'core/form/components'
-import { RenderQueryPage, useQuery } from 'core/react-query'
+import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { useParams } from 'core/routing'
 import { Earth } from 'icons/lucide-react'
 import { useState } from 'react'
@@ -36,6 +36,7 @@ export default function NewSubDomainForm() {
     try {
       setLoading(true)
       await createSubDomain(id, data)
+      await queryClient.invalidateQueries({ queryKey: domainDetails(id) })
     } finally {
       setLoading(false)
     }
