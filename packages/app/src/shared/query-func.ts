@@ -74,7 +74,7 @@ export function getGitAccountList({ queryKey }: QueryFunctionContext) {
 }
 
 // ******* Services *******
-export { getServicesList } from '../service/utils/query'
+export { getServicesList } from '../base-services/utils/query'
 
 // ******* Load Balancer *******
 export function getLBList({ queryKey }: QueryFunctionContext) {
