@@ -1,0 +1,10 @@
+28K   dist/assets/v/qr-code-HT9uTPmO.js
+76K   dist/assets/v/err-obs-W3HzhBsZ.js
+48K   dist/assets/v/others-KrqBC-I1.js
+164K  dist/assets/v/charts-B7Le4qkw.js
+8.0K  dist/assets/v/env-DYyCEfIh.js
+52K   dist/assets/v/popover-Dm9bIknV.js
+48K   dist/assets/v/fetch-KLZwSW4p.js
+32K   dist/assets/v/form-BcQg-dfz.js
+192K  dist/assets/v/react-CKnDN4fr.js
+648K  total

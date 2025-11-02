@@ -57,7 +57,7 @@ if (!isProduction) {
 
 if (isProduction) {
   const plugins = [
-    utwm({ classGenerator: { classPrefix: '' } }),
+    utwm({ generator: { classPrefix: '' } }),
     visualizer({ template: 'treemap', open: true, filename: './node_modules/.tmp/stats.html' })
   ]
 
@@ -92,7 +92,7 @@ if (isProduction) {
             if (!id.startsWith(pkgDir)) return null
 
             const packageName = id.substring(pkgDir.length + 1, id.indexOf('/', pkgDir.length + 1))
-            if (packageName == 'external-lib') return null
+            if (packageName == 'external-lib') return `v/${id.split('/').pop().replace('.js', '')}`
             return packageName
           }
 
@@ -100,14 +100,14 @@ if (isProduction) {
             ? id.split('.pnpm/')[1].split('/')[0]
             : id.split('node_modules/')[1].split('/')[0]
 
-          if (module.includes('@tanstack')) return 'fetch'
-          if (module.includes('react-hook-form')) return 'form'
-          if (module.includes('@floating-ui') || module.includes('tabbable')) return 'popover'
-          if (module.includes('sentry')) return 'err-obs'
-          if (module.includes('chart.js') || module.includes('chartjs')) return 'charts'
-          if (module.startsWith('react') || module.startsWith('scheduler')) return 'react'
+          if (module.includes('@tanstack')) return 'v/fetch'
+          if (module.includes('react-hook-form')) return 'v/form'
+          if (module.includes('@floating-ui') || module.includes('tabbable')) return 'v/popover'
+          if (module.includes('sentry')) return 'v/err-obs'
+          if (module.includes('chart.js') || module.includes('chartjs')) return 'v/charts'
+          if (module.startsWith('react') || module.startsWith('scheduler')) return 'v/react'
 
-          return 'vendors' // All other dependencies
+          return 'v/others' // All other dependencies
         }
       }
     }

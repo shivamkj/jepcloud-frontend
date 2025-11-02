@@ -23,5 +23,8 @@ NODE_ENV=production npx vite build --mode "$MODE" -- packages/app/src/index.tsx
 
 node --experimental-transform-types scripts/post-build.ts
 
-echo "Bundle Size (By Files):"
+echo -e '\n\n\nBundle Size (By Files):'
 echo "`find dist/ -type f ! -name \"*.map\" -print0 | du -ch --files0-from=-`"
+
+# Save vendors packages bundle size
+find dist/assets/v/ -type f ! -name "*.map" -print0 | du -ch --files0-from=- | column -t > scripts/vendors-pkg-bundle-size.txt
