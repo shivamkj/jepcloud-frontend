@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Github } from 'icons/custom/brands/github'
+import { Git } from 'icons/custom/git'
 import { Container } from 'icons/lucide-react'
 import { clsx } from 'ui/utils'
 
@@ -22,7 +22,7 @@ export function SourceBadge({ source, repository, containerImage, branch }: Sour
           'flex items-center gap-1.5 rounded-md px-2.5 py-1',
           isGithub ? 'bg-gray-100 text-gray-700' : 'bg-primary-50 text-primary-700'
         )}>
-        {isGithub ? <Github className="size-4" /> : <Container className="size-4" />}
+        {isGithub ? <Git className="size-4 text-primary-600" /> : <Container className="size-4" />}
         <span className="font-medium">{isGithub ? 'GitHub' : 'Container Registry'}</span>
       </div>
       <span className="text-gray-600">{isGithub ? repository : containerImage}</span>
