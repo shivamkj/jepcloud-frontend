@@ -42,7 +42,7 @@ export function describeError(error: unknown): ErrorMessage {
   }
 
   console.error('Unexpected Error', error)
-  return { message: 'Sorry! Unexpected error occured', description: ' Please try again later.' }
+  return { message: 'Sorry! Unexpected error occurred', description: ' Please try again later.' }
 }
 
 function capitalize(str: string) {
