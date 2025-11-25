@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authUrl } from 'auth/utils/helpers'
-import { post } from 'core/request'
-import { wait } from 'core/utils'
+import { post } from 'fe/core/request'
+import { wait } from 'fe/core/utils'
 
 export interface SendOtpResponse {
   code: string

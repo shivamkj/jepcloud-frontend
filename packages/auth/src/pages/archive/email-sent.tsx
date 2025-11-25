@@ -2,14 +2,14 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { Shell } from 'auth/components/shell'
-import { navigate } from 'core/routing'
-import { toast } from 'core/toast-manager'
-import { describeError } from 'core/utils'
-import { RrArrowSmallLeft } from 'icons/rr/fi-rr-arrow-small-left'
-import { RrEnvelope } from 'icons/rr/fi-rr-envelope'
+import { navigate } from 'fe/core/routing'
+import { toast } from 'fe/core/toast-manager'
+import { describeError } from 'fe/core/utils'
+import { RrArrowSmallLeft } from 'fe/icons/rr/fi-rr-arrow-small-left'
+import { RrEnvelope } from 'fe/icons/rr/fi-rr-envelope'
+import { Button } from 'fe/ui/basic/button'
+import { AlertDanger, AlertSuccess } from 'fe/ui/notify/alert'
 import { useEffect, useState } from 'react'
-import { Button } from 'ui/basic/button'
-import { AlertDanger, AlertSuccess } from 'ui/notify/alert'
 // import { startEmailLogin, startEmailSignup } from '../../utils/helpers'
 
 const resendAfter = 20 // in seconds
@@ -55,8 +55,8 @@ export default function AuthEmailSent() {
         </Button>
       </div>
 
-      <div className="rounded-full bg-primary-50 p-4 dark:bg-primary-900/20">
-        <RrEnvelope className="size-10 text-primary-600 dark:text-primary-400" />
+      <div className="bg-primary-50 dark:bg-primary-900/20 rounded-full p-4">
+        <RrEnvelope className="text-primary-600 dark:text-primary-400 size-10" />
       </div>
 
       <div className="space-y-2">

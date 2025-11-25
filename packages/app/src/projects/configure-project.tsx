@@ -6,15 +6,15 @@ import { apiUrl } from 'app/shared/helpers'
 import { getRegions } from 'app/shared/query-func'
 import { regions } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { AsyncSelect } from 'core/components/async-select'
-import { InferType, s, useForm } from 'core/form'
-import { Form, SubmitButton } from 'core/form/components'
-import { post } from 'core/request'
-import { useLocation } from 'core/routing'
-import { Navigate } from 'core/routing/components'
-import { toast } from 'core/toast-manager'
-import { UseFormReturn, useWatch } from 'ui/form'
-import { Select } from 'ui/inputs/select'
+import { AsyncSelect } from 'fe/core/components/async-select'
+import { InferType, s, useForm } from 'fe/core/form'
+import { Form, SubmitButton } from 'fe/core/form/components'
+import { post } from 'fe/core/request'
+import { useLocation } from 'fe/core/routing'
+import { Navigate } from 'fe/core/routing/components'
+import { toast } from 'fe/core/toast-manager'
+import { UseFormReturn, useWatch } from 'fe/ui/form'
+import { Select } from 'fe/ui/inputs/select'
 import { CloudCredInput } from './components/cloud-cred'
 import { ProjectShell } from './components/shell'
 import { cloudCredentials, clusterRequest } from './components/utils'
@@ -57,7 +57,7 @@ export default function ConfigureCluster() {
 
         <EnterCredentials form={formCtx.hooks} />
 
-        <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Start Setup" />
+        <SubmitButton className="bg-primary-600 hover:bg-primary-700 w-full" title="Start Setup" />
       </Form>
     </ProjectShell>
   )

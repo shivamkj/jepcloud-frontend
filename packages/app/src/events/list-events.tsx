@@ -3,9 +3,9 @@
 
 import { getEventsList } from 'app/shared/query-func'
 import { eventsList } from 'app/shared/query-keys'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { RefreshCw } from 'icons/lucide-react'
-import { Button } from 'ui/basic/button'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { RefreshCw } from 'fe/icons/lucide-react'
+import { Button } from 'fe/ui/basic/button'
 import { EventCard } from './utils/event-card'
 
 export default function EventsPage() {

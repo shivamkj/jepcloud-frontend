@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { LucideIcon } from 'icons/lucide-react'
-import { Card, CardContent, CardTitle } from 'ui/basic/card'
-import { MultiLineChart, MultiLineChartProps } from 'ui/charts/multi-line-chart'
+import { LucideIcon } from 'fe/icons/lucide-react'
+import { Card, CardContent, CardTitle } from 'fe/ui/basic/card'
+import { MultiLineChart, MultiLineChartProps } from 'fe/ui/charts/multi-line-chart'
 
 interface MetricCardProps {
   title: string

@@ -3,11 +3,11 @@
 
 import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { addSyncEvent } from 'core/broadcast-channel'
-import { getProjectId, useLocation, useParams, useQueryParams } from 'core/routing'
+import { addSyncEvent } from 'fe/core/broadcast-channel'
+import { getProjectId, useLocation, useParams, useQueryParams } from 'fe/core/routing'
+import { SpinnerScreen } from 'fe/ui/notify/spinner'
+import { ErrorPage } from 'fe/ui/notify/status-page'
 import { useEffect, useState } from 'react'
-import { SpinnerScreen } from 'ui/notify/spinner'
-import { ErrorPage } from 'ui/notify/status-page'
 
 export default function GitOAuthPage() {
   const params = useParams<{ gitProvider?: string }>()

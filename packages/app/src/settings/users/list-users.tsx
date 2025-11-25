@@ -4,10 +4,10 @@
 import { getUsersList } from 'app/shared/query-func'
 import { usersList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { navigate } from 'core/routing'
-import { UserPlus } from 'icons/lucide-react'
-import { Button } from 'ui/basic/button'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { navigate } from 'fe/core/routing'
+import { UserPlus } from 'fe/icons/lucide-react'
+import { Button } from 'fe/ui/basic/button'
 import { UserCard } from './utils/user-card'
 
 export default function UsersPage() {

@@ -3,11 +3,11 @@
 
 import { getInstanceListAdv } from 'app/shared/query-func'
 import { instanceListAdv } from 'app/shared/query-keys'
-import { useQuery } from 'core/react-query'
-import { Search } from 'icons/lucide-react'
+import { useQuery } from 'fe/core/react-query'
+import { Search } from 'fe/icons/lucide-react'
+import { Table } from 'fe/ui/basic/table'
+import { Input } from 'fe/ui/inputs/input'
 import { useState } from 'react'
-import { Table } from 'ui/basic/table'
-import { Input } from 'ui/inputs/input'
 import { SelectedInstance } from '../utils/create-service'
 
 interface Props {

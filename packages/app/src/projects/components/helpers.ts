@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { UseMutationOptions } from 'core/react-query'
-import { wait } from 'core/utils'
+import { UseMutationOptions } from 'fe/core/react-query'
+import { wait } from 'fe/core/utils'
 
 export const logoutMutationArgs: UseMutationOptions = {
   mutationKey: ['logout'],

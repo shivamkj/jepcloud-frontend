@@ -2,11 +2,11 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { gitProviders } from 'app/shared/enums'
-import { AzureDevops } from 'icons/custom/brands/azure-devops'
-import { Bitbucket } from 'icons/custom/brands/bitbucket'
-import { Gitea } from 'icons/custom/brands/gitea'
-import { Github } from 'icons/custom/brands/github'
-import { Gitlab } from 'icons/custom/brands/gitlab'
+import { AzureDevops } from 'fe/icons/custom/brands/azure-devops'
+import { Bitbucket } from 'fe/icons/custom/brands/bitbucket'
+import { Gitea } from 'fe/icons/custom/brands/gitea'
+import { Github } from 'fe/icons/custom/brands/github'
+import { Gitlab } from 'fe/icons/custom/brands/gitlab'
 
 export const gitProviderNames = {
   [gitProviders.github]: 'GitHub',

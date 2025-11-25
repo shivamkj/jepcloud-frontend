@@ -3,11 +3,11 @@
 
 import { apiUrl } from 'app/shared/helpers'
 import { routes } from 'app/shared/route-paths'
-import { InferType, s } from 'core/form'
-import { QueryFunctionContext } from 'core/react-query'
-import { get } from 'core/request'
-import { navigate } from 'core/routing'
-import { InternalError } from 'core/utils'
+import { InferType, s } from 'fe/core/form'
+import { QueryFunctionContext } from 'fe/core/react-query'
+import { get } from 'fe/core/request'
+import { navigate } from 'fe/core/routing'
+import { InternalError } from 'fe/core/utils'
 import { ConfigureCluster } from '../configure-project'
 
 export interface ProjectDetails {

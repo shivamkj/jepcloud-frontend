@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { useQuery } from 'core/react-query'
+import { useQuery } from 'fe/core/react-query'
 import { useState } from 'react'
 import { logout, userQuery } from './auth'
 

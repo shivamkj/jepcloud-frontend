@@ -4,9 +4,9 @@
 import { apiUrl } from 'app/shared/helpers'
 import { getRegistry } from 'app/shared/query-func'
 import { registry } from 'app/shared/query-keys'
-import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
-import { put } from 'core/request'
-import { getProjectId, useParams } from 'core/routing'
+import { queryClient, RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { put } from 'fe/core/request'
+import { getProjectId, useParams } from 'fe/core/routing'
 import { RegistryForm } from './utils/manage-registry'
 import { RegistryDetails } from './utils/schema'
 

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { DarkModeToggleFloating } from 'core/components/dark-mode'
+import { DarkModeToggleFloating } from 'fe/core/components/dark-mode'
 import 'ui/styles.css'
 import { DataTable } from './components/DataTable/DataTable'
 import './styles.css'

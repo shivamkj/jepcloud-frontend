@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { wait } from 'core/utils'
+import { wait } from 'fe/core/utils'
 import { MetricsData } from './types'
 
 export async function mockMetrics(): Promise<MetricsData> {

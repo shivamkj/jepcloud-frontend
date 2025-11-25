@@ -1,0 +1,13 @@
+ignoreWords:
+  - otpauth
+  - overscan
+  - qrcode
+  # Nouns
+  - stytch
+  - Shadcn
+  - Gitea
+  - Ente
+  - Rica
+  - JepCloud
+  - Zenlit
+  - Shivam

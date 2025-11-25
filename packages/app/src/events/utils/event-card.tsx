@@ -1,10 +1,19 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { AlertCircle, ArrowUpCircle, CheckCircle2, Clock, Server, Settings, Shield, XCircle } from 'icons/lucide-react'
-import { Badge } from 'ui/basic/badge'
-import { Card } from 'ui/basic/card'
-import { clsx } from 'ui/utils'
+import {
+  AlertCircle,
+  ArrowUpCircle,
+  CheckCircle2,
+  Clock,
+  Server,
+  Settings,
+  Shield,
+  XCircle
+} from 'fe/icons/lucide-react'
+import { Badge } from 'fe/ui/basic/badge'
+import { Card } from 'fe/ui/basic/card'
+import { clsx } from 'fe/ui/utils'
 import { EventCategory, EventStatus, EventType } from './query'
 
 interface Props {
@@ -58,7 +67,7 @@ function getStatusIcon(status: EventStatus) {
     case 'failed':
       return <XCircle className="size-5 text-red-500" />
     case 'in_progress':
-      return <Clock className="size-5 text-primary-500" />
+      return <Clock className="text-primary-500 size-5" />
     case 'warning':
       return <AlertCircle className="size-5 text-orange-500" />
     default:

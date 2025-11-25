@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { formatDistanceToNow } from 'core/lib'
-import { Calendar } from 'icons/lucide-react'
-import { Badge } from 'ui/basic/badge'
+import { formatDistanceToNow } from 'fe/core/lib'
+import { Calendar } from 'fe/icons/lucide-react'
+import { Badge } from 'fe/ui/basic/badge'
 import { Application } from '../query'
 import { SourceBadge } from './source-badge'
 import { TypeBadge } from './type-badge'
@@ -15,7 +15,7 @@ interface ApplicationHeaderProps {
 
 export function ApplicationHeader({ application }: ApplicationHeaderProps) {
   return (
-    <div className="border-b border-gray-200 bg-gray-10">
+    <div className="bg-gray-10 border-b border-gray-200">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           {/* Top Row: Name, Type, Status */}

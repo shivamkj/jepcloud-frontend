@@ -2,12 +2,12 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { settingsMenu } from 'app/settings'
-import { RrDatabase } from 'icons/rr/fi-rr-database'
-import { RrModule } from 'icons/rr/fi-rr-module'
-import { RrPulse } from 'icons/rr/fi-rr-pulse'
-import { RrWindowAlt } from 'icons/rr/fi-rr-window-alt'
-import { RrWorkflowSetting } from 'icons/rr/fi-rr-workflow-setting'
-import { NestedMenu } from 'ui/utils/sidebar-menu'
+import { RrDatabase } from 'fe/icons/rr/fi-rr-database'
+import { RrModule } from 'fe/icons/rr/fi-rr-module'
+import { RrPulse } from 'fe/icons/rr/fi-rr-pulse'
+import { RrWindowAlt } from 'fe/icons/rr/fi-rr-window-alt'
+import { RrWorkflowSetting } from 'fe/icons/rr/fi-rr-workflow-setting'
+import { NestedMenu } from 'fe/ui/utils/sidebar-menu'
 import { routes } from './route-paths'
 
 export const homeSidebarMenus: NestedMenu[] = [

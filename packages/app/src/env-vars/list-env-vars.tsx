@@ -3,15 +3,15 @@
 
 import { envVarGroupList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { navigate } from 'core/routing'
-import { Copy, Edit, Filter, MoreVertical, Plus, Search, Trash2 } from 'icons/lucide-react'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { navigate } from 'fe/core/routing'
+import { Copy, Edit, Filter, MoreVertical, Plus, Search, Trash2 } from 'fe/icons/lucide-react'
+import { Badge } from 'fe/ui/basic/badge'
+import { Button } from 'fe/ui/basic/button'
+import { Table } from 'fe/ui/basic/table'
+import { Input } from 'fe/ui/inputs/input'
+import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'fe/ui/interactive/menu'
 import { useState } from 'react'
-import { Badge } from 'ui/basic/badge'
-import { Button } from 'ui/basic/button'
-import { Table } from 'ui/basic/table'
-import { Input } from 'ui/inputs/input'
-import { DropdownMenu, MenuContent, MenuItem, MenuTrigger } from 'ui/interactive/menu'
 import { getEnvVarGroupList } from './utils/query'
 
 export default function EnvGroupList() {

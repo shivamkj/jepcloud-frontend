@@ -4,12 +4,12 @@
 import { getLBList } from 'app/shared/query-func'
 import { lbList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { navigate } from 'core/routing'
-import { RrPlus } from 'icons/rr/fi-rr-plus'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { navigate } from 'fe/core/routing'
+import { RrPlus } from 'fe/icons/rr/fi-rr-plus'
+import { Button } from 'fe/ui/basic/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger, ValueChangeCallback } from 'fe/ui/interactive/tabs'
 import { useState } from 'react'
-import { Button } from 'ui/basic/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger, ValueChangeCallback } from 'ui/interactive/tabs'
 import { LoadBalancerInfo } from './utils/load-balancer-info'
 
 export default function LoadBalancers() {

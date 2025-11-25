@@ -4,9 +4,9 @@
 import { apiUrl } from 'app/shared/helpers'
 import { getEnvDetails } from 'app/shared/query-func'
 import { envDetails } from 'app/shared/query-keys'
-import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
-import { put } from 'core/request'
-import { useParams } from 'core/routing'
+import { queryClient, RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { put } from 'fe/core/request'
+import { useParams } from 'fe/core/routing'
 import { EnvironmentForm } from './utils/environment-form'
 import { EnvDetail, EnvListing } from './utils/schema'
 

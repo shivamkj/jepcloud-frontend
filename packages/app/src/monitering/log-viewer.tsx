@@ -1,16 +1,16 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { useVirtualizer } from 'core/lib'
-import { useSSE } from 'core/sse'
-import { RrCircleXmark } from 'icons/rr/fi-rr-circle-xmark'
-import { RrDownload } from 'icons/rr/fi-rr-download'
-import { RrPause } from 'icons/rr/fi-rr-pause'
-import { RrPlay } from 'icons/rr/fi-rr-play'
-import { RrTerminal } from 'icons/rr/fi-rr-terminal'
+import { useVirtualizer } from 'fe/core/lib'
+import { useSSE } from 'fe/core/sse'
+import { RrCircleXmark } from 'fe/icons/rr/fi-rr-circle-xmark'
+import { RrDownload } from 'fe/icons/rr/fi-rr-download'
+import { RrPause } from 'fe/icons/rr/fi-rr-pause'
+import { RrPlay } from 'fe/icons/rr/fi-rr-play'
+import { RrTerminal } from 'fe/icons/rr/fi-rr-terminal'
+import { Badge } from 'fe/ui/basic/badge'
+import { Button } from 'fe/ui/basic/button'
 import { useRef, useState } from 'react'
-import { Badge } from 'ui/basic/badge'
-import { Button } from 'ui/basic/button'
 
 interface LogViewerProps {
   endpoint: string

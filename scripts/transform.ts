@@ -20,7 +20,7 @@ function applyReplacements(content: string): string {
   }
   const match = /z.object\(/.exec(content)
   if (match) {
-    content = "import { s,  InferType } from 'core/form'\n" + content
+    content = "import { s,  InferType } from 'fe/core/form'\n" + content
     content = content.replace(`import * as z from 'zod'`, '')
     content = content.replaceAll(/z.object\((.|\n)+}\)/g, (found) => found.replaceAll('z.', 's.'))
     content = content.replace('z.infer', 'InferType')

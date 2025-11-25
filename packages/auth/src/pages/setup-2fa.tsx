@@ -4,17 +4,17 @@
 import { login } from 'auth/auth'
 import { authUrl } from 'auth/utils/helpers'
 import { authRoutes } from 'auth/utils/routes'
-import { DarkModeToggleFloating } from 'core/components/dark-mode'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { get, post } from 'core/request'
-import { withRetry } from 'core/retry'
-import { useLocation } from 'core/routing'
-import { Navigate } from 'core/routing/components'
-import { describeError } from 'core/utils'
+import { DarkModeToggleFloating } from 'fe/core/components/dark-mode'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { get, post } from 'fe/core/request'
+import { withRetry } from 'fe/core/retry'
+import { useLocation } from 'fe/core/routing'
+import { Navigate } from 'fe/core/routing/components'
+import { describeError } from 'fe/core/utils'
+import { Button } from 'fe/ui/basic/button'
+import { CodeInput } from 'fe/ui/inputs/code-input'
+import { AlertDanger } from 'fe/ui/notify/alert'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from 'ui/basic/button'
-import { CodeInput } from 'ui/inputs/code-input'
-import { AlertDanger } from 'ui/notify/alert'
 import { Shell } from '../components/shell'
 
 const qrCodeCanvasId = 'qr-code-4s39'
@@ -127,7 +127,7 @@ export default function Setup2Fa() {
 
 function ExternalLink({ name, link }: { name: string; link: string }) {
   return (
-    <a className="text-base text-primary-600 hover:underline" href={link} target="_blank">
+    <a className="text-primary-600 text-base hover:underline" href={link} target="_blank">
       {name}
     </a>
   )

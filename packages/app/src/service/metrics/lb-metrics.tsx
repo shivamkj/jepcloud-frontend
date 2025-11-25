@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { MetricCard } from 'app/lb/utils/metric-card'
-import { Activity, AlertTriangle, BarChart3, TrendingUp } from 'icons/lucide-react'
-import { GaugeChart } from 'ui/charts/gauge-chart'
+import { Activity, AlertTriangle, BarChart3, TrendingUp } from 'fe/icons/lucide-react'
+import { GaugeChart } from 'fe/ui/charts/gauge-chart'
 import { LbMetrics as ProxyMetricsType } from './types'
 
 interface LbMetricsProps {

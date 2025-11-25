@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { serviceLanguage } from 'app/shared/enums'
-import { SelectOption } from 'ui/inputs/select'
+import { SelectOption } from 'fe/ui/inputs/select'
 
 export const langOptions = [
   {

@@ -4,10 +4,10 @@
 import { getTeamList } from 'app/shared/query-func'
 import { teamList } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { RenderQueryPage, useQuery } from 'core/react-query'
-import { navigate } from 'core/routing'
-import { UserPlus, Users } from 'icons/lucide-react'
-import { Button } from 'ui/basic/button'
+import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { navigate } from 'fe/core/routing'
+import { UserPlus, Users } from 'fe/icons/lucide-react'
+import { Button } from 'fe/ui/basic/button'
 import { TeamCard } from './utils/team-card'
 
 export default function Team() {

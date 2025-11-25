@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Clock, Cog, Globe, Server } from 'icons/lucide-react'
+import { Clock, Cog, Globe, Server } from 'fe/icons/lucide-react'
 
 interface TypeBadgeProps {
   type: 'web' | 'api' | 'worker' | 'cron'
