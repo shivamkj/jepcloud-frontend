@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { teamList } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { teamList } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
 import { queryClient, useMutation } from 'core/react-query'

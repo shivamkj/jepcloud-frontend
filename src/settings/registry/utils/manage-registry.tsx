@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { registryProviders } from 'app/shared/enums'
-import { routes } from 'app/shared/route-paths'
+import { registryProviders } from '@/shared/enums'
+import { routes } from '@/shared/route-paths'
 import { useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
 import { navigate } from 'core/routing'

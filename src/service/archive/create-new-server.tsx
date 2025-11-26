@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { countryFlags } from 'app/shared/data/icon-mappings'
+import { countryFlags } from '@/shared/data/icon-mappings'
 import { Aws } from 'icons/custom/brands/aws'
 import { DigitalOcean } from 'icons/custom/brands/digital-ocean'
 import { GoogleCloud } from 'icons/custom/brands/google-cloud'

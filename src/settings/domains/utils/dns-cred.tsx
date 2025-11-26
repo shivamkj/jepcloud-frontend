@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { DnsProvider } from 'app/shared/data/providers'
+import { DnsProvider } from '@/shared/data/providers'
 import { UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'
 import { SecretInput } from 'ui/inputs/secret-input'

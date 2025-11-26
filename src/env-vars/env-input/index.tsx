@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { AddVariableForm } from 'app/env-vars/env-input/add-variable-form'
+import { AddVariableForm } from '@/env-vars/env-input/add-variable-form'
 import { Eye, EyeOff, Pencil } from 'icons/lucide-react'
 import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { useState } from 'react'

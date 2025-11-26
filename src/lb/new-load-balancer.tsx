@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { DomainList } from 'app/settings/domains/utils/query'
-import { apiUrl, getProjectDetails } from 'app/shared/helpers'
-import { getSelectDomain } from 'app/shared/query-func'
-import { lbList, selectDomain } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { DomainList } from '@/settings/domains/utils/query'
+import { apiUrl, getProjectDetails } from '@/shared/helpers'
+import { getSelectDomain } from '@/shared/query-func'
+import { lbList, selectDomain } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'

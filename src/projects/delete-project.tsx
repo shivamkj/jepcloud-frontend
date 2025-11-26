@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Header } from 'app/shared/header'
-import { apiUrl } from 'app/shared/helpers'
-import { allProjects, project } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { Header } from '@/shared/header'
+import { apiUrl } from '@/shared/helpers'
+import { allProjects, project } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { useLogout } from 'auth/hooks'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient } from 'core/react-query'

@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { MetricCard } from 'app/lb/utils/metric-card'
+import { MetricCard } from '@/lb/utils/metric-card'
 import { Cpu, HardDrive, MemoryStick, Network } from 'icons/lucide-react'
 import { GaugeChart } from 'ui/charts/gauge-chart'
 import { SystemMetrics as SystemMetricsType } from './types'

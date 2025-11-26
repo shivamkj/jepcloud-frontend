@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { LbList } from 'app/lb/utils/types'
-import { getLBList } from 'app/shared/query-func'
-import { lbList } from 'app/shared/query-keys'
+import { LbList } from '@/lb/utils/types'
+import { getLBList } from '@/shared/query-func'
+import { lbList } from '@/shared/query-keys'
 import { AsyncSelect } from 'core/components/async-select'
 import { UseFormRegister } from 'ui/form'
 import { DependentField } from 'ui/inputs/dependent-field'

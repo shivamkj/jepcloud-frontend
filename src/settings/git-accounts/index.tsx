@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
-import { getGitAccountList } from 'app/shared/query-func'
-import { gitAccountList } from 'app/shared/query-keys'
+import { apiUrl, oAuthSyncEvent } from '@/shared/helpers'
+import { getGitAccountList } from '@/shared/query-func'
+import { gitAccountList } from '@/shared/query-keys'
 import { addSyncListener, removeSyncListener } from 'core/broadcast-channel'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'

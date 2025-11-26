@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ProjectDetails } from 'app/projects/components/utils'
+import { ProjectDetails } from '@/projects/components/utils'
 import { UserDetails } from 'auth/auth'
 import { queryClient } from 'core/react-query'
 import { getProjectId } from 'core/routing'

@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/shared/helpers'
-import { getEnvDetails } from 'app/shared/query-func'
-import { envDetails } from 'app/shared/query-keys'
+import { apiUrl } from '@/shared/helpers'
+import { getEnvDetails } from '@/shared/query-func'
+import { envDetails } from '@/shared/query-keys'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'
 import { put } from 'core/request'
 import { useParams } from 'core/routing'

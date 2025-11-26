@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { settingsMenu } from 'app/settings'
+import { settingsMenu } from '@/settings'
 import { RrDatabase } from 'icons/rr/fi-rr-database'
 import { RrModule } from 'icons/rr/fi-rr-module'
 import { RrPulse } from 'icons/rr/fi-rr-pulse'

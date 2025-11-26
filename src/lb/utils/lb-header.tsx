@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl } from 'app/shared/helpers'
-import { lbList } from 'app/shared/query-keys'
+import { apiUrl } from '@/shared/helpers'
+import { lbList } from '@/shared/query-keys'
 import { confirmDelete } from 'core/components/confirm-delete'
 import { queryClient } from 'core/react-query'
 import { deletes } from 'core/request'

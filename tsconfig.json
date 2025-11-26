@@ -6,8 +6,8 @@
       "core/*": ["fe-base/core/*"],
       "icons/*": ["fe-base/icons/*"],
       "auth/*": ["fe-base/auth/*"],
-      "app/*": ["src/*"],
-      "external-lib/*": ["external-lib/src/*"]
+      "external-lib/*": ["external-lib/src/*"],
+      "@/*": ["src/*"]
     },
 
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

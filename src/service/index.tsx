@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ApplicationLayout } from 'app/shared/application-layout'
-import { serviceDetails } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { ApplicationLayout } from '@/shared/application-layout'
+import { serviceDetails } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { useParams } from 'core/routing'
 import { Navigate } from 'core/routing/components'

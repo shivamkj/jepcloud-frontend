@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getDomainDetails } from 'app/shared/query-func'
-import { domainDetails } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { getDomainDetails } from '@/shared/query-func'
+import { domainDetails } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate, useParams } from 'core/routing'
 import { Globe, Search } from 'icons/lucide-react'

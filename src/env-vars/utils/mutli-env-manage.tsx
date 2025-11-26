@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { envVarGroup } from 'app/shared/query-keys'
+import { envVarGroup } from '@/shared/query-keys'
 import { useFieldArray } from 'core/form'
 import { useMutation, useQuery } from 'core/react-query'
 import { toast } from 'core/toast-manager'

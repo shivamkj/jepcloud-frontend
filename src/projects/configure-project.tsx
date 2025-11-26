@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { CloudRegion, platforms } from 'app/shared/data/providers'
-import { apiUrl } from 'app/shared/helpers'
-import { getRegions } from 'app/shared/query-func'
-import { regions } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { CloudRegion, platforms } from '@/shared/data/providers'
+import { apiUrl } from '@/shared/helpers'
+import { getRegions } from '@/shared/query-func'
+import { regions } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'

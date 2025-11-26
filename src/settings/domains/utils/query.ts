@@ -1,10 +1,10 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { domainProvider } from 'app/shared/enums'
-import { apiUrl } from 'app/shared/helpers'
-import { domainsList } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { domainProvider } from '@/shared/enums'
+import { apiUrl } from '@/shared/helpers'
+import { domainsList } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { queryClient } from 'core/react-query'
 import { deletes, post } from 'core/request'
 import { getProjectId, navigate } from 'core/routing'

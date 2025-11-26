@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { ApplicationHeader } from 'app/base-services/utils/header/app-header'
-import { Application } from 'app/base-services/utils/query'
-import { EventCard } from 'app/events/utils/event-card'
-import { getEventsList } from 'app/shared/query-func'
-import { eventsList } from 'app/shared/query-keys'
+import { ApplicationHeader } from '@/base-services/utils/header/app-header'
+import { Application } from '@/base-services/utils/query'
+import { EventCard } from '@/events/utils/event-card'
+import { getEventsList } from '@/shared/query-func'
+import { eventsList } from '@/shared/query-keys'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 
 const mockApplication: Application = {

@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getEventsList } from 'app/shared/query-func'
-import { eventsList } from 'app/shared/query-keys'
+import { getEventsList } from '@/shared/query-func'
+import { eventsList } from '@/shared/query-keys'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { RefreshCw } from 'icons/lucide-react'
 import { Button } from 'ui/basic/button'

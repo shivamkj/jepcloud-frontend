@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getTeamList, getUsersList } from 'app/shared/query-func'
-import { teamList, usersList } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { getTeamList, getUsersList } from '@/shared/query-func'
+import { teamList, usersList } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { AsyncSelect } from 'core/components/async-select'
 import { InferType, s } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'

@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { EnvVariableInput } from 'app/env-vars/env-input'
-import { EnvInput, envInput } from 'app/env-vars/env-input/schema'
+import { EnvVariableInput } from '@/env-vars/env-input'
+import { EnvInput, envInput } from '@/env-vars/env-input/schema'
 import { InferType, s, useForm, UseFormReturn } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
 import { Save } from 'icons/lucide-react'

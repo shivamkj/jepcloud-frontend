@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { LogViewer } from 'app/monitering/log-viewer'
-import { apiUrl } from 'app/shared/helpers'
+import { LogViewer } from '@/monitering/log-viewer'
+import { apiUrl } from '@/shared/helpers'
 import { getProjectId, useParams } from 'core/routing'
 
 export default function Logs() {

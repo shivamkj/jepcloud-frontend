@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { gitProviders } from 'app/shared/enums'
+import { gitProviders } from '@/shared/enums'
 import { AzureDevops } from 'icons/custom/brands/azure-devops'
 import { Bitbucket } from 'icons/custom/brands/bitbucket'
 import { Gitea } from 'icons/custom/brands/gitea'

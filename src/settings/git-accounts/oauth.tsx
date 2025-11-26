@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { apiUrl, oAuthSyncEvent } from 'app/shared/helpers'
-import { routes } from 'app/shared/route-paths'
+import { apiUrl, oAuthSyncEvent } from '@/shared/helpers'
+import { routes } from '@/shared/route-paths'
 import { addSyncEvent } from 'core/broadcast-channel'
 import { getProjectId, useLocation, useParams, useQueryParams } from 'core/routing'
 import { useEffect, useState } from 'react'

@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { lbMetrics, lbOne } from 'app/shared/query-keys'
+import { lbMetrics, lbOne } from '@/shared/query-keys'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { RefreshCw } from 'icons/lucide-react'
 import { useState } from 'react'

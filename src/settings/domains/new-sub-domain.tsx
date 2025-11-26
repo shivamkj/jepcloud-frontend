@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getDomainDetails } from 'app/shared/query-func'
-import { domainDetails } from 'app/shared/query-keys'
+import { getDomainDetails } from '@/shared/query-func'
+import { domainDetails } from '@/shared/query-keys'
 import { InferType, s, useForm } from 'core/form'
 import { Form } from 'core/form/components'
 import { queryClient, RenderQueryPage, useQuery } from 'core/react-query'

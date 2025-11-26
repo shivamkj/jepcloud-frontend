@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getLBList } from 'app/shared/query-func'
-import { lbList } from 'app/shared/query-keys'
-import { routes } from 'app/shared/route-paths'
+import { getLBList } from '@/shared/query-func'
+import { lbList } from '@/shared/query-keys'
+import { routes } from '@/shared/route-paths'
 import { RenderQueryPage, useQuery } from 'core/react-query'
 import { navigate } from 'core/routing'
 import { RrPlus } from 'icons/rr/fi-rr-plus'

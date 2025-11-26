@@ -18,7 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 process.env.PUBLIC_ENTRY_POINT = process.argv[process.argv.length - 1]
 
 const packageAlias = [
-  { find: 'app', replacement: fileURLToPath(new URL(`src/`, import.meta.url)) },
+  { find: '@', replacement: fileURLToPath(new URL(`src/`, import.meta.url)) },
   { find: 'core', replacement: fileURLToPath(new URL(`fe-base/core/`, import.meta.url)) },
   { find: 'icons', replacement: fileURLToPath(new URL(`fe-base/icons/`, import.meta.url)) },
   { find: 'ui', replacement: fileURLToPath(new URL(`fe-base/ui/`, import.meta.url)) },

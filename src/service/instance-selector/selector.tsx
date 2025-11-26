@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { getInstanceList } from 'app/shared/query-func'
-import { instanceList } from 'app/shared/query-keys'
+import { getInstanceList } from '@/shared/query-func'
+import { instanceList } from '@/shared/query-keys'
 import { useQuery } from 'core/react-query'
 import { Settings } from 'icons/lucide-react'
 import { useState } from 'react'
