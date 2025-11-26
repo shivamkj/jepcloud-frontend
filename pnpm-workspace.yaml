@@ -1,3 +1,4 @@
 packages:
-  - 'shadcn/'
+  - 'fe-base/'
   - 'packages/*'
+  - 'shadcn/'

@@ -1,0 +1,3 @@
+[submodule "fe-base"]
+	path = fe-base
+	url = git@github.com:zenlit/fe-base.git

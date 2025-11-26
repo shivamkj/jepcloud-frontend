@@ -7,7 +7,7 @@
     "dev": "vite -- 5187 packages/app/src/index.tsx",
     "build": "bash scripts/build.sh",
     "preview": "vite preview",
-    "lint": "lint --fix",
+    "lint": "bash fe-base/scripts/lint.sh --fix",
     "icon": "pnpm --filter icons gen-icons",
     "icon-all": "pnpm --filter icons gen-icons custom rr sr",
     "sb": "pnpm --filter ui-docs storybook",
@@ -17,7 +17,6 @@
     "clean": "rm -rf node_modules/.vite node_modules/.tmp/ node_modules/.vite-temp/ && mkdir node_modules/.tmp/"
   },
   "dependencies": {
-    "fe": "github:zenlit/fe-base#v1.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
