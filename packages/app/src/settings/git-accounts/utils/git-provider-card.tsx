@@ -33,4 +33,3 @@ export function GitProviderCard(props: GitProviderCardProps) {
     </Card>
   )
 }
- 
