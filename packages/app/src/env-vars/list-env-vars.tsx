@@ -54,7 +54,7 @@ export default function EnvGroupList() {
       <RenderQueryPage
         result={result}
         render={(envGroups) => (
-          <div className="foreground overflow-hidden rounded-lg p-4 shadow">
+          <div className="foreground overflow-hidden rounded-lg p-4 shadow-sm">
             <Table>
               <thead>
                 <tr>

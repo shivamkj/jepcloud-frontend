@@ -4,10 +4,10 @@
   "type": "module",
   "dependencies": {
     "auth": "workspace:^",
-    "icons": "workspace:^",
-    "ui": "workspace:^",
     "core": "workspace:^",
-    "external-lib": "workspace:^"
+    "external-lib": "workspace:^",
+    "icons": "workspace:^",
+    "ui": "workspace:^"
   },
   "devDependencies": {
     "ai-gen-test": "workspace:^"

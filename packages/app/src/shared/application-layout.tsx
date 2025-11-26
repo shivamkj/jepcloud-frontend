@@ -47,7 +47,7 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
         {/* Sidebar on mobile */}
         <DialogContent className="xl:hidden">
           <div className="fixed inset-y-0 w-full max-w-80 p-2 transition duration-300 ease-in-out">
-            <div className="flex h-full flex-col rounded-lg bg-gray-10 shadow-sm ring-1 ring-gray-200">
+            <div className="flex h-full flex-col rounded-lg bg-gray-10 shadow-xs ring-1 ring-gray-200">
               <div className="-mb-3 px-4 pt-3">
                 <DialogTrigger asChild>
                   <span className="relative">

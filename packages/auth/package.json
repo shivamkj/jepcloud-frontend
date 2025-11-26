@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "ui": "workspace:^",
     "core": "workspace:^",
-    "icons": "workspace:^"
+    "icons": "workspace:^",
+    "ui": "workspace:^"
   }
 }

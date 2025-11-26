@@ -58,7 +58,7 @@ export default function NewSubDomainForm() {
               <div>
                 <Label>Sub Domain Name</Label>
                 <div className="flex gap-2">
-                  <Input placeholder="example.com" {...register('name')} wrapClass="flex-grow" />
+                  <Input placeholder="example.com" {...register('name')} wrapClass="grow" />
                   <div className="flex items-center rounded border p-1 text-center">.{result.domain.name}</div>
                 </div>
               </div>

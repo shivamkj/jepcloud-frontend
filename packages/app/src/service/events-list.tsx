@@ -32,7 +32,7 @@ export default function EventsPage() {
         <div className="min-h-screen bg-gray-50">
           <ApplicationHeader application={mockApplication} />
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="rounded-lg shadow">
+            <div className="rounded-lg shadow-sm">
               <div className="p-6">
                 <h2 className="mb-4 text-xl font-semibold text-gray-900">Deployment Events</h2>
                 <div className="space-y-4">
