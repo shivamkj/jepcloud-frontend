@@ -3,8 +3,8 @@ packages:
   - 'fe-base/ui/'
   - 'fe-base/icons/'
   - 'fe-base/auth/'
-  - 'packages/*'
-  - 'shadcn/'
+  - 'src/'
+  - 'external-lib/'
 
 # Install update after 7 days (in minutes) of release to avoid supply chain attach
 # Commneting for now, made it difficult to update packages.

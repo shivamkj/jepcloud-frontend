@@ -19,7 +19,7 @@ cd ../..
 
 # Get mode - dev, prod from args and convert to lower case
 MODE=$(echo "$1" | tr '[:upper:]' '[:lower:]')
-NODE_ENV=production npx vite build --mode "$MODE" -- packages/app/src/index.tsx
+NODE_ENV=production npx vite build --mode "$MODE" -- src/index.tsx
 
 node --experimental-transform-types fe-base/scripts/post-build.ts
 

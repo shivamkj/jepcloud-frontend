@@ -4,6 +4,6 @@
 import tseslint from 'typescript-eslint'
 import { getConfig } from './fe-base/eslint.config.js'
 
-const ignores = ['dist/', 'fe-base/icons/', 'packages/ai-gen-test/', 'shadcn/', '**/*.js']
+const ignores = ['dist/', 'fe-base/icons/', '**/*.js']
 
 export default tseslint.config(...getConfig(ignores, import.meta))

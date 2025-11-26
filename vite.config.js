@@ -18,8 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 process.env.PUBLIC_ENTRY_POINT = process.argv[process.argv.length - 1]
 
 const packageAlias = [
-  { find: 'ai-gen-test', replacement: fileURLToPath(new URL(`packages/ai-gen-test/src/`, import.meta.url)) },
-  { find: 'app', replacement: fileURLToPath(new URL(`packages/app/src/`, import.meta.url)) },
+  { find: 'app', replacement: fileURLToPath(new URL(`src/`, import.meta.url)) },
   { find: 'core', replacement: fileURLToPath(new URL(`fe-base/core/`, import.meta.url)) },
   { find: 'icons', replacement: fileURLToPath(new URL(`fe-base/icons/`, import.meta.url)) },
   { find: 'ui', replacement: fileURLToPath(new URL(`fe-base/ui/`, import.meta.url)) },
@@ -49,11 +48,7 @@ const config = {
 }
 
 if (!isProduction) {
-  config.resolve.alias = [
-    ...config.resolve.alias,
-    // Make it easy to test shadcn UI during development
-    { find: '@/', replacement: fileURLToPath(new URL('shadcn/src/', import.meta.url)) }
-  ]
+  config.resolve.alias = [...config.resolve.alias]
 }
 
 if (isProduction) {
