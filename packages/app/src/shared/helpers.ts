@@ -3,8 +3,8 @@
 
 import { ProjectDetails } from 'app/projects/components/utils'
 import { UserDetails } from 'auth/auth'
-import { queryClient } from 'fe/core/react-query'
-import { getProjectId } from 'fe/core/routing'
+import { queryClient } from 'core/react-query'
+import { getProjectId } from 'core/routing'
 import { project, selfUser } from './query-keys'
 
 // Constants

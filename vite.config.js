@@ -3,7 +3,6 @@
 
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import react from '@vitejs/plugin-react'
-import { readdirSync } from 'fs'
 import { dirname, resolve } from 'path'
 import { visualizer } from 'rollup-plugin-visualizer'
 import utwm from 'unplugin-tailwindcss-mangle/vite'
@@ -18,12 +17,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 // Set entry point for index.html, from arguments passed
 process.env.PUBLIC_ENTRY_POINT = process.argv[process.argv.length - 1]
 
-const packageAlias = []
-const allPackages = readdirSync(`${__dirname}/packages`)
-for (const pkg of allPackages) {
-  if (pkg == 'external-lib') continue
-  packageAlias.push({ find: pkg, replacement: fileURLToPath(new URL(`packages/${pkg}/src/`, import.meta.url)) })
-}
+const packageAlias = [
+  { find: 'ai-gen-test', replacement: fileURLToPath(new URL(`packages/ai-gen-test/src/`, import.meta.url)) },
+  { find: 'app', replacement: fileURLToPath(new URL(`packages/app/src/`, import.meta.url)) },
+  { find: 'auth', replacement: fileURLToPath(new URL(`packages/auth/src/`, import.meta.url)) },
+  { find: 'core', replacement: fileURLToPath(new URL(`fe-base/core/`, import.meta.url)) },
+  { find: 'icons', replacement: fileURLToPath(new URL(`fe-base/icons/`, import.meta.url)) },
+  { find: 'ui', replacement: fileURLToPath(new URL(`fe-base/ui/`, import.meta.url)) }
+]
 
 const port = parseInt(process.argv[process.argv.length - 2])
 

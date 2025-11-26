@@ -3,12 +3,12 @@
 
 import { ApplicationLayout } from 'app/shared/application-layout'
 import { routes } from 'app/shared/route-paths'
-import { RrCodeBranch } from 'fe/icons/rr/fi-rr-code-branch'
-import { RrFileInvoice } from 'fe/icons/rr/fi-rr-file-invoice'
-import { RrList } from 'fe/icons/rr/fi-rr-list'
-import { RrRestock } from 'fe/icons/rr/fi-rr-restock'
-import { RrTeamCheck } from 'fe/icons/rr/fi-rr-team-check'
-import { RrWorld } from 'fe/icons/rr/fi-rr-world'
+import { RrCodeBranch } from 'icons/rr/fi-rr-code-branch'
+import { RrFileInvoice } from 'icons/rr/fi-rr-file-invoice'
+import { RrList } from 'icons/rr/fi-rr-list'
+import { RrRestock } from 'icons/rr/fi-rr-restock'
+import { RrTeamCheck } from 'icons/rr/fi-rr-team-check'
+import { RrWorld } from 'icons/rr/fi-rr-world'
 import { cloneElement } from 'react'
 
 export const settingsMenu = [

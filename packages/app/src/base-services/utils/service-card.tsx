@@ -2,8 +2,8 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { navigate } from 'fe/core/routing'
-import { Card } from 'fe/ui/basic/card'
+import { navigate } from 'core/routing'
+import { Card } from 'ui/basic/card'
 import { ServiceListView } from './query'
 
 interface Props {
@@ -17,7 +17,7 @@ export function ServiceCard({ service }: Props) {
       onClick={(_) => navigate(routes.toServiceDetails(service.id))}>
       <div className="mb-2 flex flex-row items-center justify-between gap-1.5">
         <div className="flex items-center">
-          <div className="bg-primary-700 mr-2 rounded-md p-2">{service.icon}</div>
+          <div className="mr-2 rounded-md bg-primary-700 p-2">{service.icon}</div>
           <div>
             <h3 className="line-clamp-2 text-lg font-medium">{service.name}</h3>
             <p className="text-sm text-gray-500">{service.label}</p>

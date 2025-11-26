@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Mail, UserCircle } from 'fe/icons/lucide-react'
-import { Avatar } from 'fe/ui/basic/avatar'
-import { Card, CardContent, CardHeader } from 'fe/ui/basic/card'
+import { Mail, UserCircle } from 'icons/lucide-react'
+import { Avatar } from 'ui/basic/avatar'
+import { Card, CardContent, CardHeader } from 'ui/basic/card'
 import { User } from './query'
 
 interface Props {

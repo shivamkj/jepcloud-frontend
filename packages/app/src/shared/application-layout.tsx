@@ -3,24 +3,24 @@
 
 import logoSvg from '@assets/logo.svg'
 import { useLogout, useUserInfo } from 'auth/hooks'
-import { DarkModeToggle } from 'fe/core/components/dark-mode'
-import { navigate, useLocation } from 'fe/core/routing'
-import { Link } from 'fe/core/routing/components'
-import { RrAngleSmallLeft } from 'fe/icons/rr/fi-rr-angle-small-left'
-import { RrAngleSmallUp } from 'fe/icons/rr/fi-rr-angle-small-up'
-import { RrBarsSort } from 'fe/icons/rr/fi-rr-bars-sort'
-import { RrCrossSmall } from 'fe/icons/rr/fi-rr-cross-small'
-import { RrDarkMode } from 'fe/icons/rr/fi-rr-dark-mode'
-import { RrInsightAlt } from 'fe/icons/rr/fi-rr-insight-alt'
-import { RrSettings } from 'fe/icons/rr/fi-rr-settings'
-import { RrShieldCheck } from 'fe/icons/rr/fi-rr-shield-check'
-import { RrSignOutAlt } from 'fe/icons/rr/fi-rr-sign-out-alt'
-import { RrUserTrust } from 'fe/icons/rr/fi-rr-user-trust'
-import { Avatar } from 'fe/ui/basic/avatar'
-import { Dialog, DialogContent, DialogTrigger } from 'fe/ui/interactive/dialog'
-import { DropdownMenu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from 'fe/ui/interactive/menu'
-import { Spinner } from 'fe/ui/notify/spinner'
-import { Menu, NestedMenu, NestedSidebarMenu, SidebarMenu } from 'fe/ui/utils/sidebar-menu'
+import { DarkModeToggle } from 'core/components/dark-mode'
+import { navigate, useLocation } from 'core/routing'
+import { Link } from 'core/routing/components'
+import { RrAngleSmallLeft } from 'icons/rr/fi-rr-angle-small-left'
+import { RrAngleSmallUp } from 'icons/rr/fi-rr-angle-small-up'
+import { RrBarsSort } from 'icons/rr/fi-rr-bars-sort'
+import { RrCrossSmall } from 'icons/rr/fi-rr-cross-small'
+import { RrDarkMode } from 'icons/rr/fi-rr-dark-mode'
+import { RrInsightAlt } from 'icons/rr/fi-rr-insight-alt'
+import { RrSettings } from 'icons/rr/fi-rr-settings'
+import { RrShieldCheck } from 'icons/rr/fi-rr-shield-check'
+import { RrSignOutAlt } from 'icons/rr/fi-rr-sign-out-alt'
+import { RrUserTrust } from 'icons/rr/fi-rr-user-trust'
+import { Avatar } from 'ui/basic/avatar'
+import { Dialog, DialogContent, DialogTrigger } from 'ui/interactive/dialog'
+import { DropdownMenu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from 'ui/interactive/menu'
+import { Spinner } from 'ui/notify/spinner'
+import { Menu, NestedMenu, NestedSidebarMenu, SidebarMenu } from 'ui/utils/sidebar-menu'
 import { routes } from './route-paths'
 
 const navIconClass = 'ml-auto size-4 text-gray-950'
@@ -47,7 +47,7 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
         {/* Sidebar on mobile */}
         <DialogContent className="xl:hidden">
           <div className="fixed inset-y-0 w-full max-w-80 p-2 transition duration-300 ease-in-out">
-            <div className="bg-gray-10 flex h-full flex-col rounded-lg shadow-sm ring-1 ring-gray-200">
+            <div className="flex h-full flex-col rounded-lg bg-gray-10 shadow-sm ring-1 ring-gray-200">
               <div className="-mb-3 px-4 pt-3">
                 <DialogTrigger asChild>
                   <span className="relative">

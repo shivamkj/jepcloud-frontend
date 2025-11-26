@@ -2,16 +2,16 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { InferType, s, useForm } from 'fe/core/form'
-import { Form, SubmitButton } from 'fe/core/form/components'
-import { queryClient, useMutation } from 'fe/core/react-query'
-import { navigate } from 'fe/core/routing'
-import { toast } from 'fe/core/toast-manager'
-import { UserPlus } from 'fe/icons/lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from 'fe/ui/basic/card'
-import { SubmitHandler } from 'fe/ui/form'
-import { Input } from 'fe/ui/inputs/input'
-import { Select } from 'fe/ui/inputs/select'
+import { InferType, s, useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
+import { queryClient, useMutation } from 'core/react-query'
+import { navigate } from 'core/routing'
+import { toast } from 'core/toast-manager'
+import { UserPlus } from 'icons/lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
+import { SubmitHandler } from 'ui/form'
+import { Input } from 'ui/inputs/input'
+import { Select } from 'ui/inputs/select'
 import { createUser } from './utils/query'
 
 const userDetails = s.object({

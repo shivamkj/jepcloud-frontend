@@ -2,7 +2,6 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "fe/*": ["fe-base/*"],
       "ui/*": ["fe-base/ui/*"],
       "core/*": ["fe-base/core/*"],
       "icons/*": ["fe-base/icons/*"],
@@ -35,5 +34,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "exclude": ["node_modules/*", "shadcn/"]
+  "exclude": ["node_modules/*", "shadcn/", "ai-gen-test/"]
 }

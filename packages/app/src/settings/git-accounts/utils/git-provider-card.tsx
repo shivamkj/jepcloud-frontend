@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { routes } from 'app/shared/route-paths'
-import { Plus } from 'fe/icons/lucide-react'
-import { buttonVariants } from 'fe/ui/basic/button-style'
-import { Card } from 'fe/ui/basic/card'
+import { Plus } from 'icons/lucide-react'
+import { buttonVariants } from 'ui/basic/button-style'
+import { Card } from 'ui/basic/card'
 
 interface GitProviderCardProps {
   id: number

@@ -3,8 +3,8 @@
 
 import { Header } from 'app/shared/header'
 import { useLogout } from 'auth/hooks'
-import { Badge } from 'fe/ui/basic/badge'
-import { Card } from 'fe/ui/basic/card'
+import { Badge } from 'ui/basic/badge'
+import { Card } from 'ui/basic/card'
 
 interface Props {
   title: string

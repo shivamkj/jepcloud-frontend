@@ -6,7 +6,7 @@ import { Application } from 'app/base-services/utils/query'
 import { EventCard } from 'app/events/utils/event-card'
 import { getEventsList } from 'app/shared/query-func'
 import { eventsList } from 'app/shared/query-keys'
-import { RenderQueryPage, useQuery } from 'fe/core/react-query'
+import { RenderQueryPage, useQuery } from 'core/react-query'
 
 const mockApplication: Application = {
   id: 'app-123',

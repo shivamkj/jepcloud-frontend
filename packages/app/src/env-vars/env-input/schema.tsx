@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { InferType, s } from 'fe/core/form'
+import { InferType, s } from 'core/form'
 
 export const envVars = s.object({
   key: s.string(),

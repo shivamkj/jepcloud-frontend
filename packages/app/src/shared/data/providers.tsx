@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Aws } from 'fe/icons/custom/brands/aws'
-import { DigitalOcean } from 'fe/icons/custom/brands/digital-ocean'
-import { GoogleCloud } from 'fe/icons/custom/brands/google-cloud'
+import { Aws } from 'icons/custom/brands/aws'
+import { DigitalOcean } from 'icons/custom/brands/digital-ocean'
+import { GoogleCloud } from 'icons/custom/brands/google-cloud'
 
 export const enum Cloud {
   aws = 1,

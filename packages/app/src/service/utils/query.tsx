@@ -4,9 +4,9 @@
 import { apiUrl, getProjectDetails } from 'app/shared/helpers'
 import { allServices } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
-import { queryClient, QueryFunctionContext } from 'fe/core/react-query'
-import { deletes, get } from 'fe/core/request'
-import { getProjectId, navigate } from 'fe/core/routing'
+import { queryClient, QueryFunctionContext } from 'core/react-query'
+import { deletes, get } from 'core/request'
+import { getProjectId, navigate } from 'core/routing'
 
 export interface ServiceDetails {
   name: string

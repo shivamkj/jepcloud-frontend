@@ -3,12 +3,12 @@
 
 import { Shell } from 'auth/components/shell'
 import { authUrl } from 'auth/utils/helpers'
-import { useMutation } from 'fe/core/react-query'
-import { post } from 'fe/core/request'
-import { useQueryParams } from 'fe/core/routing'
-import { RrShieldCheck } from 'fe/icons/rr/fi-rr-shield-check'
-import { Button } from 'fe/ui/basic/button'
-import { AlertDanger } from 'fe/ui/notify/alert'
+import { useMutation } from 'core/react-query'
+import { post } from 'core/request'
+import { useQueryParams } from 'core/routing'
+import { RrShieldCheck } from 'icons/rr/fi-rr-shield-check'
+import { Button } from 'ui/basic/button'
+import { AlertDanger } from 'ui/notify/alert'
 
 function MagicLinkVerification() {
   const { code, email, secret, signup, userId, fn, ln } = useQueryParams()
@@ -34,7 +34,7 @@ function MagicLinkVerification() {
 
       <div className="mb-2 flex flex-col items-center justify-center gap-4">
         <div className="rounded-full bg-gray-100 p-4">
-          <RrShieldCheck className="text-primary-600 size-8" />
+          <RrShieldCheck className="size-8 text-primary-600" />
         </div>
         <div>
           <div className="text-center text-2xl">{signup ? 'Verify Email Request' : 'Secure Login Request'}</div>

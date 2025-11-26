@@ -3,7 +3,7 @@
 
 /* eslint-disable func-style */
 
-import { getProjectId } from 'fe/core/routing'
+import { getProjectId } from 'core/routing'
 
 // ******* Environments & Env Vars Group,  *******
 export const envList = () => [getProjectId(), 'environment', 'list']

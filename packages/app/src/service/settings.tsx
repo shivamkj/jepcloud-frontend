@@ -1,13 +1,13 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { confirmDelete } from 'fe/core/components/confirm-delete'
-import { useParams } from 'fe/core/routing'
-import { Pencil } from 'fe/icons/lucide-react'
-import { Button } from 'fe/ui/basic/button'
-import { Card, CardContent, CardHeader, CardTitle } from 'fe/ui/basic/card'
-import { Switch } from 'fe/ui/inputs/switch'
+import { confirmDelete } from 'core/components/confirm-delete'
+import { useParams } from 'core/routing'
+import { Pencil } from 'icons/lucide-react'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
+import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
+import { Switch } from 'ui/inputs/switch'
 import { Instance } from './instance-selector'
 import { InstanceTypeCard } from './instance-selector/instance-type-card'
 import { deleteApplication } from './utils/query'

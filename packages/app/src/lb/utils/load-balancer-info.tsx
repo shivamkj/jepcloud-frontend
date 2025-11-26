@@ -2,10 +2,10 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { lbMetrics, lbOne } from 'app/shared/query-keys'
-import { RenderQueryPage, useQuery } from 'fe/core/react-query'
-import { RefreshCw } from 'fe/icons/lucide-react'
-import { Button } from 'fe/ui/basic/button'
+import { RenderQueryPage, useQuery } from 'core/react-query'
+import { RefreshCw } from 'icons/lucide-react'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
 import { LbHeader } from './lb-header'
 import { MetricsGrid } from './metrics-grid'
 import { getLbInfo, getLbMetrics } from './mock-data'

@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { DnsProvider } from 'app/shared/data/providers'
-import { UseFormRegister } from 'fe/ui/form'
-import { DependentField } from 'fe/ui/inputs/dependent-field'
-import { SecretInput } from 'fe/ui/inputs/secret-input'
+import { UseFormRegister } from 'ui/form'
+import { DependentField } from 'ui/inputs/dependent-field'
+import { SecretInput } from 'ui/inputs/secret-input'
 import { DomainData } from '../new-domain'
 
 export function DNSCredInput(provider: number, register: UseFormRegister<DomainData>) {

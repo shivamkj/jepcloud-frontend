@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Check, Copy, ExternalLink } from 'fe/icons/lucide-react'
-import { Button } from 'fe/ui/basic/button'
+import { Check, Copy, ExternalLink } from 'icons/lucide-react'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
 
 interface UrlDisplayProps {
   label: string

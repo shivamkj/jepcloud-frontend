@@ -2,13 +2,13 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { AddVariableForm } from 'app/env-vars/env-input/add-variable-form'
-import { Eye, EyeOff, Pencil } from 'fe/icons/lucide-react'
-import { RrTrash } from 'fe/icons/rr/fi-rr-trash'
-import { Badge } from 'fe/ui/basic/badge'
-import { Button } from 'fe/ui/basic/button'
-import { Table } from 'fe/ui/basic/table'
-import { UseFormReturn, useWatch } from 'fe/ui/form'
+import { Eye, EyeOff, Pencil } from 'icons/lucide-react'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
 import { useState } from 'react'
+import { Badge } from 'ui/basic/badge'
+import { Button } from 'ui/basic/button'
+import { Table } from 'ui/basic/table'
+import { UseFormReturn, useWatch } from 'ui/form'
 import { EditEnvVariable } from './edit-env-variable'
 import { EnvInput, EnvVariable } from './schema'
 
@@ -88,7 +88,7 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
                     {(isEditing || isNew) && (
                       <td>
                         <Button variant="ghost" size="sm" type="button" onClick={() => setEditingIndex(index)}>
-                          <Pencil className="text-primary-500 size-4" />
+                          <Pencil className="size-4 text-primary-500" />
                         </Button>
                         <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
                           <RrTrash className="size-4 text-red-500" />

@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authRoutes } from 'auth/utils/routes'
-import { getProjectId } from 'fe/core/routing'
+import { getProjectId } from 'core/routing'
 
 export const routes = {
   ...authRoutes, // auth route

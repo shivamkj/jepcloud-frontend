@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { DarkModeToggleFloating } from 'fe/core/components/dark-mode'
-import { Card } from 'fe/ui/basic/card'
-import { clsx } from 'fe/ui/utils'
+import { DarkModeToggleFloating } from 'core/components/dark-mode'
+import { Card } from 'ui/basic/card'
+import { clsx } from 'ui/utils'
 
 interface _ShellProps {
   children: React.ReactNode

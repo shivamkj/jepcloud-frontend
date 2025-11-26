@@ -1,14 +1,14 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Button } from 'fe/ui/basic/button'
-import { buttonVariants } from 'fe/ui/basic/button-style'
-import { UseFormReturn } from 'fe/ui/form'
-import { Checkbox } from 'fe/ui/inputs/checkbox'
-import { Input } from 'fe/ui/inputs/input'
-import { Label } from 'fe/ui/inputs/label'
-import { Textarea } from 'fe/ui/inputs/text-area'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
+import { buttonVariants } from 'ui/basic/button-style'
+import { UseFormReturn } from 'ui/form'
+import { Checkbox } from 'ui/inputs/checkbox'
+import { Input } from 'ui/inputs/input'
+import { Label } from 'ui/inputs/label'
+import { Textarea } from 'ui/inputs/text-area'
 import { EnvInput, EnvVariable } from './schema'
 
 interface Props {

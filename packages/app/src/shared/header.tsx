@@ -2,9 +2,9 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import logoSvg from '@assets/logo.svg'
-import { DarkModeToggle } from 'fe/core/components/dark-mode'
-import { Link } from 'fe/core/routing/components'
-import { Button } from 'fe/ui/basic/button'
+import { DarkModeToggle } from 'core/components/dark-mode'
+import { Link } from 'core/routing/components'
+import { Button } from 'ui/basic/button'
 import { routes } from './route-paths'
 
 interface Props {

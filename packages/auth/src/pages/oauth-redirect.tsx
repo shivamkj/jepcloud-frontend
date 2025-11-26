@@ -2,10 +2,10 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { authRoutes } from 'auth/utils/routes'
-import { navigate, useQueryParams } from 'fe/core/routing'
-import { ErrorMessage } from 'fe/core/utils'
-import { SpinnerScreen } from 'fe/ui/notify/spinner'
+import { navigate, useQueryParams } from 'core/routing'
+import { ErrorMessage } from 'core/utils'
 import { useEffect } from 'react'
+import { SpinnerScreen } from 'ui/notify/spinner'
 
 export default function OAuthRedirect() {
   const { error, new: isNew, success, userId } = useQueryParams()

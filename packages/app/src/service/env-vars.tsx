@@ -3,13 +3,13 @@
 
 import { EnvVariableInput } from 'app/env-vars/env-input'
 import { EnvInput, envInput } from 'app/env-vars/env-input/schema'
-import { InferType, s, useForm, UseFormReturn } from 'fe/core/form'
-import { Form, SubmitButton } from 'fe/core/form/components'
-import { Save } from 'fe/icons/lucide-react'
-import { RrPencil } from 'fe/icons/rr/fi-rr-pencil'
-import { Button } from 'fe/ui/basic/button'
-import { Card, CardContent, CardFooter, CardHeader } from 'fe/ui/basic/card'
+import { InferType, s, useForm, UseFormReturn } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
+import { Save } from 'icons/lucide-react'
+import { RrPencil } from 'icons/rr/fi-rr-pencil'
 import { useState } from 'react'
+import { Button } from 'ui/basic/button'
+import { Card, CardContent, CardFooter, CardHeader } from 'ui/basic/card'
 
 const envVal = s.object({
   ...envInput.shape

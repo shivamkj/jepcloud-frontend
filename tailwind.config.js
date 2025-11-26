@@ -7,7 +7,7 @@ const isProduction = process.env.NODE_ENV === 'production'
 
 const packageConfig = {
   ...config,
-  content: ['index.html', 'packages/*/src/**/*.{js,jsx,ts,tsx}']
+  content: ['index.html', 'packages/*/src/**/*.{js,jsx,ts,tsx}', 'fe-base/{core,ui}/**/*.{js,jsx,ts,tsx}']
 }
 
 if (!isProduction) {

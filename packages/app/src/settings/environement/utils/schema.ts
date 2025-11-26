@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { envInput } from 'app/env-vars/env-input/schema'
-import { InferType, s } from 'fe/core/form'
+import { InferType, s } from 'core/form'
 
 export const envDetail = s.object({
   name: s.string(),

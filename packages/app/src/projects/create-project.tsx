@@ -6,20 +6,20 @@ import { apiUrl } from 'app/shared/helpers'
 import { allProjects } from 'app/shared/query-keys'
 import { routes } from 'app/shared/route-paths'
 import { TermsAndConditions } from 'auth/components/terms-and-conditions'
-import { InferType, s, useForm } from 'fe/core/form'
-import { Form, SubmitButton } from 'fe/core/form/components'
-import { queryClient } from 'fe/core/react-query'
-import { post } from 'fe/core/request'
-import { navigate } from 'fe/core/routing'
-import { toast } from 'fe/core/toast-manager'
-import { RrCorporateAlt } from 'fe/icons/rr/fi-rr-corporate-alt'
-import { RrUser } from 'fe/icons/rr/fi-rr-user'
-import { Checkbox } from 'fe/ui/inputs/checkbox'
-import { DependentField } from 'fe/ui/inputs/dependent-field'
-import { InputError } from 'fe/ui/inputs/error'
-import { Input } from 'fe/ui/inputs/input'
-import { RadioBtn, RadioGroup } from 'fe/ui/inputs/radio'
-import { Select } from 'fe/ui/inputs/select'
+import { InferType, s, useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
+import { queryClient } from 'core/react-query'
+import { post } from 'core/request'
+import { navigate } from 'core/routing'
+import { toast } from 'core/toast-manager'
+import { RrCorporateAlt } from 'icons/rr/fi-rr-corporate-alt'
+import { RrUser } from 'icons/rr/fi-rr-user'
+import { Checkbox } from 'ui/inputs/checkbox'
+import { DependentField } from 'ui/inputs/dependent-field'
+import { InputError } from 'ui/inputs/error'
+import { Input } from 'ui/inputs/input'
+import { RadioBtn, RadioGroup } from 'ui/inputs/radio'
+import { Select } from 'ui/inputs/select'
 import { ProjectShell } from './components/shell'
 
 const enum Category {
@@ -89,7 +89,7 @@ export default function CreateProject() {
           <InputError<ProjectDetail> name="terms" />
         </div>
 
-        <SubmitButton className="bg-primary-600 hover:bg-primary-700 w-full" title="Next" />
+        <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Next" />
       </Form>
     </ProjectShell>
   )

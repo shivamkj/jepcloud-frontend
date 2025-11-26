@@ -11,7 +11,7 @@ import { CreateRegistryPage } from 'app/settings/registry/create-registry'
 import { ViewRegistryPage } from 'app/settings/registry/view-registry'
 import { ApplicationLayout } from 'app/shared/application-layout'
 import { routeObjects as authRouteObjects } from 'auth/utils/routes'
-import { Route, RouteObject } from 'fe/core/routing/route-utils'
+import { Route, RouteObject } from 'core/routing/route-utils'
 import { homeSidebarMenus } from './menu'
 import { routes } from './route-paths'
 
@@ -68,7 +68,7 @@ export const routeObjects: RouteObject[] = [
   Route(routes.configureCluster, () => import('app/projects/configure-project'), 'Configure'),
   Route(routes.deleteProject, () => import('app/projects/delete-project'), 'Delete'),
   // Misc
-  Route('*', () => import('fe/core/components/404-page'), 'Not Found')
+  Route('*', () => import('core/components/404-page'), 'Not Found')
 ]
 
 // Add test path only during development to easily test react & tailwind components in isolation

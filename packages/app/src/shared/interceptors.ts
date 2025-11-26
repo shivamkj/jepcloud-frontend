@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { errorInterceptor, requestInterceptor } from 'auth/interceptor'
-import { HttpResponse, RequestConfig } from 'fe/core/request'
+import { HttpResponse, RequestConfig } from 'core/request'
 
 export async function onRequest(request: RequestConfig) {
   await requestInterceptor(request)

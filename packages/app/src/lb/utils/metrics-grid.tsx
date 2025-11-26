@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Activity, AlertTriangle, Clock, Target, Users, XCircle } from 'fe/icons/lucide-react'
-import { LineChart } from 'fe/ui/charts/line-chart'
+import { Activity, AlertTriangle, Clock, Target, Users, XCircle } from 'icons/lucide-react'
+import { LineChart } from 'ui/charts/line-chart'
 import { MetricCard, MultiLineChartCard } from './metric-card'
 import { LBMetrics } from './types'
 

@@ -2,12 +2,12 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { domainProvider } from 'app/shared/enums'
-import { InferType, s, useForm } from 'fe/core/form'
-import { Form, SubmitButton } from 'fe/core/form/components'
-import { Earth } from 'fe/icons/lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from 'fe/ui/basic/card'
-import { Input } from 'fe/ui/inputs/input'
-import { Select } from 'fe/ui/inputs/select'
+import { InferType, s, useForm } from 'core/form'
+import { Form, SubmitButton } from 'core/form/components'
+import { Earth } from 'icons/lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from 'ui/basic/card'
+import { Input } from 'ui/inputs/input'
+import { Select } from 'ui/inputs/select'
 import { DNSCredInput } from './utils/dns-cred-input'
 import { createDomain } from './utils/query'
 

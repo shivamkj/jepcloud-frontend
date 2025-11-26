@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { create } from 'fe/core/lib'
-import { queryClient, UseMutationOptions, UseQueryOptions } from 'fe/core/react-query'
-import { deletes, get } from 'fe/core/request'
-import { withRetry } from 'fe/core/retry'
-import { getProjectId } from 'fe/core/routing'
+import { create } from 'core/lib'
+import { queryClient, UseMutationOptions, UseQueryOptions } from 'core/react-query'
+import { deletes, get } from 'core/request'
+import { withRetry } from 'core/retry'
+import { getProjectId } from 'core/routing'
 import { authUrl } from './utils/helpers'
 
 export interface UserDetails {

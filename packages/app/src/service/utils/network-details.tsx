@@ -4,11 +4,11 @@
 import { LbList } from 'app/lb/utils/types'
 import { getLBList } from 'app/shared/query-func'
 import { lbList } from 'app/shared/query-keys'
-import { AsyncSelect } from 'fe/core/components/async-select'
-import { UseFormRegister } from 'fe/ui/form'
-import { DependentField } from 'fe/ui/inputs/dependent-field'
-import { Input } from 'fe/ui/inputs/input'
-import { SwitchBoxed } from 'fe/ui/inputs/switch'
+import { AsyncSelect } from 'core/components/async-select'
+import { UseFormRegister } from 'ui/form'
+import { DependentField } from 'ui/inputs/dependent-field'
+import { Input } from 'ui/inputs/input'
+import { SwitchBoxed } from 'ui/inputs/switch'
 import { Service } from './create-service'
 
 export function NetworkingDetails({ index, register }: { index: number; register: UseFormRegister<Service> }) {

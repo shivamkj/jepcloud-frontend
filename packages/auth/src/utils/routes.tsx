@@ -6,8 +6,8 @@ import EnterTOTP from 'auth/pages/enter-totp'
 import Login from 'auth/pages/login'
 import OAuthRedirect from 'auth/pages/oauth-redirect'
 import Setup2FA from 'auth/pages/setup-2fa'
-import { Route, RouteObject } from 'fe/core/routing/route-utils'
-import { ErrorPage } from 'fe/ui/notify/status-page'
+import { Route, RouteObject } from 'core/routing/route-utils'
+import { ErrorPage } from 'ui/notify/status-page'
 
 export const authRoutes = {
   login: `/auth`,

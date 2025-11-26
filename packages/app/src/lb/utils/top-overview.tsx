@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Activity, AlertTriangle, Clock, LucideIcon, Users, Zap } from 'fe/icons/lucide-react'
-import { Card, CardContent, CardTitle } from 'fe/ui/basic/card'
+import { Activity, AlertTriangle, Clock, LucideIcon, Users, Zap } from 'icons/lucide-react'
+import { Card, CardContent, CardTitle } from 'ui/basic/card'
 import { LBMetrics } from './types'
 
 interface MetricsGridProps {

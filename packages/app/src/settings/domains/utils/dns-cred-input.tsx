@@ -1,9 +1,9 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { UseFormReturn, useWatch } from 'fe/ui/form'
-import { DependentField } from 'fe/ui/inputs/dependent-field'
-import { SecretInput } from 'fe/ui/inputs/secret-input'
+import { UseFormReturn, useWatch } from 'ui/form'
+import { DependentField } from 'ui/inputs/dependent-field'
+import { SecretInput } from 'ui/inputs/secret-input'
 import { DomainData } from '../new-domain'
 
 interface Props {

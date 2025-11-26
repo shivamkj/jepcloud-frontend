@@ -2,7 +2,7 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { registryProviders } from 'app/shared/enums'
-import { InferType, s } from 'fe/core/form'
+import { InferType, s } from 'core/form'
 
 export const registryDetails = s.object({
   name: s.string(),

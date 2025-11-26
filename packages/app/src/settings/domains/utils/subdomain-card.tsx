@@ -1,11 +1,11 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { confirmDelete } from 'fe/core/components/confirm-delete'
-import { formatDistanceToNow } from 'fe/core/lib'
-import { Calendar, Clock, RefreshCw, Shield } from 'fe/icons/lucide-react'
-import { RrTrash } from 'fe/icons/rr/fi-rr-trash'
-import { Button } from 'fe/ui/basic/button'
+import { confirmDelete } from 'core/components/confirm-delete'
+import { formatDistanceToNow } from 'core/lib'
+import { Calendar, Clock, RefreshCw, Shield } from 'icons/lucide-react'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
+import { Button } from 'ui/basic/button'
 import { deleteSubDomain } from './query'
 import { Subdomain } from './types'
 

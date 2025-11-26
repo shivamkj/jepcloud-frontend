@@ -2,25 +2,25 @@
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
 import { countryFlags } from 'app/shared/data/icon-mappings'
-import { Aws } from 'fe/icons/custom/brands/aws'
-import { DigitalOcean } from 'fe/icons/custom/brands/digital-ocean'
-import { GoogleCloud } from 'fe/icons/custom/brands/google-cloud'
-import { RrBackUp } from 'fe/icons/rr/fi-rr-back-up'
-import { RrComputer } from 'fe/icons/rr/fi-rr-computer'
-import { RrItComputer } from 'fe/icons/rr/fi-rr-it-computer'
-import { RrMemory } from 'fe/icons/rr/fi-rr-memory'
-import { RrTrash } from 'fe/icons/rr/fi-rr-trash'
-import { Button } from 'fe/ui/basic/button'
-import { BtnGroupSingle, ButtonGroup } from 'fe/ui/basic/button-group'
-import { SectionCard } from 'fe/ui/basic/card'
-import { Input } from 'fe/ui/inputs/input'
-import { Label } from 'fe/ui/inputs/label'
-import { QuantityInput } from 'fe/ui/inputs/quantity-input'
-import { RadioBtn, RadioCheckBox, RadioGroup } from 'fe/ui/inputs/radio'
-import { SelectOption, SelectRaw } from 'fe/ui/inputs/select'
-import { Switch } from 'fe/ui/inputs/switch'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'fe/ui/interactive/collapsible'
-import { clsx } from 'fe/ui/utils'
+import { Aws } from 'icons/custom/brands/aws'
+import { DigitalOcean } from 'icons/custom/brands/digital-ocean'
+import { GoogleCloud } from 'icons/custom/brands/google-cloud'
+import { RrBackUp } from 'icons/rr/fi-rr-back-up'
+import { RrComputer } from 'icons/rr/fi-rr-computer'
+import { RrItComputer } from 'icons/rr/fi-rr-it-computer'
+import { RrMemory } from 'icons/rr/fi-rr-memory'
+import { RrTrash } from 'icons/rr/fi-rr-trash'
+import { Button } from 'ui/basic/button'
+import { BtnGroupSingle, ButtonGroup } from 'ui/basic/button-group'
+import { SectionCard } from 'ui/basic/card'
+import { Input } from 'ui/inputs/input'
+import { Label } from 'ui/inputs/label'
+import { QuantityInput } from 'ui/inputs/quantity-input'
+import { RadioBtn, RadioCheckBox, RadioGroup } from 'ui/inputs/radio'
+import { SelectOption, SelectRaw } from 'ui/inputs/select'
+import { Switch } from 'ui/inputs/switch'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'ui/interactive/collapsible'
+import { clsx } from 'ui/utils'
 
 interface RegionsType extends SelectOption {
   countryCode: string
@@ -147,7 +147,7 @@ function ServerSpecs({ selected }: { selected?: boolean }) {
     <li
       className={clsx(
         'mb-1.5 inline-block w-44 cursor-pointer items-start rounded border text-center text-gray-800 hover:bg-gray-100',
-        selected ? 'border-primary-600 border-2 border-solid' : undefined
+        selected ? 'border-2 border-solid border-primary-600' : undefined
       )}>
       <div className="py-4 text-sm text-gray-800">
         <strong>2 GB</strong>/ <strong>2</strong> AMD CPUs <br />

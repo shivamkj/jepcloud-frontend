@@ -1,8 +1,8 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Check } from 'fe/icons/lucide-react'
-import { clsx } from 'fe/ui/utils'
+import { Check } from 'icons/lucide-react'
+import { clsx } from 'ui/utils'
 import { Instance } from '.'
 
 interface InstanceTypeCardProps {
@@ -19,7 +19,7 @@ export function InstanceTypeCard({ instance, isSelected }: InstanceTypeCardProps
       )}>
       {isSelected && (
         <div className="absolute right-2 top-2">
-          <Check className="text-primary-800 size-4" />
+          <Check className="size-4 text-primary-800" />
         </div>
       )}
 

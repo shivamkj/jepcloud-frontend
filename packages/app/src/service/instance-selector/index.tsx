@@ -1,7 +1,7 @@
 // Copyright (©) 2025 - Zenlit Technology Solutions, Shivam - All Rights Reserved, Proprietary
 // and confidential. Unauthorized copying of this file, via any medium is strictly prohibited
 
-import { Cloud, Cpu, Server } from 'fe/icons/lucide-react'
+import { Cloud, Cpu, Server } from 'icons/lucide-react'
 
 export interface Instance {
   id: number
