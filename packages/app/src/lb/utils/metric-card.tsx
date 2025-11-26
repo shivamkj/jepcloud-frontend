@@ -14,7 +14,7 @@ interface MetricCardProps {
 export function MetricCard({ title, icon: Icon, children }: MetricCardProps) {
   return (
     <Card className="h-full">
-      <div className="flex flex-row items-center justify-between gap-y-1.5 space-y-0 p-6 pb-2">
+      <div className="flex flex-row items-center justify-between space-y-0 gap-y-1.5 p-6 pb-2">
         <CardTitle className="text-sm font-medium text-gray-600">{title}</CardTitle>
         <Icon className="size-4 text-gray-400" />
       </div>

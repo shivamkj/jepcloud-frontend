@@ -88,7 +88,7 @@ export function EnvVariableInput({ isEditing, isNew, formHook }: Props) {
                     {(isEditing || isNew) && (
                       <td>
                         <Button variant="ghost" size="sm" type="button" onClick={() => setEditingIndex(index)}>
-                          <Pencil className="size-4 text-primary-500" />
+                          <Pencil className="text-primary-500 size-4" />
                         </Button>
                         <Button variant="ghost" size="sm" type="button" onClick={() => handleDeleteVariable(index)}>
                           <RrTrash className="size-4 text-red-500" />

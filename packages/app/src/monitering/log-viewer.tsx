@@ -100,7 +100,7 @@ export function LogViewer({ endpoint, hideClear, onClose }: LogViewerProps) {
                   height: `${virtualRow.size}px`,
                   transform: `translateY(${virtualRow.start}px)`
                 }}
-                className="whitespace-nowrap px-4 py-1 text-left text-sm">
+                className="px-4 py-1 text-left text-sm whitespace-nowrap">
                 {log}
               </div>
             )

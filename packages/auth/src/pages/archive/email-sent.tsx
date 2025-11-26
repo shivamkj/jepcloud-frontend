@@ -55,8 +55,8 @@ export default function AuthEmailSent() {
         </Button>
       </div>
 
-      <div className="rounded-full bg-primary-50 p-4 dark:bg-primary-900/20">
-        <RrEnvelope className="size-10 text-primary-600 dark:text-primary-400" />
+      <div className="bg-primary-50 dark:bg-primary-900/20 rounded-full p-4">
+        <RrEnvelope className="text-primary-600 dark:text-primary-400 size-10" />
       </div>
 
       <div className="space-y-2">

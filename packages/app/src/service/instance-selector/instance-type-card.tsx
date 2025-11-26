@@ -18,8 +18,8 @@ export function InstanceTypeCard({ instance, isSelected }: InstanceTypeCardProps
         isSelected ? 'border-primary-800 bg-gray-10' : 'border-gray-200 hover:border-gray-300'
       )}>
       {isSelected && (
-        <div className="absolute right-2 top-2">
-          <Check className="size-4 text-primary-800" />
+        <div className="absolute top-2 right-2">
+          <Check className="text-primary-800 size-4" />
         </div>
       )}
 

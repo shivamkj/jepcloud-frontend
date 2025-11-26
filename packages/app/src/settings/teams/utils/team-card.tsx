@@ -14,7 +14,7 @@ export function TeamCard({ team }: Props) {
     <Card className="overflow-hidden">
       <CardHeader className="border-b border-gray-100 pb-3">
         <CardTitle className="flex items-center text-gray-800">
-          <div className="mr-3 flex size-8 items-center justify-center rounded-full bg-primary-100 text-primary-600">
+          <div className="bg-primary-100 text-primary-600 mr-3 flex size-8 items-center justify-center rounded-full">
             <Users className="size-4" />
           </div>
           {team.name}

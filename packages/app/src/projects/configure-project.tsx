@@ -57,7 +57,7 @@ export default function ConfigureCluster() {
 
         <EnterCredentials form={formCtx.hooks} />
 
-        <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Start Setup" />
+        <SubmitButton className="bg-primary-600 hover:bg-primary-700 w-full" title="Start Setup" />
       </Form>
     </ProjectShell>
   )

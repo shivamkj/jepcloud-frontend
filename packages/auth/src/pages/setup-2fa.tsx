@@ -127,7 +127,7 @@ export default function Setup2Fa() {
 
 function ExternalLink({ name, link }: { name: string; link: string }) {
   return (
-    <a className="text-base text-primary-600 hover:underline" href={link} target="_blank">
+    <a className="text-primary-600 text-base hover:underline" href={link} target="_blank">
       {name}
     </a>
   )

@@ -59,7 +59,7 @@ export default function DomainDetails() {
               </div>
 
               <div className="relative mb-6">
-                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2" />
+                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2" />
                 <Input
                   placeholder="Search subdomains..."
                   className="pl-10"

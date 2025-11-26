@@ -34,7 +34,7 @@ export function AdvancedInstanceSelector({ value, onChange, ...params }: Props) 
 
       <div className="space-y-3">
         <div className="relative">
-          <Search className="absolute left-2.5 top-2.5 size-4 text-gray-500" />
+          <Search className="absolute top-2.5 left-2.5 size-4 text-gray-500" />
           <Input
             placeholder="Search instance types..."
             className="pl-9"

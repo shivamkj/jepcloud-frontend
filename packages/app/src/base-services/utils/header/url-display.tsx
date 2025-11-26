@@ -22,7 +22,7 @@ export function UrlDisplay({ label, url, isPublic = false }: UrlDisplayProps) {
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</span>
+      <span className="text-xs font-medium tracking-wide text-gray-500 uppercase">{label}</span>
       <div className="group flex items-center gap-2">
         <code className="flex-1 truncate rounded-md border border-gray-200 bg-gray-50 px-3 py-2 font-mono text-sm text-gray-700">
           {url}

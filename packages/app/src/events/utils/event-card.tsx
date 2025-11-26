@@ -58,7 +58,7 @@ function getStatusIcon(status: EventStatus) {
     case 'failed':
       return <XCircle className="size-5 text-red-500" />
     case 'in_progress':
-      return <Clock className="size-5 text-primary-500" />
+      return <Clock className="text-primary-500 size-5" />
     case 'warning':
       return <AlertCircle className="size-5 text-orange-500" />
     default:

@@ -47,7 +47,7 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
         {/* Sidebar on mobile */}
         <DialogContent className="xl:hidden">
           <div className="fixed inset-y-0 w-full max-w-80 p-2 transition duration-300 ease-in-out">
-            <div className="flex h-full flex-col rounded-lg bg-gray-10 shadow-xs ring-1 ring-gray-200">
+            <div className="bg-gray-10 flex h-full flex-col rounded-lg shadow-xs ring-1 ring-gray-200">
               <div className="-mb-3 px-4 pt-3">
                 <DialogTrigger asChild>
                   <span className="relative">
@@ -84,7 +84,7 @@ export function ApplicationLayout({ children, backLink, menuList, maxWidth }: Ap
       </Dialog>
 
       {/* Content */}
-      <main className="grow pb-2 xl:pl-64 xl:pr-2 xl:pt-2">
+      <main className="grow pb-2 xl:pt-2 xl:pr-2 xl:pl-64">
         <div className="background m-2 h-full rounded-xl p-6">
           <div className="mx-auto h-full" style={{ maxWidth: maxWidth ?? '72rem' }}>
             {children}

@@ -89,7 +89,7 @@ export default function CreateProject() {
           <InputError<ProjectDetail> name="terms" />
         </div>
 
-        <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title="Next" />
+        <SubmitButton className="bg-primary-600 hover:bg-primary-700 w-full" title="Next" />
       </Form>
     </ProjectShell>
   )

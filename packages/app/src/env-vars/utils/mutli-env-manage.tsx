@@ -303,7 +303,7 @@ export function EnvironmentVariablesManager({ environments, mode = 'view' }: Env
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="my-6 flex items-center justify-between">
             <div className="relative w-1/3">
-              <Search className="absolute left-2 top-2.5 size-4" />
+              <Search className="absolute top-2.5 left-2 size-4" />
               <Input
                 placeholder="Search variables..."
                 className="pl-8"

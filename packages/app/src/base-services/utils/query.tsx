@@ -51,15 +51,15 @@ export async function getServicesList({ queryKey }: QueryFunctionContext): Promi
 function getServiceInfo(type: number) {
   switch (type) {
     case serviceType.application:
-      return { label: 'Backend Application', icon: <Clock className="size-5 text-gray-10" /> }
+      return { label: 'Backend Application', icon: <Clock className="text-gray-10 size-5" /> }
     case serviceType.staticSite:
-      return { label: 'Static Site', icon: <Clock className="size-5 text-gray-10" /> }
+      return { label: 'Static Site', icon: <Clock className="text-gray-10 size-5" /> }
     case serviceType.postgresSQL:
-      return { label: 'PostgresSQL DB', icon: <Clock className="size-5 text-gray-10" /> }
+      return { label: 'PostgresSQL DB', icon: <Clock className="text-gray-10 size-5" /> }
     case serviceType.inMemory:
-      return { label: 'InMemory DB', icon: <Clock className="size-5 text-gray-10" /> }
+      return { label: 'InMemory DB', icon: <Clock className="text-gray-10 size-5" /> }
     default:
-      return { label: 'Service', icon: <Server className="size-5 text-gray-10" /> }
+      return { label: 'Service', icon: <Server className="text-gray-10 size-5" /> }
   }
 }
 

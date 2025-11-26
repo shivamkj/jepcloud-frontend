@@ -20,7 +20,7 @@ export function CredentialsForm({ formCtx, handleSubmit, cloud, submitTitle }: P
     <Form className="mb-4 flex flex-col gap-6" ctx={formCtx} handleSubmit={handleSubmit}>
       {CloudCredInput(cloud, formCtx.hooks.register)}
 
-      <SubmitButton className="w-full bg-primary-600 hover:bg-primary-700" title={submitTitle} />
+      <SubmitButton className="bg-primary-600 hover:bg-primary-700 w-full" title={submitTitle} />
     </Form>
   )
 }

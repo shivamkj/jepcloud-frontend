@@ -41,7 +41,7 @@ interface OverviewCardProps {
 function OverviewCard({ title, value, subtitle, icon: Icon, className }: OverviewCardProps) {
   return (
     <Card className={className}>
-      <div className="flex flex-row items-center justify-between gap-y-1.5 space-y-0 p-6 pb-2">
+      <div className="flex flex-row items-center justify-between space-y-0 gap-y-1.5 p-6 pb-2">
         <CardTitle className="text-sm font-medium">{title}</CardTitle>
         <Icon className="size-4" />
       </div>

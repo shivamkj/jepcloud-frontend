@@ -30,7 +30,7 @@ export default function EnvGroupList() {
 
       <div className="my-6 flex items-center justify-between">
         <div className="relative w-64">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
           <Input
             placeholder="Search groups..."
             className="pl-10"
