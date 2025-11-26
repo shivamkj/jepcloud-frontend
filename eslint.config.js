@@ -6,7 +6,12 @@ import { config as base } from './fe-base/eslint.config.js'
 
 export default tseslint.config(
   {
-    ignores: ['dist/', 'packages/icons/', 'packages/ai-gen-test/', 'shadcn/', 'ui-docs/', '**/*.js']
+    ignores: ['dist/', 'fe-base/icons/', 'fe-base/ai-gen-test/', 'shadcn/', '**/*.js']
   },
-  ...base
+  ...base,
+  {
+    rules: {
+      '@cspell/spellchecker': ['warn', { configFile: new URL('./cspell.config.yaml', import.meta.url).toString() }]
+    }
+  }
 )

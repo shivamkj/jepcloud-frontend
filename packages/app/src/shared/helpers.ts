@@ -8,7 +8,7 @@ import { getProjectId } from 'core/routing'
 import { project, selfUser } from './query-keys'
 
 // Constants
-export const apiUrl = import.meta.env.PUBLIC_API_URL as string
+export const apiUrl = import.meta.env.PUBLIC_API_URL
 export const oAuthSyncEvent = 'oAuth'
 
 export function getSecureRandom(length: number) {
