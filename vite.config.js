@@ -20,10 +20,10 @@ process.env.PUBLIC_ENTRY_POINT = process.argv[process.argv.length - 1]
 const packageAlias = [
   { find: 'ai-gen-test', replacement: fileURLToPath(new URL(`packages/ai-gen-test/src/`, import.meta.url)) },
   { find: 'app', replacement: fileURLToPath(new URL(`packages/app/src/`, import.meta.url)) },
-  { find: 'auth', replacement: fileURLToPath(new URL(`packages/auth/src/`, import.meta.url)) },
   { find: 'core', replacement: fileURLToPath(new URL(`fe-base/core/`, import.meta.url)) },
   { find: 'icons', replacement: fileURLToPath(new URL(`fe-base/icons/`, import.meta.url)) },
-  { find: 'ui', replacement: fileURLToPath(new URL(`fe-base/ui/`, import.meta.url)) }
+  { find: 'ui', replacement: fileURLToPath(new URL(`fe-base/ui/`, import.meta.url)) },
+  { find: 'auth', replacement: fileURLToPath(new URL(`fe-base/auth/`, import.meta.url)) }
 ]
 
 const port = parseInt(process.argv[process.argv.length - 2])
