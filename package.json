@@ -45,6 +45,7 @@
     "prettier": "^3.6.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.7.1",
+    "react-scan": "^0.4.3",
     "rollup-plugin-visualizer": "^6.0.5",
     "shadcn": "workspace:^",
     "tailwindcss": "^4.1.6",

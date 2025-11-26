@@ -3,7 +3,5 @@ node_modules/
 dist/
 /packages/external-lib/build/
 /.tw-patch/
-/storybook/storybook-static/
 packages/ai-gen-test/src/
-*storybook.log
 /.env.development.local

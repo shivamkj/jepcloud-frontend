@@ -21,7 +21,7 @@ cd ../..
 MODE=$(echo "$1" | tr '[:upper:]' '[:lower:]')
 NODE_ENV=production npx vite build --mode "$MODE" -- packages/app/src/index.tsx
 
-node --experimental-transform-types scripts/post-build.ts
+node --experimental-transform-types fe-base/scripts/post-build.ts
 
 echo -e '\n\n\nBundle Size (By Files):'
 echo "`find dist/ -type f ! -name \"*.map\" -print0 | du -ch --files0-from=-`"
