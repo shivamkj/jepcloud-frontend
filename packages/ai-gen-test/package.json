@@ -4,6 +4,8 @@
   "type": "module",
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "core": "workspace:^",
+    "ui": "workspace:^",
     "@tanstack/react-query": "^5.90.10",
     "chart.js": "^4.5.1",
     "date-fns": "^4.1.0",

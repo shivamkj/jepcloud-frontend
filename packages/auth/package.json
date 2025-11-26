@@ -2,5 +2,9 @@
   "name": "auth",
   "private": true,
   "type": "module",
-  "dependencies": {}
+  "dependencies": {
+    "ui": "workspace:^",
+    "core": "workspace:^",
+    "icons": "workspace:^"
+  }
 }

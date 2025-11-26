@@ -4,6 +4,9 @@
   "type": "module",
   "dependencies": {
     "auth": "workspace:^",
+    "icons": "workspace:^",
+    "ui": "workspace:^",
+    "core": "workspace:^",
     "external-lib": "workspace:^"
   },
   "devDependencies": {

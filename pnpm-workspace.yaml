@@ -1,4 +1,9 @@
 packages:
-  - 'fe-base/'
+  - 'fe-base/core/'
+  - 'fe-base/ui/'
+  - 'fe-base/icons/'
   - 'packages/*'
   - 'shadcn/'
+
+# Install update after 7 days (in minutes) of release to avoid supply chain attach
+minimumReleaseAge: 10080
