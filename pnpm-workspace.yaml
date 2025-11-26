@@ -2,11 +2,13 @@ packages:
   - 'fe-base/core/'
   - 'fe-base/ui/'
   - 'fe-base/icons/'
+  - 'fe-base/auth/'
   - 'packages/*'
   - 'shadcn/'
 
 # Install update after 7 days (in minutes) of release to avoid supply chain attach
-minimumReleaseAge: 10080
+# Commneting for now, made it difficult to update packages.
+# minimumReleaseAge: 10080
 
 catalog:
   react-hook-form: ^7.65.0
