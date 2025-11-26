@@ -39,9 +39,7 @@ const config = {
       { find: '@assets/', replacement: fileURLToPath(new URL('assets/', import.meta.url)) },
       {
         find: 'external-lib/',
-        replacement: fileURLToPath(
-          new URL(isProduction ? 'packages/external-lib/build/' : 'packages/external-lib/src/', import.meta.url)
-        )
+        replacement: fileURLToPath(new URL(isProduction ? 'external-lib/build/' : 'external-lib/src/', import.meta.url))
       }
     ]
   }
