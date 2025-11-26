@@ -2,7 +2,10 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "fe-base/*": ["fe-base/*"],
+      "fe/*": ["fe-base/*"],
+      "ui/*": ["fe-base/ui/*"],
+      "core/*": ["fe-base/core/*"],
+      "icons/*": ["fe-base/icons/*"],
       "app/*": ["packages/app/src/*"],
       "external-lib/*": ["packages/external-lib/src/*"],
       "auth/*": ["packages/auth/src/*"],
